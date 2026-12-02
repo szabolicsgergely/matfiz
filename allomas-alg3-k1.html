@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nevezetes azonosságok – állomás</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/arculat.css">
+<link rel="stylesheet" href="assets/mlfonts.css">
+<style>
+/* VOICE: nyugodt munkafüzet. IDEA: egy állomás: néhány kötelező feladat, mögöttük kifogyhatatlan gyakorló.
+   PICTURE: maguk a feladatok – összekötés, kártyák, ábra, rács, levezetés – a lapon.
+   COLOUR and TYPE: újrapapír, tinta, kiemelő a teendőre; tagok a színsorrendben (u kék, v piros, vegyes zöld).
+   LAYOUT: menüsáv, alatta egy 900 px-es oszlop, feladatonként szaggatott elválasztó. */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--tinta);font:16px/1.55 var(--betu);overflow-x:clip;min-height:100vh}
+a{color:var(--tinta)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--kiemelo);outline-offset:2px}
+.fej{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--papir);border-bottom:var(--v) solid var(--tinta)}
+.fej h1{font-size:18px;margin:0;font-weight:600;flex:1 1 auto}
+.fej nav{display:flex;gap:4px;flex-wrap:wrap}
+.fej nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;border-radius:var(--r);border:var(--v) solid transparent}
+.fej nav a.akt{background:var(--kiemelo-h);border-color:var(--tinta)}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--v) solid var(--vonal);border-radius:var(--r);background:var(--mezo);color:var(--tinta);padding:0}
+.ib:hover{border-color:var(--tinta)}.ib[aria-pressed=true]{background:var(--kiemelo);border-color:var(--tinta);color:#141A2E}
+main{max-width:940px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,16px) 120px;display:flex;flex-direction:column;gap:8px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.alc{color:var(--tinta2);margin:6px 0 14px;max-width:68ch}
+.feladat{border-top:1.5px dashed var(--vonal);padding:26px 0 30px;display:flex;flex-direction:column;gap:14px}
+.ffej{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ffej h3{margin:0;font-size:20px;font-weight:600}
+.cimke{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:3px 8px;border-radius:2px;background:var(--tinta);color:var(--papir);white-space:nowrap}
+.cimke.kesz{background:var(--helyes);color:var(--papir)}
+.utas{margin:0;font-size:17px;max-width:70ch}
+.papir{margin:0;font-size:14px;color:var(--tinta2)}
+.vez{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.vez .ter{flex:1 1 auto}
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r);border:var(--v) solid var(--tinta);background:var(--papir);font-weight:600;text-decoration:none;color:var(--tinta);font-size:15px}
+.gomb:hover{background:var(--papir2)}.gomb.halk{border-color:var(--vonal);font-weight:500}
+.gomb.teendo{background:var(--kiemelo);color:#141A2E}.gomb.teendo:hover{filter:brightness(.95)}
+.gomb.fo{background:var(--tinta);color:var(--papir)}
+.gomb:disabled{opacity:.45;cursor:default}
+.vj{display:none;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:var(--r);font-weight:500}
+.vj.lat{display:flex}.vj.jo{border:var(--v) solid var(--helyes);background:var(--helyes-h);color:var(--helyes)}
+.vj.rossz{border:var(--v) solid var(--hibas);background:var(--hibas-h);color:var(--hibas)}
+.vj.info{border:var(--v) solid var(--kiemelo);background:var(--kiemelo-h);color:var(--tinta)}
+.tipp{padding:8px 12px;border:1px dashed var(--kiemelo);border-radius:var(--r);background:var(--kiemelo-h);font-size:15px}
+.gyak{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;min-height:44px}
+/* képletek */
+.kp-m{font-family:var(--kepl);font-size:1.18em;white-space:nowrap}
+.kp-m i{font-style:italic}.kp-m sup{font-size:.68em;line-height:0}.kp-m .op{margin:0 .22em}
+.tort{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.05;margin:0 .06em}
+.tort>span:first-child{border-bottom:1px solid currentColor;padding:0 .1em}
+/* MathLive-mező */
+.fv{display:inline-flex;align-items:center;min-height:48px;min-width:180px;border:var(--v) solid var(--tinta2);border-radius:var(--r);background:var(--mezo);padding:0 8px}
+.fv.kicsi{min-width:84px;min-height:42px}
+.fv.on{border-color:var(--tinta);box-shadow:0 0 0 4px var(--kiemelo)}
+.fv.ok{border-color:var(--helyes);background:var(--helyes-h)}.fv.bad{border-color:var(--hibas);background:var(--hibas-h)}
+math-field{font-size:22px;min-width:100%;background:transparent;border:0;outline:none;--caret-color:var(--tinta);--selection-background-color:var(--kiemelo-h);--primary-color:var(--tinta);--text-font-family:var(--betu)}
+math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:none}
+.fv.kicsi math-field{font-size:19px}
+/* összekötögetős */
+.ossze{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,120px) minmax(0,1fr);gap:0;align-items:start}
+.ossze svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.oszlop{display:flex;flex-direction:column;gap:12px}
+.oszlop.jobb{grid-column:3}
+.elem{min-height:52px;padding:6px 14px;border:var(--v) solid var(--tinta2);border-radius:var(--r);background:var(--mezo);text-align:left;font-size:17px;touch-action:none}
+.elem:hover{border-color:var(--tinta)}.elem.kij{border-color:var(--tinta);box-shadow:0 0 0 4px var(--kiemelo)}
+.elem.kotve{border-color:var(--tinta)}.elem.ok{border-color:var(--helyes);background:var(--helyes-h)}.elem.bad{border-color:var(--hibas);background:var(--hibas-h)}
+/* hármasok */
+.kartyak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kartya{position:relative;min-height:92px;padding:12px;border:var(--v) solid var(--tinta2);border-radius:var(--r);background:var(--mezo);display:flex;align-items:center;justify-content:center;font-size:17px}
+.kartya:hover{border-color:var(--tinta)}
+.kartya[data-g="1"]{border-color:var(--tinta);background:var(--kiemelo-h)}
+.kartya[data-g="2"]{border-color:var(--tinta);background:var(--papir2)}
+.kartya[data-g="3"]{border-color:var(--tinta);background:var(--ko);border-style:dashed}
+.kartya .jel{position:absolute;top:6px;left:8px;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--tinta2)}
+.kartya.ok{box-shadow:inset 0 0 0 2px var(--helyes)}.kartya.bad{box-shadow:inset 0 0 0 2px var(--hibas)}
+.csoportjel{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--tinta2)}
+.csoportjel span{display:inline-flex;align-items:center;gap:6px}.csoportjel i{width:18px;height:14px;border:1.5px solid var(--tinta);border-radius:2px;display:inline-block}
+/* területmodell-rács */
+.racs-m{border-collapse:collapse;font-size:16px}
+.racs-m td{padding:6px 10px;text-align:center;min-width:64px;height:44px}
+.racs-m td.fel{border-bottom:1.5px solid var(--tinta)}.racs-m td.bal{border-right:1.5px solid var(--tinta);text-align:right}
+.racs-m td.cella{border:2px solid var(--cc,var(--tinta2));background:var(--cch,var(--mezo))}
+.racs-m td.ures{border:1.5px dashed var(--tinta2);background:var(--mezo);padding:3px}
+.racs-m td.cella.ures{border-style:dashed}
+.kartya .racs-m{font-size:14px}.kartya .racs-m td{min-width:44px;height:34px;padding:3px 6px}
+/* valós */
+.abra{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.abra svg{max-width:100%;height:auto}
+.reszek{display:flex;flex-direction:column;gap:14px;flex:1 1 300px}
+.resz{display:flex;flex-direction:column;gap:6px}.resz label{font-weight:600;font-size:15px}
+/* hiányos */
+.egyenlet{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:19px}
+/* hibás sor */
+.sorok{display:flex;flex-direction:column;gap:8px}
+.sor{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:6px 12px;border:var(--v) solid transparent;border-radius:var(--r);background:transparent;text-align:left;font-size:18px;overflow-x:auto}
+.sor:hover{border-color:var(--vonal);background:var(--mezo)}
+.sor .ssz{font-family:var(--mono);font-size:13px;color:var(--tinta2)}
+.sor.kij{border-color:var(--tinta);background:var(--kiemelo-h)}.sor.ok{border-color:var(--helyes);background:var(--helyes-h)}.sor.bad{border-color:var(--hibas);background:var(--hibas-h)}
+.javitas{margin-left:46px;font-size:16px;color:var(--helyes)}
+/* gyakorlás */
+.szintsor{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.szintsor button{width:40px;height:40px;border:var(--v) solid var(--vonal);border-radius:var(--r);background:var(--mezo);font-family:var(--mono);font-weight:500}
+.szintsor button[aria-pressed=true]{background:var(--tinta);color:var(--papir);border-color:var(--tinta)}
+.stat{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--tinta2)}.stat b{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--tinta);margin-right:4px}
+.vissza{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.ikon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square}
+@media(max-width:640px){.kartyak{grid-template-columns:repeat(2,minmax(0,1fr))}.ossze{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.elem{font-size:15px;padding:6px 8px}.sor{font-size:16px}}
+</style>
+</head>
+<body class="racs">
+<header class="fej">
+  <h1><span style="font-family:var(--mono);font-size:13px;font-weight:500;color:var(--tinta2);margin-right:10px">III. téma · 1. lecke</span>Nevezetes azonosságok</h1>
+  <span id="pont" style="font-family:var(--mono);font-size:13px;color:var(--tinta2)"></span>
+  <nav aria-label="Menü"><a href="#feladatok" data-r="feladatok">Kötelező feladatok</a><a href="#gyakorlas" data-r="gyak">Gyakorlás</a></nav>
+  <button class="ib" id="bKp" aria-label="Képernyő-billentyűzet" aria-pressed="false"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1"/><path d="M6.5 10h1M10.5 10h1M14.5 10h1M18 10h-.5M7.5 14h9"/></svg></button>
+  <button class="ib" id="bSotet" aria-label="Sötét mód" aria-pressed="false"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<main id="tart"></main>
+<script src="mathlive-patched.js"></script>
+<script>try{MathfieldElement.fontsDirectory=null;MathfieldElement.soundsDirectory=null;MathfieldElement.plonkSound=null;MathfieldElement.keypressSound=null;MathfieldElement.decimalSeparator=","}catch(e){}</script>
+<script>
+window.ALLOMAS = {
+  id: 'alg3-k1', cim: 'Nevezetes azonosságok', tema: 'alg3', tarolo: 'rf-allomas-alg3-k1', szint: 6,
+  kotelezo: [['ossze', 1101], ['harmas', 2202], ['valos', 3303], ['hianyos', 4404], ['hibas', 5505]]
+};
+</script>
+<script src="assets/lap/mag.js"></script>
+<script src="assets/lap/nevaz.js"></script>
+<script src="assets/lap/allomas.js"></script>
+</body>
+</html>

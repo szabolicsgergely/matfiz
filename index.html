@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanulós oldal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/arculat.css">
+<style>
+/* VOICE: nyugodt, pontos füzet. IDEA: a tananyag egy gráf – témakörök (N) és állomások (K) csúcsokkal, élekkel.
+   PICTURE: a nagyítható tananyagtérkép; a saját haladásnál a diák saját statisztikája.
+   COLOUR and TYPE: kőszürke rácspapír, papír, tinta; sárga kiemelő = teendő; adatsorok színsorrendben.
+   LAYOUT: fejléc legördülőkkel; térkép + oldalpanel; egy oszlop telefonon. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--tinta);font:16px/1.55 var(--betu);overflow-x:clip;min-height:100vh}
+a{color:var(--tinta)}a:hover{color:var(--tinta2)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--kiemelo);outline-offset:2px}
+.rejtett{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fej{position:sticky;top:0;z-index:10;box-shadow:none;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--papir);border-bottom:var(--v) solid var(--tinta)}
+.valaszto{display:flex;gap:8px;flex-wrap:wrap}
+.valaszto select{min-height:44px;padding:0 36px 0 12px;border:var(--v) solid var(--tinta);border-radius:var(--r);background:var(--mezo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141A2E' stroke-width='1.75'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;font-weight:600}
+:root[data-theme=dark] .valaszto select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E9EAEE' stroke-width='1.75'/%3E%3C/svg%3E")}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 auto}
+nav.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r);text-decoration:none;font-weight:500;color:var(--tinta);border:var(--v) solid transparent}
+nav.menu a:hover{border-color:var(--vonal)}nav.menu a.akt{background:var(--kiemelo-h);border-color:var(--tinta)}
+.jobb{display:flex;gap:8px;align-items:center}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--v) solid var(--vonal);border-radius:var(--r);background:var(--mezo);color:var(--tinta);padding:0}
+.ib:hover{border-color:var(--tinta)}
+.belep{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:var(--v) solid var(--tinta);border-radius:var(--r);background:var(--mezo);text-decoration:none;font-weight:600;color:var(--tinta)}
+.belep:hover{background:var(--papir2);color:var(--tinta)}.belep.akt{background:var(--kiemelo-h)}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,16px) 56px;display:flex;flex-direction:column;gap:24px}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:21px;line-height:1.2;margin:0;font-weight:600}
+h3{font-size:16px;margin:0;font-weight:600}
+.alc{font-size:16px;color:var(--tinta2);margin:6px 0 0;max-width:70ch}
+.morzsa{font-size:14px;color:var(--tinta2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}.morzsa a{color:var(--tinta2)}
+.kartya{background:transparent;border:0;border-top:1.5px dashed var(--vonal);border-radius:0;padding:18px 0 0}
+.halo{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.cimke{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:3px 8px;border-radius:2px;background:var(--tinta);color:var(--papir);white-space:nowrap}
+.cimke.halk2{background:transparent;color:var(--tinta2);border:1px solid var(--vonal)}
+.cimke.teendo{background:var(--kiemelo);color:#141A2E}
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);border:var(--v) solid var(--tinta);background:var(--papir);font-weight:600;text-decoration:none;color:var(--tinta);font-size:15px}
+.gomb:hover{background:var(--papir2);color:var(--tinta)}
+.gomb.fo{background:var(--tinta);color:var(--papir)}.gomb.fo:hover{background:var(--tinta2);color:var(--papir)}
+.gomb.teendo{background:var(--kiemelo);color:#141A2E}.gomb.teendo:hover{filter:brightness(.95);color:#141A2E}
+.sor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.halk{color:var(--tinta2);font-size:14px}
+.ures{color:var(--tinta2);font-size:15px;margin:0}
+/* térkép: teljes képernyős füzetlap, keret nélkül */
+body.terkepmod{overflow:hidden}body.terkepmod footer{display:none}
+body.terkepmod main{max-width:none;padding:0;margin:0;gap:0}
+.terkep{position:relative;height:calc(100vh - var(--fejm,66px));overflow:hidden;outline:none}
+.terkep svg#gsvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+.terkep svg#gsvg.huz{cursor:grabbing}
+.tfelso{position:absolute;left:max(3vw,16px);top:18px;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:min(640px,80vw)}
+.tfelso>*{pointer-events:auto}.tfelso h1{font-size:clamp(24px,3vw,32px)}.tfelso .alc{margin:0;font-size:15px}
+.kapcsolok{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kapcsolok .kapcsolo{margin-top:0}
+.kapcsolo{display:inline-flex;align-self:flex-start;margin-top:8px;border:1.5px solid var(--tinta);border-radius:var(--r);overflow:hidden;background:var(--ko)}
+.kapcsolo button{min-height:40px;padding:0 16px;border:0;background:transparent;font-weight:600;font-size:14px;transition:background .25s}
+.kapcsolo button+button{border-left:1.5px solid var(--tinta)}.kapcsolo button[aria-pressed=true]{background:var(--kiemelo);color:#141A2E}
+.morzsa2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--tinta2)}
+.vissza{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 4px;border:0;background:transparent;font-weight:600;font-size:15px;color:var(--tinta)}
+.vissza:hover{text-decoration:underline}
+.talso{position:absolute;left:max(3vw,16px);bottom:14px;right:90px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.talso p{margin:0}
+.jm{display:flex;gap:6px 16px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:13px;color:var(--tinta2)}
+.jm li{display:flex;align-items:center;gap:6px}
+.tzoom{position:absolute;right:18px;bottom:14px;display:flex;flex-direction:column;gap:2px}
+.ib2{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--r);background:transparent;color:var(--tinta);padding:0}
+.ib2:hover{background:var(--kiemelo-h)}
+.csucs{cursor:pointer;outline:none}.csucs .fokusz{fill:none;stroke:transparent}
+.csucs:focus-visible .fokusz{stroke:var(--kiemelo);stroke-width:4}
+.pt{width:14px;height:14px;border-radius:50%;flex:none;border:1.5px solid var(--tinta);display:inline-block}
+.pt.kesz{background:var(--tinta)}.pt.elerheto{background:var(--kiemelo)}.pt.zart{border-style:dashed;border-color:var(--tinta2)}.pt.terv{border-style:dashed;border-color:var(--vonal);background:var(--papir2)}
+.cetli{position:absolute;width:300px;padding:16px 18px 18px;background:var(--papir);border:1.5px solid var(--tinta);border-radius:var(--r);display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transform:translateY(8px) rotate(-1.2deg);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.cetli.lat{opacity:1;pointer-events:auto;transform:rotate(-1.2deg)}
+.cetli h2{font-size:19px}.cetli .cimke2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.03em;color:var(--tinta2)}
+.cetli .cszam{display:flex;gap:16px;font-size:14px;color:var(--tinta2)}.cetli .cszam b{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--tinta)}
+.cetli .gomb{align-self:flex-start}
+.sav{height:8px;background:var(--vonal);border-radius:1px;overflow:hidden;margin-bottom:4px}.sav i{display:block;height:100%;background:var(--tinta);transition:width .4s}
+@media(max-width:640px){.cetli{left:12px;right:12px;width:auto;transform:translateY(16px)}.cetli.lat{transform:none}.talso .jm{display:none}}
+@media(prefers-reduced-motion:reduce){.cetli,.kapcsolo button,.sav i{transition:none}}
+/* elmélet */
+.cikk{max-width:780px;display:flex;flex-direction:column;gap:22px}
+.szakasz{display:flex;flex-direction:column;gap:12px}
+.szakasz p{margin:0;font-size:17px;max-width:68ch}
+.kepletdoboz{font-size:clamp(24px,3.2vw,32px);padding:6px 0;overflow-x:auto}
+.abrasor{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.tk{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--tinta);transition:transform .15s}
+.tk:hover{transform:translateY(-2px);color:var(--tinta)}.tk .fs{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* szimuláció */
+.szimter{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.vezerlo{display:flex;flex-direction:column;gap:16px}
+.csuszka{display:flex;flex-direction:column;gap:6px}
+.csuszka label{display:flex;justify-content:space-between;font-weight:600}.csuszka output{font-family:var(--mono);font-weight:500}
+input[type=range]{width:100%;height:44px;accent-color:var(--tinta)}
+.kijelzo{font-size:clamp(20px,2.6vw,26px);padding:6px 0;overflow-x:auto}
+.tabla{position:relative;width:100%;aspect-ratio:4/3;min-height:300px;background:transparent;overflow:hidden}
+.jxgbox{position:relative;overflow:hidden;background:transparent;border:0}.JXGtext{font-family:var(--betu);color:var(--tinta)}
+.palyasav{width:100%;height:auto;max-height:150px;display:block}
+.uzenet{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:var(--r);border:var(--v) solid var(--helyes);background:var(--helyes-h);color:var(--helyes);font-weight:600}
+.uzenet.semmi{border-color:var(--vonal);background:var(--papir2);color:var(--tinta2)}
+/* saját haladás */
+.urlap{max-width:520px;display:flex;flex-direction:column;gap:14px}
+.mezo{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.mezo input{min-height:44px;font-size:16px;padding:0 12px;border:var(--v) solid var(--tinta2);border-radius:var(--r);background:var(--mezo);font-weight:400}
+.mezo input:focus{border-color:var(--tinta);outline:none;box-shadow:0 0 0 4px var(--kiemelo)}
+.hiba{color:var(--hibas);font-size:14px;margin:0;min-height:1.4em}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.kpi div{padding:4px 0;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-family:var(--mono);font-size:clamp(26px,3vw,34px);font-weight:500;line-height:1.1}.kpi span{font-size:13px;color:var(--tinta2)}
+.diagramok{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.fig{position:relative;height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--tinta);color:var(--papir);font-size:13px;padding:4px 8px;border-radius:2px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.dmeta{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--tinta2);margin:4px 0 10px}
+.dmeta b{color:var(--tinta);font-family:var(--mono);font-weight:500}
+.jel{display:inline-block;width:18px;height:0;border-top:2px dashed var(--c2);vertical-align:middle;margin-right:4px}
+.sorok{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.sorok .s{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.sorok .b{height:22px;background:var(--papir2);border-radius:2px;overflow:hidden}.sorok .b i{display:block;height:100%;border:1.5px solid;border-radius:0 4px 4px 0;box-sizing:border-box}
+.sorok .v{font-family:var(--mono);text-align:right;white-space:nowrap}
+.ertelmezd details{border-top:1px dashed var(--vonal);padding:10px 0}
+.ertelmezd summary{cursor:pointer;font-weight:600;min-height:28px}
+.ertelmezd p{margin:8px 0 0;max-width:70ch}
+.minta{border:var(--v) dashed var(--tinta2);background:var(--papir2);border-radius:var(--r);padding:8px 12px;font-size:14px}
+table.adat{border-collapse:collapse;font-size:14px;width:100%}table.adat td,table.adat th{border-bottom:1px solid var(--vonal);padding:4px 8px;text-align:right}table.adat th:first-child,table.adat td:first-child{text-align:left}
+/* párbeszéd */
+.fedo{position:fixed;inset:0;background:rgba(20,26,46,.45);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px;z-index:30}
+.fedo.lat{display:flex}
+.dlg{background:var(--papir);border:var(--v) solid var(--tinta);border-radius:var(--r2);max-width:480px;width:100%;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.kapcs{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.kapcs input{width:22px;height:22px;accent-color:var(--tinta)}
+footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--tinta2);font-size:13px}
+@media(max-width:960px){.szimter{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.menu{order:3;flex-basis:100%}.sorok .s{grid-template-columns:minmax(0,1fr) 92px}.sorok .s .b{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.tk{transition:none}}
+</style>
+</head>
+<body class="racs">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-beall" viewBox="0 0 24 24"><path d="M3.5 7h9M17.5 7h3M3.5 17h3M11.5 17h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+ <symbol id="i-tovabb" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+ <symbol id="i-elmelet" viewBox="0 0 24 24"><path d="M5 3.5h10l4 4v13H5zM15 3.5v4h4M8.5 12h7M8.5 16h7"/></symbol>
+ <symbol id="i-szim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></symbol>
+ <symbol id="i-allomas" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 12h7"/></symbol>
+ <symbol id="i-vissza" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+ <symbol id="i-plusz" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-minusz" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-illeszt" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+ <symbol id="i-diak" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></symbol>
+</svg>
+<header class="fej">
+  <div class="valaszto">
+    <label class="rejtett" for="selTargy">Tantárgy</label><select id="selTargy"></select>
+    <label class="rejtett" for="selEvf">Évfolyam</label><select id="selEvf"></select>
+  </div>
+  <nav class="menu" aria-label="Fő menü"><a href="#terkep" data-r="terkep">Térkép</a><a href="#elmelet" data-r="elmelet">Elmélet</a><a href="#szimulaciok" data-r="szim">Szimulációk</a></nav>
+  <div class="jobb"><a class="belep" id="bBelep" href="#haladas"></a><button class="ib" id="bBeall" aria-label="Beállítások"><svg class="ikon"><use href="#i-beall"/></svg></button></div>
+</header>
+<main id="tart" tabindex="-1"></main>
+<footer>Belső használatra · Budapest-Fasori Evangélikus Gimnázium · A haladás csak ebben a böngészőben tárolódik.</footer>
+<div class="fedo" id="fedo"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgc">
+  <h2 id="dlgc">Beállítások</h2>
+  <label class="kapcs"><span>Sötét mód</span><input type="checkbox" id="tSotet"></label>
+  <div class="sor"><button class="gomb fo" id="bZar">Kész</button></div>
+</div></div>
+<script src="assets/tartalom.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.14.3/distrib/jsxgraphcore.js"></script>
+<script>
+{
+const R = window.RF, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = n => `<svg class="ikon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const tema = id => R.temak.find(t => t.id === id);
+const store = (() => { try { return window.localStorage } catch (e) { return null } })();
+const olvas = k => { try { return JSON.parse(store.getItem(k)) } catch (e) { return null } };
+const ir = (k, v) => { try { store.setItem(k, JSON.stringify(v)) } catch (e) {} };
+const torol = k => { try { store.removeItem(k) } catch (e) {} };
+const fmt = (x, d = 1) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',');
+
+/* ---------- képlet: tagok színe a sorrend szerint ---------- */
+const ujT = () => ({ k: {} });
+function M(src, T) {
+  src = String(src).replace(/\\ne/g, '≠');
+  let o = '', i = 0;
+  while (i < src.length) {
+    const r = src.slice(i); let m;
+    if ((m = r.match(/^(?:[a-z](?:\^\d+)?)+/))) {
+      const t = m[0], kul = [...new Set(t.replace(/\^\d+/g, '').split(''))].sort().join('');
+      if (!(kul in T.k)) T.k[kul] = Object.keys(T.k).length % 8 + 1;
+      o += `<span style="color:var(--c${T.k[kul]})">` + t.replace(/([a-z])(?:\^(\d+))?/g, (_, l, e) => `<i>${l}</i>` + (e ? `<sup>${e}</sup>` : '')) + '</span>';
+      i += t.length; continue;
+    }
+    if ((m = r.match(/^\^(\d+)/))) { o += `<sup>${m[1]}</sup>`; i += m[0].length; continue }
+    if ((m = r.match(/^\d+(?:,\d+)?/))) { o += m[0]; i += m[0].length; continue }
+    const ch = src[i];
+    if ('+-=≠·×'.includes(ch)) { o += `<span class="op">${ch === '-' ? '−' : ch}</span>`; i++; continue }
+    if (ch === ' ') { i++; continue }
+    o += esc(ch); i++;
+  }
+  return `<span class="kp-m">${o}</span>`;
+}
+const szoveg = (s, T) => String(s).split('$').map((d, k) => k % 2 ? M(d, T) : esc(d)).join('');
+const szinOf = (T, kul) => { if (!(kul in T.k)) T.k[kul] = Object.keys(T.k).length % 8 + 1; return T.k[kul] };
+function negyzetAbra(T, a = 150, b = 86) {
+  const ca = szinOf(T, 'a'), cb = szinOf(T, 'b'), cab = szinOf(T, 'ab'), o = 28, S = a + b, W = S + o + 8;
+  const reg = (x, y, w, h, c, l) => `<rect x="${o + x}" y="${o + y}" width="${w}" height="${h}" fill="var(--c${c}h)" stroke="var(--c${c})" stroke-width="2"/>` +
+    (w > 34 && h > 26 ? `<text x="${o + x + w / 2}" y="${o + y + h / 2 + 7}" text-anchor="middle" font-family="STIX Two Text,serif" font-style="italic" font-size="${Math.min(24, Math.max(14, Math.min(w, h) / 3))}" fill="var(--c${c})">${l}</text>` : '');
+  const lab = (x, y, s, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="STIX Two Text,serif" font-style="italic" font-size="19" fill="var(--c${c})">${s}</text>`;
+  return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" role="img" aria-label="Területmodell: a oldalú négyzet, b oldalú négyzet és két a-szor-b téglalap" style="max-width:100%;height:auto">` +
+    reg(0, 0, a, a, ca, 'a²') + reg(a, 0, b, a, cab, 'ab') + reg(0, a, a, b, cab, 'ab') + reg(a, a, b, b, cb, 'b²') +
+    lab(o + a / 2, 19, 'a', ca) + lab(o + a + b / 2, 19, 'b', cb) + lab(13, o + a / 2 + 6, 'a', ca) + lab(13, o + a + b / 2 + 6, 'b', cb) + '</svg>';
+}
+
+/* ---------- tárgy, évfolyam ---------- */
+let targy = olvas('rf-targy') || 'mat', evf = olvas('rf-evf') || 9;
+const targyNev = () => (R.targyak.find(t => t.id === targy) || {}).nev || '';
+const aktTemak = () => R.temak.filter(t => t.targy === targy && t.evf === evf);
+const romai = s => { const v = { I: 1, V: 5, X: 10, L: 50 }; let n = 0; s = String(s).replace('.', ''); for (let i = 0; i < s.length; i++) { const a = v[s[i]] || 0, b = v[s[i + 1]] || 0; n += a < b ? -a : a } return n };
+function valasztok() {
+  $('#selTargy').innerHTML = R.targyak.map(t => `<option value="${t.id}"${t.id === targy ? ' selected' : ''}>${esc(t.nev)}</option>`).join('');
+  $('#selEvf').innerHTML = R.evfolyamok.map(e => `<option value="${e}"${e === evf ? ' selected' : ''}>${e}. évfolyam</option>`).join('');
+}
+$('#selTargy').onchange = e => { targy = e.target.value; ir('rf-targy', targy); if (location.hash.startsWith('#tema-')) location.hash = '#terkep'; else utvonal() };
+$('#selEvf').onchange = e => { evf = +e.target.value; ir('rf-evf', evf); if (location.hash.startsWith('#tema-')) location.hash = '#terkep'; else utvonal() };
+
+/* ---------- haladás az állomásokon ---------- */
+/* két állomásforma: 'lap' = kötelező feladatok + gyakorlás; régi = útvonal játékokkal */
+function haladas(a) {
+  const S = a.tarolo && olvas(a.tarolo); if (!S) return null;
+  if (a.forma === 'lap') { const k = (S.kesz || []).filter(Boolean).length; return { lap: true, megoldva: k, ossz: a.kotelezo || 1, kesz: k >= (a.kotelezo || 1), pts: S.pont || 0, gyak: S.gyakDb || 0, elkezdve: k > 0 || (S.pont || 0) > 0 || (S.gyakDb || 0) > 0 } }
+  const pos = S.pos || 0, jh = a.jatekHelyek || [];
+  return { pos, lv: S.lv || 1, pts: S.pts || 0, stars: S.stars || 0, megoldva: Math.max(0, pos - jh.filter(k => k < pos).length), ossz: a.feladatok || 1, kesz: pos >= a.lepesek - 1, elkezdve: pos > 0 };
+}
+const AN = { kesz: 'kész', folyamatban: 'folyamatban', elerheto: 'megnyitva', zart: 'zárt', terv: 'tervezés alatt' };
+/* K csúcsok nyilvántartása: azonosító -> { a: lecke, g: csoport, k: sorszám } */
+function kIndex() { const M = {}; [...R.temak.map(g => ({ ...g, kit: false })), ...(R.kitekintesek || []).map(g => ({ ...g, kit: true, szam: '' }))].forEach(g => g.allomasok.forEach((a, k) => M[a.id] = { a, g, k })); return M }
+const elof = (g, k) => g.allomasok[k].elofeltetel || (k > 0 ? [g.allomasok[k - 1].id] : []);
+function kAll(id, M, seen = {}) {
+  const r = M[id]; if (!r) return 'terv';
+  const { a, g, k } = r; if (!a.fajl) return 'terv';
+  const h = haladas(a); if (h && h.kesz) return 'kesz';
+  if (seen[id]) return 'zart'; seen[id] = 1;
+  if (!elof(g, k).every(p => kAll(p, M, seen) === 'kesz')) return 'zart';
+  return h && h.elkezdve ? 'folyamatban' : 'elerheto';
+}
+function gAll(g, M) {
+  const real = g.allomasok.filter(a => a.fajl);
+  if (!real.length) return 'terv';
+  return real.length === g.allomasok.length && real.every(a => kAll(a.id, M) === 'kesz') ? 'kesz' : 'aktiv';
+}
+function gArany(g) {
+  if (!g.allomasok.length) return 0;
+  return g.allomasok.reduce((s, a) => { const h = a.fajl && haladas(a); return s + (h ? (h.kesz ? 1 : Math.min(1, h.megoldva / h.ossz)) : 0) }, 0) / g.allomasok.length;
+}
+const gNev = g => (TK.mind ? g.evf + '. évf. · ' : '') + gNev0(g);
+const gNev0 = g => g.kit ? 'Kitekintés: ' + g.cim : (g.emelt ? 'Emelt ' : '') + g.szam + ' ' + g.cim;
+
+/* ---------- tananyagtérkép: N gráf, benne K gráfok, kitekintések ---------- */
+const MINI = .46, NR = 58;
+const TK = { mod: 'N', g: null, t: olvas('rf-mindenlecke') ? 1 : 0, mind: !!olvas('rf-mindenevf'), e: olvas('rf-mindenevf') ? 1 : 0, cam: null, camN: null, aMas: 1, aK: 1, kij: null, W: 0, H: 0 };
+let TG = null; /* a kiszámolt gráf */
+/* Minden évfolyam nézetben a tárgy összes évfolyamának témakörei egy gráfban */
+function csoportok() {
+  const jo = x => x.targy === targy && (TK.mind || x.evf === evf);
+  const t = R.temak.filter(jo).sort((a, b) => a.evf - b.evf || (!!a.emelt - !!b.emelt) || romai(a.szam) - romai(b.szam)).map(g => ({ ...g, kit: false }));
+  const k = (R.kitekintesek || []).filter(jo).map(g => ({ ...g, kit: true, szam: '' }));
+  return [...t, ...k];
+}
+function kElrendezes(g) {
+  const ids = g.allomasok.map(a => a.id), bent = new Set(ids), mely = {};
+  const d = k => { const id = ids[k]; if (mely[id] != null) return mely[id]; mely[id] = 0; const ps = elof(g, k).filter(p => bent.has(p)); mely[id] = ps.length ? 1 + Math.max(...ps.map(p => d(ids.indexOf(p)))) : 0; return mely[id] };
+  ids.forEach((_, k) => d(k));
+  const osz = {}; ids.forEach(id => (osz[mely[id]] = osz[mely[id]] || []).push(id));
+  const n = Object.keys(osz).length, P = {};
+  Object.entries(osz).forEach(([c, L]) => L.forEach((id, i) => { P[id] = { x: (c - (n - 1) / 2) * 210, y: (i - (L.length - 1) / 2) * 160 + (L.length === 1 ? (c % 2 ? 46 : -46) : 0) } }));
+  const R0 = Math.max(150, ...Object.values(P).map(p => Math.hypot(p.x, p.y) + 110));
+  return { P, R: R0 };
+}
+function grafSzamol() {
+  const M = kIndex(), G = csoportok(), byId = {};
+  G.forEach(g => { g.allapot2 = gAll(g, M); g.arany = gArany(g); g.L = kElrendezes(g); g.rE = Math.max(96, g.L.R * MINI); byId[g.id] = g });
+  const kall = {}; Object.keys(M).forEach(id => kall[id] = kAll(id, M));
+  /* átnyúló K-élek: más csoportból jövő előfeltételek */
+  const at = [];
+  G.forEach(g => g.allomasok.forEach((a, k) => elof(g, k).forEach(p => { const r = M[p]; if (r && r.g.id !== g.id && byId[r.g.id]) at.push({ hon: p, hova: a.id, gh: r.g.id, gc: g.id }) })));
+  return { M, G, byId, kall, at };
+}
+/* N-szintű helyek t (Minden lecke) és TK.e (Minden évfolyam) függvényében */
+function nHelyek(t) { return nSavok(t).H }
+function nSavok(t) {
+  if (!TK.mind) return { H: nHelyekEvf(t, TG.G), S: [] };
+  /* évfolyamsávok egymás alatt; mindegyik ugyanaz az elrendezés, mint az egy évfolyamos nézet */
+  const evek = [...new Set(TG.G.map(g => g.evf))].sort((a, b) => a - b), H = {}, S = [];
+  evek.forEach(ev => {
+    const h = nHelyekEvf(t, TG.G.filter(g => g.evf === ev)), v = Object.values(h);
+    const y0 = Math.min(...v.map(p => p.y - p.r - 40)), y1 = Math.max(...v.map(p => p.y + p.r + 90));
+    const x0 = Math.min(...v.map(p => p.x - p.r)), x1 = Math.max(...v.map(p => p.x + p.r));
+    S.push({ ev, h, y0, y1, x0, x1, dy: 0 });
+  });
+  /* fekvő képernyőn 2 oszlopos rács (9 | 10 / 11 | 12), keskeny képernyőn egymás alatt;
+     átmenet közben az egész lap úgy tolódik, hogy e = 0-nál a kiválasztott évfolyam az egy évfolyamos helyén álljon */
+  const osz = TK.W > TK.H * 1.1 && S.length > 1 ? 2 : 1, MARG = 230, RES = 170;
+  const szel = [0, 1].map(c => Math.max(0, ...S.filter((_, i) => i % osz === c).map(b => b.x1 - b.x0)));
+  let y = 0;
+  for (let i = 0; i < S.length; i += osz) {
+    const sor = S.slice(i, i + osz), y0 = Math.min(...sor.map(b => b.y0)), y1 = Math.max(...sor.map(b => b.y1));
+    sor.forEach((b, c) => { b.dy = (i ? y + RES : 0) - y0; b.dx = c ? szel[0] + MARG + RES - (b.x0 - S[0].x0) : 0; b.oszlop = c; b.sor = i / osz });
+    y = (i ? y + RES : 0) - y0 + y1;
+  }
+  const ki = S.find(b => b.ev === evf), tx = ki ? -ki.dx * (1 - TK.e) : 0, ty = ki ? -ki.dy * (1 - TK.e) : 0;
+  S.forEach(b => { b.dx += tx; b.dy += ty; const a = b.ev === evf ? 1 : TK.e; Object.entries(b.h).forEach(([id, p]) => H[id] = { x: p.x + b.dx, y: p.y + b.dy, r: p.r, a }) });
+  return { H, S };
+}
+function nHelyekEvf(t, G) {
+  const H = {};
+  let x = 0, maxR = NR;
+  [G.filter(g => !g.kit && !g.emelt), G.filter(g => !g.kit && g.emelt)].forEach((tem, sor) => {
+    x = 0;
+    tem.forEach((g, i) => {
+      const r = NR + (g.rE - NR) * t; maxR = Math.max(maxR, r);
+      if (i) { const p = tem[i - 1], rp = NR + (p.rE - NR) * t; x += Math.max(300, rp + r + 150) }
+      H[g.id] = { x: x + sor * 150, y: (i % 2 ? 80 : -80) * (1 + .4 * t) + sor * (430 + 2 * (maxR - NR)), r };
+    });
+  });
+  G.filter(g => g.kit).forEach((g, i) => {
+    const forras = [...new Set(g.allomasok.flatMap((a, k) => elof(g, k)).map(p => TG.M[p] && TG.M[p].g.id).filter(id => H[id]))];
+    const r = NR * .8 + (g.rE - NR * .8) * t;
+    if (forras.length) { const xs = forras.map(id => H[id].x), ys = forras.map(id => H[id].y + H[id].r); H[g.id] = { x: xs.reduce((a, b) => a + b, 0) / xs.length + 150 + i * 220, y: Math.max(...ys) + 170 + r, r } }
+    else H[g.id] = { x: x + 320 + i * 220, y: 160, r };
+  });
+  return H;
+}
+const iv = (ax, ay, ar, bx, by, br, hajl = 28) => {
+  const d = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / d, uy = (by - ay) / d;
+  const x1 = ax + ux * ar, y1 = ay + uy * ar, x2 = bx - ux * br, y2 = by - uy * br;
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2 - uy * hajl).toFixed(1)} ${((y1 + y2) / 2 + ux * hajl).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+};
+const ELN = 'stroke="var(--tinta)" stroke-width="2.5"', ELZ = 'stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="7 6" opacity=".75"', ELP = 'stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"';
+const nyitottK = s => s === 'kesz' || s === 'folyamatban' || s === 'elerheto';
+const tsorok = (s, n) => { const w = String(s).split(' '), L = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > n && c) { L.push(c); c = x } else c = (c + ' ' + x).trim() }); if (c) L.push(c); return L.slice(0, 3) };
+const szoveg2 = (x, y, s, n, attr, dy = 18) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" ${attr}>${tsorok(s, n).map((l, i) => `<tspan x="${x.toFixed(1)}" dy="${i ? dy : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+function gyuruSVG(x, y, r, arany, w) {
+  const C = 2 * Math.PI * r;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--vonal)" stroke-width="${w}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--tinta)" stroke-width="${w}" stroke-dasharray="${(C * arany).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>`;
+}
+function kCsucsSVG(id, x, y, r, all, kij, cimke, alfa, felirat) {
+  let s = '';
+  if (kij) s += `<circle cx="${x}" cy="${y}" r="${r + r * .7}" fill="none" stroke="var(--kiemelo)" stroke-width="${Math.max(2.5, r * .18)}"/>`;
+  s += `<circle class="fokusz" cx="${x}" cy="${y}" r="${r + 8}"/>`;
+  const a = TG.M[id].a, h = a.fajl && haladas(a);
+  if (all === 'kesz') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--tinta)" stroke="var(--tinta)" stroke-width="2"/><path d="M${x - r * .36} ${y}l${r * .25} ${r * .25}L${x + r * .4} ${y - r * .32}" fill="none" stroke="var(--ko)" stroke-width="${Math.max(1.8, r * .11)}"/>`;
+  else if (all === 'elerheto' || all === 'folyamatban') s += (all === 'folyamatban' ? gyuruSVG(x, y, r + r * .32, h ? Math.min(1, h.megoldva / h.ossz) : 0, Math.max(2.5, r * .2)) : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--kiemelo)" stroke="var(--tinta)" stroke-width="2"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="${r * .68}" font-weight="500" fill="#141A2E">${cimke}</text>`;
+  else if (all === 'zart') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ko)" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="5 4"/><rect x="${x - r * .27}" y="${y - r * .09}" width="${r * .54}" height="${r * .41}" rx="1" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/><path d="M${x - r * .16} ${y - r * .09}v${-r * .14}a${r * .16} ${r * .16} 0 0 1 ${r * .32} 0v${r * .14}" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/>`;
+  else s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir2)" stroke="var(--vonal)" stroke-width="1.75" stroke-dasharray="4 4"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="${r * .6}" fill="var(--tinta2)">${cimke}</text>`;
+  if (felirat) s += szoveg2(x, y + r + 26, felirat, 18, `font-size="14" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"`, 17);
+  return `<g class="csucs" data-tip="k" data-id="${id}" tabindex="0" role="button" aria-label="${esc(TG.M[id].a.cim + ' – ' + AN[all])}" opacity="${alfa}">${s}</g>`;
+}
+function nCsucsSVG(g, p, t, alfa) {
+  const { x, y, r } = p, all = g.allapot2;
+  let s = `<circle class="fokusz" cx="${x}" cy="${y}" r="${r + 10}"/>`;
+  if (g.kit) {
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ko)" fill-opacity="${.75 + .1 * t}" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="3 4"/>`;
+    s += `<text x="${x}" y="${y - 4}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing=".06em" fill="var(--tinta2)" opacity="${1 - t}">KITEKINTÉS</text>`;
+    s += szoveg2(x, y + 14 + (r + 22 - 14) * t, g.cim, 18, `font-size="13" font-weight="600" fill="var(--tinta2)"`, 16);
+  } else {
+    const kesz = all === 'kesz', terv = all === 'terv';
+    if (all === 'aktiv') s += `<g opacity="${1 - t}">${gyuruSVG(x, y, r + 9, g.arany, 5)}</g>`;
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${kesz ? 'var(--tinta)' : 'var(--ko)'}" fill-opacity="${kesz ? 1 - .85 * t : .7}" stroke="${terv ? 'var(--tinta2)' : 'var(--tinta)'}" stroke-width="${terv ? 1.75 : 2.5}" ${terv ? 'stroke-dasharray="6 5"' : ''}/>`;
+    if (g.emelt) s += `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="none" stroke="${terv ? 'var(--tinta2)' : 'var(--tinta)'}" stroke-width="1.25" ${terv ? 'stroke-dasharray="6 5"' : ''}/>`;
+    s += `<text x="${x}" y="${y + 11}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="600" font-size="${g.szam.length > 3 ? 26 : 32}" fill="${kesz ? 'var(--ko)' : terv ? 'var(--tinta2)' : 'var(--tinta)'}" opacity="${1 - t}">${esc(g.szam)}</text>`;
+    if (g.emelt) s += `<text x="${x}" y="${y + 32}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing=".08em" fill="var(--tinta2)" opacity="${1 - t}">EMELT</text>`;
+    s += szoveg2(x, y + r + 34, (t > .5 ? g.szam + ' ' : '') + g.cim, 22, `font-size="15" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"`, 19);
+  }
+  return `<g class="csucs" data-tip="g" data-id="${g.id}" tabindex="0" role="button" aria-label="${esc(gNev(g) + ' – ' + (all === 'terv' ? 'tervezés alatt' : all === 'kesz' ? 'kész' : 'aktív') + '. Megnyitás: belenagyítás')}" opacity="${alfa}">${s}</g>`;
+}
+function nRajz() {
+  const t = TK.t, { H, S } = nSavok(t), { G, byId, kall, at } = TG;
+  const ga = id => H[id] && H[id].a != null ? H[id].a : 1, ag = (a, x) => a >= 1 ? x : a <= 0 ? '' : `<g opacity="${a.toFixed(3)}">${x}</g>`;
+  let el = '', cs = '', mini = '', sav = '';
+  /* évfolyamsávok: felirat a bal margón, vékony elválasztó vonal a sávok között */
+  if (S.length > 1 && TK.e > 0) {
+    const X0 = Math.min(...S.map(b => b.x0 + b.dx)) - 230, X1 = Math.max(...S.map(b => b.x1 + b.dx)) + 60;
+    sav += `<g opacity="${TK.e.toFixed(3)}">`;
+    S.forEach((b, i) => {
+      const xl = b.x0 + b.dx - 70, yk = b.dy + (b.y0 + b.y1) / 2 - 30, akt = b.ev === evf;
+      sav += `<text x="${xl.toFixed(1)}" y="${yk.toFixed(1)}" text-anchor="end" font-family="STIX Two Text,serif" font-weight="600" font-size="64" fill="${akt ? 'var(--tinta)' : 'var(--tinta2)'}">${b.ev}.</text><text x="${xl.toFixed(1)}" y="${(yk + 30).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="14" letter-spacing=".08em" fill="var(--tinta2)">ÉVFOLYAM</text>${akt ? `<rect x="${(xl - 64).toFixed(1)}" y="${(yk + 42).toFixed(1)}" width="64" height="6" rx="2" fill="var(--kiemelo)"/>` : ''}`;
+      const elozo = S.find(q => q.sor === b.sor - 1 && q.oszlop === 0);
+      if (b.oszlop === 0 && elozo) { const ym = (Math.max(...S.filter(q => q.sor === b.sor - 1).map(q => q.dy + q.y1)) + b.dy + b.y0) / 2; sav += `<path d="M${X0} ${ym.toFixed(1)}H${X1}" stroke="var(--vonal)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>` }
+      if (b.oszlop === 1) { const bal = S[i - 1], xm = (bal.x1 + bal.dx + b.x0 + b.dx - 230) / 2; sav += `<path d="M${xm.toFixed(1)} ${(b.dy + b.y0).toFixed(1)}V${(b.dy + b.y1).toFixed(1)}" stroke="var(--vonal)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>` }
+    });
+    sav += '</g>';
+  }
+  (R.temaElek || []).forEach(([a, b]) => { if (!H[a] || !H[b]) return; const ny = byId[a].allapot2 !== 'terv' && byId[b].allapot2 !== 'terv'; el += ag(Math.min(ga(a), ga(b)), `<path d="${iv(H[a].x, H[a].y, H[a].r + 10, H[b].x, H[b].y, H[b].r + 10)}" fill="none" ${ny ? ELN : ELZ}/>`) });
+  const csoportPar = new Set();
+  at.forEach(e => {
+    const a = H[e.gh], b = H[e.gc]; if (!a || !b) return;
+    const kulcs = e.gh + '>' + e.gc;
+    if (!csoportPar.has(kulcs)) { csoportPar.add(kulcs); const tel = byId[e.gc].kit ? (nyitottK(kall[e.hova]) ? ELN : ELZ) : ELP; el += ag(Math.min(ga(e.gh), ga(e.gc)), `<path d="${iv(a.x, a.y, a.r + 10, b.x, b.y, b.r + 10, 40)}" fill="none" ${tel} opacity="${byId[e.gc].kit ? 1 : 1 - t}"/>`) }
+  });
+  G.forEach(g => { const a = (TK.aMas === 1 || TK.g === g.id ? 1 : TK.aMas) * ga(g.id); if (a > 0) cs += nCsucsSVG(g, H[g.id], t, +a.toFixed(3)) });
+  if (t > 0) {
+    const pos = id => { const r = TG.M[id], g = r.g, p = H[g.id], q = byId[g.id].L.P[id], s = (p.r - 14) / (byId[g.id].L.R); return { x: p.x + q.x * s, y: p.y + q.y * s } };
+    G.forEach(g => g.allomasok.forEach((a, k) => elof(g, k).forEach(pid => { if (!TG.M[pid] || !H[TG.M[pid].g.id]) return; const A = pos(pid), B = pos(a.id), sajat = TG.M[pid].g.id === g.id; mini += ag(Math.min(ga(TG.M[pid].g.id), ga(g.id)), `<path d="${iv(A.x, A.y, 14, B.x, B.y, 14, sajat ? 10 : 30)}" fill="none" ${sajat ? (nyitottK(kall[a.id]) ? 'stroke="var(--tinta)" stroke-width="1.75"' : 'stroke="var(--tinta2)" stroke-width="1.25" stroke-dasharray="5 4"') : ELP} opacity="${t}"/>`) })));
+    G.forEach(g => { const ag2 = ga(g.id); if (ag2 > 0) g.allomasok.forEach((a, k) => { const P = pos(a.id); mini += kCsucsSVG(a.id, +P.x.toFixed(1), +P.y.toFixed(1), 16, kall[a.id], TK.kij === a.id, k + 1, +(t * ag2).toFixed(3), '') }) });
+  }
+  return sav + el + cs + mini;
+}
+function kRajz() {
+  const g = TG.byId[TK.g]; if (!g) return '';
+  const { P, R: RR } = g.L, { kall, at, byId } = TG, a = TK.aK, H0 = nHelyek(0), me = H0[g.id];
+  let s = `<circle cx="0" cy="0" r="${RR}" fill="var(--ko)" fill-opacity=".55" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="10 8"/>`;
+  s += `<text x="0" y="${-RR + 54}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="600" font-size="26" fill="var(--tinta)" opacity="${a}">${esc(gNev(g))}</text>`;
+  const kesz = g.allomasok.filter(x => kall[x.id] === 'kesz').length;
+  s += `<text x="0" y="${-RR + 78}" text-anchor="middle" font-size="14" fill="var(--tinta2)" opacity="${a}">${g.allomasok.length} lecke · ${kesz} kész · ${Math.round(g.arany * 100)}%</text>`;
+  /* szomszédok és átnyúló élek */
+  const irany = id => { const q = H0[id]; const dx = q.x - me.x, dy = q.y - me.y, d = Math.hypot(dx, dy) || 1; return { x: dx / d, y: dy / d } };
+  const szomsz = new Set();
+  (R.temaElek || []).forEach(([x, y]) => { if (x === g.id && byId[y]) szomsz.add(y); if (y === g.id && byId[x]) szomsz.add(x) });
+  let stub = '';
+  at.forEach(e => {
+    const be = e.gc === g.id, ki = e.gh === g.id; if (!be && !ki) return;
+    const mas = be ? e.gh : e.gc; szomsz.add(mas);
+    const u = irany(mas), bx = u.x * RR, by = u.y * RR, kid = be ? e.hova : e.hon, K = P[kid];
+    const masK = TG.M[be ? e.hon : e.hova], felirat = `${masK.g.kit ? 'Kitekintés' : masK.g.szam + ' téma'} · ${masK.k + 1}. lecke`;
+    const ny = nyitottK(kall[e.hova]);
+    stub += `<path d="${be ? iv(bx, by, 0, K.x, K.y, 34, 20) : iv(K.x, K.y, 34, bx, by, 0, 20)}" fill="none" ${ny ? 'stroke="var(--tinta)" stroke-width="2.5"' : ELZ} opacity="${a}"/>`;
+    stub += `<g class="csucs" data-tip="ugras" data-id="${masK.g.id}" data-k="${masK.a.id}" tabindex="0" role="button" aria-label="Ugrás: ${esc(gNev(masK.g))}, ${masK.k + 1}. lecke" opacity="${a}"><circle cx="${bx}" cy="${by}" r="6" fill="var(--tinta)"/>${szoveg2(bx + u.x * 70, by + u.y * 50 + 4, felirat, 20, 'font-size="13" font-weight="600" fill="var(--tinta2)"', 16)}</g>`;
+  });
+  szomsz.forEach(id => { const u = irany(id), q = byId[id]; s += `<g opacity="${.35 * a}">${nCsucsSVG(q, { x: u.x * (RR + 300), y: u.y * (RR + 300), r: NR * 1.4 }, 0, 1).replace('data-tip="g"', 'data-tip="szomszed"')}</g>` });
+  s += stub;
+  g.allomasok.forEach((x, k) => elof(g, k).forEach(p => { if (!P[p]) return; s += `<path d="${iv(P[p].x, P[p].y, 34, P[x.id].x, P[x.id].y, 34, 16)}" fill="none" ${nyitottK(kall[x.id]) ? ELN : ELZ} opacity="${a}"/>` }));
+  g.allomasok.forEach((x, k) => s += kCsucsSVG(x.id, P[x.id].x, P[x.id].y, 22, kall[x.id], TK.kij === x.id, k + 1, a, x.cim));
+  return s;
+}
+/* kamera: világ -> képernyő */
+const kamSzoveg = c => `translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${c.k.toFixed(4)})`;
+const kozep = c => ({ cx: (TK.W / 2 - c.x) / c.k, cy: (TK.H / 2 - c.y) / c.k, k: c.k });
+const kamera = (cx, cy, k) => ({ k, x: TK.W / 2 - cx * k, y: TK.H / 2 - cy * k });
+function illesztKam() {
+  const W = TK.W, H = TK.H, padX = W > 700 ? 160 : 40, tf = $('#tFelso'), fent = TK.mod === 'N' ? (tf && tf.offsetHeight ? tf.offsetTop + tf.offsetHeight + 24 : W > 700 ? 200 : 170) : 90, lent = 70, padY = fent + lent;
+  let x0, x1, y0, y1;
+  if (TK.mod === 'N') { const Hh = nHelyek(TK.t), v = Object.values(Hh).filter(p => p.a == null || p.a > 0); if (!v.length) return kamera(0, 0, 1); x0 = Math.min(...v.map(p => p.x - p.r - 60)) - (TK.mind ? 230 * TK.e : 0); x1 = Math.max(...v.map(p => p.x + p.r + 60)); y0 = Math.min(...v.map(p => p.y - p.r - 30)); y1 = Math.max(...v.map(p => p.y + p.r + 80)) }
+  else { const RR = TG.byId[TK.g].L.R; x0 = -RR - 150; x1 = RR + 150; y0 = -RR - 30; y1 = RR + 90 }
+  const k = Math.max(.2, Math.min((W - padX) / (x1 - x0), (H - padY) / (y1 - y0), TK.mod === 'N' ? 1.25 + .45 * TK.t : 1.25));
+  /* keskeny képernyőn a Minden évfolyam nézet szélességre illeszkedik, és felülről indul (lefelé húzva látszik a többi) */
+  if (TK.mod === 'N' && TK.mind && (H - padY) / (y1 - y0) < .2) { const kw = Math.max(.12, Math.min(1, (W - padX) / (x1 - x0))); return { k: kw, x: W / 2 - (x0 + x1) / 2 * kw, y: fent - y0 * kw } }
+  const c = kamera((x0 + x1) / 2, (y0 + y1) / 2, k); c.y += (fent - lent) / 2; return c;
+}
+let animId = 0;
+const csendes = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function anim(ms, fn, kesz) {
+  cancelAnimationFrame(animId); const t0 = performance.now();
+  const lep = now => { let p = csendes() ? 1 : Math.min(1, (now - t0) / ms); const e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2; fn(e); if (p < 1) animId = requestAnimationFrame(lep); else if (kesz) kesz() };
+  animId = requestAnimationFrame(lep);
+}
+const kamLerp = (A, B, e) => { const a = kozep(A), b = kozep(B), k = a.k * Math.pow(b.k / a.k, e); return kamera(a.cx + (b.cx - a.cx) * e, a.cy + (b.cy - a.cy) * e, k) };
+function kamAnim(B, ms = 450, kesz) { const A = { ...TK.cam }; anim(ms, e => { TK.cam = kamLerp(A, B, e); rajzol(true) }, kesz) }
+function rajzol(csakKamera) {
+  const g = $('#gvp'); if (!g) return;
+  if (csakKamera) { g.setAttribute('transform', kamSzoveg(TK.cam)); const t = $('#terkep'); if (t) t.style.backgroundPosition = `${(TK.cam.x % 200).toFixed(1)}px ${(TK.cam.y % 200).toFixed(1)}px`; cetliHely(); return }
+  const fokusz = document.activeElement && document.activeElement.closest && document.activeElement.closest('#gvp [data-id]');
+  const fid = fokusz ? fokusz.dataset.tip + ':' + fokusz.dataset.id : null;
+  g.innerHTML = TK.mod === 'N' ? nRajz() : kRajz();
+  g.setAttribute('transform', kamSzoveg(TK.cam));
+  const t = $('#terkep'); if (t) t.style.backgroundPosition = `${(TK.cam.x % 200).toFixed(1)}px ${(TK.cam.y % 200).toFixed(1)}px`;
+  if (fid) { const [tp, id] = fid.split(/:(.+)/); const e = g.querySelector(`[data-tip="${tp}"][data-id="${CSS.escape(id)}"]`); if (e) e.focus({ preventScroll: true }) }
+  cetliHely();
+}
+/* felső és alsó feliratok a lapon */
+function terkepFeliratok() {
+  const f = $('#tFelso'); if (!f) return;
+  if (TK.mod === 'N') f.innerHTML = `<h1>${esc(targyNev())} · ${TK.mind ? 'minden évfolyam' : evf + '. évfolyam'}</h1><p class="alc">${TG.G.length ? 'Kattints egy témakörre: belenagyítunk.' : 'Ehhez a tárgyhoz és évfolyamhoz még nincs tananyag.'}</p>
+    <div class="kapcsolok">${TG.G.length || TK.mind ? `<div class="kapcsolo" role="group" aria-label="Évfolyamok"><button data-mind="0" aria-pressed="${!TK.mind}">${evf}. évfolyam</button><button data-mind="1" aria-pressed="${TK.mind}">Minden évfolyam</button></div>` : ''}
+    ${TG.G.length ? `<div class="kapcsolo" role="group" aria-label="Nézet"><button data-nezet="0" aria-pressed="${TK.t < .5}">Témakörök</button><button data-nezet="1" aria-pressed="${TK.t >= .5}">Minden lecke</button></div>` : ''}</div>`;
+  else { const g = TG.byId[TK.g]; f.innerHTML = `<div class="morzsa2"><button class="vissza" id="bVissza">${ico('vissza')}Témakörök</button><span>/ ${esc(gNev(g))}</span></div>` }
+  f.querySelectorAll('[data-nezet]').forEach(b => b.onclick = () => nezetValt(+b.dataset.nezet));
+  f.querySelectorAll('[data-mind]').forEach(b => b.onclick = () => mindValt(!!+b.dataset.mind));
+  const v = $('#bVissza'); if (v) v.onclick = kifele;
+  $('#tSugo').textContent = 'Húzás vagy nyilak: mozgatás · görgő: nagyítás' + (TK.mod === 'K' ? ' · Esc: vissza a témakörökhöz' : '');
+}
+function nezetValt(c) {
+  if (TK.mod !== 'N') return; ir('rf-mindenlecke', !!c); cetliZar();
+  const t0 = TK.t, A = { ...TK.cam }; TK.t = c; const B = illesztKam(); TK.t = t0;
+  anim(650, e => { TK.t = t0 + (c - t0) * e; TK.cam = kamLerp(A, B, e); rajzol() }, terkepFeliratok);
+  document.querySelectorAll('[data-nezet]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.nezet === c)));
+}
+/* Minden évfolyam: a kiválasztott évfolyam sávja a helyén marad, a többi beúszik fölé és alá */
+/* évfolyamváltás újrarajzolás nélkül (Minden évfolyam nézetben, belenagyításkor) */
+function evfAt(e) { evf = e; ir('rf-evf', evf); const s = $('#selEvf'); if (s) s.value = String(evf) }
+function mindValt(c) {
+  if (TK.mod !== 'N' || c === TK.mind) return; ir('rf-mindenevf', c); cetliZar();
+  document.querySelectorAll('[data-mind]').forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.mind === c)));
+  const A = { ...TK.cam };
+  if (c) {
+    TK.mind = true; TG = grafSzamol(); TK.e = 1; const B = illesztKam(); TK.e = 0;
+    anim(800, e => { TK.e = e; TK.cam = kamLerp(A, B, e); rajzol() }, () => { TK.e = 1; terkepFeliratok(); rajzol() });
+  } else {
+    TK.e = 0; const B = illesztKam(); TK.e = 1;
+    anim(700, e => { TK.e = 1 - e; TK.cam = kamLerp(A, B, e); rajzol() }, () => { TK.mind = false; TK.e = 0; TG = grafSzamol(); terkepFeliratok(); rajzol() });
+  }
+}
+function befele(gid, kij) {
+  if (TK.mod !== 'N' || !TG.byId[gid]) return; cetliZar();
+  if (TK.mind && TG.byId[gid].evf !== evf) evfAt(TG.byId[gid].evf);
+  const p = nHelyek(TK.t)[gid], cel = Math.min(TK.W, TK.H) * .28, A = { ...TK.cam }; TK.camN = { ...TK.cam }; TK.g = gid;
+  const B = kamera(p.x, p.y, cel / p.r);
+  anim(380, e => { TK.cam = kamLerp(A, B, e); TK.aMas = 1 - e; rajzol() }, () => {
+    TK.mod = 'K'; TK.aK = 0; const RR = TG.byId[gid].L.R; TK.cam = kamera(0, 0, cel / RR); TK.aMas = 1;
+    terkepFeliratok(); const C = { ...TK.cam }, D = illesztKam();
+    anim(520, e => { TK.cam = kamLerp(C, D, e); TK.aK = e; rajzol() }, () => { if (kij) cetliNyit(kij) });
+  });
+}
+function kifele(utana) {
+  if (TK.mod !== 'K') return; cetliZar();
+  const gid = TK.g, RR = TG.byId[gid].L.R, cel = Math.min(TK.W, TK.H) * .28, A = { ...TK.cam }, B = kamera(0, 0, cel / RR);
+  anim(380, e => { TK.cam = kamLerp(A, B, e); TK.aK = 1 - e; rajzol() }, () => {
+    TK.mod = 'N'; TK.aK = 1; const p = nHelyek(TK.t)[gid]; TK.cam = kamera(p.x, p.y, cel / p.r); TK.aMas = 0;
+    terkepFeliratok(); const C = { ...TK.cam }, D = TK.camN || illesztKam();
+    anim(480, e => { TK.cam = kamLerp(C, D, e); TK.aMas = e; rajzol() }, () => { TK.g = null; rajzol(); if (typeof utana === 'function') utana() });
+  });
+}
+/* cetli: a lecke adatai a csúcs mellett, a lapon */
+function cetliHTML(id) {
+  const { a, g, k } = TG.M[id], all = TG.kall[id], h = a.fajl && haladas(a), mo = h ? h.megoldva : 0, ossz = a.forma === 'lap' ? a.kotelezo || 0 : a.feladatok || 0;
+  const hely = `${g.kit ? 'Kitekintés' : esc(g.szam) + ' téma'} · ${k + 1}. lecke · ${AN[all]}`;
+  if (all === 'terv') return `<span class="cimke2">${hely}</span><h2>${esc(a.cim)}</h2><p class="halk" style="margin:0">${esc(a.alcim || '')}</p><p class="halk" style="margin:0">Ez a lecke még tervezés alatt van.</p>`;
+  const hianyzik = elof(g, k).filter(p => TG.kall[p] !== 'kesz').map(p => TG.M[p] ? TG.M[p].a.cim : p);
+  const lap = a.forma === 'lap';
+  const szamok = lap ? `<span><b>${ossz}</b> kötelező feladat</span><span>+ gyakorlás</span>` : `<span><b>${ossz}</b> feladat</span><span><b>${a.jatekok || 0}</b> játék</span>${h ? `<span><b>${h.lv}.</b> szint</span>` : ''}`;
+  const reszlet = h ? (lap ? ` · ${h.pts} pont · gyakorlásban ${h.gyak} feladat` : ` · ${h.pts} pont · ${Math.min(3, h.stars)}/3 kilépő csillag`) : '';
+  return `<span class="cimke2">${hely}</span><h2>${esc(a.cim)}</h2>${a.alcim ? `<p class="halk" style="margin:0">${esc(a.alcim)}</p>` : ''}
+    <div class="cszam">${szamok}</div>
+    <div><div class="sav" role="img" aria-label="${mo} / ${ossz} ${lap ? 'kötelező feladat kész' : 'feladat megoldva'}"><i style="width:${ossz ? Math.round(mo / ossz * 100) : 0}%"></i></div><span class="halk">${mo} / ${ossz} ${lap ? 'kötelező kész' : 'megoldva'}${reszlet}</span></div>
+    ${all === 'zart' ? `<p class="halk" style="margin:0">Zárt: előbb ezt fejezd be: <b>${hianyzik.map(esc).join(', ')}</b>.</p>` : `<div class="sor"><a class="gomb ${all === 'kesz' ? 'fo' : 'teendo'}" href="${esc(a.fajl)}">${all === 'kesz' ? 'Megnyitás' : h && h.elkezdve ? 'Folytatás' : 'Elkezdés'} ${ico('tovabb')}</a>${lap && all === 'kesz' ? `<a class="gomb" href="${esc(a.fajl)}#gyakorlas">Gyakorlás</a>` : ''}</div>`}`;
+}
+function cetliNyit(id) {
+  TK.kij = id; const c = $('#cetli'); c.innerHTML = cetliHTML(id); c.classList.add('lat'); c.setAttribute('aria-hidden', 'false'); rajzol();
+  /* széles képernyőn a cetli a jobb szélen áll: a kamera úgy tolja a gráfot, hogy semmit ne takarjon */
+  if (TK.W > 900) {
+    if (TK.mod === 'K') { const W0 = TK.W; TK.W = W0 - 360; const B = illesztKam(); TK.W = W0; kamAnim(B, 450) }
+    else { const e = $(`#gvp [data-tip="k"][data-id="${CSS.escape(id)}"] circle:not(.fokusz)`); if (e) { const b = e.getBoundingClientRect(), t = $('#terkep').getBoundingClientRect(), x = b.left + b.width / 2 - t.left, cel = (TK.W - 360) / 2; if (x > TK.W - 420) kamAnim({ ...TK.cam, x: TK.cam.x + (cel - x) }, 450) } }
+  }
+}
+function cetliZar() { const c = $('#cetli'); if (!c || !TK.kij) return; TK.kij = null; c.classList.remove('lat'); c.setAttribute('aria-hidden', 'true'); rajzol() }
+function cetliHely() {
+  const c = $('#cetli'); if (!c || !TK.kij) return;
+  const e = $(`#gvp [data-tip="k"][data-id="${CSS.escape(TK.kij)}"] circle:not(.fokusz)`); if (!e) return;
+  if (TK.W < 640) { c.style.left = '12px'; c.style.top = ''; c.style.bottom = '12px'; return }
+  if (TK.W > 900) { c.style.left = (TK.W - 336) + 'px'; c.style.top = '84px'; c.style.bottom = ''; return }
+  const b = e.getBoundingClientRect(), t = $('#terkep').getBoundingClientRect();
+  let x = b.right - t.left + 34, y = b.top - t.top - 40;
+  if (x + 320 > TK.W) x = b.left - t.left - 334;
+  y = Math.max(70, Math.min(y, TK.H - c.offsetHeight - 16));
+  c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.bottom = '';
+}
+function terkepOldal() {
+  return `<section class="terkep racs" id="terkep" tabindex="0" aria-label="Tananyagtérkép. Nyilakkal mozgathatod, a plusz és mínusz billentyűvel nagyíthatod.">
+    <svg id="gsvg" role="group" aria-label="Tananyagtérkép"><g id="gvp"></g></svg>
+    <div class="tfelso" id="tFelso"></div>
+    <div class="cetli" id="cetli" role="dialog" aria-label="Lecke adatai" aria-hidden="true"></div>
+    <div class="talso"><ul class="jm" aria-label="Jelmagyarázat"><li><span class="pt kesz"></span>kész</li><li><span class="pt elerheto"></span>megnyitva</li><li><span class="pt zart"></span>zárt</li><li><span class="pt terv"></span>tervezés alatt</li>
+      <li><svg width="28" height="8" aria-hidden="true"><path d="M0 4h28" stroke="var(--tinta)" stroke-width="2.5"/></svg>nyitott él</li><li><svg width="28" height="8" aria-hidden="true"><path d="M0 4h28" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="7 6"/></svg>lezárt él</li><li><svg width="28" height="8" aria-hidden="true"><path d="M0 4h28" stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/></svg>kapcsolat más téma leckéjével</li></ul>
+      <p class="halk" id="tSugo"></p></div>
+    <div class="tzoom"><button class="ib2" id="zPlusz" aria-label="Nagyítás">${ico('plusz')}</button><button class="ib2" id="zMinusz" aria-label="Kicsinyítés">${ico('minusz')}</button><button class="ib2" id="zIllo" aria-label="Teljes nézet">${ico('illeszt')}</button></div>
+  </section>`;
+}
+let terkepRO = null;
+function terkepInit(nyitTema) {
+  const svg = $('#gsvg'), tk = $('#terkep'); if (!svg) return;
+  TG = grafSzamol(); TK.mod = 'N'; TK.g = null; TK.kij = null; TK.aMas = 1; TK.aK = 1;
+  const meret = () => { TK.W = tk.clientWidth; TK.H = tk.clientHeight };
+  meret(); terkepFeliratok(); TK.cam = illesztKam(); rajzol();
+  if (terkepRO) terkepRO.disconnect();
+  terkepRO = new ResizeObserver(() => { const w = TK.W, h = TK.H; meret(); if (w !== TK.W || h !== TK.H) { TK.cam = illesztKam(); rajzol() } }); terkepRO.observe(tk);
+  const zoom = (f, mx, my) => { const k = Math.min(4, Math.max(.15, TK.cam.k * f)); TK.cam = { x: mx - (mx - TK.cam.x) * k / TK.cam.k, y: my - (my - TK.cam.y) * k / TK.cam.k, k }; rajzol(true);
+    if (TK.mod === 'K' && f < 1 && TK.cam.k < illesztKam().k * .5) kifele() };
+  svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top) }, { passive: false });
+  const pt = new Map(); let kezd = null, csip = null, huzott = false;
+  svg.addEventListener('pointerdown', e => { pt.set(e.pointerId, { x: e.clientX, y: e.clientY }); huzott = false; kezd = { x: e.clientX, y: e.clientY, cx: TK.cam.x, cy: TK.cam.y }; if (pt.size === 2) { const [p, q] = [...pt.values()]; csip = { d: Math.hypot(p.x - q.x, p.y - q.y), k: TK.cam.k } } });
+  svg.addEventListener('pointermove', e => {
+    if (!pt.has(e.pointerId)) return; pt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pt.size === 2 && csip) { const [p, q] = [...pt.values()], r = svg.getBoundingClientRect(); zoom(Math.hypot(p.x - q.x, p.y - q.y) / csip.d * csip.k / TK.cam.k, (p.x + q.x) / 2 - r.left, (p.y + q.y) / 2 - r.top); huzott = true; return }
+    const dx = e.clientX - kezd.x, dy = e.clientY - kezd.y;
+    if (!huzott && Math.hypot(dx, dy) > 5) { huzott = true; svg.classList.add('huz'); try { svg.setPointerCapture(e.pointerId) } catch (er) {} }
+    if (huzott) { cancelAnimationFrame(animId); TK.cam = { ...TK.cam, x: kezd.cx + dx, y: kezd.cy + dy }; rajzol(true) }
+  });
+  const fel = e => { pt.delete(e.pointerId); if (pt.size < 2) csip = null; svg.classList.remove('huz') };
+  svg.addEventListener('pointerup', fel); svg.addEventListener('pointercancel', fel);
+  const kattint = el => {
+    if (!el) { cetliZar(); return }
+    const tip = el.dataset.tip, id = el.dataset.id;
+    if (tip === 'k') { if (TK.kij === id) cetliZar(); else cetliNyit(id) }
+    else if (tip === 'g') befele(id);
+    else if (tip === 'szomszed' || tip === 'ugras') { const k = el.dataset.k; kifele(() => befele(id, k)) }
+  };
+  svg.addEventListener('click', e => { if (huzott) { huzott = false; return } kattint(e.target.closest('[data-id]')) });
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const el = e.target.closest('[data-id]'); if (el) { e.preventDefault(); kattint(el) } } });
+  tk.onkeydown = e => {
+    if (e.target.closest('.cetli') || e.target.closest('.tfelso button')) { if (e.key === 'Escape') { if (TK.kij) cetliZar(); else kifele() } return }
+    const L = 70, m = { ArrowLeft: [L, 0], ArrowRight: [-L, 0], ArrowUp: [0, L], ArrowDown: [0, -L] }[e.key];
+    if (m) { e.preventDefault(); kamAnim({ ...TK.cam, x: TK.cam.x + m[0], y: TK.cam.y + m[1] }, 160) }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoom(1.25, TK.W / 2, TK.H / 2) }
+    else if (e.key === '-') { e.preventDefault(); zoom(1 / 1.25, TK.W / 2, TK.H / 2) }
+    else if (e.key === 'Escape') { if (TK.kij) cetliZar(); else kifele() }
+  };
+  $('#zPlusz').onclick = () => zoom(1.25, TK.W / 2, TK.H / 2);
+  $('#zMinusz').onclick = () => zoom(1 / 1.25, TK.W / 2, TK.H / 2);
+  $('#zIllo').onclick = () => kamAnim(illesztKam(), 450);
+  if (nyitTema && TG.byId[nyitTema]) setTimeout(() => befele(nyitTema), 250);
+}
+
+/* ---------- elmélet ---------- */
+function elmeletLista() {
+  const L = Object.entries(R.elmelet).filter(([k, e]) => { const t = tema(e.tema); return t && t.targy === targy && t.evf === evf });
+  return `<section><h1>Elmélet · ${esc(targyNev())}, ${evf}. évfolyam</h1><p class="alc">Rövid, ábrás összefoglalók témakörönként.</p></section>
+  ${L.length ? `<div class="halo">${L.map(([k, e]) => `<a class="kartya tk" href="#elmelet-${k}"><div class="fs">${ico('elmelet')}<span class="cimke">${esc(tema(e.tema).szam)} téma</span></div><h3>${esc(e.cim)}</h3><p class="halk" style="margin:0">${esc(e.bevezeto)}</p></a>`).join('')}</div>` : '<p class="ures">Ehhez a tárgyhoz és évfolyamhoz még nincs elméleti anyag.</p>'}`;
+}
+function elmeletOldal(id) {
+  const e = R.elmelet[id]; if (!e) return nincs(); const t = tema(e.tema), kap = e.kapcsolodo || {}, all = t && t.allomasok.find(a => a.id === kap.allomas);
+  return `<div class="morzsa"><a href="#elmelet">Elmélet</a><span>/</span><a href="#tema-${t.id}">${esc(t.szam)} ${esc(t.cim)}</a></div>
+  <article class="cikk"><header><h1>${esc(e.cim)}</h1><p class="alc">${esc(e.bevezeto)}</p></header>
+  ${e.szakaszok.map(s => { const T = ujT(); const kep = M(s.keplet, T);
+    return `<section class="szakasz kartya"><h2>${esc(s.cim)}</h2><div class="kepletdoboz">${kep}</div>${s.abra === 'negyzet' ? `<div class="abrasor">${negyzetAbra(T)}<p style="flex:1 1 260px">${szoveg(s.szoveg, T)}</p></div>` : `<p>${szoveg(s.szoveg, T)}</p>`}</section>` }).join('')}
+  <section class="sor">${all ? `<a class="gomb teendo" href="${esc(all.fajl)}">Gyakorold az állomáson ${ico('tovabb')}</a>` : ''}${kap.szim ? `<a class="gomb" href="#szim-${kap.szim}">${ico('szim')} ${esc(R.szim[kap.szim].cim)}</a>` : ''}</section></article>`;
+}
+
+/* ---------- szimulációk ---------- */
+function szimLista() {
+  const L = Object.entries(R.szim).filter(([k, s]) => { const t = tema(s.tema); return t && t.targy === targy && t.evf === evf });
+  return `<section><h1>Szimulációk · ${esc(targyNev())}, ${evf}. évfolyam</h1><p class="alc">Mozgasd a csúszkákat, és figyeld, mi változik. A színek ugyanazt jelentik, mint a feladatokban.</p></section>
+  ${L.length ? `<div class="halo">${L.map(([k, s]) => `<a class="kartya tk" href="#szim-${k}"><div class="fs">${ico('szim')}<span class="cimke">${esc(tema(s.tema).szam)} téma</span></div><h3>${esc(s.cim)}</h3><p class="halk" style="margin:0">${esc(s.leiras)}</p></a>`).join('')}</div>` : '<p class="ures">Ehhez a tárgyhoz és évfolyamhoz még nincs szimuláció.</p>'}`;
+}
+function szimOldal(id) {
+  const s = R.szim[id]; if (!s || !SZIM[id]) return nincs(); const t = tema(s.tema);
+  return `<div class="morzsa"><a href="#szimulaciok">Szimulációk</a><span>/</span><a href="#tema-${t.id}">${esc(t.szam)} ${esc(t.cim)}</a></div>
+  <section><h1>${esc(s.cim)}</h1><p class="alc">${esc(s.leiras)}</p></section>${SZIM[id].html()}`;
+}
+const SZIM = {
+  teruletlabor: {
+    html: () => `<div class="szimter"><div class="kartya" style="display:flex;justify-content:center"><div id="tlAbra"></div></div>
+      <div class="vezerlo kartya"><div class="csuszka"><label for="tlA"><span>a hossza</span><output id="tlAo"></output></label><input type="range" id="tlA" min="1" max="12" step="1" value="5"></div>
+      <div class="csuszka"><label for="tlB"><span>b hossza</span><output id="tlBo"></output></label><input type="range" id="tlB" min="1" max="12" step="1" value="3"></div>
+      <div class="kijelzo" id="tlK"></div><p class="halk" style="margin:0">Figyeld a két egyforma téglalapot: ezek adják a <b>2ab</b> tagot. Ezt szokás elfelejteni.</p></div></div>`,
+    init() {
+      const A = $('#tlA'), B = $('#tlB');
+      const rajz = () => {
+        const a = +A.value, b = +B.value, u = 236 / (a + b), T = ujT();
+        $('#tlAo').textContent = a; $('#tlBo').textContent = b;
+        $('#tlAbra').innerHTML = negyzetAbra(T, a * u, b * u);
+        const sz = (v, k) => `<span style="color:var(--c${T.k[k]})">${v}</span>`;
+        $('#tlK').innerHTML = M('(a+b)^2 = a^2 + 2ab + b^2', T) + `<div style="margin-top:8px" class="kp-m">(${sz(a, 'a')}<span class="op">+</span>${sz(b, 'b')})<sup>2</sup><span class="op">=</span>${sz(a * a, 'a')}<span class="op">+</span>${sz(2 * a * b, 'ab')}<span class="op">+</span>${sz(b * b, 'b')}<span class="op">=</span>${(a + b) ** 2}</div>`;
+      };
+      A.oninput = B.oninput = rajz; rajz();
+    }
+  },
+  mozgas: {
+    html: () => `<svg class="palyasav" id="mzPalya" viewBox="0 0 640 96" role="img" aria-label="Az út, rajta a két autó helyzete"></svg>
+      <div class="szimter" style="margin-top:20px"><div class="tabla" id="mzTabla"></div>
+      <div class="vezerlo kartya">
+        <div class="csuszka"><label for="mzAs"><span style="color:var(--c1)">Kék autó: indulási hely</span><output id="mzAso"></output></label><input type="range" id="mzAs" min="0" max="60" step="5" value="0"></div>
+        <div class="csuszka"><label for="mzAv"><span style="color:var(--c1)">Kék autó: sebesség</span><output id="mzAvo"></output></label><input type="range" id="mzAv" min="0" max="8" step="0.5" value="6"></div>
+        <div class="csuszka"><label for="mzBs"><span style="color:var(--c2)">Piros autó: indulási hely</span><output id="mzBso"></output></label><input type="range" id="mzBs" min="0" max="120" step="5" value="100"></div>
+        <div class="csuszka"><label for="mzBv"><span style="color:var(--c2)">Piros autó: sebesség</span><output id="mzBvo"></output></label><input type="range" id="mzBv" min="-8" max="8" step="0.5" value="-4"></div>
+        <div class="sor"><button class="gomb teendo" id="mzInd">Indítás</button><button class="gomb" id="mzVissza">Vissza t = 0-ra</button><span class="halk" style="font-family:var(--mono)" id="mzT">t = 0 s</span></div>
+        <div class="uzenet" id="mzU" role="status"></div></div></div>`,
+    init() {
+      const css = getComputedStyle(document.body), v = n => css.getPropertyValue(n).trim();
+      const C = { t: v('--tinta'), t2: v('--tinta2'), l: v('--vonal'), a: v('--c1'), b: v('--c2'), m: v('--c3') };
+      const ids = ['As', 'Av', 'Bs', 'Bv'], el = {}; ids.forEach(k => el[k] = $('#mz' + k));
+      const p = () => ({ As: +el.As.value, Av: +el.Av.value, Bs: +el.Bs.value, Bv: +el.Bv.value });
+      let t = 0, fut = false, last = 0, raf = 0; const TMAX = 20;
+      const brd = JXG.JSXGraph.initBoard('mzTabla', { boundingbox: [-2.6, 132, 21, -14], axis: true, showCopyright: false, showNavigation: false, keepAspectRatio: false, pan: { enabled: false }, zoom: { enabled: false },
+        defaultAxes: { x: { strokeColor: C.t, highlightStrokeColor: C.t, name: 't (s)', withLabel: true, label: { position: 'rt', offset: [-34, 18], strokeColor: C.t2 }, ticks: { strokeColor: C.l, label: { strokeColor: C.t2 } } },
+          y: { strokeColor: C.t, highlightStrokeColor: C.t, name: 's (m)', withLabel: true, label: { position: 'rt', offset: [8, -6], strokeColor: C.t2 }, ticks: { strokeColor: C.l, label: { strokeColor: C.t2 } } } } });
+      brd.create('functiongraph', [x => p().As + p().Av * x, 0, TMAX], { strokeColor: C.a, strokeWidth: 3, highlight: false });
+      brd.create('functiongraph', [x => p().Bs + p().Bv * x, 0, TMAX], { strokeColor: C.b, strokeWidth: 3, highlight: false });
+      const tal = () => { const q = p(); if (q.Av === q.Bv) return null; const tt = (q.Bs - q.As) / (q.Av - q.Bv); return tt >= 0 && tt <= TMAX ? [tt, q.As + q.Av * tt] : null };
+      brd.create('point', [() => (tal() || [-99, 0])[0], () => (tal() || [0, -99])[1]], { fixed: true, size: 5, strokeColor: C.m, fillColor: C.m, name: '', highlight: false, visible: () => !!tal() });
+      brd.create('line', [[() => t, 0], [() => t, 1]], { straightFirst: true, straightLast: true, strokeColor: C.t2, dash: 2, strokeWidth: 1, highlight: false, fixed: true });
+      ['A', 'B'].forEach((k, i) => brd.create('point', [() => t, () => { const q = p(); return q[k + 's'] + q[k + 'v'] * t }], { fixed: true, size: 4, name: '', strokeColor: i ? C.b : C.a, fillColor: i ? C.b : C.a, highlight: false }));
+      const auto = (x, c, y) => `<g transform="translate(${20 + x / 120 * 600},${y})"><rect x="-16" y="-9" width="32" height="18" rx="2" fill="var(--${c}h)" stroke="var(--${c})" stroke-width="2"/><circle cx="-8" cy="11" r="4" fill="var(--${c})"/><circle cx="8" cy="11" r="4" fill="var(--${c})"/></g>`;
+      const frissit = () => {
+        const q = p();
+        $('#mzAso').textContent = q.As + ' m'; $('#mzAvo').textContent = fmt(q.Av) + ' m/s'; $('#mzBso').textContent = q.Bs + ' m'; $('#mzBvo').textContent = fmt(q.Bv) + ' m/s';
+        $('#mzT').textContent = 't = ' + fmt(t) + ' s';
+        const sA = q.As + q.Av * t, sB = q.Bs + q.Bv * t, m = tal();
+        let ticks = ''; for (let k = 0; k <= 120; k += 20) ticks += `<line x1="${20 + k * 5}" y1="78" x2="${20 + k * 5}" y2="84" stroke="var(--tinta2)"/><text x="${20 + k * 5}" y="94" font-size="10" text-anchor="middle" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${k} m</text>`;
+        $('#mzPalya').innerHTML = `<line x1="20" y1="78" x2="620" y2="78" stroke="var(--tinta)" stroke-width="1.5"/>${ticks}` +
+          (m ? `<line x1="${20 + m[1] * 5}" y1="10" x2="${20 + m[1] * 5}" y2="78" stroke="var(--c3)" stroke-width="2" stroke-dasharray="4 3"/>` : '') +
+          (sA >= -10 && sA <= 130 ? auto(sA, 'c1', 30) : '') + (sB >= -10 && sB <= 130 ? auto(sB, 'c2', 56) : '');
+        const u = $('#mzU');
+        if (m) { u.className = 'uzenet'; u.innerHTML = `<svg class="ikon"><use href="#i-allomas"/></svg>Találkoznak: t = ${fmt(m[0])} s-nál, ${fmt(m[1])} m-nél.` }
+        else { u.className = 'uzenet semmi'; u.textContent = 'Az első 20 másodpercben nem találkoznak.' }
+        brd.update();
+      };
+      const lep = ms => { if (!fut) return; if (last) t = Math.min(TMAX, t + (ms - last) / 1000); last = ms; frissit(); if (t >= TMAX) { fut = false; $('#mzInd').textContent = 'Indítás'; return } raf = requestAnimationFrame(lep) };
+      $('#mzInd').onclick = () => { fut = !fut; $('#mzInd').textContent = fut ? 'Megállítás' : 'Indítás'; if (t >= TMAX) t = 0; last = 0; if (fut) raf = requestAnimationFrame(lep) };
+      $('#mzVissza').onclick = () => { t = 0; frissit() };
+      ids.forEach(k => el[k].oninput = frissit);
+      frissit();
+      SZIM.mozgas.leall = () => { fut = false; cancelAnimationFrame(raf); try { JXG.JSXGraph.freeBoard(brd) } catch (e) {} };
+    }
+  }
+};
+
+/* ---------- bejelentkezés és saját haladás ---------- */
+const diak = () => olvas('rf-diak');
+function belepGomb() {
+  const d = diak(), b = $('#bBelep');
+  b.innerHTML = ico('diak') + (d ? `<span>${esc(d.nev.split(' ')[0])} · ${esc(d.szam)}</span>` : '<span>Bejelentkezés</span>');
+  b.setAttribute('aria-label', d ? `Saját haladás: ${d.nev}, ${d.szam}. sorszám` : 'Bejelentkezés');
+}
+const napKulcs = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
+const HONAP = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+const napNev = k => { const [y, m, d] = k.split('-').map(Number); return `${HONAP[m - 1]} ${d}.` };
+function mintaNaplo() {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const L = [], ma = new Date(); ma.setHours(17, 0, 0, 0); let lv = 2;
+  for (let d = 20; d >= 0; d--) {
+    if (r() < .28 && d > 2) continue;
+    const n = 1 + Math.floor(r() * 7);
+    for (let i = 0; i < n; i++) {
+      const x = r(), ered = x < .55 ? 'elso' : x < .78 ? 'tipp' : x < .9 ? 'tobb' : 'megoldas';
+      const p = ered === 'elso' ? lv : ered === 'megoldas' ? 0 : Math.ceil(lv / 2);
+      L.push({ t: ma.getTime() - d * 864e5 + i * 6e5, a: 'alg3-k1', tip: 'pr', ered, p, lv });
+      if (ered === 'elso') lv = Math.min(10, lv + 1); else if (ered === 'tobb') lv = Math.max(1, lv - 1);
+    }
+    if (r() < .2) L.push({ t: ma.getTime() - d * 864e5 + 4e6, a: 'alg3-k1', tip: 'game', ered: 'kesz', p: 10, lv });
+  }
+  return L;
+}
+let mintaMod = false;
+function statisztika(L) {
+  const fel = L.filter(e => e.tip !== 'game'), pr = L.filter(e => e.tip === 'pr' || e.tip === 'kot' || e.tip === 'gyak');
+  const napok = {}; fel.forEach(e => { const k = napKulcs(e.t); napok[k] = (napok[k] || 0) + 1 });
+  const ma = new Date(); ma.setHours(12, 0, 0, 0);
+  const utolso = []; for (let d = 13; d >= 0; d--) { const k = napKulcs(ma.getTime() - d * 864e5); utolso.push({ k, n: napok[k] || 0 }) }
+  let streak = 0; { let d = napok[napKulcs(ma.getTime())] ? 0 : 1; while (napok[napKulcs(ma.getTime() - d * 864e5)]) { streak++; d++ } }
+  const kulcsok = Object.keys(napok).sort(); let leg = 0, cur = 0, elozo = null;
+  kulcsok.forEach(k => { const t = new Date(k + 'T12:00:00').getTime(); cur = elozo !== null && Math.round((t - elozo) / 864e5) === 1 ? cur + 1 : 1; leg = Math.max(leg, cur); elozo = t });
+  const aktiv = kulcsok.map(k => napok[k]), atlag = aktiv.length ? aktiv.reduce((a, b) => a + b, 0) / aktiv.length : 0;
+  const rend = aktiv.slice().sort((a, b) => a - b), med = rend.length ? (rend.length % 2 ? rend[(rend.length - 1) / 2] : (rend[rend.length / 2 - 1] + rend[rend.length / 2]) / 2) : 0;
+  const pontNap = []; let osszeg = 0; const pn = {}; L.forEach(e => { const k = napKulcs(e.t); pn[k] = (pn[k] || 0) + (e.p || 0) });
+  const elso = L.length ? new Date(Math.min(...L.map(e => e.t))) : ma; elso.setHours(12, 0, 0, 0);
+  for (let t = elso.getTime(); t <= ma.getTime() + 1; t += 864e5) { const k = napKulcs(t); osszeg += pn[k] || 0; pontNap.push({ k, n: osszeg }) }
+  const kat = { elso: 0, segit: 0, megoldas: 0 }; pr.forEach(e => { if (e.ered === 'elso') kat.elso++; else if (e.ered === 'megoldas') kat.megoldas++; else kat.segit++ });
+  const szintek = pr.map(e => e.lv), vissza = szintek.reduce((n, v, i) => n + (i && v < szintek[i - 1] ? 1 : 0), 0);
+  return { fel, pr, utolso, streak, leg, atlag, med, aktivNapok: aktiv.length, felett: aktiv.filter(n => n > atlag).length, pontNap, pont: osszeg, kat, szintek, vissza, max: Math.max(0, ...aktiv) };
+}
+function haladasOldal() {
+  const d = diak();
+  if (!d) return `<section><h1>Bejelentkezés</h1><p class="alc">Írd be a neved és a naplóbeli sorszámodat. Itt követheted a saját haladásodat: napi feladatszám, sorozat, pontok, szintek – grafikonokon, amelyeket értelmezned is kell.</p></section>
+    <form class="kartya urlap" id="fBelep" novalidate>
+      <label class="mezo" for="iNev">Teljes neved<input id="iNev" autocomplete="name" placeholder="pl. Kiss Pista" required></label>
+      <label class="mezo" for="iSzam">Sorszámod a naplóban<input id="iSzam" type="number" inputmode="numeric" min="1" max="60" placeholder="pl. 17" required></label>
+      <p class="hiba" id="hBelep" role="alert"></p>
+      <div class="sor"><button class="gomb teendo" type="submit">Belépés ${ico('tovabb')}</button></div>
+      <p class="halk" style="margin:0">Nincs jelszó: a neved csak ebben a böngészőben tárolódik, és a beadási kódba kerül, amit a tanárodnak adsz le.</p></form>`;
+  const L = mintaMod ? mintaNaplo() : (olvas('rf-naplo') || []);
+  const S = statisztika(L);
+  const fej = `<section class="tfej"><div><h1>Saját haladás</h1><p class="alc">${esc(d.nev)} · ${esc(d.szam)}. sorszám</p></div><div class="sor">${L.length || mintaMod ? `<button class="gomb" id="bMinta">${mintaMod ? 'Vissza a saját adataimhoz' : 'Mintaadatok'}</button>` : ''}<button class="gomb" id="bKilep">Kijelentkezés</button></div></section>`;
+  if (!L.length) return fej + `<section class="kartya"><h2>Még nincs megoldott feladatod</h2><p class="ures" style="margin-top:8px">Ha megoldasz néhány feladatot egy állomáson, itt megjelennek a grafikonjaid. Addig megnézheted, hogyan fognak kinézni.</p><div class="sor" style="margin-top:14px"><a class="gomb teendo" href="#terkep">Irány a térkép ${ico('tovabb')}</a><button class="gomb" id="bMinta2">Mintaadatok megtekintése</button></div></section>`;
+  const ossz = S.pr.length || 1;
+  const sor = (nev, n, c) => `<div class="s"><span>${nev}</span><div class="b"><i style="width:${Math.max(n ? 3 : 0, n / ossz * 100)}%;background:var(--c${c}h);border-color:var(--c${c})"></i></div><span class="v">${n} · ${Math.round(n / ossz * 100)}%</span></div>`;
+  return fej + (mintaMod ? `<p class="minta">Mintaadat – kitalált napló, csak a grafikonok bemutatására. Nem a te eredményed.</p>` : '') + `
+  <section class="kpi" aria-label="Összesítés">
+    <div><b>${S.pont}</b><span>összes pont</span></div><div><b>${S.fel.length}</b><span>megoldott feladat</span></div>
+    <div><b>${S.streak}</b><span>napos sorozat (most)</span></div><div><b>${S.leg}</b><span>leghosszabb sorozat</span></div>
+    <div><b>${S.pr.length ? Math.round(S.kat.elso / S.pr.length * 100) : 0}%</b><span>elsőre jó</span></div></section>
+  <div class="diagramok">
+    <section class="kartya"><h2>Megoldott feladatok naponta</h2><div class="dmeta"><span>utolsó 14 nap</span><span><i class="jel"></i>átlag a munkanapokon: <b>${fmt(S.atlag)}</b></span><span>medián: <b>${fmt(S.med)}</b></span><span>legtöbb: <b>${S.max}</b></span></div><div class="fig" id="dNap"></div></section>
+    <section class="kartya"><h2>Összegyűjtött pontok</h2><div class="dmeta"><span>halmozott összeg naponként</span><span>összesen: <b>${S.pont}</b></span></div><div class="fig" id="dPont"></div></section>
+    <section class="kartya"><h2>A szinted feladatról feladatra</h2><div class="dmeta"><span>gyakorló feladatok sorrendjében</span><span><i class="jel"></i>5. szint: innen számít a kilépés</span></div><div class="fig" id="dSzint"></div></section>
+    <section class="kartya"><h2>Hogyan oldottad meg?</h2><div class="dmeta"><span>${S.pr.length} gyakorló feladat</span></div><div class="sorok">${sor('Elsőre jó (tipp nélkül)', S.kat.elso, 1)}${sor('Segítséggel vagy több próbálkozással', S.kat.segit, 2)}${sor('Megoldást kértem', S.kat.megoldas, 3)}</div></section>
+  </div>
+  <section class="kartya ertelmezd"><h2>Értelmezd a grafikonjaidat!</h2><p class="halk" style="margin:4px 0 6px">Előbb gondold végig, aztán nyisd ki a választ.</p>
+    <details><summary>Mennyi az átlagod és a mediánod azokon a napokon, amikor dolgoztál? Miért különbözhet a kettő?</summary><p>Átlag: <b>${fmt(S.atlag)}</b>, medián: <b>${fmt(S.med)}</b> feladat (${S.aktivNapok} munkanap alapján). Az átlagot egy-egy kiugróan sokfeladatos nap felhúzza, a mediánt nem: ez a középső érték, ha a napokat sorba rendezed.</p></details>
+    <details><summary>Hány napon dolgoztál az átlagodnál többet?</summary><p><b>${S.felett}</b> napon a ${S.aktivNapok} munkanapból. A napi oszlopdiagramon ezek az oszlopok érnek a szaggatott átlagvonal fölé.</p></details>
+    <details><summary>A szintgrafikon szerint hányszor léptél vissza egy szintet? Mit jelent, ha a görbe sokáig vízszintes?</summary><p><b>${S.vissza}</b> alkalommal. A vízszintes szakasz azt jelenti, hogy tippel vagy egy hibával oldottad meg a feladatokat: ilyenkor a szinted nem változik.</p></details>
+    <details><summary>Ha a pontgörbe egy szakaszon meredekebb, mit árul el?</summary><p>Azokon a napokon több pontot szereztél: vagy több feladatot oldottál meg, vagy magasabb szinten dolgoztál (elsőre jó megoldásért annyi pont jár, ahányadik szinten vagy).</p></details>
+  </section>
+  <details class="kartya"><summary style="cursor:pointer;font-weight:600">Napi adatok táblázatban</summary><table class="adat" style="margin-top:10px"><thead><tr><th>Nap</th><th>Feladat</th></tr></thead><tbody>${S.utolso.map(x => `<tr><td>${napNev(x.k)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></details>`;
+}
+/* diagramok: valódi pixelméretben rajzolva, ResizeObserverrel */
+const figurak = [];
+function diagram(el, rajz) { const f = () => { if (el.clientWidth > 120 && el.clientHeight > 80) rajz() }; const ro = new ResizeObserver(f); ro.observe(el); figurak.push(ro); f() }
+function tengely(W, H, m, ymax, lepes) {
+  let s = ''; for (let v = 0; v <= ymax; v += lepes) { const y = m.t + (H - m.t - m.b) * (1 - v / ymax); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--vonal)" stroke-width="1"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${v}</text>` }
+  return s;
+}
+const kerek = m => { const l = m <= 5 ? 1 : m <= 10 ? 2 : m <= 25 ? 5 : m <= 50 ? 10 : m <= 100 ? 20 : m <= 250 ? 50 : 100; return { max: Math.max(l, Math.ceil(m / l) * l), l } };
+function oszlop(el, adat, atlag, cimke) {
+  el.innerHTML = '<svg></svg><div class="tip"></div>'; const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
+  diagram(el, () => {
+    const W = el.clientWidth, H = el.clientHeight, m = { l: 34, r: 8, t: 10, b: 26 }, n = adat.length, sav = (W - m.l - m.r) / n, { max, l } = kerek(Math.max(1, ...adat.map(x => x.n), atlag));
+    const y = v => m.t + (H - m.t - m.b) * (1 - v / max), bw = Math.max(6, Math.min(36, sav * .62));
+    let s = tengely(W, H, m, max, l);
+    adat.forEach((x, i) => {
+      const cx = m.l + sav * (i + .5), y0 = y(0), y1 = y(x.n), r = Math.min(4, bw / 2, y0 - y1);
+      if (x.n) s += `<path d="M${cx - bw / 2} ${y0}V${y1 + r}Q${cx - bw / 2} ${y1} ${cx - bw / 2 + r} ${y1}H${cx + bw / 2 - r}Q${cx + bw / 2} ${y1} ${cx + bw / 2} ${y1 + r}V${y0}Z" fill="var(--c1h)" stroke="var(--c1)" stroke-width="1.5"/>`;
+      if (W > 520 || i % 2 === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${x.k.slice(8).replace(/^0/, '')}</text>`;
+      s += `<rect x="${cx - sav / 2}" y="${m.t}" width="${sav}" height="${H - m.t - m.b}" fill="transparent" data-i="${i}"/>`;
+    });
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(atlag)}" y2="${y(atlag)}" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 4"/><line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--tinta)" stroke-width="1.5"/>`;
+    svg.innerHTML = s;
+    svg.querySelectorAll('rect[data-i]').forEach(r => { r.onmouseenter = () => { const x = adat[+r.dataset.i]; tip.textContent = `${napNev(x.k)}: ${x.n} ${cimke}`; tip.style.display = 'block'; tip.style.left = (m.l + sav * (+r.dataset.i + .5)) + 'px'; tip.style.top = y(x.n) + 'px' }; r.onmouseleave = () => tip.style.display = 'none' });
+  });
+}
+function vonal(el, adat, opt) {
+  el.innerHTML = '<svg></svg><div class="tip"></div>'; const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
+  diagram(el, () => {
+    const W = el.clientWidth, H = el.clientHeight, m = { l: 38, r: 14, t: 12, b: 26 }, n = adat.length;
+    const { max, l } = opt.ymax ? { max: opt.ymax, l: opt.lepes } : kerek(Math.max(1, ...adat.map(x => x.n)));
+    const x = i => m.l + (W - m.l - m.r) * (n > 1 ? i / (n - 1) : .5), y = v => m.t + (H - m.t - m.b) * (1 - v / max);
+    let s = tengely(W, H, m, max, l);
+    if (opt.ref) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(opt.ref)}" y2="${y(opt.ref)}" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 4"/>`;
+    const pts = adat.map((d, i) => opt.lepcso && i ? `H${x(i)}V${y(d.n)}` : `${i ? 'L' : 'M'}${x(i)} ${y(d.n)}`).join('');
+    s += `<path d="${pts}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round"/>`;
+    const cimkek = Math.max(1, Math.ceil(n / (W > 520 ? 8 : 4)));
+    adat.forEach((d, i) => { if (i % cimkek === 0 || (i === n - 1 && (n - 1) % cimkek >= cimkek / 2)) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${opt.xc(d, i)}</text>` });
+    const u = adat[n - 1]; if (u) s += `<circle cx="${x(n - 1)}" cy="${y(u.n)}" r="4.5" fill="var(--c1)" stroke="var(--mezo)" stroke-width="2"/>`;
+    s += `<line class="kz" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--tinta2)" stroke-width="1" visibility="hidden"/><circle class="kp" r="5" fill="var(--c1)" stroke="var(--mezo)" stroke-width="2" visibility="hidden"/><line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--tinta)" stroke-width="1.5"/>`;
+    svg.innerHTML = s;
+    const kz = svg.querySelector('.kz'), kp = svg.querySelector('.kp');
+    svg.onpointermove = e => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1))))), d = adat[i]; if (!d) return;
+      kz.setAttribute('x1', x(i)); kz.setAttribute('x2', x(i)); kz.setAttribute('visibility', 'visible'); kp.setAttribute('cx', x(i)); kp.setAttribute('cy', y(d.n)); kp.setAttribute('visibility', 'visible');
+      tip.textContent = opt.tc(d, i); tip.style.display = 'block'; tip.style.left = x(i) + 'px'; tip.style.top = y(d.n) + 'px' };
+    svg.onpointerleave = () => { kz.setAttribute('visibility', 'hidden'); kp.setAttribute('visibility', 'hidden'); tip.style.display = 'none' };
+  });
+}
+function haladasInit() {
+  const f = $('#fBelep');
+  if (f) { f.onsubmit = e => { e.preventDefault(); const nev = $('#iNev').value.trim().replace(/\s+/g, ' '), szam = parseInt($('#iSzam').value, 10);
+    if (nev.length < 3 || !nev.includes(' ')) { $('#hBelep').textContent = 'Írd be a teljes neved (vezeték- és keresztnév).'; $('#iNev').focus(); return }
+    if (!(szam >= 1 && szam <= 60)) { $('#hBelep').textContent = 'A sorszám 1 és 60 közötti egész szám.'; $('#iSzam').focus(); return }
+    ir('rf-diak', { nev, szam }); belepGomb(); utvonal() }; return }
+  const k = $('#bKilep'); if (k) k.onclick = () => { torol('rf-diak'); mintaMod = false; belepGomb(); utvonal() };
+  ['#bMinta', '#bMinta2'].forEach(s => { const b = $(s); if (b) b.onclick = () => { mintaMod = !mintaMod; utvonal() } });
+  if (!$('#dNap')) return;
+  const L = mintaMod ? mintaNaplo() : (olvas('rf-naplo') || []), S = statisztika(L);
+  oszlop($('#dNap'), S.utolso, S.atlag, 'feladat');
+  vonal($('#dPont'), S.pontNap, { xc: d => napNev(d.k), tc: d => `${napNev(d.k)}: ${d.n} pont` });
+  vonal($('#dSzint'), S.szintek.map(n => ({ n })), { ymax: 10, lepes: 2, ref: 5, lepcso: true, xc: (d, i) => i + 1 + '.', tc: (d, i) => `${i + 1}. feladat: ${d.n}. szint` });
+}
+
+/* ---------- útválasztó ---------- */
+const nincs = () => `<section><h1>Ez az oldal nem található</h1><p class="alc"><a href="#terkep">Vissza a térképre</a></p></section>`;
+function utvonal() {
+  Object.values(SZIM).forEach(s => s.leall && (s.leall(), s.leall = null));
+  figurak.splice(0).forEach(r => r.disconnect());
+  let h = (location.hash || '#terkep').slice(1);
+  if (h === 'fooldal' || h === 'konyvtar' || h === '') h = 'terkep';
+  let html, init = null, menu = '';
+  if (h === 'terkep') { html = terkepOldal(); init = () => terkepInit(); menu = 'terkep' }
+  else if (h.startsWith('tema-')) { const id = h.slice(5), t = tema(id) || (R.kitekintesek || []).find(x => x.id === id); if (t) { targy = t.targy; evf = t.evf } html = terkepOldal(); init = () => terkepInit(id); menu = 'terkep' }
+  else if (h === 'elmelet') { html = elmeletLista(); menu = 'elmelet' }
+  else if (h.startsWith('elmelet-')) { html = elmeletOldal(h.slice(8)); menu = 'elmelet' }
+  else if (h === 'szimulaciok') { html = szimLista(); menu = 'szim' }
+  else if (h.startsWith('szim-')) { const k = h.slice(5); html = szimOldal(k); menu = 'szim'; if (SZIM[k]) init = SZIM[k].init }
+  else if (h === 'haladas') { html = haladasOldal(); init = haladasInit; menu = 'haladas' }
+  else html = nincs();
+  valasztok();
+  cancelAnimationFrame(animId); if (terkepRO) { terkepRO.disconnect(); terkepRO = null }
+  document.body.classList.toggle('terkepmod', menu === 'terkep');
+  $('#tart').innerHTML = html;
+  document.querySelectorAll('nav.menu a').forEach(a => a.classList.toggle('akt', a.dataset.r === menu));
+  $('#bBelep').classList.toggle('akt', menu === 'haladas');
+  if (init) try { init() } catch (e) { console.error(e) }
+}
+const temaAll = () => { const d = olvas('rf-sotet'); if (d === true) document.documentElement.dataset.theme = 'dark'; else if (d === false) document.documentElement.dataset.theme = 'light' };
+temaAll(); belepGomb();
+$('#bBeall').onclick = () => { $('#tSotet').checked = document.documentElement.dataset.theme === 'dark'; $('#fedo').classList.add('lat'); $('#tSotet').focus() };
+$('#bZar').onclick = () => $('#fedo').classList.remove('lat');
+$('#fedo').onclick = e => { if (e.target.id === 'fedo') $('#fedo').classList.remove('lat') };
+$('#fedo').onkeydown = e => { if (e.key === 'Escape') $('#fedo').classList.remove('lat') };
+$('#tSotet').onchange = e => { ir('rf-sotet', e.target.checked); document.documentElement.dataset.theme = e.target.checked ? 'dark' : 'light'; utvonal() };
+const fejMag = () => document.documentElement.style.setProperty('--fejm', $('.fej').offsetHeight + 'px'); fejMag(); new ResizeObserver(fejMag).observe($('.fej'));
+window.addEventListener('hashchange', () => { utvonal(); window.scrollTo(0, 0) });
+utvonal();
+}
+</script>
+</body>
+</html>
