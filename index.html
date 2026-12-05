@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tanulós oldal</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="assets/arculat.css">
 <style>
 /* VOICE: nyugodt, pontos füzet. IDEA: a tananyag egy gráf – témakörök (N) és állomások (K) csúcsokkal, élekkel.
    PICTURE: a nagyítható tananyagtérkép; a saját haladásnál a diák saját statisztikája.
-   COLOUR and TYPE: kőszürke rácspapír, papír, tinta; sárga kiemelő = teendő; adatsorok színsorrendben.
+   COLOUR and TYPE: KG1 · világosszürke lap rács nélkül, csendes (keret nélküli) UI; napsárga + tintavonal = teendő; adatsorok színsorrendben.
    LAYOUT: fejléc legördülőkkel; térkép + oldalpanel; egy oszlop telefonon. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -18,33 +18,33 @@ a{color:var(--tinta)}a:hover{color:var(--tinta2)}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--kiemelo);outline-offset:2px}
 .rejtett{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fej{position:sticky;top:0;z-index:10;box-shadow:none;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--papir);border-bottom:var(--v) solid var(--tinta)}
+.fej{position:sticky;top:0;z-index:10;box-shadow:none;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--ko);border-bottom:1px solid var(--vonal2)}
 .valaszto{display:flex;gap:8px;flex-wrap:wrap}
-.valaszto select{min-height:44px;padding:0 36px 0 12px;border:var(--v) solid var(--tinta);border-radius:var(--r);background:var(--mezo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141A2E' stroke-width='1.75'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;font-weight:600}
-:root[data-theme=dark] .valaszto select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E9EAEE' stroke-width='1.75'/%3E%3C/svg%3E")}
+.valaszto select{min-height:44px;padding:0 36px 0 12px;border:0;border-radius:var(--r);background:var(--papir) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.75'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;font-weight:600}
+:root[data-theme=dark] .valaszto select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ECECEC' stroke-width='1.75'/%3E%3C/svg%3E")}
 nav.menu{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 auto}
-nav.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r);text-decoration:none;font-weight:500;color:var(--tinta);border:var(--v) solid transparent}
-nav.menu a:hover{border-color:var(--vonal)}nav.menu a.akt{background:var(--kiemelo-h);border-color:var(--tinta)}
+nav.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r);text-decoration:none;font-weight:500;color:var(--tinta);border:0}
+nav.menu a:hover{background:var(--papir)}nav.menu a.akt{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 -3px 0 #141414}
 .jobb{display:flex;gap:8px;align-items:center}
-.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:var(--v) solid var(--vonal);border-radius:var(--r);background:var(--mezo);color:var(--tinta);padding:0}
-.ib:hover{border-color:var(--tinta)}
-.belep{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:var(--v) solid var(--tinta);border-radius:var(--r);background:var(--mezo);text-decoration:none;font-weight:600;color:var(--tinta)}
-.belep:hover{background:var(--papir2);color:var(--tinta)}.belep.akt{background:var(--kiemelo-h)}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--r);background:transparent;color:var(--tinta);padding:0}
+.ib:hover{background:var(--papir)}
+.belep{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--r);background:var(--papir);text-decoration:none;font-weight:600;color:var(--tinta)}
+.belep:hover{background:var(--papir2);color:var(--tinta)}.belep.akt{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 -3px 0 #141414}
 main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,16px) 56px;display:flex;flex-direction:column;gap:24px}
 h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:21px;line-height:1.2;margin:0;font-weight:600}
 h3{font-size:16px;margin:0;font-weight:600}
 .alc{font-size:16px;color:var(--tinta2);margin:6px 0 0;max-width:70ch}
 .morzsa{font-size:14px;color:var(--tinta2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}.morzsa a{color:var(--tinta2)}
-.kartya{background:transparent;border:0;border-top:1.5px dashed var(--vonal);border-radius:0;padding:18px 0 0}
+.kartya{background:transparent;border:0;border-top:1px solid var(--vonal2);border-radius:0;padding:18px 0 0}
 .halo{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.cimke{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:3px 8px;border-radius:2px;background:var(--tinta);color:var(--papir);white-space:nowrap}
-.cimke.halk2{background:transparent;color:var(--tinta2);border:1px solid var(--vonal)}
-.cimke.teendo{background:var(--kiemelo);color:#141A2E}
-.gomb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);border:var(--v) solid var(--tinta);background:var(--papir);font-weight:600;text-decoration:none;color:var(--tinta);font-size:15px}
+.cimke{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.03em;padding:3px 8px;border-radius:4px;background:var(--papir2);color:var(--tinta);white-space:nowrap}
+.cimke.halk2{background:transparent;color:var(--tinta2);border:0;padding-left:0}
+.cimke.teendo{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 -2px 0 #141414}
+.gomb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);border:0;background:var(--papir);font-weight:600;text-decoration:none;color:var(--tinta);font-size:15px}
 .gomb:hover{background:var(--papir2);color:var(--tinta)}
 .gomb.fo{background:var(--tinta);color:var(--papir)}.gomb.fo:hover{background:var(--tinta2);color:var(--papir)}
-.gomb.teendo{background:var(--kiemelo);color:#141A2E}.gomb.teendo:hover{filter:brightness(.95);color:#141A2E}
+.gomb.teendo{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 -3px 0 #141414}.gomb.teendo:hover{filter:brightness(.96);color:var(--kiemelo-t)}
 .sor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .halk{color:var(--tinta2);font-size:14px}
 .ures{color:var(--tinta2);font-size:15px;margin:0}
@@ -57,9 +57,9 @@ body.terkepmod main{max-width:none;padding:0;margin:0;gap:0}
 .tfelso{position:absolute;left:max(3vw,16px);top:18px;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:min(640px,80vw)}
 .tfelso>*{pointer-events:auto}.tfelso h1{font-size:clamp(24px,3vw,32px)}.tfelso .alc{margin:0;font-size:15px}
 .kapcsolok{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kapcsolok .kapcsolo{margin-top:0}
-.kapcsolo{display:inline-flex;align-self:flex-start;margin-top:8px;border:1.5px solid var(--tinta);border-radius:var(--r);overflow:hidden;background:var(--ko)}
+.kapcsolo{display:inline-flex;align-self:flex-start;margin-top:8px;border:0;border-radius:var(--r);overflow:hidden;background:var(--papir2);padding:3px;gap:3px}
 .kapcsolo button{min-height:40px;padding:0 16px;border:0;background:transparent;font-weight:600;font-size:14px;transition:background .25s}
-.kapcsolo button+button{border-left:1.5px solid var(--tinta)}.kapcsolo button[aria-pressed=true]{background:var(--kiemelo);color:#141A2E}
+.kapcsolo button{border-radius:4px}.kapcsolo button[aria-pressed=true]{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 -2px 0 #141414}
 .morzsa2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--tinta2)}
 .vissza{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 4px;border:0;background:transparent;font-weight:600;font-size:15px;color:var(--tinta)}
 .vissza:hover{text-decoration:underline}
@@ -69,17 +69,17 @@ body.terkepmod main{max-width:none;padding:0;margin:0;gap:0}
 .jm li{display:flex;align-items:center;gap:6px}
 .tzoom{position:absolute;right:18px;bottom:14px;display:flex;flex-direction:column;gap:2px}
 .ib2{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--r);background:transparent;color:var(--tinta);padding:0}
-.ib2:hover{background:var(--kiemelo-h)}
+.ib2:hover{background:var(--papir)}
 .csucs{cursor:pointer;outline:none}.csucs .fokusz{fill:none;stroke:transparent}
 .csucs:focus-visible .fokusz{stroke:var(--kiemelo);stroke-width:4}
 .pt{width:14px;height:14px;border-radius:50%;flex:none;border:1.5px solid var(--tinta);display:inline-block}
 .pt.kesz{background:var(--tinta)}.pt.elerheto{background:var(--kiemelo)}.pt.zart{border-style:dashed;border-color:var(--tinta2)}.pt.terv{border-style:dashed;border-color:var(--vonal);background:var(--papir2)}
-.cetli{position:absolute;width:300px;padding:16px 18px 18px;background:var(--papir);border:1.5px solid var(--tinta);border-radius:var(--r);display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transform:translateY(8px) rotate(-1.2deg);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.cetli{position:absolute;width:300px;padding:16px 18px 18px;background:var(--papir);border:0;border-radius:var(--r2);box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transform:translateY(8px) rotate(-1.2deg);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
 .cetli.lat{opacity:1;pointer-events:auto;transform:rotate(-1.2deg)}
 .cetli h2{font-size:19px}.cetli .cimke2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.03em;color:var(--tinta2)}
 .cetli .cszam{display:flex;gap:16px;font-size:14px;color:var(--tinta2)}.cetli .cszam b{font-family:var(--mono);font-size:18px;font-weight:500;color:var(--tinta)}
 .cetli .gomb{align-self:flex-start}
-.sav{height:8px;background:var(--vonal);border-radius:1px;overflow:hidden;margin-bottom:4px}.sav i{display:block;height:100%;background:var(--tinta);transition:width .4s}
+.sav{height:4px;background:var(--papir2);border-radius:2px;overflow:hidden;margin-bottom:4px}.sav i{display:block;height:100%;background:var(--tinta);transition:width .4s}
 @media(max-width:640px){.cetli{left:12px;right:12px;width:auto;transform:translateY(16px)}.cetli.lat{transform:none}.talso .jm{display:none}}
 @media(prefers-reduced-motion:reduce){.cetli,.kapcsolo button,.sav i{transition:none}}
 /* elmélet */
@@ -100,13 +100,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--tinta)}
 .tabla{position:relative;width:100%;aspect-ratio:4/3;min-height:300px;background:transparent;overflow:hidden}
 .jxgbox{position:relative;overflow:hidden;background:transparent;border:0}.JXGtext{font-family:var(--betu);color:var(--tinta)}
 .palyasav{width:100%;height:auto;max-height:150px;display:block}
-.uzenet{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:var(--r);border:var(--v) solid var(--helyes);background:var(--helyes-h);color:var(--helyes);font-weight:600}
-.uzenet.semmi{border-color:var(--vonal);background:var(--papir2);color:var(--tinta2)}
+.uzenet{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:var(--r);border:0;border-left:3px solid var(--helyes);background:var(--helyes-h);color:var(--helyes);font-weight:600}
+.uzenet.semmi{border-left-color:var(--vonal);background:var(--papir2);color:var(--tinta2)}
 /* saját haladás */
 .urlap{max-width:520px;display:flex;flex-direction:column;gap:14px}
 .mezo{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
-.mezo input{min-height:44px;font-size:16px;padding:0 12px;border:var(--v) solid var(--tinta2);border-radius:var(--r);background:var(--mezo);font-weight:400}
-.mezo input:focus{border-color:var(--tinta);outline:none;box-shadow:0 0 0 4px var(--kiemelo)}
+.mezo input{min-height:44px;font-size:16px;padding:0 12px;border:0;border-bottom:1px solid var(--vonal);border-radius:var(--r) var(--r) 0 0;background:var(--mezo);font-weight:400}
+.mezo input:focus{outline:none;border-bottom:2px solid var(--tinta);background:var(--mezo)}
 .hiba{color:var(--hibas);font-size:14px;margin:0;min-height:1.4em}
 .kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
 .kpi div{padding:4px 0;display:flex;flex-direction:column;gap:2px}
@@ -121,15 +121,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--tinta)}
 .sorok .s{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
 .sorok .b{height:22px;background:var(--papir2);border-radius:2px;overflow:hidden}.sorok .b i{display:block;height:100%;border:1.5px solid;border-radius:0 4px 4px 0;box-sizing:border-box}
 .sorok .v{font-family:var(--mono);text-align:right;white-space:nowrap}
-.ertelmezd details{border-top:1px dashed var(--vonal);padding:10px 0}
+.ertelmezd details{border-top:1px solid var(--vonal2);padding:10px 0}
 .ertelmezd summary{cursor:pointer;font-weight:600;min-height:28px}
 .ertelmezd p{margin:8px 0 0;max-width:70ch}
-.minta{border:var(--v) dashed var(--tinta2);background:var(--papir2);border-radius:var(--r);padding:8px 12px;font-size:14px}
-table.adat{border-collapse:collapse;font-size:14px;width:100%}table.adat td,table.adat th{border-bottom:1px solid var(--vonal);padding:4px 8px;text-align:right}table.adat th:first-child,table.adat td:first-child{text-align:left}
+.minta{border:0;background:var(--papir2);border-radius:var(--r);padding:8px 12px;font-size:14px}
+table.adat{border-collapse:collapse;font-size:14px;width:100%}table.adat td,table.adat th{border-bottom:1px solid var(--vonal2);padding:4px 8px;text-align:right}table.adat th:first-child,table.adat td:first-child{text-align:left}
 /* párbeszéd */
-.fedo{position:fixed;inset:0;background:rgba(20,26,46,.45);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px;z-index:30}
+.fedo{position:fixed;inset:0;background:rgba(20,20,20,.40);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px;z-index:30}
 .fedo.lat{display:flex}
-.dlg{background:var(--papir);border:var(--v) solid var(--tinta);border-radius:var(--r2);max-width:480px;width:100%;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.dlg{background:var(--papir);border:0;border-radius:var(--r2);box-shadow:0 12px 40px rgba(0,0,0,.18);max-width:480px;width:100%;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .kapcs{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.kapcs input{width:22px;height:22px;accent-color:var(--tinta)}
 footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--tinta2);font-size:13px}
 @media(max-width:960px){.szimter{grid-template-columns:minmax(0,1fr)}}
@@ -351,9 +351,9 @@ function kCsucsSVG(id, x, y, r, all, kij, cimke, alfa, felirat) {
   s += `<circle class="fokusz" cx="${x}" cy="${y}" r="${r + 8}"/>`;
   const a = TG.M[id].a, h = a.fajl && haladas(a);
   if (all === 'kesz') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--tinta)" stroke="var(--tinta)" stroke-width="2"/><path d="M${x - r * .36} ${y}l${r * .25} ${r * .25}L${x + r * .4} ${y - r * .32}" fill="none" stroke="var(--ko)" stroke-width="${Math.max(1.8, r * .11)}"/>`;
-  else if (all === 'elerheto' || all === 'folyamatban') s += (all === 'folyamatban' ? gyuruSVG(x, y, r + r * .32, h ? Math.min(1, h.megoldva / h.ossz) : 0, Math.max(2.5, r * .2)) : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--kiemelo)" stroke="var(--tinta)" stroke-width="2"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="${r * .68}" font-weight="500" fill="#141A2E">${cimke}</text>`;
-  else if (all === 'zart') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ko)" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="5 4"/><rect x="${x - r * .27}" y="${y - r * .09}" width="${r * .54}" height="${r * .41}" rx="1" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/><path d="M${x - r * .16} ${y - r * .09}v${-r * .14}a${r * .16} ${r * .16} 0 0 1 ${r * .32} 0v${r * .14}" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/>`;
-  else s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir2)" stroke="var(--vonal)" stroke-width="1.75" stroke-dasharray="4 4"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="${r * .6}" fill="var(--tinta2)">${cimke}</text>`;
+  else if (all === 'elerheto' || all === 'folyamatban') s += (all === 'folyamatban' ? gyuruSVG(x, y, r + r * .32, h ? Math.min(1, h.megoldva / h.ossz) : 0, Math.max(2.5, r * .2)) : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--kiemelo)" stroke="var(--tinta)" stroke-width="2"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="${r * .68}" font-weight="500" fill="#141A2E">${cimke}</text>`;
+  else if (all === 'zart') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir)" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="5 4"/><rect x="${x - r * .27}" y="${y - r * .09}" width="${r * .54}" height="${r * .41}" rx="1" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/><path d="M${x - r * .16} ${y - r * .09}v${-r * .14}a${r * .16} ${r * .16} 0 0 1 ${r * .32} 0v${r * .14}" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/>`;
+  else s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir2)" stroke="var(--vonal)" stroke-width="1.75" stroke-dasharray="4 4"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="${r * .6}" fill="var(--tinta2)">${cimke}</text>`;
   if (felirat) s += szoveg2(x, y + r + 26, felirat, 18, `font-size="14" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"`, 17);
   return `<g class="csucs" data-tip="k" data-id="${id}" tabindex="0" role="button" aria-label="${esc(TG.M[id].a.cim + ' – ' + AN[all])}" opacity="${alfa}">${s}</g>`;
 }
@@ -362,15 +362,15 @@ function nCsucsSVG(g, p, t, alfa) {
   let s = `<circle class="fokusz" cx="${x}" cy="${y}" r="${r + 10}"/>`;
   if (g.kit) {
     s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ko)" fill-opacity="${.75 + .1 * t}" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="3 4"/>`;
-    s += `<text x="${x}" y="${y - 4}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing=".06em" fill="var(--tinta2)" opacity="${1 - t}">KITEKINTÉS</text>`;
+    s += `<text x="${x}" y="${y - 4}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="11" letter-spacing=".06em" fill="var(--tinta2)" opacity="${1 - t}">KITEKINTÉS</text>`;
     s += szoveg2(x, y + 14 + (r + 22 - 14) * t, g.cim, 18, `font-size="13" font-weight="600" fill="var(--tinta2)"`, 16);
   } else {
     const kesz = all === 'kesz', terv = all === 'terv';
     if (all === 'aktiv') s += `<g opacity="${1 - t}">${gyuruSVG(x, y, r + 9, g.arany, 5)}</g>`;
-    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${kesz ? 'var(--tinta)' : 'var(--ko)'}" fill-opacity="${kesz ? 1 - .85 * t : .7}" stroke="${terv ? 'var(--tinta2)' : 'var(--tinta)'}" stroke-width="${terv ? 1.75 : 2.5}" ${terv ? 'stroke-dasharray="6 5"' : ''}/>`;
+    s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${kesz ? 'var(--tinta)' : 'var(--papir)'}" fill-opacity="${kesz ? 1 - .85 * t : .9}" stroke="${terv ? 'var(--tinta2)' : 'var(--tinta)'}" stroke-width="${terv ? 1.75 : 2.5}" ${terv ? 'stroke-dasharray="6 5"' : ''}/>`;
     if (g.emelt) s += `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="none" stroke="${terv ? 'var(--tinta2)' : 'var(--tinta)'}" stroke-width="1.25" ${terv ? 'stroke-dasharray="6 5"' : ''}/>`;
     s += `<text x="${x}" y="${y + 11}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="600" font-size="${g.szam.length > 3 ? 26 : 32}" fill="${kesz ? 'var(--ko)' : terv ? 'var(--tinta2)' : 'var(--tinta)'}" opacity="${1 - t}">${esc(g.szam)}</text>`;
-    if (g.emelt) s += `<text x="${x}" y="${y + 32}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing=".08em" fill="var(--tinta2)" opacity="${1 - t}">EMELT</text>`;
+    if (g.emelt) s += `<text x="${x}" y="${y + 32}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="10" letter-spacing=".08em" fill="var(--tinta2)" opacity="${1 - t}">EMELT</text>`;
     s += szoveg2(x, y + r + 34, (t > .5 ? g.szam + ' ' : '') + g.cim, 22, `font-size="15" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"`, 19);
   }
   return `<g class="csucs" data-tip="g" data-id="${g.id}" tabindex="0" role="button" aria-label="${esc(gNev(g) + ' – ' + (all === 'terv' ? 'tervezés alatt' : all === 'kesz' ? 'kész' : 'aktív') + '. Megnyitás: belenagyítás')}" opacity="${alfa}">${s}</g>`;
@@ -385,7 +385,7 @@ function nRajz() {
     sav += `<g opacity="${TK.e.toFixed(3)}">`;
     S.forEach((b, i) => {
       const xl = b.x0 + b.dx - 70, yk = b.dy + (b.y0 + b.y1) / 2 - 30, akt = b.ev === evf;
-      sav += `<text x="${xl.toFixed(1)}" y="${yk.toFixed(1)}" text-anchor="end" font-family="STIX Two Text,serif" font-weight="600" font-size="64" fill="${akt ? 'var(--tinta)' : 'var(--tinta2)'}">${b.ev}.</text><text x="${xl.toFixed(1)}" y="${(yk + 30).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="14" letter-spacing=".08em" fill="var(--tinta2)">ÉVFOLYAM</text>${akt ? `<rect x="${(xl - 64).toFixed(1)}" y="${(yk + 42).toFixed(1)}" width="64" height="6" rx="2" fill="var(--kiemelo)"/>` : ''}`;
+      sav += `<text x="${xl.toFixed(1)}" y="${yk.toFixed(1)}" text-anchor="end" font-family="STIX Two Text,serif" font-weight="600" font-size="64" fill="${akt ? 'var(--tinta)' : 'var(--tinta2)'}">${b.ev}.</text><text x="${xl.toFixed(1)}" y="${(yk + 30).toFixed(1)}" text-anchor="end" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="14" letter-spacing=".08em" fill="var(--tinta2)">ÉVFOLYAM</text>${akt ? `<rect x="${(xl - 64).toFixed(1)}" y="${(yk + 42).toFixed(1)}" width="64" height="6" rx="2" fill="var(--kiemelo)"/>` : ''}`;
       const elozo = S.find(q => q.sor === b.sor - 1 && q.oszlop === 0);
       if (b.oszlop === 0 && elozo) { const ym = (Math.max(...S.filter(q => q.sor === b.sor - 1).map(q => q.dy + q.y1)) + b.dy + b.y0) / 2; sav += `<path d="M${X0} ${ym.toFixed(1)}H${X1}" stroke="var(--vonal)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>` }
       if (b.oszlop === 1) { const bal = S[i - 1], xm = (bal.x1 + bal.dx + b.x0 + b.dx - 230) / 2; sav += `<path d="M${xm.toFixed(1)} ${(b.dy + b.y0).toFixed(1)}V${(b.dy + b.y1).toFixed(1)}" stroke="var(--vonal)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>` }
@@ -686,7 +686,7 @@ const SZIM = {
         $('#mzAso').textContent = q.As + ' m'; $('#mzAvo').textContent = fmt(q.Av) + ' m/s'; $('#mzBso').textContent = q.Bs + ' m'; $('#mzBvo').textContent = fmt(q.Bv) + ' m/s';
         $('#mzT').textContent = 't = ' + fmt(t) + ' s';
         const sA = q.As + q.Av * t, sB = q.Bs + q.Bv * t, m = tal();
-        let ticks = ''; for (let k = 0; k <= 120; k += 20) ticks += `<line x1="${20 + k * 5}" y1="78" x2="${20 + k * 5}" y2="84" stroke="var(--tinta2)"/><text x="${20 + k * 5}" y="94" font-size="10" text-anchor="middle" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${k} m</text>`;
+        let ticks = ''; for (let k = 0; k <= 120; k += 20) ticks += `<line x1="${20 + k * 5}" y1="78" x2="${20 + k * 5}" y2="84" stroke="var(--tinta2)"/><text x="${20 + k * 5}" y="94" font-size="10" text-anchor="middle" fill="var(--tinta2)" font-family="Segoe UI,Calibri,Arial,sans-serif">${k} m</text>`;
         $('#mzPalya').innerHTML = `<line x1="20" y1="78" x2="620" y2="78" stroke="var(--tinta)" stroke-width="1.5"/>${ticks}` +
           (m ? `<line x1="${20 + m[1] * 5}" y1="10" x2="${20 + m[1] * 5}" y2="78" stroke="var(--c3)" stroke-width="2" stroke-dasharray="4 3"/>` : '') +
           (sA >= -10 && sA <= 130 ? auto(sA, 'c1', 30) : '') + (sB >= -10 && sB <= 130 ? auto(sB, 'c2', 56) : '');
@@ -787,7 +787,7 @@ function haladasOldal() {
 const figurak = [];
 function diagram(el, rajz) { const f = () => { if (el.clientWidth > 120 && el.clientHeight > 80) rajz() }; const ro = new ResizeObserver(f); ro.observe(el); figurak.push(ro); f() }
 function tengely(W, H, m, ymax, lepes) {
-  let s = ''; for (let v = 0; v <= ymax; v += lepes) { const y = m.t + (H - m.t - m.b) * (1 - v / ymax); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--vonal)" stroke-width="1"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${v}</text>` }
+  let s = ''; for (let v = 0; v <= ymax; v += lepes) { const y = m.t + (H - m.t - m.b) * (1 - v / ymax); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--vonal)" stroke-width="1"/><text x="${m.l - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--tinta2)" font-family="Segoe UI,Calibri,Arial,sans-serif">${v}</text>` }
   return s;
 }
 const kerek = m => { const l = m <= 5 ? 1 : m <= 10 ? 2 : m <= 25 ? 5 : m <= 50 ? 10 : m <= 100 ? 20 : m <= 250 ? 50 : 100; return { max: Math.max(l, Math.ceil(m / l) * l), l } };
@@ -800,7 +800,7 @@ function oszlop(el, adat, atlag, cimke) {
     adat.forEach((x, i) => {
       const cx = m.l + sav * (i + .5), y0 = y(0), y1 = y(x.n), r = Math.min(4, bw / 2, y0 - y1);
       if (x.n) s += `<path d="M${cx - bw / 2} ${y0}V${y1 + r}Q${cx - bw / 2} ${y1} ${cx - bw / 2 + r} ${y1}H${cx + bw / 2 - r}Q${cx + bw / 2} ${y1} ${cx + bw / 2} ${y1 + r}V${y0}Z" fill="var(--c1h)" stroke="var(--c1)" stroke-width="1.5"/>`;
-      if (W > 520 || i % 2 === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${x.k.slice(8).replace(/^0/, '')}</text>`;
+      if (W > 520 || i % 2 === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--tinta2)" font-family="Segoe UI,Calibri,Arial,sans-serif">${x.k.slice(8).replace(/^0/, '')}</text>`;
       s += `<rect x="${cx - sav / 2}" y="${m.t}" width="${sav}" height="${H - m.t - m.b}" fill="transparent" data-i="${i}"/>`;
     });
     s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(atlag)}" y2="${y(atlag)}" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 4"/><line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--tinta)" stroke-width="1.5"/>`;
@@ -819,7 +819,7 @@ function vonal(el, adat, opt) {
     const pts = adat.map((d, i) => opt.lepcso && i ? `H${x(i)}V${y(d.n)}` : `${i ? 'L' : 'M'}${x(i)} ${y(d.n)}`).join('');
     s += `<path d="${pts}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round"/>`;
     const cimkek = Math.max(1, Math.ceil(n / (W > 520 ? 8 : 4)));
-    adat.forEach((d, i) => { if (i % cimkek === 0 || (i === n - 1 && (n - 1) % cimkek >= cimkek / 2)) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--tinta2)" font-family="IBM Plex Mono,monospace">${opt.xc(d, i)}</text>` });
+    adat.forEach((d, i) => { if (i % cimkek === 0 || (i === n - 1 && (n - 1) % cimkek >= cimkek / 2)) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--tinta2)" font-family="Segoe UI,Calibri,Arial,sans-serif">${opt.xc(d, i)}</text>` });
     const u = adat[n - 1]; if (u) s += `<circle cx="${x(n - 1)}" cy="${y(u.n)}" r="4.5" fill="var(--c1)" stroke="var(--mezo)" stroke-width="2"/>`;
     s += `<line class="kz" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--tinta2)" stroke-width="1" visibility="hidden"/><circle class="kp" r="5" fill="var(--c1)" stroke="var(--mezo)" stroke-width="2" visibility="hidden"/><line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--tinta)" stroke-width="1.5"/>`;
     svg.innerHTML = s;
