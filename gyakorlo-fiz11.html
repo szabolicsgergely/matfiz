@@ -89,6 +89,19 @@ h3{font-size:22px;margin:0 0 4px}
 .sol h4{margin:0 0 4px;font:700 13px Arimo,Arial,sans-serif}
 .eqi{font-family:"STIX Two Text","Cambria Math",serif;font-size:18px;white-space:nowrap}
 .empty{margin-top:26px;border:1.25px solid var(--ink);padding:16px 18px;max-width:700px}
+.bar2{border:1.25px solid var(--ink);padding:10px 12px 8px;margin-top:12px;background:color-mix(in srgb,var(--field) 40%,transparent)}
+.bar2 h4{margin:0 0 2px;font:700 13px Arimo,Arial,sans-serif}.bar2 .small{margin:0 0 6px}
+.bar2 .sv{overflow-x:auto}.bar2 svg{display:block;width:100%;min-width:600px;height:auto}
+.bst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.bst .sg{min-height:40px;font-size:14px;margin-right:0}
+.bar2 input[type=range]{width:100%;accent-color:#1C1C1C;height:36px;margin:4px 0 0}
+details.pt{margin-top:12px;border:1.25px solid var(--ink);padding:8px 12px;max-width:72ch}
+details.pt summary{cursor:pointer;font:700 14px Arimo,Arial,sans-serif;min-height:32px;display:flex;align-items:center}
+details.pt label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--hair);font-size:16px}
+details.pt label input{width:20px;height:20px;margin-top:3px;accent-color:#1C1C1C;flex:none}
+details.pt label b{margin-left:auto;white-space:nowrap;font-family:Arimo,Arial,sans-serif;font-size:14px}
+.ptsum{font:700 15px Arimo,Arial,sans-serif;margin-top:6px}
+.tg.er{background:#1C1C1C;color:#ECEDE8}
 [hidden]{display:none!important}
 </style>
 <div class="wrap">
@@ -167,16 +180,16 @@ function next(){const L=list();if(!L.length){cur=null;$('main').innerHTML=`<div 
  const P=pool.length?pool:L,t=P[Math.floor(Math.random()*P.length)];seen.push(t.id);show(t);}
 function show(t){cur=t;st={ok:t.p.map(()=>false),hn:0,err:0,full:false,done:false};
  const kv=t.tip==='kviz';
- let h=`<section class="task"><div class="tags"><span class="tg lv">${t.lv}. szint</span><span class="tg">${NAME(t)}</span><span class="tg">${kv?'kvíz':'számolós'}</span></div><div class="txt"><h2>${t.t}</h2><p>${M(t.q)}</p>`;
+ let h=`<section class="task"><div class="tags"><span class="tg lv">${t.lv}. szint</span><span class="tg">${NAME(t)}</span><span class="tg">${kv?'kvíz':'számolós'}</span>${t.er?`<span class="tg er">emelt érettségi · ${t.er}</span>`:''}</div><div class="txt"><h2>${t.t}</h2><p>${M(t.q)}</p>`;
  if(!kv)h+=`<ol class="qlist">${t.p.map((p,j)=>`<li><b class="l">${'abcdefg'[j]})</b> ${M(p.q)}</li>`).join('')}</ol>`;
  h+=`<div class="ctl noprint"><button class="btn" id="bH"></button>${kv?'':'<button class="btn main" id="bM">Megoldás</button>'}<button class="btn quiet" id="bX">Másik feladatot kérek</button></div><div class="hints" id="hs"></div></div></section>`;
  h+=`<section class="stage" id="s1" ${kv?'':'hidden'}>${kv?'':'<h3>Ellenőrizd az eredményeidet!</h3><p class="small">Írd be, amit a füzetedben kiszámoltál (tizedesvessző is jó). Ha elakadtál, nézd meg a teljes megoldást.</p>'}`;
  t.p.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q">${kv?'':`<b class="l">${L})</b>`}${M(p.q)}</p>`;
   h+=p.c?`<div class="ch">${p.c.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}">${c}</button>`).join('')}</div>`:`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.u||''}</span></div>`;
   h+=`<div class="fb" id="fb${j}" role="status"></div></div>`;});
- h+=`<div class="ctl noprint">${t.p.some(p=>!p.c)?'<button class="btn main" id="bC">Ellenőrzés</button>':''}<button class="btn quiet" id="bS">Teljes megoldás mutatása</button></div><div class="sol" id="sol" hidden><h4>Megoldás</h4><p>${M(t.m)}</p></div>
+ h+=`<div class="ctl noprint">${t.p.some(p=>!p.c)?'<button class="btn main" id="bC">Ellenőrzés</button>':''}<button class="btn quiet" id="bS">Teljes megoldás mutatása</button></div><div class="sol" id="sol" hidden><h4>Megoldás</h4><p>${M(t.m)}</p>${t.bar?'<div class="bar2" id="bar"></div>':''}${t.pt?ptHTML(t):''}</div>
   <div class="ctl noprint" id="nx" hidden><button class="btn main" id="bN">Következő feladat →</button></div></section>`;
- $('main').innerHTML=h;updH();
+ $('main').innerHTML=h;updH();if(t.bar)BAR($('bar'),t.bar);if(t.pt)ptBind();
  $('bH').onclick=()=>{if(st.hn<t.h.length){const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${st.hn+1}. segítség</h4><p>${M(t.h[st.hn])}</p>`;$('hs').appendChild(d);st.hn++;updH();}};
  if($('bM'))$('bM').onclick=()=>{$('s1').hidden=false;$('bM').hidden=true;$('s1').scrollIntoView({behavior:'smooth',block:'start'});};
  $('bX').onclick=next;
@@ -202,8 +215,61 @@ function finish(){$('sol').hidden=false;$('nx').hidden=false;$('bS').hidden=true
   if(!SC.k){const solvedN=POOL.filter(t=>t.n===SC.n&&pref.solved[t.id]&&pref.solved[t.id]!=='megoldas').length;S.kesz=Array(solvedN).fill(true);S.pont=(S.pont||0)+p;}
   wr(SC.own.tarolo,S);}
  stat();}
+
+/* ---- pontozás (hivatalos útmutató), pipálható önértékelés ---- */
+function ptHTML(t){const tot=t.pt.reduce((a,x)=>a+x[1],0);return `<details class="pt"><summary>Pontozás a hivatalos javítási útmutató szerint (${tot} pont)</summary>${t.pt.map(([d,p],i)=>`<label><input type="checkbox" data-p="${p}"><span>${d}</span><b>${p} pont</b></label>`).join('')}<div class="ptsum" id="ptsum">Elért: 0 / ${tot} pont</div></details>`;}
+function ptBind(){const bs=[...document.querySelectorAll('details.pt input')],tot=bs.reduce((a,b)=>a+ +b.dataset.p,0);bs.forEach(b=>b.onchange=()=>{$('ptsum').textContent=`Elért: ${bs.filter(x=>x.checked).reduce((a,x)=>a+ +x.dataset.p,0)} / ${tot} pont`;});}
+/* ---- sávdiagram: energia (E_mozg, E_h, E_rug, Q) és lendület (testenként, előjellel) ---- */
+const nf=x=>{if(Math.abs(x)<1e-9)return '0';const a=Math.abs(x);let t=a>=1000?Math.round(x).toString():(+x.toPrecision(3)).toString();t=t.replace('.',',');const[i,d]=t.split(',');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(d?','+d:'');};
+const EK=[['m','mozg','#F2B15E','#94480C'],['h','h','#8FC3E3','#1F4E8C'],['r','rug','#EDE168','#6E6010'],['q','Q','#EC8F86','#B3302A']];
+const IC=[['#C998C6','#773B70'],['#8FC3E3','#1F4E8C'],['#9DCB8C','#2C6B37']];
+let BID=0;
+function BAR(el,b){const id='b'+(++BID),n=b.st.length,hasI=b.st.some(s=>s.I);
+ const keys=EK.filter(k=>b.st.some(s=>s[k[0]]));
+ const tot=s=>keys.reduce((a,k)=>a+(s[k[0]]||0),0),mech=s=>(s.m||0)+(s.h||0)+(s.r||0);
+ const Emax=Math.max(...b.st.map(tot),mech(b.st[0]))*1.04||1;
+ const sums=b.st.map(s=>(s.I||[]).reduce((a,v)=>({p:a.p+Math.max(v,0),n:a.n+Math.min(v,0)}),{p:0,n:0}));
+ const Ip=Math.max(...sums.map(x=>x.p)),In=-Math.min(...sums.map(x=>x.n)),neg=In>1e-9,Imax=Math.max(Ip,In)*1.04||1;
+ const W=680,X0=168,X1=528,H=hasI?236:112;
+ el.innerHTML=`<h4>Sávdiagram${b.cim?' – '+b.cim:''}</h4><p class="small">Húzd a csúszkát, vagy válassz állapotot! A szaggatott vonal a kezdeti érték.</p><div class="sv"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Energia- és lendület-sávdiagram"><defs><pattern id="${id}h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6DCD8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B3302A" stroke-width="2"/></pattern></defs><g id="${id}g"></g></svg></div>
+ <input type="range" id="${id}r" min="0" max="${n-1}" step="0.01" value="0" aria-label="A folyamat állapota"><div class="bst" id="${id}s">${b.st.map((s,k)=>`<button class="sg" data-k="${k}" aria-pressed="${k===0}">${s.t}</button>`).join('')}<button class="sg" data-play="1">Lejátszás</button></div>`;
+ const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Arimo,Arial,sans-serif'}" font-size="${o.s||13}" fill="${o.c||'#1C1C1C'}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${t}</text>`;
+ const sub=(a,b)=>`${a}<tspan font-size="10" dy="3">${b}</tspan><tspan dy="-3"></tspan>`;
+ const box=(y,l1,l2)=>`<rect x="546" y="${y}" width="128" height="44" fill="#F5F5F2" stroke="#1C1C1C" stroke-width="1.25"/>`+T(610,y+18,l1,{a:'middle',s:13,f:'STIX Two Text,serif'})+T(610,y+36,l2,{a:'middle',s:13,w:700});
+ function draw(x){const k=Math.min(n-2,Math.floor(x)),f=n>1?x-k:0,A=b.st[Math.max(0,k)],B=b.st[Math.min(n-1,k+1)]||A,L=(key)=>((A[key]||0)*(1-f)+(B[key]||0)*f);
+  let g='',cx=X0;const sc=(X1-X0)/Emax;
+  g+=T(0,30,'Energia',{s:17,w:700,f:'Tinos,serif'})+T(0,48,b.u==='egység'?'arányos egységben':'mechanikai és hő',{s:12,c:'#585A55'});
+  g+=`<line x1="${X0}" y1="14" x2="${X0}" y2="64" stroke="#1C1C1C" stroke-width="1.5"/>`;
+  keys.forEach(([key,,fl])=>{const v=L(key),w=v*sc;if(w>0.3)g+=`<rect x="${cx}" y="22" width="${w}" height="34" fill="${key==='q'?`url(#${id}h)`:fl}" stroke="#1C1C1C" stroke-width="1.2"/>`;cx+=w;});
+  const e0=mech(b.st[0]);g+=`<line x1="${X0+e0*sc}" y1="12" x2="${X0+e0*sc}" y2="66" stroke="#1C1C1C" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  const dE=((A.m||0)+(A.h||0)+(A.r||0))*(1-f)+((B.m||0)+(B.h||0)+(B.r||0))*f-e0;
+  g+=box(18,'ΔE<tspan font-size="10" dy="3">mech</tspan><tspan dy="-3"></tspan>','= '+(dE>0?'+':'')+nf(dE)+(b.u==='egység'?'':' '+b.u));
+  let lx=0;keys.forEach(([key,nm,fl,ln])=>{const v=L(key);g+=`<rect x="${lx}" y="78" width="12" height="12" fill="${key==='q'?`url(#${id}h)`:fl}" stroke="#1C1C1C" stroke-width="1"/>`+T(lx+17,89,(key==='q'?'<tspan font-style="italic">Q</tspan>':sub('<tspan font-style="italic">E</tspan>',nm))+' = '+nf(v)+(b.u==='egység'?'':' '+b.u),{c:ln,s:13,w:600});lx+=key==='q'?110:128;});
+  g+=T(674,89,'kezdeti '+'<tspan font-style="italic">E</tspan><tspan font-size="10" dy="3">mech</tspan><tspan dy="-3"></tspan> = '+nf(e0)+(b.u==='egység'?'':' '+b.u),{s:12,c:'#585A55',a:'end'});
+  if(hasI){const y0=124,isc=(X1-X0)/(neg?2*Imax:Imax),Z=neg?(X0+X1)/2:X0;
+   g+=`<line x1="0" y1="${y0-14}" x2="${W}" y2="${y0-14}" stroke="#C6C7C1" stroke-width="1"/>`;
+   g+=T(0,y0+20,'Lendület',{s:17,w:700,f:'Tinos,serif'})+T(0,y0+38,'a rendszer összlendülete',{s:12,c:'#585A55'});
+   g+=`<line x1="${Z}" y1="${y0+4}" x2="${Z}" y2="${y0+56}" stroke="#1C1C1C" stroke-width="1.5"/>`;
+   const I=(A.I||[]).map((v,i)=>v*(1-f)+((B.I||[])[i]||0)*f);let pp=Z,pn=Z;
+   I.forEach((v,i)=>{const w=Math.abs(v)*isc;if(w<0.3)return;const c=IC[i%3];if(v>0){g+=`<rect x="${pp}" y="${y0+12}" width="${w}" height="34" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1.2"/>`;pp+=w;}else{pn-=w;g+=`<rect x="${pn}" y="${y0+12}" width="${w}" height="34" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1.2"/>`;}});
+   const S=I.reduce((a,v)=>a+v,0),S0=(b.st[0].I||[]).reduce((a,v)=>a+v,0),xs=Z+S*isc,x0=Z+S0*isc;
+   g+=`<line x1="${x0}" y1="${y0+2}" x2="${x0}" y2="${y0+58}" stroke="#1C1C1C" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+   g+=`<path d="M${xs-6} ${y0+1} L${xs+6} ${y0+1} L${xs} ${y0+10}Z" fill="#1C1C1C"/>`+T(xs,y0-2,'Σ<tspan font-style="italic">I</tspan>',{a:'middle',s:12,f:'STIX Two Text,serif'});
+   if(neg)g+=T(X0,y0+70,'← negatív irány',{s:11,c:'#585A55'})+T(X1,y0+70,'pozitív irány →',{s:11,c:'#585A55',a:'end'});
+   g+=box(y0+8,'Δ(Σ<tspan font-style="italic">I</tspan>)','= '+(S-S0>1e-9?'+':'')+nf(Math.abs(S-S0)<1e-9?0:S-S0)+(b.iu==='egység'?'':' '+b.iu));
+   let lx2=0;I.forEach((v,i)=>{const c=IC[i%3];g+=`<rect x="${lx2}" y="${y0+84}" width="12" height="12" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1"/>`+T(lx2+17,y0+95,`${(b.nev||[])[i]||'test '+(i+1)}: ${v>1e-9?'+':''}${nf(v)}`,{c:c[1],s:13,w:600});lx2+=180;});
+   g+=T(674,y0+95,'Σ<tspan font-style="italic">I</tspan> = '+(S>1e-9?'+':'')+nf(S)+(b.iu==='egység'?'':' '+b.iu),{s:13,w:700,a:'end'});}
+  document.getElementById(id+'g').innerHTML=g;
+  document.querySelectorAll('#'+id+'s .sg[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(Math.abs(+x.dataset.k-x0v())<0.005)));}
+ const r=document.getElementById(id+'r'),x0v=()=>+r.value;let an=null;
+ r.oninput=()=>{if(an){cancelAnimationFrame(an);an=null;}draw(+r.value);};
+ document.querySelectorAll('#'+id+'s .sg').forEach(x=>x.onclick=()=>{if(an){cancelAnimationFrame(an);an=null;}
+  if(x.dataset.play){if(matchMedia('(prefers-reduced-motion: reduce)').matches){r.value=n-1;draw(n-1);return;}const t0=performance.now(),D=1600*(n-1);const st=tm=>{const p=Math.min(1,(tm-t0)/D);r.value=p*(n-1);draw(p*(n-1));if(p<1)an=requestAnimationFrame(st);else an=null;};an=requestAnimationFrame(st);}
+  else{r.value=x.dataset.k;draw(+x.dataset.k);}});
+ draw(0);}
 function start(){SC=scope();seen=[];header();next();}
 window.addEventListener('hashchange',start);
+window.gyakMutat=id=>{const t=POOL.find(x=>x.id===id);if(t)show(t);};
 start();
 }
 </script>
