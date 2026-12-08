@@ -6,7 +6,7 @@
    színsorrend szerint színeződnek, szakaszonként újrakezdve.
    ================================================================ */
 window.RF = {
-  verzio: '2026-11-24',
+  verzio: '2026-12-08',
 
   targyak: [
     { id: 'mat', nev: 'Matematika' },
@@ -76,6 +76,44 @@ window.RF = {
     { id: 'm12-3', targy: 'mat', evf: 12, szam: 'III.', cim: 'Statisztika, valószínűségszámítás', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e1', targy: 'mat', evf: 12, szam: 'IE', cim: 'Integrálszámítás', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e2', targy: 'mat', evf: 12, szam: 'IIE', cim: 'Bizonyítási módszerek', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
+    /* ---- Fizika 11. évfolyam (fakultáció, emelt szint) – N = témakör, K = dupla óra ---- */
+    { id: 'fiz11-1', targy: 'fiz', evf: 11, szam: 'I.', cim: 'Kinematika', allapot: 'terv', leiras: 'Lezárt témakör: a K csúcsok a meglévő feladatsorokból készülnek (leltár után).', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-2', targy: 'fiz', evf: 11, szam: 'II.', cim: 'Dinamika', allapot: 'terv', leiras: 'Lezárt témakör: a K csúcsok a meglévő feladatsorokból készülnek (leltár után).', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-3', targy: 'fiz', evf: 11, szam: 'III.', cim: 'Lendület, munka, energia', allapot: 'terv', leiras: 'Lezárt témakör: a K csúcsok a meglévő feladatsorokból készülnek (leltár után).', allomasok: [], elmelet: [], szim: [] },
+    {
+      id: 'fiz11-4', targy: 'fiz', evf: 11, szam: 'IV.', cim: 'Körmozgás és bolygómozgás',
+      leiras: 'Egyenletes körmozgás, centripetális erő, gravitáció, Kepler-törvények, műholdak. Minden feladat: előbb önállóan, mint egy dolgozatban; utána ellenőrzés, részletes megoldás, végül szimuláció és kérdések.',
+      allapot: 'aktiv',
+      allomasok: [
+        { id: 'fiz11-4-k1', cim: 'KG1 · Egyenletes körmozgás', forma: 'lap',
+          alcim: 'Az otthoni feladatok (6–10.): a Hold pályája, váltó, óriáskerekek, a forgó Föld, centrifugálás.',
+          fajl: 'allomas-fiz11-4-k1.html', tarolo: 'rf-allomas-fiz11-4-k1', kotelezo: 5, allapot: 'aktiv' },
+        { id: 'fiz11-4-k2', cim: 'KG2 · A centripetális erő', forma: 'lap',
+          alcim: 'Első feladat: a kanyarodó repülőgép (2015. októberi emelt érettségi). A többi feladat hamarosan.',
+          fajl: 'allomas-fiz11-4-k2.html', tarolo: 'rf-allomas-fiz11-4-k2', kotelezo: 1, allapot: 'aktiv', elofeltetel: [] },
+        { id: 'fiz11-4-k3', cim: 'KG3 · Gravitációs erő és mező', alcim: 'Tervezés alatt.', allapot: 'terv' },
+        { id: 'fiz11-4-k4', cim: 'KG4 · Kepler-törvények, műholdak', alcim: 'Tervezés alatt (benne: 2012. májusi emelt érettségi – műhold).', allapot: 'terv' },
+        { id: 'fiz11-4-k5', cim: 'KG5 · Súly, súlytalanság, kozmikus sebességek', alcim: 'Tervezés alatt.', allapot: 'terv' },
+        { id: 'fiz11-4-k6', cim: 'KG6 · Összefoglalás, gyakorlás', alcim: 'A témazáró előtt: vegyes, érettségi szintű feladatok.', allapot: 'terv' }
+      ],
+      elmelet: [], szim: []
+    },
+    { id: 'fiz11-5', targy: 'fiz', evf: 11, szam: 'V.', cim: 'Rezgések', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-6', targy: 'fiz', evf: 11, szam: 'VI.', cim: 'Hullámtan', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-7', targy: 'fiz', evf: 11, szam: 'VII.', cim: 'Erők egyensúlya, forgómozgás', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-8', targy: 'fiz', evf: 11, szam: 'VIII.', cim: 'Hőtan', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-9', targy: 'fiz', evf: 11, szam: 'IX.', cim: 'Folyadékok és gázok mechanikája', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-10', targy: 'fiz', evf: 11, szam: 'X.', cim: 'Geometriai optika', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    /* ---- Fizika 12. évfolyam ---- */
+    { id: 'fiz12-1', targy: 'fiz', evf: 12, szam: 'I.', cim: 'Elektromos mező, kapacitás', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-2', targy: 'fiz', evf: 12, szam: 'II.', cim: 'Egyenáramok', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-3', targy: 'fiz', evf: 12, szam: 'III.', cim: 'Mágneses mező, elektromágneses indukció', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-4', targy: 'fiz', evf: 12, szam: 'IV.', cim: 'Váltakozó áram', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-5', targy: 'fiz', evf: 12, szam: 'V.', cim: 'Elektromágneses rezgések és hullámok, relativitás', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-6', targy: 'fiz', evf: 12, szam: 'VI.', cim: 'Hullámoptika', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-7', targy: 'fiz', evf: 12, szam: 'VII.', cim: 'Atomfizika', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-8', targy: 'fiz', evf: 12, szam: 'VIII.', cim: 'Magfizika', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz12-9', targy: 'fiz', evf: 12, szam: 'IX.', cim: 'Csillagászat', allapot: 'terv', leiras: 'Tervezés alatt: a K csúcsok (dupla órák) akkor töltődnek fel, amikor odaérünk.', allomasok: [], elmelet: [], szim: [] },
     /* ---- Fizika (minta) ---- */
     {
       id: 'kin1', targy: 'fiz', evf: 9, szam: 'I.',
@@ -90,7 +128,9 @@ window.RF = {
     ['m9-1', 'm9-2'], ['m9-2', 'alg3'], ['alg3', 'geo4'], ['geo4', 'm9-5'], ['m9-5', 'm9-6'],
     ['m10-1', 'm10-2'], ['m10-2', 'm10-3'], ['m10-3', 'm10-4'], ['m10-4', 'm10-5'], ['m10-5', 'm10-6'],
     ['m11-1', 'm11-2'], ['m11-2', 'm11-3'], ['m11-3', 'm11-4'], ['m11-4', 'm11-5'], ['m11-5', 'm11-6'], ['m11-e1', 'm11-e2'],
-    ['m12-1', 'm12-2'], ['m12-2', 'm12-3'], ['m12-e1', 'm12-e2']
+    ['m12-1', 'm12-2'], ['m12-2', 'm12-3'], ['m12-e1', 'm12-e2'],
+    ['fiz11-1', 'fiz11-2'], ['fiz11-2', 'fiz11-3'], ['fiz11-3', 'fiz11-4'], ['fiz11-4', 'fiz11-5'], ['fiz11-5', 'fiz11-6'], ['fiz11-6', 'fiz11-7'], ['fiz11-7', 'fiz11-8'], ['fiz11-8', 'fiz11-9'], ['fiz11-9', 'fiz11-10'],
+    ['fiz12-1', 'fiz12-2'], ['fiz12-2', 'fiz12-3'], ['fiz12-3', 'fiz12-4'], ['fiz12-4', 'fiz12-5'], ['fiz12-5', 'fiz12-6'], ['fiz12-6', 'fiz12-7'], ['fiz12-7', 'fiz12-8'], ['fiz12-8', 'fiz12-9']
   ],
 
   /* Kitekintések: K-csoportok, amelyek egyik témakörhöz sem tartoznak,
