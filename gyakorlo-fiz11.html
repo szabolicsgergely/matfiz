@@ -37,6 +37,7 @@ button,select,input{font:inherit}
 .small{font-size:14px;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body::before{display:none}.noprint{display:none!important}}
+@media(max-width:600px){.eqi{white-space:normal}.sol{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -101,6 +102,12 @@ details.pt label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;bord
 details.pt label input{width:20px;height:20px;margin-top:3px;accent-color:#1C1C1C;flex:none}
 details.pt label b{margin-left:auto;white-space:nowrap;font-family:Arimo,Arial,sans-serif;font-size:14px}
 .ptsum{font:700 15px Arimo,Arial,sans-serif;margin-top:6px}
+.tcim{font:700 14px/1.3 Arimo,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+.tszoveg{font-size:20px;line-height:1.55;margin:0 0 .5em;max-width:68ch}
+.parts .part{padding:4px 0 6px;border-top:0}.parts .part .q{font-size:19px;margin:0;max-width:68ch}.parts .part .q b.l{display:inline-block;width:1.6em}
+.ans{margin:6px 0 6px 1.6em}
+.opt .bj{font-family:Arimo,Arial,sans-serif;font-size:14px;margin-right:.35em}
+.sol{margin-top:16px}
 .abra{margin:0 0 12px;max-width:480px}.abra-lap{border:1.25px solid #1C1C1C;background:#ECEDE8}.abra-lap svg{display:block;width:100%;height:auto}.abra figcaption{font:700 14px/1.3 Tinos,'Times New Roman',serif;margin:.35em 0 0}
 .tg.er{background:#1C1C1C;color:#ECEDE8}
 [hidden]{display:none!important}
@@ -182,19 +189,18 @@ function next(){const L=list();if(!L.length){cur=null;$('main').innerHTML=`<div 
  const pool=fresh.length?fresh:L.filter(t=>!recent.includes(t.id));
  const P=pool.length?pool:L,t=P[Math.floor(Math.random()*P.length)];seen.push(t.id);show(t);}
 function show(t){cur=t;st={ok:t.p.map(()=>false),hn:0,err:0,full:false,done:false};
- const kv=t.tip==='kviz';
- let h=`<section class="task"><div class="tags"><span class="tg lv">${t.lv}. szint</span><span class="tg">${NAME(t)}</span><span class="tg">${kv?'kvíz':'számolós'}</span>${t.er?`<span class="tg er">emelt érettségi · ${t.er}</span>`:''}</div><div class="txt"><h2>${t.t}</h2><p>${M(t.q)}</p>`;
- if(!kv)h+=`<ol class="qlist">${t.p.map((p,j)=>`<li><b class="l">${'abcdefg'[j]})</b> ${M(p.q)}</li>`).join('')}</ol>`;
- h+=`<div class="ctl noprint"><button class="btn" id="bH"></button>${kv?'':'<button class="btn main" id="bM">Megoldás</button>'}<button class="btn quiet" id="bX">Másik feladatot kérek</button></div><div class="hints" id="hs"></div></div></section>`;
- h+=`<section class="stage" id="s1" ${kv?'':'hidden'}>${kv?'':'<h3>Ellenőrizd az eredményeidet!</h3><p class="small">Írd be, amit a füzetedben kiszámoltál (tizedesvessző is jó). Ha elakadtál, nézd meg a teljes megoldást.</p>'}`;
- t.p.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q">${kv?'':`<b class="l">${L})</b>`}${M(p.q)}</p>`;
-  h+=p.c?`<div class="ch">${p.c.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}">${c}</button>`).join('')}</div>`:`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.u||''}</span></div>`;
-  h+=`<div class="fb" id="fb${j}" role="status"></div></div>`;});
- h+=`<div class="ctl noprint">${t.p.some(p=>!p.c)?'<button class="btn main" id="bC">Ellenőrzés</button>':''}<button class="btn quiet" id="bS">Teljes megoldás mutatása</button></div><div class="sol" id="sol" hidden><h4>Megoldás</h4>${AB(t)?ABRA.html(AB(t)):''}<p>${M(t.m)}</p>${t.bar?'<div class="bar2" id="bar"></div>':''}${t.pt?ptHTML(t):''}</div>
-  <div class="ctl noprint" id="nx" hidden><button class="btn main" id="bN">Következő feladat →</button></div></section>`;
+ const kv=t.tip==='kviz',ans=kv;
+ let h=`<section class="task"><div class="tags"><span class="tg lv">${t.lv}. szint</span><span class="tg">${NAME(t)}</span><span class="tg">${kv?'kvíz':'számolós'}</span>${t.er?`<span class="tg er">emelt érettségi · ${t.er}</span>`:''}</div><div class="txt"><p class="tcim">${t.t}</p><p class="tszoveg">${M(t.q)}</p><div class="parts">`;
+ t.p.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q">${kv?'':`<b class="l">${L})</b> `}${M(p.q)}</p><div class="ans" ${ans?'':'hidden'}>`;
+  h+=p.c?`<div class="ch">${p.c.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}"><b class="bj">${'ABCDEFG'[k]})</b> ${c}</button>`).join('')}</div>`:`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.u||''}</span></div>`;
+  h+=`<div class="fb" id="fb${j}" role="status"></div></div></div>`;});
+ const vanSzam=t.p.some(p=>!p.c);
+ h+=`</div><div class="ctl noprint"><button class="btn" id="bH"></button>${kv?'':'<button class="btn main" id="bM">Megoldás</button>'}${vanSzam?`<button class="btn main" id="bC" ${ans?'':'hidden'}>Ellenőrzés</button>`:''}<button class="btn quiet" id="bS" ${ans?'':'hidden'}>Teljes megoldás mutatása</button><button class="btn quiet" id="bX">Másik feladatot kérek</button></div><div class="hints" id="hs"></div>
+  <div class="sol" id="sol" hidden><h4>Megoldás</h4>${AB(t)?ABRA.html(AB(t)):''}<p>${M(t.m)}</p>${t.bar?'<div class="bar2" id="bar"></div>':''}${t.pt?ptHTML(t):''}</div>
+  <div class="ctl noprint" id="nx" hidden><button class="btn main" id="bN">Következő feladat →</button></div></div></section>`;
  $('main').innerHTML=h;updH();if(AB(t))ABRA.szinez($('sol'),ABRA.rajz(AB(t)).keys);if(t.bar)BAR($('bar'),t.bar);if(t.pt)ptBind();
  $('bH').onclick=()=>{if(st.hn<t.h.length){const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${st.hn+1}. segítség</h4><p>${M(t.h[st.hn])}</p>`;$('hs').appendChild(d);if(AB(t))ABRA.szinez(d,ABRA.rajz(AB(t)).keys);st.hn++;updH();}};
- if($('bM'))$('bM').onclick=()=>{$('s1').hidden=false;$('bM').hidden=true;$('s1').scrollIntoView({behavior:'smooth',block:'start'});};
+ if($('bM'))$('bM').onclick=()=>{$('main').querySelectorAll('.ans').forEach(x=>x.hidden=false);$('bM').hidden=true;if($('bC'))$('bC').hidden=false;$('bS').hidden=false;const f=$('main').querySelector('.in');if(f)f.focus({preventScroll:true});};
  $('bX').onclick=next;
  if($('bC'))$('bC').onclick=check;
  $('bS').onclick=()=>{st.full=true;finish();};
@@ -210,7 +216,7 @@ function check(){cur.p.forEach((p,j)=>{if(p.c||st.ok[j])return;const raw=$('in'+
  mark(j,ok,ok?'Helyes!':'Még nem jó. Ellenőrizd a mértékegységeket és az átváltást, vagy kérj segítséget!');});}
 function choose(j,k,b){if(st.ok[j])return;const p=cur.p[j],ok=k===p.ok;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');
  mark(j,ok,ok?(cur.tip==='kviz'?'Jó válasz!':'Helyes döntés!'):(cur.tip==='kviz'?'Nem ez a jó. Gondold végig újra, vagy kérj segítséget!':'Nem ez a jó döntés – számold ki előbb a kérdéses mennyiséget, és hasonlítsd össze a határral!'));}
-function finish(){$('sol').hidden=false;$('nx').hidden=false;$('bS').hidden=true;if(st.done)return;st.done=true;
+function finish(){$('sol').hidden=false;$('nx').hidden=false;$('bS').hidden=true;$('main').querySelectorAll('.ans').forEach(x=>x.hidden=false);if($('bM'))$('bM').hidden=true;if(st.done)return;st.done=true;
  const L=cur.lv,ered=st.full&&!st.ok.every(Boolean)?'megoldas':st.hn?'tipp':st.err>=2?'tobb':'elso',p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
  const prevE=pref.solved[cur.id];if(!prevE||prevE==='megoldas')pref.solved[cur.id]=ered;savePref();
  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:SC.own?SC.own.id:'gyak-'+SC.base,tip:'gyak-'+cur.id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}
@@ -227,41 +233,49 @@ const nf=x=>{if(Math.abs(x)<1e-9)return '0';const a=Math.abs(x);let t=a>=1000?Ma
 const EK=[['m','mozg','#F2B15E','#94480C'],['h','h','#8FC3E3','#1F4E8C'],['r','rug','#EDE168','#6E6010'],['q','Q','#EC8F86','#B3302A']];
 const IC=[['#C998C6','#773B70'],['#8FC3E3','#1F4E8C'],['#9DCB8C','#2C6B37']];
 let BID=0;
-function BAR(el,b){const id='b'+(++BID),n=b.st.length,hasI=b.st.some(s=>s.I);
+function BAR(el,b){const id='b'+(++BID),n=b.st.length,hasI=b.st.some(s=>s.I),U=b.u==='egység'?'':' '+b.u,IU=b.iu==='egység'?'':' '+b.iu;
  const keys=EK.filter(k=>b.st.some(s=>s[k[0]]));
  const tot=s=>keys.reduce((a,k)=>a+(s[k[0]]||0),0),mech=s=>(s.m||0)+(s.h||0)+(s.r||0);
- const Emax=Math.max(...b.st.map(tot),mech(b.st[0]))*1.04||1;
+ const Emax=Math.max(...b.st.map(tot),mech(b.st[0]))*1.02||1;
  const sums=b.st.map(s=>(s.I||[]).reduce((a,v)=>({p:a.p+Math.max(v,0),n:a.n+Math.min(v,0)}),{p:0,n:0}));
  const Ip=Math.max(...sums.map(x=>x.p)),In=-Math.min(...sums.map(x=>x.n)),neg=In>1e-9,Imax=Math.max(Ip,In)*1.04||1;
- const W=680,X0=168,X1=528,H=hasI?236:112;
- el.innerHTML=`<h4>Sávdiagram${b.cim?' – '+b.cim:''}</h4><p class="small">Húzd a csúszkát, vagy válassz állapotot! A szaggatott vonal a kezdeti érték.</p><div class="sv"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Energia- és lendület-sávdiagram"><defs><pattern id="${id}h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6DCD8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B3302A" stroke-width="2"/></pattern></defs><g id="${id}g"></g></svg></div>
+ const W=680,X0=150,X1=664,EH=178,H=hasI?EH+158:EH;
+ el.innerHTML=`<h4>Sávdiagram${b.cim?' – '+b.cim:''}</h4><p class="small">Húzd a csúszkát, vagy válassz állapotot! A szaggatott vonal a kezdeti érték; a kapcsos jelölések mutatják, mi marad meg, és mi változik (Δ).</p><div class="sv"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Energia- és lendület-sávdiagram"><defs><pattern id="${id}h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6DCD8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B3302A" stroke-width="2"/></pattern></defs><g id="${id}g"></g></svg></div>
  <input type="range" id="${id}r" min="0" max="${n-1}" step="0.01" value="0" aria-label="A folyamat állapota"><div class="bst" id="${id}s">${b.st.map((s,k)=>`<button class="sg" data-k="${k}" aria-pressed="${k===0}">${s.t}</button>`).join('')}<button class="sg" data-play="1">Lejátszás</button></div>`;
  const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Arimo,Arial,sans-serif'}" font-size="${o.s||13}" fill="${o.c||'#1C1C1C'}" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${t}</text>`;
- const sub=(a,b)=>`${a}<tspan font-size="10" dy="3">${b}</tspan><tspan dy="-3"></tspan>`;
- const box=(y,l1,l2)=>`<rect x="546" y="${y}" width="128" height="44" fill="#F5F5F2" stroke="#1C1C1C" stroke-width="1.25"/>`+T(610,y+18,l1,{a:'middle',s:13,f:'STIX Two Text,serif'})+T(610,y+36,l2,{a:'middle',s:13,w:700});
- function draw(x){const k=Math.min(n-2,Math.floor(x)),f=n>1?x-k:0,A=b.st[Math.max(0,k)],B=b.st[Math.min(n-1,k+1)]||A,L=(key)=>((A[key]||0)*(1-f)+(B[key]||0)*f);
-  let g='',cx=X0;const sc=(X1-X0)/Emax;
-  g+=T(0,30,'Energia',{s:17,w:700,f:'Tinos,serif'})+T(0,48,b.u==='egység'?'arányos egységben':'mechanikai és hő',{s:12,c:'#585A55'});
-  g+=`<line x1="${X0}" y1="14" x2="${X0}" y2="64" stroke="#1C1C1C" stroke-width="1.5"/>`;
-  keys.forEach(([key,,fl])=>{const v=L(key),w=v*sc;if(w>0.3)g+=`<rect x="${cx}" y="22" width="${w}" height="34" fill="${key==='q'?`url(#${id}h)`:fl}" stroke="#1C1C1C" stroke-width="1.2"/>`;cx+=w;});
-  const e0=mech(b.st[0]);g+=`<line x1="${X0+e0*sc}" y1="12" x2="${X0+e0*sc}" y2="66" stroke="#1C1C1C" stroke-width="1.3" stroke-dasharray="5 4"/>`;
-  const dE=((A.m||0)+(A.h||0)+(A.r||0))*(1-f)+((B.m||0)+(B.h||0)+(B.r||0))*f-e0;
-  g+=box(18,'ΔE<tspan font-size="10" dy="3">mech</tspan><tspan dy="-3"></tspan>','= '+(dE>0?'+':'')+nf(dE)+(b.u==='egység'?'':' '+b.u));
-  let lx=0;keys.forEach(([key,nm,fl,ln])=>{const v=L(key);g+=`<rect x="${lx}" y="78" width="12" height="12" fill="${key==='q'?`url(#${id}h)`:fl}" stroke="#1C1C1C" stroke-width="1"/>`+T(lx+17,89,(key==='q'?'<tspan font-style="italic">Q</tspan>':sub('<tspan font-style="italic">E</tspan>',nm))+' = '+nf(v)+(b.u==='egység'?'':' '+b.u),{c:ln,s:13,w:600});lx+=key==='q'?110:128;});
-  g+=T(674,89,'kezdeti '+'<tspan font-style="italic">E</tspan><tspan font-size="10" dy="3">mech</tspan><tspan dy="-3"></tspan> = '+nf(e0)+(b.u==='egység'?'':' '+b.u),{s:12,c:'#585A55',a:'end'});
-  if(hasI){const y0=124,isc=(X1-X0)/(neg?2*Imax:Imax),Z=neg?(X0+X1)/2:X0;
-   g+=`<line x1="0" y1="${y0-14}" x2="${W}" y2="${y0-14}" stroke="#C6C7C1" stroke-width="1"/>`;
-   g+=T(0,y0+20,'Lendület',{s:17,w:700,f:'Tinos,serif'})+T(0,y0+38,'a rendszer összlendülete',{s:12,c:'#585A55'});
-   g+=`<line x1="${Z}" y1="${y0+4}" x2="${Z}" y2="${y0+56}" stroke="#1C1C1C" stroke-width="1.5"/>`;
+ const sub=(a,b)=>`<tspan font-style="italic">${a}</tspan><tspan font-size="10" dy="3">${b}</tspan><tspan dy="-3"></tspan>`;
+ const EM=sub('E','mech'),SI='Σ<tspan font-style="italic">I</tspan>';
+ /* kapcsos (szögletes) jelölés: x1–x2, y; dir: -1 = felül, +1 = alul */
+ const brace=(x1,x2,y,dir,label,col='#1C1C1C',o={})=>{if(Math.abs(x2-x1)<2)return'';const a=Math.min(x1,x2),b2=Math.max(x1,x2),t=6*dir,mx=(a+b2)/2;
+  return `<path d="M${a} ${y-t} V${y} H${b2} V${y-t}" fill="none" stroke="${col}" stroke-width="1.4"${o.d?` stroke-dasharray="${o.d}"`:''}/><line x1="${mx}" y1="${y}" x2="${mx}" y2="${y+4*dir}" stroke="${col}" stroke-width="1.4"/>`+T(Math.min(W-4,Math.max(X0+4,mx)),y+(dir<0?-9:17),label,{a:mx<X0+60?'start':mx>W-90?'end':'middle',c:col,w:700,f:'STIX Two Text,serif',s:14});};
+ function draw(x){const k=Math.min(n-2,Math.floor(x)),f=n>1?x-k:0,A=b.st[Math.max(0,k)],B=b.st[Math.min(n-1,k+1)]||A,L=key=>((A[key]||0)*(1-f)+(B[key]||0)*f);
+  let g='',cx=X0;const sc=(X1-X0)/Emax,by=50,bh=34;
+  g+=T(0,by+16,'Energia',{s:17,w:700,f:'Tinos,serif'})+T(0,by+33,b.u==='egység'?'arányos egységben':'mechanikai és hő',{s:12,c:'#585A55'});
+  g+=`<line x1="${X0}" y1="${by-8}" x2="${X0}" y2="${by+bh+8}" stroke="#1C1C1C" stroke-width="1.5"/>`;
+  const seg=[];keys.forEach(([key,nm,fl])=>{const v=L(key),w=v*sc;seg.push([key,nm,cx,w,v]);if(w>0.3)g+=`<rect x="${cx}" y="${by}" width="${w}" height="${bh}" fill="${key==='q'?`url(#${id}h)`:fl}" stroke="#1C1C1C" stroke-width="1.2"/>`;cx+=w;});
+  seg.forEach(([key,nm,x0,w,v])=>{if(w>64)g+=T(x0+w/2,by+bh/2+5,(key==='q'?'<tspan font-style="italic">Q</tspan>':sub('E',nm))+' = '+nf(v),{a:'middle',s:13,w:700,f:'STIX Two Text,serif'});});
+  const e0=mech(b.st[0]),xe0=X0+e0*sc,em=(A.m||0)*(1-f)+(B.m||0)*f+((A.h||0)*(1-f)+(B.h||0)*f)+((A.r||0)*(1-f)+(B.r||0)*f),xem=X0+em*sc,q=L('q'),dE=em-e0;
+  g+=`<line x1="${xe0}" y1="${by-14}" x2="${xe0}" y2="${by+bh+14}" stroke="#1C1C1C" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  /* felül: a teljes sáv = kezdeti mechanikai energia */
+  g+=brace(X0,xe0,by-10,-1,`${EM},0 = ${nf(e0)}${U}`);
+  /* alul: a mostani mechanikai energia és a változás */
+  g+=brace(X0,xem,by+bh+10,1,`${EM} = ${nf(em)}${U}`,'#1F4E8C');
+  if(Math.abs(dE)>Emax*.004){const xa=Math.min(xem,xe0),xb=Math.max(xem,xe0);g+=brace(xa,xb,by+bh+40,1,`Δ${EM} = ${dE>0?'+':'−'}${nf(Math.abs(dE))}${U}`+(dE<0&&q>0?` = −<tspan font-style="italic">Q</tspan>`:dE>0?' (befektetett energia)':''),'#B3302A');}
+  else g+=T(X1,by+bh+56,`Δ${EM} = 0 – a mechanikai energia megmarad`,{a:'end',c:'#2C6B37',w:700,f:'STIX Two Text,serif',s:14});
+  let lx=0;keys.forEach(([key,nm,fl,ln])=>{const v=L(key);g+=`<rect x="${lx}" y="${EH-24}" width="12" height="12" fill="${key==='q'?`url(#${id}h)`:fl}" stroke="#1C1C1C" stroke-width="1"/>`+T(lx+17,EH-13,(key==='q'?'<tspan font-style="italic">Q</tspan> (hő)':sub('E',nm))+' = '+nf(v)+U,{c:ln,s:13,w:600});lx+=key==='q'?140:150;});
+  if(hasI){const y0=EH+40,isc=(X1-X0)/(neg?2*Imax:Imax),Z=neg?(X0+X1)/2:X0;
+   g+=`<line x1="0" y1="${EH+8}" x2="${W}" y2="${EH+8}" stroke="#C6C7C1" stroke-width="1"/>`;
+   g+=T(0,y0+16,'Lendület',{s:17,w:700,f:'Tinos,serif'})+T(0,y0+33,'a rendszer összlendülete',{s:12,c:'#585A55'});
+   g+=`<line x1="${Z}" y1="${y0-8}" x2="${Z}" y2="${y0+bh+8}" stroke="#1C1C1C" stroke-width="1.5"/>`+T(Z,y0+bh+20,'0',{a:'middle',s:11,c:'#585A55'});
    const I=(A.I||[]).map((v,i)=>v*(1-f)+((B.I||[])[i]||0)*f);let pp=Z,pn=Z;
-   I.forEach((v,i)=>{const w=Math.abs(v)*isc;if(w<0.3)return;const c=IC[i%3];if(v>0){g+=`<rect x="${pp}" y="${y0+12}" width="${w}" height="34" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1.2"/>`;pp+=w;}else{pn-=w;g+=`<rect x="${pn}" y="${y0+12}" width="${w}" height="34" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1.2"/>`;}});
+   I.forEach((v,i)=>{const w=Math.abs(v)*isc;if(w<0.3)return;const c=IC[i%3];let x;if(v>0){x=pp;pp+=w;}else{pn-=w;x=pn;}g+=`<rect x="${x}" y="${y0}" width="${w}" height="${bh}" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1.2"/>`;if(w>64)g+=T(x+w/2,y0+bh/2+5,sub('I',String(i+1))+' = '+(v>0?'+':'−')+nf(Math.abs(v)),{a:'middle',s:13,w:700,f:'STIX Two Text,serif'});});
    const S=I.reduce((a,v)=>a+v,0),S0=(b.st[0].I||[]).reduce((a,v)=>a+v,0),xs=Z+S*isc,x0=Z+S0*isc;
-   g+=`<line x1="${x0}" y1="${y0+2}" x2="${x0}" y2="${y0+58}" stroke="#1C1C1C" stroke-width="1.3" stroke-dasharray="5 4"/>`;
-   g+=`<path d="M${xs-6} ${y0+1} L${xs+6} ${y0+1} L${xs} ${y0+10}Z" fill="#1C1C1C"/>`+T(xs,y0-2,'Σ<tspan font-style="italic">I</tspan>',{a:'middle',s:12,f:'STIX Two Text,serif'});
-   if(neg)g+=T(X0,y0+70,'← negatív irány',{s:11,c:'#585A55'})+T(X1,y0+70,'pozitív irány →',{s:11,c:'#585A55',a:'end'});
-   g+=box(y0+8,'Δ(Σ<tspan font-style="italic">I</tspan>)','= '+(S-S0>1e-9?'+':'')+nf(Math.abs(S-S0)<1e-9?0:S-S0)+(b.iu==='egység'?'':' '+b.iu));
-   let lx2=0;I.forEach((v,i)=>{const c=IC[i%3];g+=`<rect x="${lx2}" y="${y0+84}" width="12" height="12" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1"/>`+T(lx2+17,y0+95,`${(b.nev||[])[i]||'test '+(i+1)}: ${v>1e-9?'+':''}${nf(v)}`,{c:c[1],s:13,w:600});lx2+=180;});
-   g+=T(674,y0+95,'Σ<tspan font-style="italic">I</tspan> = '+(S>1e-9?'+':'')+nf(S)+(b.iu==='egység'?'':' '+b.iu),{s:13,w:700,a:'end'});}
+   g+=`<line x1="${x0}" y1="${y0-14}" x2="${x0}" y2="${y0+bh+14}" stroke="#1C1C1C" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+   g+=`<path d="M${xs-6} ${y0-12} L${xs+6} ${y0-12} L${xs} ${y0-3}Z" fill="#1C1C1C"/>`+T(xs,y0-16,`${SI} = ${S>1e-9?'+':S<-1e-9?'−':''}${nf(Math.abs(S))}${IU}`,{a:xs<X0+80?'start':xs>W-110?'end':'middle',s:14,w:700,f:'STIX Two Text,serif'});
+   if(Math.abs(S-S0)>Imax*.004)g+=brace(Math.min(xs,x0),Math.max(xs,x0),y0+bh+12,1,`Δ(${SI}) = ${S-S0>0?'+':'−'}${nf(Math.abs(S-S0))}${IU} – külső erő hatott`,'#B3302A');
+   else g+=T(X1,y0+bh+28,`Δ(${SI}) = 0 – a lendület megmarad`,{a:'end',c:'#2C6B37',w:700,f:'STIX Two Text,serif',s:14});
+   if(neg)g+=T(X0,y0+bh+28,'← negatív irány',{s:11,c:'#585A55'});
+   let lx2=0;I.forEach((v,i)=>{const c=IC[i%3];g+=`<rect x="${lx2}" y="${H-20}" width="12" height="12" fill="${c[0]}" stroke="#1C1C1C" stroke-width="1"/>`+T(lx2+17,H-9,`${sub('I',String(i+1))} (${(b.nev||[])[i]||'test '+(i+1)}) = ${v>1e-9?'+':v<-1e-9?'−':''}${nf(Math.abs(v))}`,{c:c[1],s:13,w:600});lx2+=230;});}
   document.getElementById(id+'g').innerHTML=g;
   document.querySelectorAll('#'+id+'s .sg[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(Math.abs(+x.dataset.k-x0v())<0.005)));}
  const r=document.getElementById(id+'r'),x0v=()=>+r.value;let an=null;

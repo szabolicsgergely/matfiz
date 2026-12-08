@@ -331,9 +331,19 @@
     (c.tt || []).forEach(t => s += line(X(t), oy - 3, X(t), oy + 3) + txt(X(t), oy + 15, String(t).replace('.', ','), { c: C.ink }));
     (c.vv || []).forEach(v => s += line(ox - 3, Y(v), ox + 3, Y(v)) + txt(ox - 6, Y(v) + 4, String(v).replace('.', ','), { a: 'end', c: C.ink }) + line(ox, Y(v), ox + W, Y(v), { c: C.hair, w: .8, d: '2 3' }));
     if (c.area !== false) s += lab(c.sx ? X(c.sx) : ox + W * .35, c.sy ? Y(c.sy) : oy - Hh * .22, c.ls || 's', C.len, { s: 15 });
+    /* meredekségi háromszög: Δt, Δv, a = Δv/Δt */
+    if (c.tri !== false) {
+      let seg = null; for (let i = 1; i < pts.length; i++) if (Math.abs(pts[i][1] - pts[i - 1][1]) > 1e-9 && pts[i][0] > pts[i - 1][0]) { seg = [pts[i - 1], pts[i]]; break; }
+      if (seg) {
+        const [p0, p1] = seg, x0 = X(p0[0]), x1 = X(p1[0]), y0 = Y(p0[1]), y1 = Y(p1[1]);
+        s += line(x0, y0, x1, y0, { c: C.ink, w: 1.3, d: '5 3' }) + line(x1, y0, x1, y1, { c: C.N, w: 2 });
+        s += lab((x0 + x1) / 2, y0 + (y1 > y0 ? -6 : 16), 'Δt', C.ink, { s: 14 }) + lab(x1 + 8, (y0 + y1) / 2 + 5, 'Δv', C.N, { s: 14, a: 'start' });
+        const ax = x0 + (x1 - x0) * .68, ay = y0 + (y1 - y0) * .3 + (y1 > y0 ? 4 : -4); if (Math.abs(y1 - y0) > 26 && x1 - x0 > 60) s += lab(ax, ay + 5, 'a = Δv/Δt', C.a, { s: 13 });
+      }
+    }
     if (c.l2) s += txt(X(c.l2[0]), Y(c.l2[1]), c.l2[2], { c: C.a, w: 700 });
     if (c.l1) s += txt(X(c.l1[0]), Y(c.l1[1]), c.l1[2], { c: C.v, w: 700 });
-    return [s, ['v', 'len']];
+    return [s, ['v', 'len', 'a']];
   };
   /* egyenes vonalú mozgás: út, testek, szakaszok */
   T.ut = c => {
