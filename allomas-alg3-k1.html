@@ -96,7 +96,7 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .egyenlet{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:19px}
 /* hibás sor */
 .sorok{display:flex;flex-direction:column;gap:8px}
-.sor{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:6px 12px;border:0;border-radius:var(--r);background:transparent;text-align:left;font-size:18px;overflow-x:auto}
+.sor{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:6px 12px;border:0;border-radius:var(--r);background:transparent;text-align:left;font-size:18px}
 .sor:hover{background:var(--papir)}
 .sor .ssz{font-family:var(--mono);font-size:13px;color:var(--tinta2)}
 .sor.kij{background:var(--kiemelo-h);box-shadow:inset 3px 0 0 #141414}.sor.ok{background:var(--helyes-h);box-shadow:inset 3px 0 0 var(--helyes)}.sor.bad{background:var(--hibas-h);box-shadow:inset 3px 0 0 var(--hibas)}
@@ -108,6 +108,9 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .stat{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--tinta2)}.stat b{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--tinta);margin-right:4px}
 .vissza{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
 .ikon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.kp-m.torheto{white-space:normal;display:inline-block;padding-left:1.4em;text-indent:-1.4em}.kp-m .tor{white-space:nowrap}
+.fej{transition:transform .25s ease}.fej.rejt{transform:translateY(-100%)}@media(prefers-reduced-motion:reduce){.fej{transition:none}}
+@media(max-width:600px){.fej{padding:6px 12px;gap:2px 4px}.fej h1{flex:1 1 calc(100% - 100px);min-width:0;font-size:17px;line-height:1.25}.fej h1 span{display:block;margin:0!important;font-size:12px!important}.fej nav{order:3;flex:1 1 auto}.fej nav a{min-height:40px;padding:0 10px}#pont{order:4;font-size:12px!important}.sor{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:6px 8px}.javitas{margin-left:30px}}
 @media(max-width:640px){.kartyak{grid-template-columns:repeat(2,minmax(0,1fr))}.ossze{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.elem{font-size:15px;padding:6px 8px}.sor{font-size:16px}}
 </style>
 </head>

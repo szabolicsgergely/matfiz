@@ -60,6 +60,22 @@ const UTAS = {
   hianyos: 'Töltsd ki a területmodell és a kifejtett alak hiányzó részeit!',
   hibas: 'Az egyik sorban hiba van. Kattints arra a sorra, ahol a hiba először előfordul!'
 };
+/* hosszú képletsor tördelhetővé tétele: csak a zárójelen kívüli + és − jeleknél törhet, a folytatás beljebb kezdődik */
+function torheto(el) {
+  if (!el || el.dataset.tor) return; el.dataset.tor = 1;
+  const reszek = []; let akt = [], m = 0, elso = true;
+  [...el.childNodes].forEach(n => {
+    const op = n.nodeType === 1 && n.classList.contains('op') && /^[+−]$/.test(n.textContent.trim());
+    if (op && m === 0 && !elso && akt.length) { reszek.push(akt); akt = [] }
+    akt.push(n); const t = n.textContent; m += (t.match(/\(/g) || []).length - (t.match(/\)/g) || []).length;
+    if (!(n.nodeType === 1 && n.classList.contains('op') && n.textContent.trim() === '=')) elso = false;
+  });
+  if (akt.length) reszek.push(akt);
+  if (reszek.length < 2) return;
+  el.textContent = '';
+  reszek.forEach((r, i) => { if (i) el.appendChild(document.createTextNode('\u200b')); const sp = document.createElement('span'); sp.className = 'tor'; r.forEach(n => sp.appendChild(n)); el.appendChild(sp) });
+  el.classList.add('torheto');
+}
 function futtato(F, test, ellenorizGomb) {
   const enter = () => ellenorizGomb.click();
   if (F.tipus === 'ossze') {
@@ -146,9 +162,10 @@ function futtato(F, test, ellenorizGomb) {
   }
   if (F.tipus === 'hibas') {
     test.innerHTML = `<div class="sorok">${F.sorok.map((s, i) => `<button class="sor" data-s="${i}" ${i === 0 ? 'disabled' : ''}><span class="ssz">${i ? i + '.' : ''}</span><span class="kp-m">${i ? '<span class="op">=</span>' : ''}${s}</span></button><div class="javitas" data-jav="${i}" hidden></div>`).join('')}</div>`;
+    $$('.sor .kp-m', test).forEach(torheto);
     let kij = null;
     $$('[data-s]', test).forEach(e => e.onclick = () => { kij = +e.dataset.s; $$('[data-s]', test).forEach(x => { x.classList.toggle('kij', +x.dataset.s === kij); x.classList.remove('ok', 'bad') }) });
-    const mutat = () => { const j = $(`[data-jav="${F.hiba}"]`, test); j.hidden = false; j.innerHTML = `Helyesen: <span class="kp-m"><span class="op">=</span>${F.helyes[F.hiba]}</span><br>${escH(F.magy)}`; $(`[data-s="${F.hiba}"]`, test).classList.add('ok') };
+    const mutat = () => { const j = $(`[data-jav="${F.hiba}"]`, test); j.hidden = false; j.innerHTML = `Helyesen: <span class="kp-m"><span class="op">=</span>${F.helyes[F.hiba]}</span><br>${escH(F.magy)}`; torheto($('.kp-m', j)); $(`[data-s="${F.hiba}"]`, test).classList.add('ok') };
     return {
       ell() { if (kij === null) return { ok: false, uzenet: 'Kattints arra a sorra, amelyikben a hiba van.', hiba: false };
         const e = $(`[data-s="${kij}"]`, test); e.classList.remove('kij');
@@ -279,6 +296,8 @@ function ut() {
 const sotet = () => { const d = !!olvas('rf-sotet', false); document.documentElement.dataset.theme = d ? 'dark' : 'light'; $('#bSotet').setAttribute('aria-pressed', String(d)) };
 $('#bSotet').onclick = () => { ir('rf-sotet', !olvas('rf-sotet', false)); sotet() };
 window.__ALL = S; sotet(); kbFrissit(); pontFrissit();
+/* telefonon a fejléc lefelé görgetéskor felcsúszik, felfelé görgetéskor visszajön */
+{ let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY, f = $('.fej'); if (!f) return; if (innerWidth > 600) { f.classList.remove('rejt'); y0 = y; return } if (y > y0 + 6 && y > 90) f.classList.add('rejt'); else if (y < y0 - 6 || y < 40) f.classList.remove('rejt'); if (Math.abs(y - y0) > 6) y0 = y }, { passive: true }) }
 window.NV = { futtato, TIPUSOK, rng, elemez, peq, alakja };
 window.addEventListener('hashchange', ut);
 ut();

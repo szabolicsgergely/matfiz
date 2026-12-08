@@ -57,6 +57,7 @@ body.terkepmod main{max-width:none;padding:0;margin:0;gap:0}
 .tfelso{position:absolute;left:max(3vw,16px);top:18px;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:min(640px,80vw)}
 .tfelso>*{pointer-events:auto}.tfelso h1{font-size:clamp(24px,3vw,32px)}.tfelso .alc{margin:0;font-size:15px}
 .kapcsolok{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.kapcsolok .kapcsolo{margin-top:0}
+@media(max-width:600px){.tfelso{left:0;right:0;top:0;max-width:none;padding:10px 12px 8px;background:var(--ko);gap:2px}.tfelso h1{font-size:20px}.terkep .talso{display:none}#zPlusz,#zMinusz{display:none}.tzoom .ib2{background:var(--papir)}.tfelso .alc{font-size:13px}.kapcsolok{gap:6px;margin-top:6px}.kapcsolok .kapcsolo button{font-size:13px;padding:0 8px;min-height:36px}}
 .kapcsolo{display:inline-flex;align-self:flex-start;margin-top:8px;border:0;border-radius:var(--r);overflow:hidden;background:var(--papir2);padding:3px;gap:3px}
 .kapcsolo button{min-height:40px;padding:0 16px;border:0;background:transparent;font-weight:600;font-size:14px;transition:background .25s}
 .kapcsolo button{border-radius:4px}.kapcsolo button[aria-pressed=true]{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 -2px 0 #141414}
@@ -133,7 +134,10 @@ table.adat{border-collapse:collapse;font-size:14px;width:100%}table.adat td,tabl
 .kapcs{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.kapcs input{width:22px;height:22px;accent-color:var(--tinta)}
 footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--tinta2);font-size:13px}
 @media(max-width:960px){.szimter{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav.menu{order:3;flex-basis:100%}.sorok .s{grid-template-columns:minmax(0,1fr) 92px}.sorok .s .b{grid-column:1/-1;grid-row:2}}
+#selKomb{display:none}
+.fej{transition:transform .25s ease}.fej.rejt{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){.fej{transition:none}}
+@media(max-width:600px){.fej{padding:6px 12px;gap:4px 8px}.valaszto{flex:1 1 0;min-width:0}.valaszto #selTargy,.valaszto #selEvf{display:none}#selKomb{display:block;max-width:100%;font-weight:600}.belep{padding:0;width:44px;justify-content:center;background:transparent}.belep span{display:none}nav.menu{order:3;flex-basis:100%;gap:2px}nav.menu a{min-height:40px;padding:0 10px}.sorok .s{grid-template-columns:minmax(0,1fr) 92px}.sorok .s .b{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.tk{transition:none}}
 </style>
 </head>
@@ -154,6 +158,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--t
   <div class="valaszto">
     <label class="rejtett" for="selTargy">Tantárgy</label><select id="selTargy"></select>
     <label class="rejtett" for="selEvf">Évfolyam</label><select id="selEvf"></select>
+    <label class="rejtett" for="selKomb">Tantárgy és évfolyam</label><select id="selKomb"></select>
   </div>
   <nav class="menu" aria-label="Fő menü"><a href="#terkep" data-r="terkep">Térkép</a><a href="#elmelet" data-r="elmelet">Elmélet</a><a href="#szimulaciok" data-r="szim">Szimulációk</a></nav>
   <div class="jobb"><a class="belep" id="bBelep" href="#haladas"></a><button class="ib" id="bBeall" aria-label="Beállítások"><svg class="ikon"><use href="#i-beall"/></svg></button></div>
@@ -221,9 +226,11 @@ const romai = s => { const v = { I: 1, V: 5, X: 10, L: 50 }; let n = 0; s = Stri
 function valasztok() {
   $('#selTargy').innerHTML = R.targyak.map(t => `<option value="${t.id}"${t.id === targy ? ' selected' : ''}>${esc(t.nev)}</option>`).join('');
   $('#selEvf').innerHTML = R.evfolyamok.map(e => `<option value="${e}"${e === evf ? ' selected' : ''}>${e}. évfolyam</option>`).join('');
+  $('#selKomb').innerHTML = R.targyak.map(t => `<optgroup label="${esc(t.nev)}">${R.evfolyamok.map(e => `<option value="${t.id}|${e}"${t.id === targy && e === evf ? ' selected' : ''}>${esc(t.nev)} · ${e}.</option>`).join('')}</optgroup>`).join('');
 }
 $('#selTargy').onchange = e => { targy = e.target.value; ir('rf-targy', targy); if (location.hash.startsWith('#tema-')) location.hash = '#terkep'; else utvonal() };
 $('#selEvf').onchange = e => { evf = +e.target.value; ir('rf-evf', evf); if (location.hash.startsWith('#tema-')) location.hash = '#terkep'; else utvonal() };
+$('#selKomb').onchange = e => { const [t, v] = e.target.value.split('|'); targy = t; evf = +v; ir('rf-targy', targy); ir('rf-evf', evf); if (location.hash.startsWith('#tema-')) location.hash = '#terkep'; else utvonal() };
 
 /* ---------- haladás az állomásokon ---------- */
 /* két állomásforma: 'lap' = kötelező feladatok + gyakorlás; régi = útvonal játékokkal */
@@ -261,6 +268,8 @@ const gNev0 = g => g.kit ? 'Kitekintés: ' + g.cim : (g.emelt ? 'Emelt ' : '') +
 const MINI = .46, NR = 58;
 const TK = { mod: 'N', g: null, t: olvas('rf-mindenlecke') ? 1 : 0, mind: !!olvas('rf-mindenevf'), e: olvas('rf-mindenevf') ? 1 : 0, cam: null, camN: null, aMas: 1, aK: 1, kij: null, W: 0, H: 0 };
 let TG = null; /* a kiszámolt gráf */
+/* álló, keskeny képernyő (telefon): a gráfok felülről lefelé haladnak, a feliratok a csúcsok mellett */
+const allo = () => TK.W > 0 && TK.W < 640 && TK.H > TK.W * 1.1;
 /* Minden évfolyam nézetben a tárgy összes évfolyamának témakörei egy gráfban */
 function csoportok() {
   const jo = x => x.targy === targy && (TK.mind || x.evf === evf);
@@ -274,11 +283,12 @@ function kElrendezes(g) {
   ids.forEach((_, k) => d(k));
   const osz = {}; ids.forEach(id => (osz[mely[id]] = osz[mely[id]] || []).push(id));
   const n = Object.keys(osz).length, P = {};
-  Object.entries(osz).forEach(([c, L]) => L.forEach((id, i) => { P[id] = { x: (c - (n - 1) / 2) * 210, y: (i - (L.length - 1) / 2) * 160 + (L.length === 1 ? (c % 2 ? 46 : -46) : 0) } }));
-  const R0 = Math.max(150, ...Object.values(P).map(p => Math.hypot(p.x, p.y) + 110));
+  Object.entries(osz).forEach(([c, L]) => L.forEach((id, i) => { const u = (c - (n - 1) / 2) * 210, v = (i - (L.length - 1) / 2) * 160 + (L.length === 1 ? (c % 2 ? 46 : -46) : 0); P[id] = TK.allo ? { x: v, y: u + 40 } : { x: u, y: v } }));
+  const R0 = Math.max(150, ...Object.values(P).map(p => Math.hypot(p.x, p.y) + 110)) + (TK.allo ? 30 : 0);
   return { P, R: R0 };
 }
 function grafSzamol() {
+  TK.allo = allo();
   const M = kIndex(), G = csoportok(), byId = {};
   G.forEach(g => { g.allapot2 = gAll(g, M); g.arany = gArany(g); g.L = kElrendezes(g); g.rE = Math.max(96, g.L.R * MINI); byId[g.id] = g });
   const kall = {}; Object.keys(M).forEach(id => kall[id] = kAll(id, M));
@@ -315,6 +325,16 @@ function nSavok(t) {
 }
 function nHelyekEvf(t, G) {
   const H = {};
+  if (TK.allo) {
+    /* felülről lefelé, enyhe cikcakkban; emelt és kitekintés a végén, kis szünettel */
+    let y = 0, elo = null;
+    [G.filter(g => !g.kit && !g.emelt), G.filter(g => !g.kit && g.emelt), G.filter(g => g.kit)].forEach((L, sor) => L.forEach((g, i) => {
+      const r = (g.kit ? NR * .8 : NR) + (g.rE - (g.kit ? NR * .8 : NR)) * t;
+      if (elo) y += Math.max(150, elo + r + 44 + 66 * t) + (i === 0 ? 70 : 0);
+      H[g.id] = { x: i % 2 ? 64 * (1 - t) : 0, y, r }; elo = r;
+    }));
+    return H;
+  }
   let x = 0, maxR = NR;
   [G.filter(g => !g.kit && !g.emelt), G.filter(g => !g.kit && g.emelt)].forEach((tem, sor) => {
     x = 0;
@@ -340,6 +360,8 @@ const iv = (ax, ay, ar, bx, by, br, hajl = 28) => {
 const ELN = 'stroke="var(--tinta)" stroke-width="2.5"', ELZ = 'stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="7 6" opacity=".75"', ELP = 'stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"';
 const nyitottK = s => s === 'kesz' || s === 'folyamatban' || s === 'elerheto';
 const tsorok = (s, n) => { const w = String(s).split(' '), L = []; let c = ''; w.forEach(x => { if ((c + ' ' + x).trim().length > n && c) { L.push(c); c = x } else c = (c + ' ' + x).trim() }); if (c) L.push(c); return L.slice(0, 3) };
+const HALO = ' stroke="var(--ko)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"';
+const oldalSzoveg = (x, y, s, n, attr, dy = 18) => { const L = tsorok(s, n), y0 = y - (L.length - 1) * dy / 2 + dy * .3; return `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="start" ${attr}>${L.map((l, i) => `<tspan x="${x.toFixed(1)}" dy="${i ? dy : 0}">${esc(l)}</tspan>`).join('')}</text>` };
 const szoveg2 = (x, y, s, n, attr, dy = 18) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" ${attr}>${tsorok(s, n).map((l, i) => `<tspan x="${x.toFixed(1)}" dy="${i ? dy : 0}">${esc(l)}</tspan>`).join('')}</text>`;
 function gyuruSVG(x, y, r, arany, w) {
   const C = 2 * Math.PI * r;
@@ -354,7 +376,8 @@ function kCsucsSVG(id, x, y, r, all, kij, cimke, alfa, felirat) {
   else if (all === 'elerheto' || all === 'folyamatban') s += (all === 'folyamatban' ? gyuruSVG(x, y, r + r * .32, h ? Math.min(1, h.megoldva / h.ossz) : 0, Math.max(2.5, r * .2)) : '') + `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--kiemelo)" stroke="var(--tinta)" stroke-width="2"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="${r * .68}" font-weight="500" fill="#141A2E">${cimke}</text>`;
   else if (all === 'zart') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir)" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="5 4"/><rect x="${x - r * .27}" y="${y - r * .09}" width="${r * .54}" height="${r * .41}" rx="1" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/><path d="M${x - r * .16} ${y - r * .09}v${-r * .14}a${r * .16} ${r * .16} 0 0 1 ${r * .32} 0v${r * .14}" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/>`;
   else s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir2)" stroke="var(--vonal)" stroke-width="1.75" stroke-dasharray="4 4"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="${r * .6}" fill="var(--tinta2)">${cimke}</text>`;
-  if (felirat) s += szoveg2(x, y + r + 26, felirat, 18, `font-size="14" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"`, 17);
+  if (felirat && TK.allo) s += oldalSzoveg(x + r + 16, y, felirat, 18, `font-size="16" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"${HALO}`, 19);
+  else if (felirat) s += szoveg2(x, y + r + 26, felirat, 18, `font-size="14" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"`, 17);
   return `<g class="csucs" data-tip="k" data-id="${id}" tabindex="0" role="button" aria-label="${esc(TG.M[id].a.cim + ' – ' + AN[all])}" opacity="${alfa}">${s}</g>`;
 }
 function nCsucsSVG(g, p, t, alfa) {
@@ -363,7 +386,9 @@ function nCsucsSVG(g, p, t, alfa) {
   if (g.kit) {
     s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ko)" fill-opacity="${.75 + .1 * t}" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="3 4"/>`;
     s += `<text x="${x}" y="${y - 4}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="11" letter-spacing=".06em" fill="var(--tinta2)" opacity="${1 - t}">KITEKINTÉS</text>`;
-    s += szoveg2(x, y + 14 + (r + 22 - 14) * t, g.cim, 18, `font-size="13" font-weight="600" fill="var(--tinta2)"`, 16);
+    if (TK.allo && t > .5) s += szoveg2(x, y - r - 16, g.cim, 24, `font-size="16" font-weight="600" fill="var(--tinta2)"`, 20);
+    else if (TK.allo) s += oldalSzoveg(Math.max(x + r, 64 + NR) + 20, y, g.cim, 16, `font-size="16" font-weight="600" fill="var(--tinta2)"`, 20);
+    else s += szoveg2(x, y + 14 + (r + 22 - 14) * t, g.cim, 18, `font-size="13" font-weight="600" fill="var(--tinta2)"`, 16);
   } else {
     const kesz = all === 'kesz', terv = all === 'terv';
     if (all === 'aktiv') s += `<g opacity="${1 - t}">${gyuruSVG(x, y, r + 9, g.arany, 5)}</g>`;
@@ -371,7 +396,9 @@ function nCsucsSVG(g, p, t, alfa) {
     if (g.emelt) s += `<circle cx="${x}" cy="${y}" r="${r + 6}" fill="none" stroke="${terv ? 'var(--tinta2)' : 'var(--tinta)'}" stroke-width="1.25" ${terv ? 'stroke-dasharray="6 5"' : ''}/>`;
     s += `<text x="${x}" y="${y + 11}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="600" font-size="${g.szam.length > 3 ? 26 : 32}" fill="${kesz ? 'var(--ko)' : terv ? 'var(--tinta2)' : 'var(--tinta)'}" opacity="${1 - t}">${esc(g.szam)}</text>`;
     if (g.emelt) s += `<text x="${x}" y="${y + 32}" text-anchor="middle" font-family="Segoe UI,Calibri,Arial,sans-serif" font-size="10" letter-spacing=".08em" fill="var(--tinta2)" opacity="${1 - t}">EMELT</text>`;
-    s += szoveg2(x, y + r + 34, (t > .5 ? g.szam + ' ' : '') + g.cim, 22, `font-size="15" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"`, 19);
+    if (TK.allo && t > .5) { const L = tsorok(g.szam + ' ' + g.cim, 24).length; s += szoveg2(x, y - r - 16 - (L - 1) * 21, g.szam + ' ' + g.cim, 24, `font-size="17" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"${HALO}`, 21) }
+    else if (TK.allo) s += oldalSzoveg(Math.max(x + r, 64 + NR) + 20, y, g.cim, 16, `font-size="17" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"${HALO}`, 21);
+    else s += szoveg2(x, y + r + 34, (t > .5 ? g.szam + ' ' : '') + g.cim, 22, `font-size="15" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"`, 19);
   }
   return `<g class="csucs" data-tip="g" data-id="${g.id}" tabindex="0" role="button" aria-label="${esc(gNev(g) + ' – ' + (all === 'terv' ? 'tervezés alatt' : all === 'kesz' ? 'kész' : 'aktív') + '. Megnyitás: belenagyítás')}" opacity="${alfa}">${s}</g>`;
 }
@@ -410,10 +437,11 @@ function nRajz() {
 function kRajz() {
   const g = TG.byId[TK.g]; if (!g) return '';
   const { P, R: RR } = g.L, { kall, at, byId } = TG, a = TK.aK, H0 = nHelyek(0), me = H0[g.id];
-  let s = `<circle cx="0" cy="0" r="${RR}" fill="var(--ko)" fill-opacity=".55" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="10 8"/>`;
-  s += `<text x="0" y="${-RR + 54}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="600" font-size="26" fill="var(--tinta)" opacity="${a}">${esc(gNev(g))}</text>`;
+  const ytet = TK.allo ? Math.min(...Object.values(P).map(p => p.y)) - 74 : 0;
+  let s = TK.allo ? '' : `<circle cx="0" cy="0" r="${RR}" fill="var(--ko)" fill-opacity=".55" stroke="var(--tinta)" stroke-width="2" stroke-dasharray="10 8"/>`;
+  if (!TK.allo) s += `<text x="0" y="${-RR + 54}" text-anchor="middle" font-family="STIX Two Text,serif" font-weight="600" font-size="26" fill="var(--tinta)" opacity="${a}">${esc(gNev(g))}</text>`;
   const kesz = g.allomasok.filter(x => kall[x.id] === 'kesz').length;
-  s += `<text x="0" y="${-RR + 78}" text-anchor="middle" font-size="14" fill="var(--tinta2)" opacity="${a}">${g.allomasok.length} lecke · ${kesz} kész · ${Math.round(g.arany * 100)}%</text>`;
+  s += `<text x="${TK.allo ? Math.min(...Object.values(P).map(p => p.x)) - 22 : 0}" y="${TK.allo ? ytet : -RR + 78}" text-anchor="${TK.allo ? 'start' : 'middle'}" font-size="15" fill="var(--tinta2)" opacity="${a}">${g.allomasok.length} lecke · ${kesz} kész · ${Math.round(g.arany * 100)}%</text>`;
   /* szomszédok és átnyúló élek */
   const irany = id => { const q = H0[id]; const dx = q.x - me.x, dy = q.y - me.y, d = Math.hypot(dx, dy) || 1; return { x: dx / d, y: dy / d } };
   const szomsz = new Set();
@@ -443,6 +471,15 @@ function illesztKam() {
   let x0, x1, y0, y1;
   if (TK.mod === 'N') { const Hh = nHelyek(TK.t), v = Object.values(Hh).filter(p => p.a == null || p.a > 0); if (!v.length) return kamera(0, 0, 1); x0 = Math.min(...v.map(p => p.x - p.r - 60)) - (TK.mind ? 230 * TK.e : 0); x1 = Math.max(...v.map(p => p.x + p.r + 60)); y0 = Math.min(...v.map(p => p.y - p.r - 30)); y1 = Math.max(...v.map(p => p.y + p.r + 80)) }
   else { const RR = TG.byId[TK.g].L.R; x0 = -RR - 150; x1 = RR + 150; y0 = -RR - 30; y1 = RR + 90 }
+  if (TK.allo) {
+    /* telefon: a gráf a szélességet tölti ki, olvasható betűmérettel; ha magasabb a képernyőnél, felülről indul, lefelé húzva látszik a többi */
+    if (TK.mod === 'K') { const P = Object.values(TG.byId[TK.g].L.P); x0 = Math.min(...P.map(p => p.x - 40)); x1 = Math.max(...P.map(p => p.x)) + 38 + 170; y0 = Math.min(...P.map(p => p.y)) - 100; y1 = Math.max(...P.map(p => p.y + 90)) }
+    else if (!TK.mind) { const v = Object.values(nHelyek(TK.t)); x0 = Math.min(...v.map(p => p.x - p.r - 14)); x1 = Math.max(...v.map(p => TK.t > .5 ? p.x + p.r + 14 : Math.max(p.x + p.r, 64 + NR) + 20 + 160)); y0 = Math.min(...v.map(p => p.y - p.r - (TK.t > .5 ? 80 : 30))) }
+    const kw = Math.max(.2, Math.min(1.1, (W - 24) / (x1 - x0)));
+    const kh = (H - padY) / (y1 - y0);
+    if (kh < kw || TK.mind) return { k: kw, x: W / 2 - (x0 + x1) / 2 * kw, y: fent - y0 * kw };
+    const c = kamera((x0 + x1) / 2, (y0 + y1) / 2, kw); c.y += (fent - lent) / 2; return c;
+  }
   const k = Math.max(.2, Math.min((W - padX) / (x1 - x0), (H - padY) / (y1 - y0), TK.mod === 'N' ? 1.25 + .45 * TK.t : 1.25));
   /* keskeny képernyőn a Minden évfolyam nézet szélességre illeszkedik, és felülről indul (lefelé húzva látszik a többi) */
   if (TK.mod === 'N' && TK.mind && (H - padY) / (y1 - y0) < .2) { const kw = Math.max(.12, Math.min(1, (W - padX) / (x1 - x0))); return { k: kw, x: W / 2 - (x0 + x1) / 2 * kw, y: fent - y0 * kw } }
@@ -478,7 +515,7 @@ function terkepFeliratok() {
   f.querySelectorAll('[data-nezet]').forEach(b => b.onclick = () => nezetValt(+b.dataset.nezet));
   f.querySelectorAll('[data-mind]').forEach(b => b.onclick = () => mindValt(!!+b.dataset.mind));
   const v = $('#bVissza'); if (v) v.onclick = kifele;
-  $('#tSugo').textContent = 'Húzás vagy nyilak: mozgatás · görgő: nagyítás' + (TK.mod === 'K' ? ' · Esc: vissza a témakörökhöz' : '');
+  $('#tSugo').textContent = TK.allo ? 'Húzd az ujjad: mozgatás · két ujj: nagyítás' : 'Húzás vagy nyilak: mozgatás · görgő: nagyítás' + (TK.mod === 'K' ? ' · Esc: vissza a témakörökhöz' : '');
 }
 function nezetValt(c) {
   if (TK.mod !== 'N') return; ir('rf-mindenlecke', !!c); cetliZar();
@@ -488,7 +525,7 @@ function nezetValt(c) {
 }
 /* Minden évfolyam: a kiválasztott évfolyam sávja a helyén marad, a többi beúszik fölé és alá */
 /* évfolyamváltás újrarajzolás nélkül (Minden évfolyam nézetben, belenagyításkor) */
-function evfAt(e) { evf = e; ir('rf-evf', evf); const s = $('#selEvf'); if (s) s.value = String(evf) }
+function evfAt(e) { evf = e; ir('rf-evf', evf); const s = $('#selEvf'); if (s) s.value = String(evf); const k = $('#selKomb'); if (k) k.value = targy + '|' + evf }
 function mindValt(c) {
   if (TK.mod !== 'N' || c === TK.mind) return; ir('rf-mindenevf', c); cetliZar();
   document.querySelectorAll('[data-mind]').forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.mind === c)));
@@ -569,11 +606,11 @@ function terkepOldal() {
 let terkepRO = null;
 function terkepInit(nyitTema) {
   const svg = $('#gsvg'), tk = $('#terkep'); if (!svg) return;
-  TG = grafSzamol(); TK.mod = 'N'; TK.g = null; TK.kij = null; TK.aMas = 1; TK.aK = 1;
   const meret = () => { TK.W = tk.clientWidth; TK.H = tk.clientHeight };
-  meret(); terkepFeliratok(); TK.cam = illesztKam(); rajzol();
+  meret(); TG = grafSzamol(); TK.mod = 'N'; TK.g = null; TK.kij = null; TK.aMas = 1; TK.aK = 1;
+  terkepFeliratok(); TK.cam = illesztKam(); rajzol();
   if (terkepRO) terkepRO.disconnect();
-  terkepRO = new ResizeObserver(() => { const w = TK.W, h = TK.H; meret(); if (w !== TK.W || h !== TK.H) { TK.cam = illesztKam(); rajzol() } }); terkepRO.observe(tk);
+  terkepRO = new ResizeObserver(() => { const w = TK.W, h = TK.H; meret(); if (w !== TK.W || h !== TK.H) { if (allo() !== TK.allo) { TG = grafSzamol(); TK.camN = null } TK.cam = illesztKam(); rajzol() } }); terkepRO.observe(tk);
   const zoom = (f, mx, my) => { const k = Math.min(4, Math.max(.15, TK.cam.k * f)); TK.cam = { x: mx - (mx - TK.cam.x) * k / TK.cam.k, y: my - (my - TK.cam.y) * k / TK.cam.k, k }; rajzol(true);
     if (TK.mod === 'K' && f < 1 && TK.cam.k < illesztKam().k * .5) kifele() };
   svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top) }, { passive: false });
@@ -877,7 +914,9 @@ $('#fedo').onclick = e => { if (e.target.id === 'fedo') $('#fedo').classList.rem
 $('#fedo').onkeydown = e => { if (e.key === 'Escape') $('#fedo').classList.remove('lat') };
 $('#tSotet').onchange = e => { ir('rf-sotet', e.target.checked); document.documentElement.dataset.theme = e.target.checked ? 'dark' : 'light'; utvonal() };
 const fejMag = () => document.documentElement.style.setProperty('--fejm', $('.fej').offsetHeight + 'px'); fejMag(); new ResizeObserver(fejMag).observe($('.fej'));
-window.addEventListener('hashchange', () => { utvonal(); window.scrollTo(0, 0) });
+window.addEventListener('hashchange', () => { utvonal(); window.scrollTo(0, 0); $('.fej').classList.remove('rejt') });
+/* telefonon a fejléc lefelé görgetéskor felcsúszik, felfelé görgetéskor visszajön */
+{ let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY, f = $('.fej'); if (innerWidth > 600 || document.body.classList.contains('terkepmod')) { f.classList.remove('rejt'); y0 = y; return } if (y > y0 + 6 && y > 90) f.classList.add('rejt'); else if (y < y0 - 6 || y < 40) f.classList.remove('rejt'); if (Math.abs(y - y0) > 6) y0 = y }, { passive: true }) }
 utvonal();
 }
 </script>
