@@ -26,6 +26,7 @@ button,select,input{font:inherit}
 .btn{font-family:Arimo,Arial,sans-serif;font-size:16px;min-height:44px;padding:8px 16px;border:1.5px solid #1C1C1C;border-radius:0;background:var(--field);color:var(--ink);cursor:pointer}
 .btn.main{background:var(--hl);color:#1C1C1C;box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
 .btn.main:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #1C1C1C}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.quiet{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
 .btn:disabled{opacity:.45;cursor:default}
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1F4E8C;outline-offset:2px}
@@ -63,6 +64,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap
  <div class="run"><span><a class="back" href="index.html#tema-fiz11-4">← IV. Körmozgás és bolygómozgás</a> · KG2 · A centripetális erő</span><span class="k" id="prog"></span></div>
  <h1>A centripetális erő: döntések a kanyarban</h1>
  <p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Ha elakadsz, kérj segítséget. A <b>Megoldás</b> gombbal ellenőrizheted az eredményeidet, utána jön a szimuláció és néhány kérdés. Minden kérdés döntés: előbb számolj, aztán dönts! Órán az 1–5., otthon a 6–10. feladat; a 11–15. bónusz. <span class="m">g = 10 m/s²</span></p>
+ <div class="ctl noprint" id="gyak" hidden></div>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Feladatok"></nav>
 </header>
 
@@ -416,6 +418,7 @@ W.funnel=(el,c)=>{UI(el,'Érme a kúp alakú tölcsérben (keresztmetszet)',[['f
  bind(['fr'],draw);};
 
 /* ================= FELÜLET ================= */
+if(/gyakorlas/.test(location.hash)){location.replace('gyakorlo-fiz11.html#fiz11-4-k2');}
 const STA={id:'fiz11-4-k2',tarolo:'rf-allomas-fiz11-4-k2',ext:'rf-allomas-fiz11-4-k2-repulo'};
 const store=(()=>{try{return localStorage}catch(e){return null}})();
 const load=()=>{try{return JSON.parse(store.getItem(STA.tarolo))||{}}catch(e){return{}}};
@@ -424,12 +427,13 @@ const state=TASKS.map((t,i)=>Object.assign({ok:t.parts.map(()=>false),hn:0,stage
 let pont=saved.pont||0;
 function extDone(){try{return !!(JSON.parse(store.getItem(STA.ext))||{}).kesz?.[0]}catch(e){return false}}
 TASKS.forEach((t,i)=>{if(t.external)state[i].done=extDone();});
-function save(){try{store.setItem(STA.tarolo,JSON.stringify({kesz:state.slice(0,10).map(s=>s.done),pont,gyakDb:0,st:state}))}catch(e){}}
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({kesz:state.slice(0,10).map(s=>s.done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
 function naplo(i){const s=state[i],L=TASKS[i].level;const ered=s.full&&!s.ok.every(Boolean)?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+TASKS[i].id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p;}
 function checkDone(i){const s=state[i];if(!s.done&&(s.ok.every(Boolean)||s.full)){s.done=true;naplo(i);}save();tabs();}
 let cur=0;
-function tabs(){$('tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}"><span><span class="dot ${state[i].done?'ok':''}"></span>${t.id}. ${t.title}</span><small>${t.grp} · ${t.level}. szint${state[i].done?' · kész':''}</small></button>`).join('');
+function gyakGomb(){const k=state.slice(0,10).filter(s=>s.done).length,g=$('gyak');if(!g)return;g.hidden=k<10;g.innerHTML=`<a class="btn main" href="gyakorlo-fiz11.html#fiz11-4-k2">Gyakorlás: a témakör eddigi leckéi →</a><a class="btn" href="gyakorlo-fiz11.html#mind-fiz11-4-k2">Gyakorlás: minden eddigi témakör →</a>`;}
+function tabs(){gyakGomb();$('tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}"><span><span class="dot ${state[i].done?'ok':''}"></span>${t.id}. ${t.title}</span><small>${t.grp} · ${t.level}. szint${state[i].done?' · kész':''}</small></button>`).join('');
  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
  const k=state.slice(0,10).filter(s=>s.done).length,b=state.slice(10).filter(s=>s.done).length;$('prog').textContent=`${k}/10 kész · bónusz ${b}/5 · ${pont} pont`;}
 function show(i){cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i],st=state[i];

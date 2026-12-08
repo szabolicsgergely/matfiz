@@ -77,9 +77,15 @@ window.RF = {
     { id: 'm12-e1', targy: 'mat', evf: 12, szam: 'IE', cim: 'Integrálszámítás', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e2', targy: 'mat', evf: 12, szam: 'IIE', cim: 'Bizonyítási módszerek', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     /* ---- Fizika 11. évfolyam (fakultáció, emelt szint) – N = témakör, K = dupla óra ---- */
-    { id: 'fiz11-1', targy: 'fiz', evf: 11, szam: 'I.', cim: 'Kinematika', allapot: 'terv', leiras: 'Lezárt témakör: a K csúcsok a meglévő feladatsorokból készülnek (leltár után).', allomasok: [], elmelet: [], szim: [] },
-    { id: 'fiz11-2', targy: 'fiz', evf: 11, szam: 'II.', cim: 'Dinamika', allapot: 'terv', leiras: 'Lezárt témakör: a K csúcsok a meglévő feladatsorokból készülnek (leltár után).', allomasok: [], elmelet: [], szim: [] },
-    { id: 'fiz11-3', targy: 'fiz', evf: 11, szam: 'III.', cim: 'Lendület, munka, energia', allapot: 'terv', leiras: 'Lezárt témakör: a K csúcsok a meglévő feladatsorokból készülnek (leltár után).', allomasok: [], elmelet: [], szim: [] },
+    { id: 'fiz11-1', targy: 'fiz', evf: 11, szam: 'I.', cim: 'Kinematika', allapot: 'aktiv', leiras: 'Lezárt témakör: a dupla órák K csúcsai később készülnek el; addig a témakör gyakorló feladataival lehet ismételni.', allomasok: [
+      { id: 'fiz11-1-gy', cim: 'Gyakorlás: Kinematika', alcim: 'Véletlen sorrendű, döntéses feladatok a témakörből (SZZS-feladatok átiratai és saját feladatok). 10 megoldott feladat után kész.', forma: 'lap', fajl: 'gyakorlo-fiz11.html#fiz11-1', tarolo: 'rf-gyak-fiz11-1', kotelezo: 10, allapot: 'aktiv' }
+    ], elmelet: [], szim: [] },
+    { id: 'fiz11-2', targy: 'fiz', evf: 11, szam: 'II.', cim: 'Dinamika', allapot: 'aktiv', leiras: 'Lezárt témakör: a dupla órák K csúcsai később készülnek el; addig a témakör gyakorló feladataival lehet ismételni.', allomasok: [
+      { id: 'fiz11-2-gy', cim: 'Gyakorlás: Dinamika', alcim: 'Véletlen sorrendű, döntéses feladatok a témakörből (SZZS-feladatok átiratai és saját feladatok). 10 megoldott feladat után kész.', forma: 'lap', fajl: 'gyakorlo-fiz11.html#fiz11-2', tarolo: 'rf-gyak-fiz11-2', kotelezo: 10, allapot: 'aktiv' }
+    ], elmelet: [], szim: [] },
+    { id: 'fiz11-3', targy: 'fiz', evf: 11, szam: 'III.', cim: 'Lendület, munka, energia', allapot: 'aktiv', leiras: 'Lezárt témakör: a dupla órák K csúcsai később készülnek el; addig a témakör gyakorló feladataival lehet ismételni.', allomasok: [
+      { id: 'fiz11-3-gy', cim: 'Gyakorlás: Lendület, munka, energia', alcim: 'Véletlen sorrendű, döntéses feladatok a témakörből (SZZS-feladatok átiratai és saját feladatok). 10 megoldott feladat után kész.', forma: 'lap', fajl: 'gyakorlo-fiz11.html#fiz11-3', tarolo: 'rf-gyak-fiz11-3', kotelezo: 10, allapot: 'aktiv' }
+    ], elmelet: [], szim: [] },
     {
       id: 'fiz11-4', targy: 'fiz', evf: 11, szam: 'IV.', cim: 'Körmozgás és bolygómozgás',
       leiras: 'Egyenletes körmozgás, centripetális erő, gravitáció, Kepler-törvények, műholdak. Minden feladat: előbb önállóan, mint egy dolgozatban; utána ellenőrzés, részletes megoldás, végül szimuláció és kérdések.',

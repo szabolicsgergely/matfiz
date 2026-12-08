@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyakorló – Fizika 11.</title>
+<meta name="claude:search" content="Gyakorló feladatok a 11. évfolyamos emelt fizika fakultációhoz: kinematika, dinamika, lendület–munka–energia, körmozgás. Témakörönként vagy minden eddigi témakörből, véletlen sorrendben, döntéses kérdésekkel, segítséggel és részletes megoldással.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nyugodt tankönyvi hang, tegező, lépésenként érvelő.
+   IDEA: az SH atlasz Fizika lapja – ábratábla és szöveg egymás mellett; öt házi feladat egy füzetlapon.
+   PICTURE: feladatonként egy működő ábra (fogaskerekek, óriáskerekek, földgömb-metszet, centrifugálási grafikon).
+   COLOUR and TYPE: Könyv arculat – #ECEDE8 papír, fekete tinta, citromsárga teendő; Tinos, Arimo, STIX Two Text.
+   LAYOUT: fent a feladatválasztó, alatta a feladat két hasábban (szöveg + ábra), majd a megoldás. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+.m{font-family:"STIX Two Text","Cambria Math",serif}
+p .m,li .m{white-space:nowrap}
+.k{font-family:Arimo,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+button,select,input{font:inherit}
+.btn{font-family:Arimo,Arial,sans-serif;font-size:16px;min-height:44px;padding:8px 16px;border:1.5px solid #1C1C1C;border-radius:0;background:var(--field);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--hl);color:#1C1C1C;box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.btn.main:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #1C1C1C}
+.btn.quiet{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1F4E8C;outline-offset:2px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.frac>span:last-child{padding:0 .2em}
+.eq{font-family:"STIX Two Text","Cambria Math",serif;font-size:19px;margin:.45em 0 .45em 1.2em}
+.plate{border:1.25px solid #1C1C1C}.plate svg{display:block;width:100%;height:auto}
+.cap{font-weight:700;font-size:15px;margin:.35em 0 0}
+.small{font-size:14px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body::before{display:none}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern>
+ <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<style>
+.head{padding:28px 0 0}
+.run{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-weight:700;font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.run span:last-child{font-weight:400;color:var(--ink2)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap:balance}
+.lead{max-width:72ch;margin:0}
+.back{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;margin:18px 0 0;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.seg{display:flex;flex-direction:column;gap:4px}.seg>span{font:12px Arimo,Arial,sans-serif;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.segb{display:flex;flex-wrap:wrap}
+.sg{min-height:44px;padding:8px 12px;border:1.25px solid var(--ink);margin-right:-1.25px;background:var(--field);color:var(--ink);cursor:pointer;font:15px Arimo,Arial,sans-serif;border-radius:0}
+.sg[aria-pressed=true]{background:var(--hl);font-weight:700;position:relative;z-index:1;box-shadow:2px 2px 0 #1C1C1C}
+.stat{font:15px Arimo,Arial,sans-serif;color:var(--ink2);margin-left:auto}
+.stat b{color:var(--ink)}
+.task{margin-top:22px;border-top:1.5px solid var(--ink);padding-top:16px;max-width:860px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tg{font:13px Arimo,Arial,sans-serif;border:1px solid #1C1C1C;padding:2px 8px}
+.tg.lv{background:var(--hl)}
+.txt p{margin:0 0 .7em;max-width:68ch}
+.qlist{list-style:none;padding:0;margin:.4em 0 0}.qlist li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;max-width:68ch}.qlist b.l{display:inline-block;width:1.6em;text-indent:0}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.hints{display:grid;gap:8px;margin-top:12px}
+.hint{border:1px solid var(--ink);padding:8px 12px;max-width:700px}.hint h4{margin:0 0 3px;font:700 13px Arimo,Arial,sans-serif}.hint p{margin:.2em 0}
+.stage{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:14px;max-width:860px}
+h3{font-size:22px;margin:0 0 4px}
+.part{border-top:1px solid var(--hair);padding:10px 0}.part .q{margin:0 0 6px}.part .q b.l{margin-right:.3em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.in{width:10em;min-height:44px;padding:8px 10px;font-size:18px;font-family:"STIX Two Text",serif;background:var(--field);color:var(--ink);border:1px solid var(--ink);border-radius:0}
+.in:focus{border-width:2px;padding:7px 9px;outline:none}
+.unit{font-family:"STIX Two Text",serif;font-size:18px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 12px;border:1px solid var(--ink);background:var(--field);color:var(--ink);cursor:pointer;font:16px/1.3 Tinos,serif;border-radius:0;text-align:left}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--okf) 35%,var(--field))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--badf) 30%,var(--field))}
+.fb{display:none;align-items:flex-start;gap:8px;font-size:16px;max-width:66ch;padding:6px 10px;border:1px solid;margin-top:8px}
+.fb.on{display:flex}.fb svg{flex:none;margin-top:3px}
+.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--okf) 30%,transparent)}
+.fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--badf) 25%,transparent)}
+.sol{margin:12px 0 2px;padding:10px 14px;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--field) 60%,transparent);max-width:72ch}
+.sol h4{margin:0 0 4px;font:700 13px Arimo,Arial,sans-serif}
+.eqi{font-family:"STIX Two Text","Cambria Math",serif;font-size:18px;white-space:nowrap}
+.empty{margin-top:26px;border:1.25px solid var(--ink);padding:16px 18px;max-width:700px}
+[hidden]{display:none!important}
+</style>
+<div class="wrap">
+<header class="head">
+ <div class="run"><span><a class="back" id="back" href="index.html#terkep">← Vissza</a> · <span id="where">Gyakorló</span></span><span class="k" id="prog"></span></div>
+ <h1 id="ttl">Gyakorló feladatok</h1>
+ <p class="lead" id="lead"></p>
+ <div class="bar noprint">
+  <div class="seg"><span>Miből?</span><div class="segb" id="mode"></div></div>
+  <div class="seg"><span>Típus</span><div class="segb" id="ftip"></div></div>
+  <div class="seg"><span>Szint</span><div class="segb" id="flv"></div></div>
+  <div class="stat" id="stat"></div>
+ </div>
+</header>
+<main id="main"></main>
+</div>
+<script src="assets/tartalom.js"></script>
+<script src="assets/gyak-fiz11.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store=(()=>{try{return localStorage}catch(e){return null}})();
+const rd=k=>{try{return JSON.parse(store.getItem(k))||{}}catch(e){return{}}};
+const wr=(k,v)=>{try{store.setItem(k,JSON.stringify(v))}catch(e){}};
+const fm=x=>{let p;do{p=x;x=x.replace(/\\f\{([^{}]*)\}\{([^{}]*)\}/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\\s\{([^{}]*)\}/g,'√<span style="border-top:1px solid">$1</span>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');}while(x!==p);return x.replace(/\^(\d)/g,'<sup>$1</sup>');};
+const M=s=>s.replace(/\[\[([\s\S]+?)\]\]/g,(_,x)=>'<span class="eqi">'+fm(x)+'</span>');
+const parse=t=>{t=(t||'').trim().replace(/\s| /g,'').replace(/,/g,'.').replace(/[·*x×]10\^?\(?(-?\d+)\)?/i,'e$1');if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t))return NaN;return parseFloat(t);};
+const icon=ok=>ok?`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#9DCB8C" stroke="#1C1C1C" stroke-width="1.3"/><path d="M5.5 10.5 L8.7 13.5 L14.5 6.8" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>`:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#EC8F86" stroke="#1C1C1C" stroke-width="1.3"/><path d="M6.5 6.5 L13.5 13.5 M13.5 6.5 L6.5 13.5" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>`;
+
+/* Hatókör a hash-ből: #fiz11-1 (egy témakör) · #fiz11-4-k2 (a témakör KG1–KG2-je) · #mind-fiz11-4-k2 (minden eddigi témakör).
+   Az index „#gyakorlas” toldalékát figyelmen kívül hagyjuk. */
+const R=window.RF||{temak:[]},POOL=window.GYAK||[];
+const NL=R.temak.filter(g=>g.targy==='fiz'&&g.evf===11);
+const Nidx=id=>NL.findIndex(g=>g.id===id);
+let SC;
+function scope(){
+ const tok=location.hash.slice(1).split('#').filter(x=>x&&x!=='gyakorlas');let h=tok[0]||'fiz11-4-k1';
+ const mind=h.startsWith('mind-');if(mind)h=h.slice(5);
+ const m=h.match(/^(fiz11-\d+)(?:-k(\d+))?$/)||['','fiz11-4','1'];
+ const n=m[1],k=m[2]?+m[2]:null,g=NL[Nidx(n)]||{allomasok:[],szam:'',cim:''};
+ const kesz=a=>(rd(a.tarolo).kesz||[]).filter(Boolean).length>=(a.kotelezo||1);
+ /* a témakörön belül: az adott K és az előtte lévő, már kész K csúcsok */
+ const kok=k?g.allomasok.map((a,i)=>i+1).filter(j=>j===k||(j<k&&g.allomasok[j-1].tarolo&&kesz(g.allomasok[j-1]))):null;
+ const inN=t=>t.n===n&&(k?t.k!=null&&kok.includes(t.k):true);
+ const prev=new Set(NL.slice(0,Math.max(0,Nidx(n))).map(x=>x.id));
+ const fit=mind?(t=>prev.has(t.n)||inN(t)):inN;
+ const own=k?g.allomasok[k-1]:g.allomasok.find(a=>a.id===n+'-gy');
+ return {mind,n,k,g,kok,fit,own,base:k?`${n}-k${k}`:n,back:k&&own&&own.fajl?own.fajl:`index.html#tema-${n}`};
+}
+const NAME=t=>{const g=NL[Nidx(t.n)];return g?`${g.szam} ${g.cim}`+(t.k?` · KG${t.k}`:''):t.n};
+const LV=[['mind','mind',()=>true],['1–4','1-4',l=>l<=4],['5–6','5-6',l=>l>=5&&l<=6],['7–10','7-10',l=>l>=7]];
+const TP=[['mind','mind'],['számolós','szam'],['kvíz','kviz']];
+const pref=rd('rf-gyak-fiz11');pref.solved=pref.solved||{};pref.f=pref.f||{tip:'mind',lv:'mind'};
+const savePref=()=>wr('rf-gyak-fiz11',pref);
+let cur=null,st=null,seen=[];
+function list(){const lf=LV.find(x=>x[1]===pref.f.lv)[2];return POOL.filter(t=>SC.fit(t)&&(pref.f.tip==='mind'||t.tip===pref.f.tip)&&lf(t.lv));}
+function header(){
+ const g=SC.g,here=`${g.szam} ${g.cim}`+(SC.k?' ('+SC.kok.map(j=>'KG'+j).join(', ')+')':'');
+ $('back').href=SC.back;$('back').textContent='← '+(SC.k?`KG${SC.k}`:`${g.szam} ${g.cim}`);
+ $('where').textContent=SC.mind?'Gyakorlás: minden eddigi témakör':'Gyakorlás: '+here;
+ const inc=SC.mind?NL.slice(0,Nidx(SC.n)).map(x=>x.szam+' '+x.cim).concat([here]):[here];
+ $('ttl').textContent=SC.mind?'Gyakorlás: minden eddigi témakör':'Gyakorlás: '+g.cim;
+ $('lead').innerHTML=`Véletlen sorrendben kapod a feladatokat; amit már megoldottál, az csak a végén jön újra. Dolgozz a füzetedben, mint egy dolgozatban, és csak utána ellenőrizz a <b>Megoldás</b> gombbal! <span class="small">Miből: ${inc.join(' · ')}. <span class="m">g = 10 m/s²</span>, ha a feladat mást nem mond.</span>`;
+ const mk=(el,arr,on,cb)=>{$(el).innerHTML=arr.map(([l,v])=>`<button class="sg" aria-pressed="${v===on}" data-v="${v}">${l}</button>`).join('');$(el).querySelectorAll('.sg').forEach(b=>b.onclick=()=>cb(b.dataset.v));};
+ mk('mode',[[SC.k?(SC.k>1?`Ez a témakör (KG1–${SC.k})`:'Ez a témakör (KG1)'):'Ez a témakör','t'],['Minden eddigi témakör','m']],SC.mind?'m':'t',v=>{const h=(v==='m'?'mind-':'')+SC.base;if(location.hash.slice(1)!==h)location.hash=h;});
+ mk('ftip',TP,pref.f.tip,v=>{pref.f.tip=v;savePref();header();next();});
+ mk('flv',LV.map(x=>[x[0],x[1]]),pref.f.lv,v=>{pref.f.lv=v;savePref();header();next();});
+ stat();}
+function stat(){const L=list(),all=POOL.filter(SC.fit),ok=all.filter(t=>pref.solved[t.id]&&pref.solved[t.id]!=='megoldas').length;
+ $('stat').innerHTML=`<b>${ok}</b> / ${all.length} feladat megoldva`+(L.length<all.length?` · a szűrésnek megfelel: ${L.length}`:'');
+ const o=SC.own?rd(SC.own.tarolo):{};$('prog').textContent=SC.own?`gyakorlásban ${o.gyakDb||0} feladat`:'';}
+function next(){const L=list();if(!L.length){cur=null;$('main').innerHTML=`<div class="empty"><h3>Nincs ilyen feladat</h3><p>Ezzel a szűréssel nincs feladat ebben a gyakorlóban. Válassz másik típust vagy szintet!</p></div>`;return;}
+ const fresh=L.filter(t=>!pref.solved[t.id]&&!seen.includes(t.id));
+ const recent=seen.slice(-Math.max(0,Math.min(seen.length,L.length-1)));
+ const pool=fresh.length?fresh:L.filter(t=>!recent.includes(t.id));
+ const P=pool.length?pool:L,t=P[Math.floor(Math.random()*P.length)];seen.push(t.id);show(t);}
+function show(t){cur=t;st={ok:t.p.map(()=>false),hn:0,err:0,full:false,done:false};
+ const kv=t.tip==='kviz';
+ let h=`<section class="task"><div class="tags"><span class="tg lv">${t.lv}. szint</span><span class="tg">${NAME(t)}</span><span class="tg">${kv?'kvíz':'számolós'}</span></div><div class="txt"><h2>${t.t}</h2><p>${M(t.q)}</p>`;
+ if(!kv)h+=`<ol class="qlist">${t.p.map((p,j)=>`<li><b class="l">${'abcdefg'[j]})</b> ${M(p.q)}</li>`).join('')}</ol>`;
+ h+=`<div class="ctl noprint"><button class="btn" id="bH"></button>${kv?'':'<button class="btn main" id="bM">Megoldás</button>'}<button class="btn quiet" id="bX">Másik feladatot kérek</button></div><div class="hints" id="hs"></div></div></section>`;
+ h+=`<section class="stage" id="s1" ${kv?'':'hidden'}>${kv?'':'<h3>Ellenőrizd az eredményeidet!</h3><p class="small">Írd be, amit a füzetedben kiszámoltál (tizedesvessző is jó). Ha elakadtál, nézd meg a teljes megoldást.</p>'}`;
+ t.p.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q">${kv?'':`<b class="l">${L})</b>`}${M(p.q)}</p>`;
+  h+=p.c?`<div class="ch">${p.c.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}">${c}</button>`).join('')}</div>`:`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.u||''}</span></div>`;
+  h+=`<div class="fb" id="fb${j}" role="status"></div></div>`;});
+ h+=`<div class="ctl noprint">${t.p.some(p=>!p.c)?'<button class="btn main" id="bC">Ellenőrzés</button>':''}<button class="btn quiet" id="bS">Teljes megoldás mutatása</button></div><div class="sol" id="sol" hidden><h4>Megoldás</h4><p>${M(t.m)}</p></div>
+  <div class="ctl noprint" id="nx" hidden><button class="btn main" id="bN">Következő feladat →</button></div></section>`;
+ $('main').innerHTML=h;updH();
+ $('bH').onclick=()=>{if(st.hn<t.h.length){const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${st.hn+1}. segítség</h4><p>${M(t.h[st.hn])}</p>`;$('hs').appendChild(d);st.hn++;updH();}};
+ if($('bM'))$('bM').onclick=()=>{$('s1').hidden=false;$('bM').hidden=true;$('s1').scrollIntoView({behavior:'smooth',block:'start'});};
+ $('bX').onclick=next;
+ if($('bC'))$('bC').onclick=check;
+ $('bS').onclick=()=>{st.full=true;finish();};
+ $('bN').onclick=()=>{next();window.scrollTo({top:$('main').offsetTop-20,behavior:'smooth'});};
+ $('main').querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check();}));
+ $('main').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.j,+b.dataset.k,b));}
+function updH(){const n=st.hn,L=cur.h.length,b=$('bH');b.textContent=n<L?`Segítség (${n+1}/${L})`:'Nincs több segítség';b.disabled=n>=L;}
+function fb(j,ok,msg){const f=$('fb'+j);f.className='fb on '+(ok?'ok':'bad');f.innerHTML=icon(ok)+'<span>'+msg+'</span>';}
+function mark(j,ok,msg){fb(j,ok,msg);if(ok)st.ok[j]=true;else st.err++;if(st.ok.every(Boolean))finish();}
+function check(){cur.p.forEach((p,j)=>{if(p.c||st.ok[j])return;const raw=$('in'+j).value.trim();if(!raw)return;const v=parse(raw);
+ if(isNaN(v))return fb(j,false,'Ezt nem tudom számként értelmezni. Példa: 1023 vagy 2,72e-3.');
+ const tol=p.tol!=null?p.tol:.02,ok=Math.abs(v-p.a)<=Math.abs(p.a)*tol+1e-12;
+ mark(j,ok,ok?'Helyes!':'Még nem jó. Ellenőrizd a mértékegységeket és az átváltást, vagy kérj segítséget!');});}
+function choose(j,k,b){if(st.ok[j])return;const p=cur.p[j],ok=k===p.ok;b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');
+ mark(j,ok,ok?(cur.tip==='kviz'?'Jó válasz!':'Helyes döntés!'):(cur.tip==='kviz'?'Nem ez a jó. Gondold végig újra, vagy kérj segítséget!':'Nem ez a jó döntés – számold ki előbb a kérdéses mennyiséget, és hasonlítsd össze a határral!'));}
+function finish(){$('sol').hidden=false;$('nx').hidden=false;$('bS').hidden=true;if(st.done)return;st.done=true;
+ const L=cur.lv,ered=st.full&&!st.ok.every(Boolean)?'megoldas':st.hn?'tipp':st.err>=2?'tobb':'elso',p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
+ const prevE=pref.solved[cur.id];if(!prevE||prevE==='megoldas')pref.solved[cur.id]=ered;savePref();
+ try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:SC.own?SC.own.id:'gyak-'+SC.base,tip:'gyak-'+cur.id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}
+ if(SC.own&&SC.own.tarolo){const S=rd(SC.own.tarolo);S.gyakDb=(S.gyakDb||0)+1;S.gyakPont=(S.gyakPont||0)+p;
+  if(!SC.k){const solvedN=POOL.filter(t=>t.n===SC.n&&pref.solved[t.id]&&pref.solved[t.id]!=='megoldas').length;S.kesz=Array(solvedN).fill(true);S.pont=(S.pont||0)+p;}
+  wr(SC.own.tarolo,S);}
+ stat();}
+function start(){SC=scope();seen=[];header();next();}
+window.addEventListener('hashchange',start);
+start();
+}
+</script>
+</body>
+</html>
