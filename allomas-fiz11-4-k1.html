@@ -38,6 +38,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .small{font-size:14px;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body::before{display:none}.noprint{display:none!important}}
+.abra{margin:0 0 12px;max-width:480px}.abra-lap{border:1.25px solid #1C1C1C;background:#ECEDE8}.abra-lap svg{display:block;width:100%;height:auto}.abra figcaption{font:700 14px/1.3 Tinos,'Times New Roman',serif;margin:.35em 0 0}
 </style>
 </head>
 <body>
@@ -110,7 +111,7 @@ input[type=range]{width:100%;height:44px;accent-color:#1C1C1C;margin:0}
 .back{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 .task1{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:22px;align-items:start;border-top:1.5px solid var(--ink);padding-top:16px}
 @media(max-width:860px){.task1{grid-template-columns:minmax(0,1fr)}}
-.qlist{list-style:none;padding:0;margin:.4em 0 0}.qlist li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;max-width:66ch}.qlist b{display:inline-block;width:1.6em;text-indent:0}
+.qlist{list-style:none;padding:0;margin:.4em 0 0}.qlist li{margin:.35em 0;padding-left:1.6em;text-indent:-1.6em;max-width:66ch}.qlist li>b:first-child{display:inline-block;width:1.6em;text-indent:0}
 .stage{margin-top:26px;border-top:1.5px solid var(--ink);padding-top:14px}
 h3{font-size:22px;margin:0 0 4px}
 [hidden]{display:none!important}
@@ -124,6 +125,8 @@ h3{font-size:22px;margin:0 0 4px}
 <main id="main"></main>
 </div>
 
+<script src="assets/abra-fiz.js"></script>
+<script src="assets/abra-fiz11.js"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -350,7 +353,7 @@ function show(i){cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TA
  let h=`<section class="task1"><div class="txt"><h2>${t.id}. ${t.title}</h2>${t.text}<ol class="qlist">${t.parts.map((p,j)=>`<li><b>${'abcdefg'[j]})</b> ${p.q}</li>`).join('')}</ol>
   <div class="ctl noprint"><button class="btn" id="bH"></button><button class="btn main" id="bM" ${st.stage>=1?'hidden':''}>Megoldás</button></div><div class="hints" id="hs"></div></div>
   ${t.fig?`<figure style="margin:0"><div class="plate">${FIG[t.fig]()}</div><figcaption class="cap">${t.figcap||''}</figcaption></figure>`:'<div></div>'}</section>`;
- h+=`<section class="stage" id="s1" ${st.stage>=1?'':'hidden'}><h3>Ellenőrizd az eredményeidet!</h3><p class="small">Írd be, amit a füzetedben kiszámoltál. A jó eredményhez megjelenik a részletes megoldás. Ha elakadtál, nézd meg a teljes megoldást.</p>`;
+ h+=`<section class="stage" id="s1" ${st.stage>=1?'':'hidden'}><h3>Ellenőrizd az eredményeidet!</h3>${abraKell(t)?`<div id="sfig" hidden>${ABRA.html(ABRA_MAP['k1-'+t.id])}</div>`:''}<p class="small">Írd be, amit a füzetedben kiszámoltál. A jó eredményhez megjelenik a részletes megoldás. Ha elakadtál, nézd meg a teljes megoldást.</p>`;
  t.parts.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q"><b>${L})</b>${p.q}</p>`;
   if(p.choice)h+=`<div class="ch">${p.choice.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}">${c}</button>`).join('')}</div>`;
   else h+=`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.unit}</span></div>`;
@@ -362,17 +365,19 @@ function show(i){cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TA
  for(let k=0;k<st.hn;k++)addHint(t,k);updH();
  st.ok.forEach((o,j)=>{if(o||st.full)$('so'+j).classList.add('on');if(o)markUI(j,true,'Helyes!');});
  if(st.ok.some(Boolean)||st.full)$('bT').hidden=st.stage>=2;
+ if(st.ok.some(Boolean)||st.full)abraMutat();
+ $('main').querySelectorAll('.sol').forEach(x=>szin(x,t));
  if(st.stage>=2)openLab(i);
  $('bH').onclick=()=>{if(st.hn<t.hints.length){addHint(t,st.hn);st.hn++;updH();save();}};
  $('bM').onclick=()=>{st.stage=1;save();$('s1').hidden=false;$('bM').hidden=true;$('s1').scrollIntoView({behavior:'smooth',block:'start'});};
  $('bC').onclick=()=>check(i);
- $('bS').onclick=()=>{st.full=true;t.parts.forEach((_,j)=>$('so'+j).classList.add('on'));if(st.stage<2)$('bT').hidden=false;checkDone(i);};
+ $('bS').onclick=()=>{st.full=true;abraMutat();t.parts.forEach((_,j)=>$('so'+j).classList.add('on'));if(st.stage<2)$('bT').hidden=false;checkDone(i);};
  $('bT').onclick=()=>{st.stage=2;save();$('bT').hidden=true;$('s2').hidden=false;openLab(i);$('s2').scrollIntoView({behavior:'smooth',block:'start'});};
  $('bP').onclick=()=>i&&show(i-1);$('bN').onclick=()=>i<TASKS.length-1&&show(i+1);
  $('main').querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check(i);}));
  $('main').querySelectorAll('#s1 .opt').forEach(b=>b.onclick=()=>choose(i,+b.dataset.j,+b.dataset.k,b));}
 function openLab(i){const t=TASKS[i];W[t.widget]($('wid'));renderQuiz(i);}
-function renderQuiz(i){const t=TASKS[i],st=state[i];
+function renderQuiz(i){const t=TASKS[i],st=state[i];setTimeout(()=>document.querySelectorAll('#quiz .exp').forEach(x=>szin(x,t)),0);
  $('quiz').innerHTML=t.quiz.map((q,n)=>`<div class="card"><h4>${n+1}. ${q.check?'Feladat a szimulációval':'Kérdés'}</h4><p>${q.q}</p>`+
   (q.opts?`<div class="ch">${q.opts.map((o,k)=>`<button class="opt" data-n="${n}" data-k="${k}">${o}</button>`).join('')}</div>`:`<button class="btn main" data-c="${n}">Ellenőrzés</button>`)+
   `<div class="fb" id="qf${n}"></div><div class="exp" id="qe${n}">${q.exp}</div></div>`).join('');
@@ -384,9 +389,13 @@ function renderQuiz(i){const t=TASKS[i],st=state[i];
   qfb(n,ok,ok?'Pontosan!':r);if(ok){st.q[n]=true;$('qe'+n).classList.add('on');save();}});}
 function qfb(n,ok,msg){const f=$('qf'+n);f.className='fb on '+(ok?'ok':'bad');f.innerHTML=icon(ok)+'<span>'+msg+'</span>';}
 function updH(){const t=TASKS[cur],n=state[cur].hn;const b=$('bH');b.textContent=n<t.hints.length?`Segítség (${n+1}/${t.hints.length})`:'Nincs több segítség';b.disabled=n>=t.hints.length;}
-function addHint(t,k){const[hh,tx]=t.hints[k];const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${hh}</h4><p>${tx}</p>`;$('hs').appendChild(d);}
+const abraKell=t=>window.ABRA&&window.ABRA_MAP&&ABRA_MAP['k1-'+t.id];
+const abraKulcs=t=>{const c=abraKell(t);return c?ABRA.rajz(c).keys:[]};
+function szin(el,t){if(el&&abraKell(t))ABRA.szinez(el,abraKulcs(t));}
+function abraMutat(){const f=$('sfig');if(f)f.hidden=false;}
+function addHint(t,k){const[hh,tx]=t.hints[k];const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${hh}</h4><p>${tx}</p>`;$('hs').appendChild(d);szin(d,t);}
 function markUI(j,ok,msg){const f=$('fb'+j);f.className='fb on '+(ok?'ok':'bad');f.innerHTML=icon(ok)+'<span>'+msg+'</span>';}
-function mark(i,j,ok,msg){markUI(j,ok,msg);const st=state[i];if(ok){st.ok[j]=true;$('so'+j).classList.add('on');if(st.stage<2)$('bT').hidden=false;}else st.err++;checkDone(i);}
+function mark(i,j,ok,msg){markUI(j,ok,msg);const st=state[i];if(ok){st.ok[j]=true;$('so'+j).classList.add('on');abraMutat();if(st.stage<2)$('bT').hidden=false;}else st.err++;checkDone(i);}
 function check(i){const t=TASKS[i];t.parts.forEach((p,j)=>{if(p.choice)return;const raw=$('in'+j).value.trim();if(!raw)return;const v=parse(raw);
  if(isNaN(v))return markUI(j,false,'Ezt nem tudom számként értelmezni. Példa: 1023 vagy 2,72e-3.');
  const ok=p.tol===0?v===p.ans:Math.abs(v-p.ans)<=Math.abs(p.ans)*p.tol;

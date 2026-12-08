@@ -85,7 +85,7 @@ h3{font-size:22px;margin:0 0 4px}
 .fb.on{display:flex}.fb svg{flex:none;margin-top:3px}
 .fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--okf) 30%,transparent)}
 .fb.bad{border-color:var(--bad);background:color-mix(in srgb,var(--badf) 25%,transparent)}
-.sol{margin:12px 0 2px;padding:10px 14px;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--field) 60%,transparent);max-width:72ch}
+.sol{margin:12px 0 2px;padding:10px 14px;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--field) 60%,transparent)}.sol>p{max-width:72ch}
 .sol h4{margin:0 0 4px;font:700 13px Arimo,Arial,sans-serif}
 .eqi{font-family:"STIX Two Text","Cambria Math",serif;font-size:18px;white-space:nowrap}
 .empty{margin-top:26px;border:1.25px solid var(--ink);padding:16px 18px;max-width:700px}
@@ -101,6 +101,7 @@ details.pt label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;bord
 details.pt label input{width:20px;height:20px;margin-top:3px;accent-color:#1C1C1C;flex:none}
 details.pt label b{margin-left:auto;white-space:nowrap;font-family:Arimo,Arial,sans-serif;font-size:14px}
 .ptsum{font:700 15px Arimo,Arial,sans-serif;margin-top:6px}
+.abra{margin:0 0 12px;max-width:480px}.abra-lap{border:1.25px solid #1C1C1C;background:#ECEDE8}.abra-lap svg{display:block;width:100%;height:auto}.abra figcaption{font:700 14px/1.3 Tinos,'Times New Roman',serif;margin:.35em 0 0}
 .tg.er{background:#1C1C1C;color:#ECEDE8}
 [hidden]{display:none!important}
 </style>
@@ -120,13 +121,15 @@ details.pt label b{margin-left:auto;white-space:nowrap;font-family:Arimo,Arial,s
 </div>
 <script src="assets/tartalom.js"></script>
 <script src="assets/gyak-fiz11.js"></script>
+<script src="assets/abra-fiz.js"></script>
+<script src="assets/abra-fiz11.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const store=(()=>{try{return localStorage}catch(e){return null}})();
 const rd=k=>{try{return JSON.parse(store.getItem(k))||{}}catch(e){return{}}};
 const wr=(k,v)=>{try{store.setItem(k,JSON.stringify(v))}catch(e){}};
-const fm=x=>{let p;do{p=x;x=x.replace(/\\f\{([^{}]*)\}\{([^{}]*)\}/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\\s\{([^{}]*)\}/g,'√<span style="border-top:1px solid">$1</span>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');}while(x!==p);return x.replace(/\^(\d)/g,'<sup>$1</sup>');};
+const fm=x=>{let p;do{p=x;x=x.replace(/\\f\{([^{}]*)\}\{([^{}]*)\}/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\\s\{([^{}]*)\}/g,'√<span style="border-top:1px solid">$1</span>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');}while(x!==p);return x.replace(/\^(\d)/g,'<sup>$1</sup>').replace(/_([A-Za-z0-9])/g,'<sub>$1</sub>');};
 const M=s=>s.replace(/\[\[([\s\S]+?)\]\]/g,(_,x)=>'<span class="eqi">'+fm(x)+'</span>');
 const parse=t=>{t=(t||'').trim().replace(/\s| /g,'').replace(/,/g,'.').replace(/[·*x×]10\^?\(?(-?\d+)\)?/i,'e$1');if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t))return NaN;return parseFloat(t);};
 const icon=ok=>ok?`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#9DCB8C" stroke="#1C1C1C" stroke-width="1.3"/><path d="M5.5 10.5 L8.7 13.5 L14.5 6.8" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>`:`<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#EC8F86" stroke="#1C1C1C" stroke-width="1.3"/><path d="M6.5 6.5 L13.5 13.5 M13.5 6.5 L6.5 13.5" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>`;
@@ -187,10 +190,10 @@ function show(t){cur=t;st={ok:t.p.map(()=>false),hn:0,err:0,full:false,done:fals
  t.p.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q">${kv?'':`<b class="l">${L})</b>`}${M(p.q)}</p>`;
   h+=p.c?`<div class="ch">${p.c.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}">${c}</button>`).join('')}</div>`:`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.u||''}</span></div>`;
   h+=`<div class="fb" id="fb${j}" role="status"></div></div>`;});
- h+=`<div class="ctl noprint">${t.p.some(p=>!p.c)?'<button class="btn main" id="bC">Ellenőrzés</button>':''}<button class="btn quiet" id="bS">Teljes megoldás mutatása</button></div><div class="sol" id="sol" hidden><h4>Megoldás</h4><p>${M(t.m)}</p>${t.bar?'<div class="bar2" id="bar"></div>':''}${t.pt?ptHTML(t):''}</div>
+ h+=`<div class="ctl noprint">${t.p.some(p=>!p.c)?'<button class="btn main" id="bC">Ellenőrzés</button>':''}<button class="btn quiet" id="bS">Teljes megoldás mutatása</button></div><div class="sol" id="sol" hidden><h4>Megoldás</h4>${AB(t)?ABRA.html(AB(t)):''}<p>${M(t.m)}</p>${t.bar?'<div class="bar2" id="bar"></div>':''}${t.pt?ptHTML(t):''}</div>
   <div class="ctl noprint" id="nx" hidden><button class="btn main" id="bN">Következő feladat →</button></div></section>`;
- $('main').innerHTML=h;updH();if(t.bar)BAR($('bar'),t.bar);if(t.pt)ptBind();
- $('bH').onclick=()=>{if(st.hn<t.h.length){const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${st.hn+1}. segítség</h4><p>${M(t.h[st.hn])}</p>`;$('hs').appendChild(d);st.hn++;updH();}};
+ $('main').innerHTML=h;updH();if(AB(t))ABRA.szinez($('sol'),ABRA.rajz(AB(t)).keys);if(t.bar)BAR($('bar'),t.bar);if(t.pt)ptBind();
+ $('bH').onclick=()=>{if(st.hn<t.h.length){const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${st.hn+1}. segítség</h4><p>${M(t.h[st.hn])}</p>`;$('hs').appendChild(d);if(AB(t))ABRA.szinez(d,ABRA.rajz(AB(t)).keys);st.hn++;updH();}};
  if($('bM'))$('bM').onclick=()=>{$('s1').hidden=false;$('bM').hidden=true;$('s1').scrollIntoView({behavior:'smooth',block:'start'});};
  $('bX').onclick=next;
  if($('bC'))$('bC').onclick=check;
@@ -267,6 +270,7 @@ function BAR(el,b){const id='b'+(++BID),n=b.st.length,hasI=b.st.some(s=>s.I);
   if(x.dataset.play){if(matchMedia('(prefers-reduced-motion: reduce)').matches){r.value=n-1;draw(n-1);return;}const t0=performance.now(),D=1600*(n-1);const st=tm=>{const p=Math.min(1,(tm-t0)/D);r.value=p*(n-1);draw(p*(n-1));if(p<1)an=requestAnimationFrame(st);else an=null;};an=requestAnimationFrame(st);}
   else{r.value=x.dataset.k;draw(+x.dataset.k);}});
  draw(0);}
+const AB=t=>window.ABRA&&window.ABRA_MAP&&ABRA_MAP[t.id];
 function start(){SC=scope();seen=[];header();next();}
 window.addEventListener('hashchange',start);
 window.gyakMutat=id=>{const t=POOL.find(x=>x.id===id);if(t)show(t);};
