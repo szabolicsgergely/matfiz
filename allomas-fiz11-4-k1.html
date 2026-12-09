@@ -363,7 +363,7 @@ function gyakGomb(){const k=state.slice(0,5).filter(s=>s.done).length,g=$('gyak'
 function tabs(){gyakGomb();$('tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}"><span><span class="dot ${state[i].done?'ok':''}"></span>${t.id}. ${t.title}</span><small>${t.level}. szint${state[i].done?' · kész':''}</small></button>`).join('');
  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
  const k=state.filter(s=>s.done).length;$('prog').textContent=`${k}/${TASKS.length} kész · ${pont} pont`;}
-function show(i){cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i],st=state[i];
+function show(i){szimKi();cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i],st=state[i];
  const ans=st.stage>=1;
  let h=`<section class="task1"><div class="txt"><p class="tcim">${t.id}. ${t.title}</p><div class="tszoveg">${t.text}</div><div class="parts">`;
  t.parts.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q"><b class="l">${L})</b> ${p.q}</p><div class="ans" ${ans?'':'hidden'}>`;
@@ -416,7 +416,13 @@ function check(i){const t=TASKS[i];t.parts.forEach((p,j)=>{if(p.choice)return;co
  for(const[lo,hi,msg]of(p.wrong||[]))if(v>=lo-1e-12&&v<=hi+1e-12)return mark(i,j,false,msg);
  mark(i,j,false,'Még nem jó. Ellenőrizd a mértékegységeket és az átváltást, vagy kérj segítséget!');});}
 function choose(i,j,k,b){const p=TASKS[i].parts[j];b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));const ok=k===p.ok;b.classList.add(ok?'right':'wrong');mark(i,j,ok,ok?'Helyes döntés!':'Nem ez a jó döntés – számold ki előbb a kérdéses mennyiséget, és hasonlítsd össze a határral!');}
-show(0);
+function szimMod(){const m=/#szim-(\d+)/.exec(location.hash);if(!m)return false;const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i<0||!TASKS[i].widget)return false;
+ cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i];
+ $('main').innerHTML=`<section class="stage lab2"><p class="tcim">Szimuláció · ${t.id}. feladat</p><h3>${t.title}</h3><div class="labg"><div class="wid" id="wid"></div><div id="quiz"></div></div><div class="ctl noprint" style="margin-top:14px"><button class="btn main" id="bF">A ${t.id}. feladat megnyitása</button><a class="btn" href="index.html#szimulaciok">← Minden szimuláció</a></div></section>`;
+ tabs();openLab(i);$('bF').onclick=()=>show(i);setTimeout(()=>{const m=$('main');if(m)m.scrollIntoView({block:'start'})},60);return true;}
+const szimKi=()=>{if(/^#szim-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+if(!szimMod())show(0);
+window.addEventListener('hashchange',()=>{szimMod()});
 
 }
 </script>

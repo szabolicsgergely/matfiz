@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Összefoglaló ábrák – Fizika 11.</title>
+<meta name="claude:search" content="Atlasz-stílusú, színes, interaktív összefoglaló ábrák (képlettár) a 11. évfolyamos emelt fizikához: kinematika, dinamika, lendület–munka–energia, körmozgás, matematikai eszközök. Rámutatásra a részletek kiemelődnek és magyarázat jelenik meg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nyugodt, tankönyvi, tegező; minden ábrarész mellé egy rövid, pontos magyarázat.
+   IDEA: az SH atlasz Fizika lapjai – bal oldalt ábratábla, jobb oldalt szöveg; a képlettár színes, rámutatható változata.
+   PICTURE: táblánként egy saját rajz (grafikon, erőábra, sávdiagram, Venn-diagram, energiafolyam), a mennyiségek a saját színükben.
+   COLOUR and TYPE: Könyv arculat – #ECEDE8 papír, fekete tinta, citromsárga kiemelő fekete kerettel; Tinos, Arimo, STIX Two Text.
+   LAYOUT: fejezetválasztó, alatta táblák egymás alatt; a tábla két hasábos, telefonon egymás alatt. */
+:root{color-scheme:light;--bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--hl:#EDE168}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+a{color:inherit}
+.head{padding:28px 0 0}
+.run{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font:700 15px Arimo,Arial,sans-serif;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.run span:last-child{font-weight:400;color:var(--ink2)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap:balance}
+.lead{max-width:76ch;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.tab{min-height:44px;padding:7px 14px;border:1.25px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font:16px/1.2 Tinos,serif;border-radius:0}
+.tab small{display:block;font:12px Arimo,Arial,sans-serif;color:var(--ink2)}
+.tab[aria-selected=true]{background:var(--hl);box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.tab:focus-visible,.csuszka input:focus-visible,[data-d]:focus-visible{outline:3px solid #1F4E8C;outline-offset:2px}
+.fejezet{font:700 13px Arimo,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:26px 0 0;border-bottom:1.5px solid var(--ink);padding-bottom:4px;display:flex;justify-content:space-between;gap:10px}
+.tabla{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px 30px;padding:26px 0 30px;border-bottom:1px solid var(--hair);align-items:start}
+.tabla:last-child{border-bottom:0}
+figure{margin:0}
+.lap{border:1.25px solid var(--ink);background:#ECEDE8}
+.lap svg{display:block;width:100%;height:auto;touch-action:manipulation}
+figcaption{font:700 15px/1.3 Tinos,serif;margin:.4em 0 0}
+.csuszka{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;font:14px Arimo,Arial,sans-serif}
+.csuszka label{font-weight:700}
+.csuszka input{flex:1 1 200px;accent-color:#1C1C1C;min-height:44px}
+.csuszka output{font:600 16px "STIX Two Text",serif;min-width:6em}
+.tszov h2{font-size:27px;line-height:1.12;margin:0 0 8px;text-wrap:balance}
+.tszov h2 .sz{font:700 14px Arimo,Arial,sans-serif;color:var(--ink2);display:block;letter-spacing:.04em;margin-bottom:4px}
+.tszov p{margin:0 0 .7em}
+.kpk{display:grid;gap:8px;margin:12px 0}
+.kp{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 14px;align-items:center;border:1.25px solid var(--ink);background:#F5F5F2;padding:8px 12px;cursor:pointer}
+.kp .m{font-size:21px;white-space:nowrap}
+.kp .km{font:13.5px/1.35 Arimo,Arial,sans-serif;color:var(--ink2)}
+@media(max-width:420px){.kp{grid-template-columns:1fr}}
+.m{font-family:"STIX Two Text","Cambria Math",serif}
+.m i{font-style:italic}
+.m .up{font-style:normal}
+.m sub,.m sup{font-size:.66em;line-height:0}
+.m .op{margin:0 .22em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.12}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .15em}.frac>span:last-child{padding:0 .15em}
+.sq{border-top:1px solid currentColor;padding:0 .1em;margin-left:.05em}
+.chip{border-bottom:1.5px dotted var(--ink2);cursor:pointer}
+[data-d]{cursor:pointer;transition:opacity .18s}
+.lap.fokusz [data-d]:not(.on){opacity:.2}
+.tszov [data-d].on{background:var(--hl);outline:1.5px solid #1C1C1C;box-shadow:2px 2px 0 #1C1C1C}
+.tszov .chip.on{outline:0;box-shadow:none}
+.reszlet{border:1.25px solid var(--ink);background:#FAFAF7;padding:10px 14px;min-height:96px;margin-top:12px}
+.reszlet .rc{font:700 15px Arimo,Arial,sans-serif;color:var(--ink);margin:0 0 4px}
+.reszlet p{margin:0 0 .4em}
+.reszlet .ures{color:var(--ink2);font-style:italic}
+.pref{border-collapse:collapse;font:14px Arimo,Arial,sans-serif;width:100%;margin:8px 0}
+.pref th,.pref td{border:1px solid var(--ink);padding:3px 5px;text-align:center}
+.pref th{background:#F5F5F2}
+@media(max-width:860px){.tabla{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body::before{display:none}.noprint{display:none!important}.tabla{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern>
+ <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#B3302A" stroke-width="1.6"/></pattern>
+</defs></svg>
+<div class="wrap">
+<header class="head">
+ <div class="run"><span><a href="index.html#abrak">← Elmélet és szimulációk</a> · Összefoglaló ábrák</span><span>Fizika · 11. évfolyam · emelt szint</span></div>
+ <h1>Összefoglaló ábrák</h1>
+ <p class="lead">A képlettár színes, atlaszszerű változata. Bal oldalt az ábra, jobb oldalt a szöveg. <b>Mutass rá</b> (telefonon koppints) bármelyik ábrarészre vagy képletre: a hozzá tartozó részek kiemelődnek, és alul megjelenik a részletes magyarázat. A csúszkás ábrákon az aktuális értékeket is leolvashatod.</p>
+ <nav class="tabs noprint" id="tabs" role="tablist" aria-label="Fejezetek"></nav>
+</header>
+<main id="fo"></main>
+</div>
+<script>
+'use strict';
+{
+const $=id=>document.getElementById(id);
+const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',G:'#2C6B37',Gf:'#9DCB8C',F:'#94480C',Ff:'#F2B15E',ang:'#773B70',angf:'#C998C6',w:'#1A6990',wf:'#AAD8EC',ros:'#A2304E',rosf:'#F0A9B4',y:'#6E6010',yf:'#EDE168',Fs:'#1C6A60',Fsf:'#9FD4C6',len:'#6A4536',lenf:'#D6B866',ink:'#1C1C1C',ink2:'#585A55',road:'#D6D7D1',hair:'#C6C7C1',body:'#F5F5F2'};
+const D=Math.PI/180,f1=x=>Math.round(x*10)/10,hu=(x,d=2)=>(+x.toFixed(d)).toString().replace('.',',');
+
+/* ---------- képletírás: M('a=\\f{Δv}{Δt}') ---------- */
+const VC={'π':null,v:C.v,a:C.a,g:C.a,s:C.len,r:C.len,h:C.len,l:C.len,L:C.len,x:C.len,y:C.len,d:C.len,R:C.len,i:C.len,F:C.F,N:C.F,K:C.F,G:C.G,'μ':C.Fs,'ω':C.ang,'φ':C.ang,'α':C.ang,'β':C.ang,I:C.ang,p:C.ang,D:C.y,Q:C.a};
+const EC={mozg:C.F,h:C.v,rug:C.y,mech:C.ink,'mech,0':C.ink};
+function col(b,sub,delta){if(b==='E')return EC[sub]||C.ink;if(b==='F'&&/^(s|t|cs|t,max)$/.test(sub||''))return C.Fs;if(b==='v'&&delta)return C.F;if(b==='a'&&sub==='cp')return C.a;if(b==='F'&&sub==='cp')return C.a;if(b==='G'&&sub)return C.G;return VC[b]||C.ink}
+function M(s){let o='',k=0;const grp=()=>{if(s[k]!=='{')return s[k++]||'';let d=0,st=++k;for(;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){if(!d)break;d--}}const r=s.slice(st,k);k++;return r};
+ while(k<s.length){const c=s[k];
+  if(c==='\\'){const m=/^\\(f|sq|t)/.exec(s.slice(k));k+=m[0].length;if(m[1]==='f'){const a=grp(),b=grp();o+=`<span class="frac"><span>${M(a)}</span><span>${M(b)}</span></span>`}else if(m[1]==='sq'){o+=`√<span class="sq">${M(grp())}</span>`}else o+=`<span class="up">${grp()}</span>`;continue}
+  if(c===' '){o+=' ';k++;continue}
+  if('=+−-·<>≤≥≈⇒∼'.includes(c)){o+=`<span class="op">${c==='-'?'−':c}</span>`;k++;continue}
+  if(/[0-9,()\[\]%°.\/:;!?]/.test(c)){o+=c;k++;continue}
+  if(c==='^'){k++;o+=`<sup>${M(grp())}</sup>`;continue}
+  let delta=false;if(c==='Δ'||c==='Σ'){delta=c==='Δ';const nx=s[k+1];if(!nx||!/[A-Za-zΑ-ωμ]/.test(nx)){o+=c;k++;continue}}
+  const st=k;if(c==='Δ'||c==='Σ')k++;
+  const m=/^[A-Za-zΑ-Ωα-ωμ]+/.exec(s.slice(k));if(!m){o+=c;k++;continue}
+  if(m[0].length>1&&!/^[Α-Ωα-ω]/.test(m[0])){o+=s.slice(st,k)+`<span class="up">${m[0]}</span>`;k+=m[0].length;continue}
+  const b=m[0][0];k+=1;let sub='';if(s[k]==='_'){k++;sub=grp()}
+  const cc=col(b,sub,delta);if(b==='π'){o+='π';continue}const pre=s.slice(st,k-1-(sub?0:0)).replace(b,'');
+  o+=`<span style="color:${cc}">${st<k-1&&(s[st]==='Δ'||s[st]==='Σ')?s[st]:''}<i>${b}</i>${sub?`<sub>${sub.replace(/[a-zA-Z]{2,}|[a-z,]+/g,w=>w)}</sub>`:''}</span>`;
+ }return `<span class="m">${o}</span>`}
+
+/* ---------- SVG-segédek (Könyv: elcsúszott kitöltés, raszter, befutott vonal) ---------- */
+const g=(k,s)=>k?`<g data-d="${k}">${s}</g>`:s;
+const ln=(x1,y1,x2,y2,c=C.ink,w=1.6,dash)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const hit=(x1,y1,x2,y2)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="transparent" stroke-width="16"/>`;
+function ar(x1,y1,x2,y2,c=C.ink,w=2.6,dash){const L=Math.hypot(x2-x1,y2-y1);if(L<2)return'';const ux=(x2-x1)/L,uy=(y2-y1)/L,hl=Math.min(12,L*.45),hw=w<2?3.6:5,bx=x2-ux*hl,by=y2-uy*hl;
+ return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(bx+ux)}" y2="${f1(by+uy)}" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/><path d="M${f1(x2)} ${f1(y2)}L${f1(bx-uy*hw)} ${f1(by+ux*hw)}L${f1(bx+uy*hw)} ${f1(by-ux*hw)}Z" fill="${c}"/>`}
+function Q(x,y,s,c=C.ink,o={}){if(s==null||s==='')return'';const fs=o.s||16;let h='';
+ let unit=false;const re=/([A-Za-zÀ-ž]{2,})(?!_)|([ΔΣ]?)([A-Za-zα-ωΑ-Ωμ])(?:_\{([^}]*)\}|_([A-Za-z0-9∥⊥áéíóöőúüű]+))?|([^A-Za-zα-ωΑ-Ωμ]+)|([\s\S])/g;let m;
+ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ while((m=re.exec(s))){if(m[1]){h+=m[1]==='mg'?`<tspan font-style="italic">mg</tspan>`:`<tspan font-style="normal">${esc(m[1])}</tspan>`}
+  else if(m[3]){if(m[2])h+=`<tspan font-style="normal">${m[2]}</tspan>`;h+=`<tspan font-style="${m[3]==='π'||(unit&&!m[2])?'normal':'italic'}">${m[3]}</tspan>`;const sb=m[4]||m[5];if(sb)h+=`<tspan dy="4" font-size="${fs*.7}" font-style="normal">${esc(sb)}</tspan><tspan dy="-4"> </tspan>`.replace('> </tspan>','></tspan>')}
+  else{const t=m[6]||m[7];if(/[=(→]| · /.test(t))unit=false;if(/\d\s*$/.test(t))unit=true;h+=`<tspan font-style="normal">${esc(t)}</tspan>`}}
+ return `<text x="${f1(x)}" y="${f1(y)}" font-family="STIX Two Text,Cambria Math,serif" font-size="${fs}" fill="${c}" text-anchor="${o.a||'middle'}" font-weight="${o.w||600}"${o.ro?` transform="rotate(${o.ro} ${f1(x)} ${f1(y)})"`:''}${o.bg?' paint-order="stroke" stroke="#ECEDE8" stroke-width="4" stroke-linejoin="round"':''}>${h}</text>`}
+const T=(x,y,s,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-family="Arimo,Arial,sans-serif" font-size="${o.s||12}" fill="${o.c||C.ink2}" text-anchor="${o.a||'middle'}" font-weight="${o.w||400}"${o.ro?` transform="rotate(${o.ro} ${f1(x)} ${f1(y)})"`:''}${o.i?' font-style="italic"':''}${o.bg?' paint-order="stroke" stroke="#ECEDE8" stroke-width="4" stroke-linejoin="round"':''}>${s}</text>`;
+function alak(d,fill,o={}){return (fill?`<path d="${d}" fill="${fill}" transform="translate(1.6 1.1)"${o.op?` opacity="${o.op}"`:''}/><path d="${d}" fill="url(#rast)"/>`:'')+(o.no?'':`<path d="${d}" fill="none" stroke="${o.s||C.ink}" stroke-width="${o.w||1.6}" stroke-linejoin="round" filter="url(#ink)"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`)}
+const kp=(cx,cy,r)=>`M${f1(cx-r)} ${f1(cy)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const rp=(x,y,w,h)=>`M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z`;
+const pp=a=>'M'+a.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z';
+function iv(cx,cy,r,a1,a2){const x1=cx+r*Math.cos(a1*D),y1=cy-r*Math.sin(a1*D),x2=cx+r*Math.cos(a2*D),y2=cy-r*Math.sin(a2*D);return `M${f1(x1)} ${f1(y1)}A${r} ${r} 0 ${Math.abs(a2-a1)>180?1:0} ${a2>a1?0:1} ${f1(x2)} ${f1(y2)}`}
+function tengely(x0,y0,x1,y1,xl,yl){return ar(x0-4,y0,x1,y0,C.ink,1.4)+ar(x0,y0+4,x0,y1,C.ink,1.4)+(/_/.test(xl)?Q(x1+3,y0+16,xl,C.ink,{a:'start',s:14,w:400}):T(x1+3,y0+16,xl,{a:'start',c:C.ink}))+(/_/.test(yl)?Q(x0+8,y1+4,yl,C.ink,{a:'start',s:14,w:400}):T(x0+8,y1+4,yl,{a:'start',c:C.ink}))}
+function kapocs(x1,y1,x2,y2,h,c=C.ink){/* kapcsos zárójel (x1,y1)→(x2,y2), h: kidudorodás (+ balra a haladási irányhoz képest) */const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=uy,ny=-ux,P=(t,k)=>[x1+ux*t+nx*h*k,y1+uy*t+ny*h*k].map(f1).join(' ');
+ return `<path d="M${P(0,0)}Q${P(0,.5)} ${P(L*.1,.5)}L${P(L*.4,.5)}Q${P(L*.5,.5)} ${P(L*.5,1)}Q${P(L*.5,.5)} ${P(L*.6,.5)}L${P(L*.9,.5)}Q${P(L,.5)} ${P(L,0)}" fill="none" stroke="${c}" stroke-width="1.5"/>`}
+const rugo=(x,y1,y2,n=8,w=10,c=C.ink)=>{let d=`M${x} ${y1}l0 6`;const h=(y2-y1-12)/n;for(let k=0;k<n;k++)d+=`l${k%2?-2*w:2*w} ${f1(h/2)}`.replace(/^l/,'l')+'';
+ let pts=[[x,y1],[x,y1+6]];for(let k=0;k<n;k++){pts.push([x+(k%2?-w:w),y1+6+h*(k+.5)])}pts.push([x,y2-6],[x,y2]);return `<path d="M${pts.map(p=>f1(p[0])+' '+f1(p[1])).join('L')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>`};
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" role="img" font-family="Arimo,Arial,sans-serif">${s}</svg>`;
+const ertek=(x,y,s,w=96)=>`<rect x="${f1(x-w/2)}" y="${f1(y-15)}" width="${w}" height="21" fill="#EDE168" stroke="#1C1C1C" stroke-width="1.2"/>`+Q(x,y,s,C.ink,{s:14});
+
+/* =================================================================
+   TÁBLÁK
+   ================================================================= */
+const FEJ=[['kin','I. Kinematika','a mozgás leírása'],['din','II. Dinamika','a mozgás okai: erők'],['lme','III. Lendület, munka, energia','mi marad meg?'],['kor','IV. Körmozgás','egyenletes körmozgás, centripetális erő'],['mat','Matematikai eszközök','vektorok, prefixumok']];
+const P=[];
+
+/* ---------- 1.1 v–t grafikon ---------- */
+P.push({id:'kin-1',fej:'kin',szam:'1.1',cim:'A sebesség–idő grafikon: meredekség és terület',kep:'Egyenletesen gyorsuló mozgás: v₀ = 2 m/s, a = 1,5 m/s²',
+ cs:{l:'idő t (s)',min:0,max:8,step:.5,val:5,f:t=>`t = ${hu(t,1)} s`},
+ abra(t){const X=u=>60+u*50,Y=v=>310-v*16,v=2+1.5*t,s=2*t+.75*t*t,va=v===2?2:(2+v)/2;let h='';
+  for(let k=1;k<=8;k++)h+=ln(X(k),310,X(k),54,C.hair,.8)+T(X(k),326,k,{c:C.ink});for(let k=2;k<=16;k+=2)h+=ln(60,Y(k),462,Y(k),C.hair,.8)+T(52,Y(k)+4,k,{a:'end',c:C.ink});
+  h+=tengely(60,310,480,40,'t (s)','v (m/s)')+T(52,326,'0',{a:'end',c:C.ink});
+  if(t>0)h+=g('ter',alak(pp([[X(0),Y(0)],[X(0),Y(2)],[X(t),Y(v)],[X(t),Y(0)]]),C.vf)+Q((X(0)+X(t))/2,Y(va/2)+4,`s = ${hu(s,2)} m`,C.ink,{s:15}));
+  if(t>0)h+=g('atl',ln(X(0),Y(va),X(t),Y(va),C.v,1.6,'6 4')+Q(X(0)+8,Y(va)-6,'v_átl',C.v,{a:'start',s:14,bg:1}));
+  h+=g('ver',ln(X(0),Y(2),X(8.6),Y(2+1.5*8.6),C.v,2.6)+hit(X(0),Y(2),X(8.6),Y(14.9)));
+  h+=g('mer',ln(X(6),Y(11),X(6),Y(14),C.F,2.4)+ln(X(6),Y(14),X(8),Y(14),C.ink,1.6)+hit(X(6),Y(11),X(6),Y(14))+hit(X(6),Y(14),X(8),Y(14))+Q(X(6)-8,Y(12.5)+5,'Δv = 3 m/s',C.F,{a:'end',s:14,bg:1})+Q(X(7),Y(14)-8,'Δt = 2 s',C.ink,{s:14,bg:1}));
+  h+=g('v0',`<circle cx="${X(0)}" cy="${Y(2)}" r="4.5" fill="${C.v}" stroke="#1C1C1C"/>`+Q(X(0)+10,Y(2)+18,'v_0',C.v,{a:'start',s:15}));
+  h+=g('pont',ln(X(t),Y(v),X(t),310,C.ink,1.2,'4 3')+ln(60,Y(v),X(t),Y(v),C.ink,1.2,'4 3')+`<circle cx="${X(t)}" cy="${Y(v)}" r="6" fill="#EDE168" stroke="#1C1C1C" stroke-width="1.5"/>`+ertek(150,30,`v = ${hu(v,2)} m/s`,104));
+  return svg(520,350,h)},
+ szov:`<p>Egyenletesen változó mozgásnál a <span class="chip" data-d="ver">sebesség–idő grafikon egyenes</span>. Két dolgot olvashatsz le róla: a <span class="chip" data-d="mer">meredekségéből</span> a gyorsulást, a <span class="chip" data-d="ter">grafikon alatti területből</span> a megtett utat.</p>`,
+ kp:[['mer','a=\\f{Δv}{Δt}=\\f{v−v_0}{t}','a grafikon meredeksége; mértékegysége m/s²'],['v0','v=v_0+a·t','a sebesség az idő elsőfokú függvénye'],['ter','s=v_0·t+\\f{a}{2}·t^2','a grafikon alatti trapéz területe'],['atl','v_{átl}=\\f{Σs}{Σt}','összes út / összes idő – nem a sebességek átlaga!']],
+ d:{ver:['A grafikon','Egyenes, mert a sebesség egyenletesen nő: minden másodpercben ugyanannyival (itt 1,5 m/s-mal). Ha a gyorsulás negatív, az egyenes lefelé halad (lassuló mozgás).'],
+  mer:['Meredekség = gyorsulás','A meredekségi háromszögből: a = Δv / Δt = 3 m/s / 2 s = 1,5 m/s². Bárhová rajzolod a háromszöget, ugyanezt kapod, mert az egyenes mindenhol egyformán meredek.'],
+  ter:['Terület = megtett út','A v–t grafikon alatti terület mértékegysége (m/s)·s = m, vagyis út. Az aktuális t-ig: s = v₀·t + a/2·t². Görbe grafikonnál is igaz: a terület mindig a megtett utat adja.'],
+  v0:['Kezdősebesség','A grafikon a v tengelyt v₀ = 2 m/s-nál metszi: ennyi a sebesség a t = 0 pillanatban. Álló helyzetből induló testnél v₀ = 0, a grafikon az origóból indul.'],
+  pont:['Az aktuális pillanat','A csúszkával beállított t pillanatban a sebesség a grafikonról leolvasható: v = v₀ + a·t. A szaggatott vonalak a két tengelyre vetítik a pontot.'],
+  atl:['Átlagsebesség','Az átlagsebesség az a állandó sebesség, amellyel ugyanannyi idő alatt ugyanannyi utat tennénk meg: a szaggatott vonal alatti téglalap területe egyenlő a trapéz területével. Egyenletesen változó mozgásnál v_átl = (v₀ + v)/2 – de általában Σs/Σt-vel kell számolni!']}});
+
+/* ---------- 1.2 mozgásgrafikonok ---------- */
+P.push({id:'kin-2',fej:'kin',szam:'1.2',cim:'Mozgásgrafikonok kapcsolata',kep:'Ugyanaz a mozgás háromféle grafikonon: a(t), v(t), s(t)',
+ abra(){let h='';const B=(x0,lab)=>tengely(x0,210,x0+138,62,'t',lab);
+  h+=B(22,'a')+B(192,'v')+B(362,'s');
+  h+=g('aterulet',alak(rp(62,130,60,80),C.Ff)+Q(92,178,'Δv',C.F,{s:15}));h+=ln(22,130,155,130,C.a,2.6);
+  h+=g('vterulet',alak(pp([[232,210],[232,160],[292,118],[292,210]]),C.vf)+Q(262,190,'Δs',C.len,{s:15}));h+=ln(192,188,355,75,C.v,2.6);
+  h+=g('vmered',ln(300,112,330,112,C.ink,1.4)+ln(330,112,330,91,C.a,2.2)+hit(300,112,330,91)+Q(338,106,'a',C.a,{a:'start',s:14}));
+  let d='';for(let k=0;k<=40;k++){const u=k/40;d+=(k?'L':'M')+f1(362+u*135)+' '+f1(205-150*u*u-6*u)}h+=`<path d="${d}" fill="none" stroke="${C.len}" stroke-width="2.6"/>`;
+  h+=g('smered',ln(410,204,500,84,C.v,1.8,'6 4')+hit(410,204,500,84)+`<circle cx="${f1(362+.6*135)}" cy="${f1(205-150*.36-3.6)}" r="4.5" fill="${C.v}" stroke="#1C1C1C"/>`+Q(488,108,'v',C.v,{a:'start',s:15}));
+  h+=g('aterulet',ar(110,252,226,252,C.F,2)+T(168,245,'terület = Δv',{c:C.F,w:700}));
+  h+=g('vterulet',ar(282,252,396,252,C.len,2)+T(339,245,'terület = Δs',{c:C.len,w:700}));
+  h+=g('smered',ar(396,292,282,292,C.v,2)+T(339,286,'meredekség = v',{c:C.v,w:700}));
+  h+=g('vmered',ar(226,292,110,292,C.a,2)+T(168,286,'meredekség = a',{c:C.a,w:700}));
+  h+=T(91,40,'gyorsulás–idő',{c:C.ink,w:700})+T(261,40,'sebesség–idő',{c:C.ink,w:700})+T(431,40,'út–idő',{c:C.ink,w:700});
+  h+=T(260,334,'jobbra: terület (összegzés) · balra: meredekség (változási gyorsaság)',{i:1});
+  return svg(520,350,h)},
+ szov:`<p>A három grafikon ugyanazt a mozgást írja le. <b>Jobbra</b> haladva a görbe alatti területet vesszük, <b>balra</b> haladva a meredekséget (görbe grafikonnál az érintő meredekségét).</p>`,
+ kp:[['aterulet','Δv=a·Δt','az a–t grafikon alatti terület'],['vterulet','Δs=v_{átl}·Δt','a v–t grafikon alatti terület'],['vmered','a=\\f{Δv}{Δt}','a v–t grafikon meredeksége'],['smered','v=\\f{Δs}{Δt}','az s–t grafikon (érintőjének) meredeksége']],
+ d:{aterulet:['Az a–t grafikon területe','Az a–t grafikon alatti téglalap területe a·Δt = Δv: ennyivel változik a sebesség a kijelölt idő alatt. Állandó gyorsulásnál ez egyszerű téglalap.'],
+  vterulet:['A v–t grafikon területe','A v–t grafikon alatti trapéz területe a megtett út: Δs. Ezért lesz az út–idő grafikon parabola: a terület egyre gyorsabban nő.'],
+  vmered:['A v–t grafikon meredeksége','A sebesség változási gyorsasága a gyorsulás. Egyenes v–t grafikon ⇒ állandó gyorsulás ⇒ vízszintes a–t grafikon.'],
+  smered:['Az s–t grafikon érintője','Görbe s–t grafikonnál a pillanatnyi sebesség az érintő meredeksége. Itt a görbe egyre meredekebb: a sebesség nő.']}});
+
+/* ---------- 1.3 négyzetes úttörvény ---------- */
+P.push({id:'kin-3',fej:'kin',szam:'1.3',cim:'Négyzetes úttörvény – az 1 : 3 : 5 szabály',kep:'Álló helyzetből egyenletesen gyorsuló golyó helyzete másodpercenként',
+ abra(){let h='';const xs=[0,1,2,3,4].map(t=>40+26*t*t);
+  h+=alak(rp(20,178,490,10),C.road)+ln(20,178,510,178);
+  xs.forEach((x,t)=>{h+=alak(kp(x,166,11),C.vf)+T(x,146,`${t} s`,{c:C.ink,w:700})+ln(x,182,x,196,C.ink,1.2);
+   if(t)h+=g('seb',ar(x+12,166,x+12+12*t,166,C.v,2.4))});
+  for(let t=1;t<=4;t++){const y=126-(t-1)*24;h+=g('negyzet',ln(xs[0],y,xs[t],y,C.len,1.6)+ln(xs[0],y-5,xs[0],y+5,C.len,1.4)+ln(xs[t],y-5,xs[t],y+5,C.len,1.4)+T(xs[t]-4,y-6,`${t*t} egység`,{a:'end',c:C.len,w:700,s:11}))}
+  for(let t=1;t<=4;t++)h+=g('paratlan',kapocs(xs[t-1],204,xs[t],204,-12,C.F)+T((xs[t-1]+xs[t])/2,234,`${2*t-1}×`,{c:C.F,w:700,s:13}));
+  h+=g('paratlan',T(260,262,'az egymás utáni másodpercekben megtett utak: 1 : 3 : 5 : 7',{c:C.F,w:700}));
+  h+=g('negyzet',T(260,296,'a kezdettől megtett utak: 1 : 4 : 9 : 16 (∼ t²)',{c:C.len,w:700}));
+  h+=g('seb',T(260,326,'a sebesség egyenletesen nő: 1 : 2 : 3 : 4',{c:C.v,w:700}));
+  return svg(520,345,h)},
+ szov:`<p>Ha egy test <b>álló helyzetből</b> egyenletesen gyorsul, a megtett út az idő négyzetével arányos. Ebből két hasznos arány következik, amellyel sok feladat fejben megoldható – pl. a szabadesésnél.</p>`,
+ kp:[['negyzet','s=\\f{a}{2}·t^2 ⇒ s∼t^2','t, 2t, 3t idő alatt: 1 : 4 : 9'],['paratlan','Δs_1 : Δs_2 : Δs_3=1 : 3 : 5','egymás utáni egyenlő időközökben'],['seb','v=a·t ⇒ v∼t','a sebesség az idővel arányos'],['szab','g≈9,81 \\t{m/s²}','szabadesésnél a = g (feladatokban gyakran 10 m/s²)']],
+ d:{negyzet:['Kezdettől mért utak','s = a/2·t² miatt kétszer annyi idő alatt négyszer, háromszor annyi idő alatt kilencszer akkora utat tesz meg a test. Csak v₀ = 0 esetén igaz!'],
+  paratlan:['Páratlan számok szabálya','A szomszédos négyzetszámok különbségei a páratlan számok: 4 − 1 = 3, 9 − 4 = 5, 16 − 9 = 7. Ezért az egymást követő egyenlő időközökben megtett utak aránya 1 : 3 : 5 : 7 …'],
+  seb:['Sebességek','A nyilak hossza a pillanatnyi sebességet mutatja: egyenletesen nő, mert minden másodpercben ugyanannyival (a·1 s) változik.'],
+  szab:['Szabadesés','Légellenállás nélkül minden test ugyanazzal a g gyorsulással esik. Az első másodpercben kb. 5 m-t, a másodikban 15 m-t, a harmadikban 25 m-t tesz meg (1 : 3 : 5).']}});
+
+/* ---------- 1.4 vízszintes hajítás ---------- */
+P.push({id:'kin-4',fej:'kin',szam:'1.4',cim:'Vízszintes hajítás: két független mozgás',kep:'Egyenletes mozgás vízszintesen + szabadesés függőlegesen, egyenlő időközönként',
+ abra(){let h='';const pt=k=>[110+70*k,70+12*k*k];
+  h+=alak(rp(20,70,90,240),C.road)+ln(20,310,510,310);
+  let d='';for(let k=0;k<=40;k++){const u=k/10;const[x,y]=pt(u);if(y>310)break;d+=(k?'L':'M')+f1(x)+' '+f1(y)}h+=`<path d="${d}" fill="none" stroke="${C.ink2}" stroke-width="1.3" stroke-dasharray="2 4"/>`;
+  for(let k=0;k<=4;k++){const[x,y]=pt(k);h+=alak(kp(x,y,7),C.vf);h+=g('x',ln(x,310,x,320,C.len,2));h+=g('y',ln(470,y,482,y,C.len,2))}
+  h+=g('x',ln(110,330,390,330,C.len,1.2)+T(250,344,'egyenlő vízszintes távolságok: x = v₀·t',{c:C.len,w:700}));
+  h+=g('y',ln(476,70,476,262,C.len,1.2)+T(496,170,'y ∼ t²',{c:C.len,w:700,ro:90}));
+  const[x3,y3]=pt(3),vx=62,vy=62*72/70;
+  h+=g('vx',ar(x3,y3,x3+vx,y3,C.v,2.2,'6 3')+hit(x3,y3,x3+vx,y3)+Q(x3+vx+6,y3+5,'v_x',C.v,{a:'start',s:15}));
+  h+=g('vy',ar(x3,y3,x3,y3+vy,C.v,2.2,'6 3')+hit(x3,y3,x3,y3+vy)+Q(x3-8,y3+vy,'v_y',C.v,{a:'end',s:15}));
+  h+=g('v',ar(x3,y3,x3+vx,y3+vy,C.v,3)+hit(x3,y3,x3+vx,y3+vy)+Q(x3+vx+4,y3+vy+14,'v',C.v,{a:'start',s:16}));
+  h+=g('alfa',`<path d="${iv(x3,y3,26,0,-46)}" fill="none" stroke="${C.ang}" stroke-width="1.8"/>`+Q(x3+34,y3+20,'α',C.ang,{s:15}));
+  const[x1,y1]=pt(1);h+=g('g',ar(x1,y1+9,x1,y1+60,C.a,2.6)+hit(x1,y1,x1,y1+60)+Q(x1+10,y1+50,'g',C.a,{a:'start',s:16}));
+  h+=g('v0',ar(110,70,170,70,C.v,2.6)+Q(150,60,'v_0',C.v,{s:15}));
+  return svg(520,350,h)},
+ szov:`<p>A vízszintesen elhajított test mozgása két, egymástól független mozgás összege: <span class="chip" data-d="x">vízszintesen egyenletes</span> (nincs vízszintes erő), <span class="chip" data-d="y">függőlegesen szabadesés</span> (a gyorsulás g, lefelé).</p>`,
+ kp:[['x','x=v_0·t','vízszintes elmozdulás'],['y','y=\\f{g}{2}·t^2','függőleges elmozdulás (lefelé)'],['vy','v_y=g·t','a függőleges sebesség nő'],['v','v=\\sq{v_0^2+v_y^2}','a pillanatnyi sebesség nagysága'],['alfa','tg α=\\f{v_y}{v_0}','a sebesség iránya a vízszinteshez']],
+ d:{x:['Vízszintes irány','Vízszintesen nem hat erő (a légellenállást elhanyagoljuk), ezért v_x = v₀ végig állandó: egyenlő időközönként egyenlő távolságot tesz meg a test.'],
+  y:['Függőleges irány','Függőlegesen pontosan úgy mozog, mint egy elejtett test: a megtett utak 1 : 3 : 5 arányban nőnek. Ugyanolyan magasról a vízszintesen elhajított és az elejtett test egyszerre ér földet.'],
+  vx:['Vízszintes sebességösszetevő','v_x = v₀, nem változik.'],vy:['Függőleges sebességösszetevő','v_y = g·t, egyenletesen nő.'],
+  v:['A sebesség','A két összetevő vektori összege, a pálya érintője irányába mutat: v = √(v₀² + v_y²).'],
+  alfa:['A sebesség iránya','tg α = v_y / v₀. Az idővel α nő: a pálya egyre meredekebb.'],
+  g:['Gyorsulás','A gyorsulás minden pontban g, függőlegesen lefelé – a pálya minden pontjában ugyanaz.'],
+  v0:['Kezdősebesség','A test vízszintes v₀ sebességgel hagyja el az asztalt.']}});
+
+/* ---------- 2.1 Newton-törvények ---------- */
+P.push({id:'din-1',fej:'din',szam:'2.1',cim:'Newton törvényei',kep:'A négy törvény egy-egy tipikus helyzetben',
+ abra(){let h='';
+  h+=g('n1',T(130,24,'I. tehetetlenség',{c:C.ink,w:700})+alak(rp(15,118,230,10),C.wf)+[40,105,170].map(x=>alak(pp([[x-14,118],[x+14,118],[x+14,108],[x-14,108]]),'#585A55')+ar(x+16,98,x+46,98,C.v,2.2)).join('')+Q(130,80,'ΣF = 0  ⇒  v = áll.',C.ink,{s:14})+T(122,146,'jégkorong a jégen: egyforma sebességek',{i:1,s:11}));
+  h+=g('n2',T(390,24,'II. alaptörvény',{c:C.ink,w:700})+alak(rp(330,88,90,30),C.vf)+alak(kp(345,124,8),'#585A55')+alak(kp(405,124,8),'#585A55')+ln(290,132,500,132)+ar(420,103,488,103,C.F,3)+Q(470,94,'ΣF',C.F,{s:15})+ar(345,70,395,70,C.a,2.4)+Q(404,74,'a',C.a,{a:'start',s:15})+T(390,150,'a gyorsulás az eredő erő irányába mutat',{i:1,s:11}));
+  h+=g('n3',T(130,188,'III. kölcsönhatás',{c:C.ink,w:700})+alak(rp(55,226,50,40),C.Ff)+alak(rp(105,226,50,40),C.vf)+T(80,251,'A',{c:C.ink,w:700})+T(130,251,'B',{c:C.ink,w:700})+ln(20,266,240,266)+ar(155,246,205,246,C.F,2.6)+Q(206,236,'F_{A→B}',C.F,{s:13})+ar(55,246,5,246,C.F,2.6)+Q(26,236,'F_{B→A}',C.F,{s:13})+T(130,300,'egyenlő nagyságú, ellentétes irányú,',{i:1,s:11})+T(130,314,'de különböző testekre hat',{i:1,s:11}));
+  h+=g('n4',T(390,188,'IV. függetlenség (szuperpozíció)',{c:C.ink,w:700})+ln(420,215,480,255,C.F,1,'4 3')+ln(360,275,420,215,C.F,1,'4 3')+ar(300,315,420,215,C.F,2.4)+ar(300,315,360,275,C.F,2.4)+ar(300,315,480,255,C.F,3.4)+`<circle cx="300" cy="315" r="4" fill="#1C1C1C"/>`+Q(352,236,'F_1',C.F,{s:14})+Q(376,300,'F_2',C.F,{s:14})+Q(470,280,'ΣF',C.F,{s:15}));
+  h+=ln(260,10,260,330,C.hair,1)+ln(10,170,510,170,C.hair,1);
+  return svg(520,335,h)},
+ szov:`<p>A dinamika négy alaptörvénye. Mindig egy kiválasztott <b>testre</b> írjuk fel őket: rajzold le a testre ható összes erőt, és csak ezután írd fel a mozgásegyenletet.</p>`,
+ kp:[['n1','ΣF=0 ⇒ v=\\t{áll.}','tehetetlenség'],['n2','ΣF=m·a','dinamika alaptörvénye; 1 N = 1 kg·m/s²'],['n3','F_{A→B}=−F_{B→A}','hatás–ellenhatás'],['n4','F_1+F_2+…+F_n=ΣF','az erők vektori összeadása']],
+ d:{n1:['I. törvény – tehetetlenség','Egy test sebessége csak más testek hatására változik meg. Ha a testre ható erők eredője nulla, a test nyugalomban marad, vagy egyenes vonalú egyenletes mozgást végez (inerciarendszerben).'],
+  n2:['II. törvény – alaptörvény','Az eredő erő a tömeg és a gyorsulás szorzata, a gyorsulás iránya mindig az eredő erő iránya – a sebesség iránya ettől eltérhet (pl. körmozgásnál).'],
+  n3:['III. törvény – kölcsönhatás','Az erők párosával lépnek fel: ha A erőt fejt ki B-re, B is erőt fejt ki A-ra. A két erő egyenlő nagyságú, ellentétes irányú, de különböző testekre hat – ezért nem „ejtik ki” egymást.'],
+  n4:['IV. törvény – függetlenség','Több erő együttes hatása megegyezik a vektori összegük (eredőjük) hatásával. A paralelogramma átlója az eredő erő.']}});
+
+/* ---------- 2.2 lejtő ---------- */
+P.push({id:'din-2',fej:'din',szam:'2.2',cim:'Erők a lejtőn',kep:'Lejtőn nyugvó test: a nehézségi erő felbontása (α = 30°)',
+ abra(){let h='';const a=30*D,A=[40,300],B=[460,300],Ct=[460,300-420*Math.tan(a)],ux=Math.cos(a),uy=-Math.sin(a),nx=-Math.sin(a),ny=-Math.cos(a);
+  h+=alak(pp([A,B,Ct]),C.road);
+  const s=.52,Px=A[0]+s*420,Py=A[1]-s*420*Math.tan(a),Cx=Px+nx*22,Cy=Py+ny*22;
+  const bl=[[Px-ux*35,Py-uy*35],[Px+ux*35,Py+uy*35],[Px+ux*35+nx*44,Py+uy*35+ny*44],[Px-ux*35+nx*44,Py-uy*35+ny*44]];
+  h+=alak(pp(bl),C.lenf)+`<circle cx="${f1(Cx)}" cy="${f1(Cy)}" r="3.5" fill="#1C1C1C"/>`;
+  h+=g('alfa',`<path d="${iv(40,300,56,0,30)}" fill="none" stroke="${C.ang}" stroke-width="1.8"/>`+Q(108,290,'α',C.ang,{s:16}));
+  const Gl=120;h+=g('G',ar(Cx,Cy,Cx,Cy+Gl,C.G,3)+hit(Cx,Cy,Cx,Cy+Gl)+Q(Cx+10,Cy+Gl,'G = mg',C.G,{a:'start',s:15,bg:1}));
+  const gp=Gl*Math.sin(a),gm=Gl*Math.cos(a);
+  h+=g('Gpar',ar(Cx,Cy,Cx-ux*gp,Cy-uy*gp,C.G,2.2,'6 3')+hit(Cx,Cy,Cx-ux*gp,Cy-uy*gp)+Q(Cx-ux*gp-8,Cy-uy*gp+4,'G_∥',C.G,{a:'end',s:15,bg:1}));
+  h+=g('Gmer',ar(Cx,Cy,Cx-nx*gm,Cy-ny*gm,C.G,2.2,'6 3')+hit(Cx,Cy,Cx-nx*gm,Cy-ny*gm)+Q(Cx-nx*gm+12,Cy-ny*gm+4,'G_⊥',C.G,{a:'start',s:15,bg:1}));
+  h+=g('Gpar',ln(Cx-ux*gp,Cy-uy*gp,Cx,Cy+Gl,C.G,1,'2 3'))+g('Gmer',ln(Cx-nx*gm,Cy-ny*gm,Cx,Cy+Gl,C.G,1,'2 3'));
+  h+=g('alfa',`<path d="${iv(Cx,Cy,38,-90,-60)}" fill="none" stroke="${C.ang}" stroke-width="1.6"/>`+Q(Cx+15,Cy+50,'α',C.ang,{s:14}));
+  h+=g('N',ar(Cx,Cy,Cx+nx*gm,Cy+ny*gm,C.F,3)+hit(Cx,Cy,Cx+nx*gm,Cy+ny*gm)+Q(Cx+nx*gm-8,Cy+ny*gm,'F_{ny}',C.F,{a:'end',s:15,bg:1}));
+  h+=g('Fs',ar(Px+ux*36,Py+uy*36,Px+ux*36+ux*gp,Py+uy*36+uy*gp,C.Fs,3)+hit(Px,Py,Px+ux*(36+gp),Py+uy*(36+gp))+Q(Px+ux*(40+gp)+4,Py+uy*(40+gp)+16,'F_t',C.Fs,{a:'start',s:15,bg:1}));
+  return svg(520,330,h)},
+ szov:`<p>A lejtőn a <span class="chip" data-d="G">nehézségi erőt</span> érdemes két összetevőre bontani: a lejtővel <span class="chip" data-d="Gpar">párhuzamosra</span> és a lejtőre <span class="chip" data-d="Gmer">merőlegesre</span>. A merőleges összetevőt a lejtő nyomóereje egyensúlyozza, a párhuzamosat (nyugalomban) a tapadási súrlódás.</p>`,
+ kp:[['Gpar','G_∥=m·g·sin α','a lejtő mentén lefelé húz'],['Gmer','G_⊥=m·g·cos α','a lejtőt nyomja'],['N','F_{ny}=m·g·cos α','a lejtő nyomóereje'],['Fs','tg α≤μ_0','ekkor a test nem csúszik meg'],['alfa','a=g·(sin α−μ·cos α)','csúszás közben, lefelé']],
+ d:{G:['Nehézségi erő','Függőlegesen lefelé mutat, nagysága G = m·g. Ezt bontjuk fel a lejtőhöz igazított két irányba – a felbontás nem új erő, csak más leírás.'],
+  Gpar:['Lejtő irányú összetevő','G_∥ = m·g·sin α. Ez gyorsítaná le a testet a lejtőn. A lejtőszög α ugyanakkora, mint a G és G_⊥ által bezárt szög (merőleges szárú szögek).'],
+  Gmer:['Merőleges összetevő','G_⊥ = m·g·cos α. A test ezzel nyomja a lejtőt; a lejtő ugyanekkora nyomóerővel tolja vissza.'],
+  N:['Nyomóerő','A felületre merőleges erő: F_ny = m·g·cos α. Vízszintes talajon F_ny = m·g lenne; lejtőn kisebb.'],
+  Fs:['Tapadási súrlódás','A test nyugalomban van, ha F_t = m·g·sin α ≤ μ₀·m·g·cos α, azaz tg α ≤ μ₀. A tapadási súrlódási erő csak akkora, amekkora kell (nem mindig μ₀·F_ny!).'],
+  alfa:['A lejtő szöge','Ha a szöget lassan növeled, a test akkor csúszik meg, amikor tg α = μ₀. Így mérhető a tapadási súrlódási együttható.']}});
+
+/* ---------- 2.3 súrlódás ---------- */
+P.push({id:'din-3',fej:'din',szam:'2.3',cim:'Súrlódás: tapadás és csúszás',kep:'A súrlódási erő a húzóerő függvényében (vízszintes talajon húzott test)',
+ abra(){let h='';h+=tengely(60,300,470,40,'F_h','F_s (súrlódási erő)');
+  h+=g('tap',ln(60,300,230,130,C.Fs,3)+hit(60,300,230,130)+Q(128,196,'tapadás: F_t = F_h',C.Fs,{s:14,ro:-45}));
+  h+=g('max',ln(60,130,230,130,C.ink,1,'4 3')+`<circle cx="230" cy="130" r="5" fill="#EDE168" stroke="#1C1C1C" stroke-width="1.4"/>`+Q(66,122,'F_{t,max} = μ_0·F_{ny}',C.Fs,{a:'start',s:14}));
+  h+=g('csusz',ln(230,130,230,190,C.Fs,1.4,'4 3')+ln(230,190,470,190,C.Fs,3)+hit(230,190,470,190)+Q(470,212,'F_{cs} = μ·F_{ny}',C.Fs,{a:'end',s:14}));
+  h+=T(145,325,'TAPADÁS (a test nyugszik)',{c:C.ink,w:700,s:11})+T(350,325,'CSÚSZÁS (a test mozog)',{c:C.ink,w:700,s:11})+ln(230,300,230,312,C.ink,1.2);
+  h+=g('abra',alak(rp(330,58,46,32),C.lenf)+ln(300,90,500,90)+ar(376,74,426,74,C.F,2.4)+Q(432,70,'F_h',C.F,{a:'start',s:14})+ar(330,82,292,82,C.Fs,2.4)+Q(286,72,'F_s',C.Fs,{a:'end',s:14}));
+  return svg(520,340,h)},
+ szov:`<p>Amíg a test <span class="chip" data-d="tap">nyugalomban</span> van, a tapadási súrlódási erő pontosan akkora, mint a húzóerő. Ennek van egy <span class="chip" data-d="max">legnagyobb értéke</span>; ha a húzóerő ezt meghaladja, a test megcsúszik, és ettől kezdve a <span class="chip" data-d="csusz">csúszási súrlódási erő</span> hat, amely kisebb és állandó.</p>`,
+ kp:[['tap','0≤F_t≤μ_0·F_{ny}','tapadás: akkora, amekkora kell'],['csusz','F_{cs}=μ·F_{ny}','csúszás; μ ≤ μ₀'],['abra','F_s ↑↓ \\t{elmozdulás}','a súrlódás a (szándékolt) elmozdulással ellentétes']],
+ d:{tap:['Tapadási súrlódás','A test áll, tehát az eredő erő nulla: F_t = F_h. Ha nem húzzuk, nincs tapadási súrlódás sem! A tapadási erő „alkalmazkodik”.'],
+  max:['A tapadás határa','A tapadási súrlódási erő legfeljebb μ₀·F_ny lehet. Ennél nagyobb húzóerőnél a test megcsúszik. μ₀ a tapadási súrlódási együttható (nincs mértékegysége).'],
+  csusz:['Csúszási súrlódás','Csúszás közben F_cs = μ·F_ny, a sebességtől (jó közelítéssel) független. Mivel μ < μ₀, megcsúszás után a súrlódás lecsökken – ezért könnyebb egy már mozgó szekrényt tolni.'],
+  abra:['Az erők a testen','F_ny: a talaj nyomóereje, merőleges a felületre. A súrlódási erő iránya a (szándékolt) elmozdulással ellentétes.']}});
+
+/* ---------- 2.4 rugók ---------- */
+P.push({id:'din-4',fej:'din',szam:'2.4',cim:'Rugóerő és rugók kapcsolása',kep:'Hooke-törvény; párhuzamosan és sorosan kapcsolt rugók',
+ abra(){let h='';h+=ln(20,30,500,30,C.ink,2)+`<path d="${[...Array(24)].map((_,k)=>`M${24+k*20} 30l-8 -10`).join('')}" stroke="#1C1C1C" stroke-width="1"/>`;
+  h+=g('hooke',rugo(90,30,190,9,11)+alak(rp(68,190,44,36),C.lenf)+T(90,213,'m',{c:C.ink,w:700})+ln(140,30,140,130,C.ink,1)+T(158,82,'l₀',{c:C.len,w:700,s:13})+ln(134,130,146,130)+ln(134,190,146,190)+ln(140,130,140,190,C.len,2)+Q(150,166,'Δl',C.len,{a:'start',s:15})+ar(90,226,90,284,C.G,2.6)+Q(100,276,'mg',C.G,{a:'start',s:14})+ar(90,190,90,140,C.F,2.6,'')+Q(70,150,'F_R',C.F,{a:'end',s:14,bg:1})+T(90,312,'egy rugó',{i:1}));
+  h+=g('par',rugo(235,30,170,9,9)+rugo(285,30,170,9,9)+alak(rp(220,170,80,30),C.lenf)+Q(222,100,'D_1',C.y,{a:'end',s:14})+Q(298,100,'D_2',C.y,{a:'start',s:14})+T(260,312,'párhuzamos',{i:1}));
+  h+=g('soros',rugo(420,30,125,7,9)+`<circle cx="420" cy="125" r="3" fill="#1C1C1C"/>`+rugo(420,125,220,7,9)+alak(rp(398,220,44,32),C.lenf)+Q(436,82,'D_1',C.y,{a:'start',s:14})+Q(436,176,'D_2',C.y,{a:'start',s:14})+T(420,312,'soros',{i:1}));
+  return svg(520,325,h)},
+ szov:`<p>A rugó annál nagyobb erővel húz vissza, minél jobban megnyújtjuk: a rugóerő a megnyúlással arányos (<span class="chip" data-d="hooke">Hooke-törvény</span>). Több rugó helyettesíthető egyetlen, eredő rugóállandójú rugóval.</p>`,
+ kp:[['hooke','F_R=−D·Δl','D: rugóállandó (N/m); az erő a megnyúlással ellentétes'],['par','D_e=D_1+D_2','párhuzamos: keményebb'],['soros','\\f{1}{D_e}=\\f{1}{D_1}+\\f{1}{D_2}','soros: lágyabb'],['hooke','E_{rug}=\\f{1}{2}·D·Δl^2','a megnyújtott rugó energiája']],
+ d:{hooke:['Hooke-törvény','Egyensúlyban a rugóerő egyenlő a nehézségi erővel: D·Δl = m·g. Δl a megnyúlás (a nyújtatlan l₀ hosszhoz képest), nem a rugó teljes hossza!'],
+  par:['Párhuzamos kapcsolás','Mindkét rugó ugyanannyit nyúlik, az erők összeadódnak: D_e = D₁ + D₂. Két egyforma rugó párhuzamosan kétszer olyan „kemény”.'],
+  soros:['Soros kapcsolás','Mindkét rugóban ugyanakkora az erő, a megnyúlások összeadódnak: 1/D_e = 1/D₁ + 1/D₂. Két egyforma rugó sorosan feleannyira kemény.']}});
+
+/* ---------- 3.1 lendület, ütközés ---------- */
+P.push({id:'lme-1',fej:'lme',szam:'3.1',cim:'Lendület és ütközések',kep:'Rugalmatlan ütközés: m₁ = 2 kg, v₁ = 3 m/s; m₂ = 1 kg áll',
+ abra(){let h='';const kocsi=(x,w,f,l)=>alak(rp(x,0,w,34),f)+alak(kp(x+12,40,7),'#585A55')+alak(kp(x+w-12,40,7),'#585A55')+T(x+w/2,22,l,{c:C.ink,w:700});
+  h+=g('elotte',T(20,28,'ELŐTTE',{a:'start',c:C.ink,w:700})+`<g transform="translate(0 50)">${kocsi(40,80,C.vf,'2 kg')+kocsi(300,56,C.Ff,'1 kg')}</g>`+ln(20,97,500,97)+ar(124,66,184,66,C.v,2.6)+Q(194,70,'v_1 = 3 m/s',C.v,{a:'start',s:14})+Q(328,44,'v_2 = 0',C.v,{s:14}));
+  h+=g('utana',T(20,148,'UTÁNA',{a:'start',c:C.ink,w:700})+`<g transform="translate(0 170)">${kocsi(250,80,C.vf,'2 kg')+kocsi(330,56,C.Ff,'1 kg')}</g>`+ln(20,217,500,217)+ar(390,186,430,186,C.v,2.6)+Q(440,190,'u = 2 m/s',C.v,{a:'start',s:14}));
+  const S=30,y1=262,y2=300;
+  h+=g('I',T(20,y1-12,'LENDÜLET',{a:'start',c:C.ink,w:700})+alak(rp(120,y1,6*S,16),C.angf)+T(210,y1+12,'I₁ = 6 kg·m/s',{c:C.ink,s:11})+T(112,y1+12,'előtte',{a:'end',c:C.ink,s:12})+alak(rp(120,y2,4*S,16),C.angf)+alak(rp(120+4*S,y2,2*S,16),C.angf,{op:.6})+T(180,y2+12,'4',{c:C.ink,s:11})+T(270,y2+12,'2',{c:C.ink,s:11})+T(112,y2+12,'utána',{a:'end',c:C.ink,s:12})+ln(120+6*S,y1-4,120+6*S,y2+20,C.ang,1.4,'4 3')+T(310,y2+12,'ΣI = 6 kg·m/s – megmarad',{a:'start',c:C.ang,w:700,s:12}));
+  h+=g('E',Q(500,y1+4,'E_{mozg}: 9 J → 6 J',C.F,{a:'end',s:14})+Q(500,y1+24,'Q = 3 J',C.a,{a:'end',s:14}));
+  return svg(520,330,h)},
+ szov:`<p>A lendület (impulzus) a tömeg és a sebesség szorzata – vektor, a sebesség irányába mutat. <b>Zárt rendszerben</b> (a külső erők eredője nulla) a testek <span class="chip" data-d="I">lendületeinek összege állandó</span>, bármilyen ütközés történik is.</p>`,
+ kp:[['I','I=m·v','lendület; kg·m/s'],['I','m_1v_1+m_2v_2=m_1u_1+m_2u_2','lendületmegmaradás (vektori!)'],['F','F·Δt=ΔI','erőlökés = a lendület változása'],['k','k=\\f{\\t{távolodási seb.}}{\\t{közeledési seb.}}','ütközési szám']],
+ d:{elotte:['Ütközés előtt','A 2 kg-os kocsi 3 m/s-mal közeledik az álló 1 kg-os kocsihoz. ΣI = 2·3 + 1·0 = 6 kg·m/s; E_mozg = ½·2·3² = 9 J.'],
+  utana:['Ütközés után','Összetapadnak (k = 0, tökéletesen rugalmatlan ütközés): (2 + 1)·u = 6 ⇒ u = 2 m/s. E_mozg = ½·3·2² = 6 J.'],
+  I:['A lendület megmarad','A sáv hossza a lendület. Előtte csak az 1. kocsinak van lendülete; utána 4 + 2 = 6 kg·m/s oszlik meg a két kocsi között – az összeg nem változott.'],
+  E:['Az energia nem marad meg','Rugalmatlan ütközésnél a mozgási energia egy része belső energiává (hővé, deformációvá) alakul: Q = 9 J − 6 J = 3 J.'],
+  F:['Erőlökés','A lendület megváltozásához erő kell, és számít, mennyi ideig hat: F·Δt = ΔI. Légzsák, gyűrődési zóna: nagyobb Δt ⇒ kisebb erő.'],
+  k:['Ütközési szám','k = 1: tökéletesen rugalmas (E_mozg megmarad); 0 < k < 1: részben rugalmas; k = 0: tökéletesen rugalmatlan (együtt mozognak tovább).']}});
+
+/* ---------- 3.2 munka, energia (csúszkás sávdiagram) ---------- */
+P.push({id:'lme-2',fej:'lme',szam:'3.2',cim:'Munka és energia – a sávdiagram',kep:'m = 2 kg-os test csúszik le h₀ = 5 m magasról, súrlódással (g = 10 m/s²)',
+ cs:{l:'magasság h (m)',min:0,max:5,step:.25,val:2.5,rev:1,f:h=>`h = ${hu(h,2)} m`},
+ abra(h0){const h=h0,Eh=20*h,Qv=6*(5-h),Em=100-Eh-Qv,v=Math.sqrt(Math.max(Em,0));let s='';
+  const A=[30,60],B=[300,300],H=y=>300-y*48,X=y=>A[0]+(5-y)/5*(B[0]-A[0]);
+  s+=alak(pp([[30,60],[300,300],[30,300]]),C.road)+ln(20,300,330,300);
+  const bx=X(h),by=H(h),ang=Math.atan2(240,270),ux=Math.cos(ang),uy=Math.sin(ang),nx=uy,ny=-ux;
+  s+=alak(kp(bx+(-nx)*-11,by+(-ny)*-11,11),C.vf);
+  if(v>.05)s+=g('v',ar(bx+nx*11,by+ny*11,bx+nx*11+ux*v*7,by+ny*11+uy*v*7,C.v,2.6)+Q(bx+nx*11+ux*v*7+8,by+ny*11+uy*v*7-6,'v',C.v,{a:'start',s:15}));
+  s+=g('h',ln(bx+16,by,340,by,C.ink,1,'3 3')+ln(330,300,330,by,C.len,2.2)+Q(338,(300+by)/2+5,'h',C.len,{a:'start',s:16}));
+  const x0=400,w=44,Y=E=>300-E*2.4;let y=300;
+  const seg=(k,E,f,l)=>{if(E<.01)return'';const y2=y-E*2.4,r=g(k,alak(rp(x0,y2,w,E*2.4),f)+(E>6?Q(x0+w/2,(y+y2)/2+5,l,C.ink,{s:14}):''));y=y2;return r};
+  s+=seg('Eh',Eh,C.vf,'E_h')+seg('Em',Em,C.Ff,'E_{mozg}')+seg('Q',Qv,'url(#hat)','Q');
+  s+=g('Emech0',kapocs(x0+w+8,300,x0+w+8,Y(100),10)+Q(x0+w+22,Y(50),'E_{mech,0}',C.ink,{a:'start',s:13})+T(x0+w+22,Y(50)+16,'= 100 J',{a:'start',c:C.ink,s:11}));
+  if(Eh+Em>1)s+=g('Emech',kapocs(x0-8,Y(Eh+Em),x0-8,300,10,C.v)+Q(x0-22,Y((Eh+Em)/2)+4,'E_{mech}',C.v,{a:'end',s:13}));
+  if(Qv>1)s+=g('Q',kapocs(x0-8,Y(100),x0-8,Y(Eh+Em),10,C.a)+Q(x0-22,Y(100-Qv/2)+4,'ΔE_{mech}',C.a,{a:'end',s:13})+T(x0-22,Y(100-Qv/2)+18,'= −Q',{a:'end',c:C.a,s:11}));
+  s+=ertek(185,36,`v = ${hu(v,2)} m/s`,110)+T(x0+w/2,322,'energia',{c:C.ink,w:700});
+  s+=Q(505,24,`E_h = ${hu(Eh,1)} J · E_{mozg} = ${hu(Em,1)} J · Q = ${hu(Qv,1)} J`,C.ink,{a:'end',s:12,w:400});
+  return svg(520,330,s)},
+ szov:`<p>Csúszás közben a <span class="chip" data-d="Eh">helyzeti energia</span> egy része <span class="chip" data-d="Em">mozgási energiává</span> alakul, egy része a súrlódás miatt <span class="chip" data-d="Q">belső energiává (hővé)</span>. A teljes sáv végig ugyanakkora: az energia megmarad, csak a <span class="chip" data-d="Emech">mechanikai energia</span> csökken. Húzd a csúszkát!</p>`,
+ kp:[['W','W=F·s·cos α','munka; J = N·m'],['Em','E_{mozg}=\\f{1}{2}·m·v^2','mozgási energia'],['Eh','E_h=m·g·h','helyzeti energia'],['W','W_{eredő}=ΔE_{mozg}','munkatétel'],['Q','ΔE_{mech}=W_{súrl}=−Q','a súrlódás munkája']],
+ d:{Eh:['Helyzeti energia','E_h = m·g·h = 2·10·h = 20·h joule. A magasság csökkenésével lineárisan fogy.'],
+  Em:['Mozgási energia','E_mozg = ½·m·v². Itt E_mozg = 100 J − E_h − Q, ebből v = √(2E_mozg/m) – a csúszkán az aktuális sebesség leolvasható.'],
+  Q:['Súrlódási hő: ΔE_mech = −Q','A súrlódási erő munkája negatív, a megtett úttal arányos: itt 6 J minden méter magasságcsökkenésre. Ennyivel csökken a mechanikai energia: ΔE_mech = −Q.'],
+  Emech0:['A kezdeti mechanikai energia','A test kezdetben áll 5 m magasan: E_mech,0 = m·g·h₀ = 100 J. A sáv teljes hossza mindig ennyi – az energia megmarad.'],
+  Emech:['Mechanikai energia most','E_mech = E_h + E_mozg. Súrlódásmentes esetben ez végig 100 J lenne.'],
+  h:['Magasság','A magasságot a lejtő aljához (nullszinthez) mérjük. A nullszint választása szabad, csak végig ugyanaz legyen.'],
+  v:['Sebesség','A sebesség a mozgási energiából: ½·2·v² = E_mozg ⇒ v = √E_mozg (m/s).'],
+  W:['Munka','A munka az erő és az elmozdulás erőirányú összetevőjének szorzata. Ha az erő merőleges az elmozdulásra (pl. a nyomóerő), nem végez munkát.']}});
+
+/* ---------- 3.3 Mi marad meg? ---------- */
+P.push({id:'lme-3',fej:'lme',szam:'3.3',cim:'Mi marad meg?',kep:'Megmaradási törvények – melyik folyamatban mi állandó',
+ abra(){let h='';
+  h+=g('I',`<ellipse cx="190" cy="180" rx="150" ry="125" fill="${C.angf}" opacity=".55"/><ellipse cx="190" cy="180" rx="150" ry="125" fill="none" stroke="#1C1C1C" stroke-width="1.6" filter="url(#ink)"/>`+Q(130,50,'I = állandó',C.ang,{s:17}));
+  h+=g('E',`<ellipse cx="330" cy="180" rx="150" ry="125" fill="${C.vf}" opacity=".5"/><ellipse cx="330" cy="180" rx="150" ry="125" fill="none" stroke="#1C1C1C" stroke-width="1.6" filter="url(#ink)"/>`+Q(395,50,'E_{mech} = állandó',C.v,{s:17}));
+  h+=g('rug',`<circle cx="260" cy="150" r="13" fill="#EDE168" stroke="#1C1C1C"/>`+T(260,155,'B',{c:C.ink,w:700})+T(260,182,'rugalmas',{c:C.ink,w:700,s:12})+T(260,197,'ütközés',{c:C.ink,w:700,s:12})+T(260,216,'k = 1',{c:C.ink,s:11}));
+  h+=g('rugtlan',`<circle cx="120" cy="140" r="13" fill="#EDE168" stroke="#1C1C1C"/>`+T(120,145,'A',{c:C.ink,w:700})+T(120,172,'rugalmatlan ütközés,',{c:C.ink,w:700,s:12})+T(120,187,'robbanás',{c:C.ink,w:700,s:12})+Q(120,208,'ΔE_{mech} < 0 vagy > 0',C.ink,{s:13,w:400}));
+  h+=g('kons',`<circle cx="400" cy="140" r="13" fill="#EDE168" stroke="#1C1C1C"/>`+T(400,145,'C',{c:C.ink,w:700})+T(400,172,'inga, hajítás,',{c:C.ink,w:700,s:12})+T(400,187,'súrlódásmentes lejtő',{c:C.ink,w:700,s:12})+T(400,206,'külső, de konzervatív erő',{c:C.ink,s:11}));
+  h+=g('semmi',`<circle cx="470" cy="312" r="13" fill="#EDE168" stroke="#1C1C1C"/>`+T(470,317,'D',{c:C.ink,w:700})+T(445,316,'fékező autó: egyik sem',{a:'end',c:C.ink,w:700,s:12}));
+  return svg(520,335,h)},
+ szov:`<p>Feladatmegoldás előtt két kérdést tegyél fel: <b>1.</b> Zárt-e a rendszer (a külső erők eredője nulla)? Akkor a <span class="chip" data-d="I">lendület</span> megmarad. <b>2.</b> Csak konzervatív erők (nehézségi, rugó) végeznek munkát? Akkor a <span class="chip" data-d="E">mechanikai energia</span> marad meg.</p>`,
+ kp:[['I','ΣF_{külső}=0 ⇒ ΣI=\\t{áll.}','zárt rendszer'],['E','E_{mozg}+E_h+E_{rug}=\\t{áll.}','csak konzervatív erők végeznek munkát'],['rugtlan','ΔE_{mech}=−Q','rugalmatlan ütközés']],
+ d:{I:['Lendületmegmaradás','Ha a rendszerre ható külső erők eredője nulla (vagy az ütközés olyan rövid, hogy a külső erők lökése elhanyagolható), a testek lendületeinek vektori összege állandó.'],
+  E:['Mechanikai energia megmaradása','Ha csak a nehézségi erő és rugóerő végez munkát (súrlódás, közegellenállás, motor nincs), E_mozg + E_h + E_rug állandó.'],
+  rug:['B: rugalmas ütközés','Mindkettő megmarad: két egyenlet, két ismeretlen sebesség. Pl. biliárdgolyók, acélgolyók.'],
+  rugtlan:['A: rugalmatlan ütközés, robbanás','A lendület megmarad, a mechanikai energia nem: ütközéskor hő és deformáció keletkezik (ΔE_mech < 0); robbanáskor kémiai energia alakul mozgásivá (ΔE_mech > 0).'],
+  kons:['C: inga, hajítás, súrlódásmentes lejtő','A nehézségi erő külső erő, ezért a test lendülete változik – de konzervatív, így a mechanikai energia megmarad.'],
+  semmi:['D: egyik sem','Fékező autó: külső erő (súrlódás) hat, és munkát is végez – sem a lendület, sem a mechanikai energia nem marad meg. Ilyenkor a dinamika alapegyenlete vagy a munkatétel segít.']}});
+
+/* ---------- 3.4 teljesítmény, hatásfok ---------- */
+P.push({id:'lme-4',fej:'lme',szam:'3.4',cim:'Teljesítmény és hatásfok',kep:'Energiafolyam egy gépen át (η = 80 %), és egymás utáni gépek',
+ abra(){let h='';
+  h+=g('be',alak('M20 60L170 60L170 160L20 160L45 110Z',C.vf)+T(95,115,'befektetett',{c:C.ink,w:700})+Q(95,48,'ΔE_{összes}',C.v,{s:15}));
+  h+=g('gep',alak(rp(170,50,60,120),'#C6C7C1')+T(200,115,'gép',{c:C.ink,w:700}));
+  h+=g('hasznos',alak('M230 60L400 60L440 100L400 140L230 140Z',C.Gf)+T(320,105,'hasznos (80 %)',{c:C.ink,w:700})+Q(330,48,'ΔE_{hasznos}',C.G,{s:15}));
+  h+=g('veszt',alak('M230 140L230 160Q270 160 270 200L262 200L280 228L298 200L290 200Q290 140 230 140Z','url(#hat)')+T(300,222,'hő, veszteség (20 %)',{a:'start',c:C.a,w:700}));
+  h+=g('lanc',[0,1,2].map(k=>alak(rp(60+k*150,262,70,40),'#C6C7C1')+Q(95+k*150,287,`η_${k+1}`,C.ink,{s:15})+(k<2?ar(132+k*150,282,206+k*150,282,C.ink,2):'')).join('')+ar(20,282,58,282,C.ink,2)+ar(432,282,500,282,C.ink,2)+T(260,325,'η = η₁ · η₂ · η₃ (a hatásfokok szorzódnak)',{c:C.ink,w:700}));
+  return svg(520,335,h)},
+ szov:`<p>A teljesítmény a munkavégzés „sebessége”: mennyi munkát végez a gép egységnyi idő alatt. A hatásfok azt mondja meg, a <span class="chip" data-d="be">befektetett</span> energia hányad része <span class="chip" data-d="hasznos">hasznosul</span>.</p>`,
+ kp:[['be','P=\\f{W}{Δt}','teljesítmény; 1 W = 1 J/s'],['hasznos','P=F·v','egyenletes mozgásnál (húzóerő · sebesség)'],['veszt','η=\\f{ΔE_{hasznos}}{ΔE_{összes}}=\\f{P_h}{P_ö}','hatásfok; η < 1'],['lanc','η=η_1·η_2·η_3','egymás utáni gépek']],
+ d:{be:['Befektetett energia','Pl. az elektromos hálózatból felvett energia vagy az elégetett üzemanyag energiája. 1 kWh = 1000 W · 3600 s = 3,6 MJ.'],
+  gep:['A gép','Energiát alakít át: villanymotor, belső égésű motor, napelem, izom. Energiát nem termel, csak átalakít.'],
+  hasznos:['Hasznos energia','Amire a gépet használjuk: emelés (m·g·Δh), haladás (F·s), melegítés. Egyenletes haladásnál a húzóerő egyenlő a közegellenállással, P = F·v.'],
+  veszt:['Veszteség','A maradék főleg hővé alakul (súrlódás, elektromos ellenállás). Ezért η < 1. Jellemző értékek: benzinmotor ≈ 20–25 %, villanymotor ≈ 90 %, izmok ≈ 20 %.'],
+  lanc:['Egymás utáni gépek','Ha az egyik gép hasznos energiája a következő befektetett energiája, az eredő hatásfok a hatásfokok szorzata: 0,9 · 0,8 · 0,5 = 0,36.']}});
+
+/* ---------- 4.1 egyenletes körmozgás (csúszkás) ---------- */
+P.push({id:'kor-1',fej:'kor',szam:'4.1',cim:'Egyenletes körmozgás',kep:'r = 2 m sugarú körpálya, T = 4 s keringési idő',
+ cs:{l:'idő t (s)',min:0,max:4,step:.1,val:1.5,f:t=>`t = ${hu(t,1)} s`},
+ abra(t){const cx=170,cy=180,R=120,phi=2*Math.PI*t/4,tx=-Math.sin(phi),ty=-Math.cos(phi),deg=phi/D,px=cx+R*Math.cos(phi),py=cy-R*Math.sin(phi);let h='';
+  h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#1C1C1C" stroke-width="1.6" filter="url(#ink)"/>`+ln(cx,cy,cx+R+14,cy,C.ink2,1,'4 3');
+  if(deg>.5)h+=g('iv',`<path d="${iv(cx,cy,R,0,Math.min(deg,359.5))}" fill="none" stroke="${C.len}" stroke-width="5" opacity=".75"/>`);
+  if(deg>.5)h+=g('phi',`<path d="${iv(cx,cy,30,0,Math.min(deg,359.5))}" fill="none" stroke="${C.ang}" stroke-width="2"/>`+Q(cx+42*Math.cos(phi/2),cy-42*Math.sin(phi/2)+5,'φ',C.ang,{s:16,bg:1}));
+  h+=g('r',ln(cx,cy,px,py,C.len,2.4)+hit(cx,cy,px,py)+Q((cx+px)/2-12*tx,(cy+py)/2-12*ty+5,'r',C.len,{s:16,bg:1}));
+  h+=`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#1C1C1C"/>`+alak(kp(px,py,8),C.rosf);
+  h+=g('v',ar(px,py,px+tx*72,py+ty*72,C.v,3)+hit(px,py,px+tx*72,py+ty*72)+Q(px+tx*84,py+ty*84+5,'v',C.v,{s:16,bg:1}));
+  {const ox_=tx*9,oy_=ty*9,ex=px+(cx-px)*.45+ox_,ey=py+(cy-py)*.45+oy_;h+=g('acp',ar(px+ox_,py+oy_,ex,ey,C.a,3)+hit(px,py,ex,ey)+Q(ex+tx*16,ey+ty*16+5,'a_{cp}',C.a,{s:15,bg:1}))}
+  // Δv
+  const ox=430,oy=255,L=50,p1=phi,p2=phi+.5*2*Math.PI/4,v1=[-Math.sin(p1)*L,-Math.cos(p1)*L],v2=[-Math.sin(p2)*L,-Math.cos(p2)*L];
+  h+=g('dv',T(ox,192,'Δt = 0,5 s alatt',{c:C.ink,w:700,s:11})+ar(ox,oy,ox+v1[0],oy+v1[1],C.v,2.2)+ar(ox,oy,ox+v2[0],oy+v2[1],C.v,2.2,'5 3')+ar(ox+v1[0],oy+v1[1],ox+v2[0],oy+v2[1],C.F,2.6)+Q(ox+(v1[0]+v2[0])/2*1.25,oy+(v1[1]+v2[1])/2*1.25+5,'Δv',C.F,{s:15,bg:1})+`<circle cx="${ox}" cy="${oy}" r="2.5" fill="#1C1C1C"/>`);
+  const iv_=2*phi;
+  h+=`<g font-size="13">`+ertek(430,40,`t = ${hu(t,1)} s`,150)+ertek(430,66,`φ = ${hu(phi,2)} rad (${Math.round(deg)}°)`,150)+ertek(430,92,`i = ${hu(iv_,2)} m`,150)+ertek(430,118,'v = 3,14 m/s',150)+ertek(430,144,'a_{cp} = 4,93 m/s²',150)+`</g>`;
+  return svg(520,330,h)},
+ szov:`<p>Egyenletes körmozgásnál a sebesség <b>nagysága</b> állandó, de az <b>iránya</b> folyamatosan változik – ezért van gyorsulás. A <span class="chip" data-d="dv">sebességváltozás</span> mindig a kör középpontja felé mutat: ez a <span class="chip" data-d="acp">centripetális gyorsulás</span>.</p>`,
+ kp:[['phi','ω=\\f{Δφ}{Δt}=\\f{2π}{T}=2π·f','szögsebesség; rad/s'],['iv','i=r·φ','ívhossz (φ radiánban)'],['v','v=\\f{2πr}{T}=ω·r','kerületi sebesség'],['acp','a_{cp}=\\f{v^2}{r}=ω^2·r','centripetális gyorsulás']],
+ d:{iv:['Befutott ív','Az ívhossz i = r·φ, ha a szöget radiánban mérjük. Egy teljes kör: i = 2πr ≈ 12,57 m, ezt T = 4 s alatt teszi meg a test.'],
+  phi:['Szögelfordulás','A sugár által súrolt szög. Egyenletes körmozgásnál egyenletesen nő: ω = 2π/T = π/2 rad/s ≈ 1,57 rad/s.'],
+  r:['Sugár','A kör középpontjától a testig mutat. A sebesség mindig merőleges rá.'],
+  v:['Kerületi sebesség','A pálya érintője irányába mutat, nagysága állandó: v = 2πr/T = 2π·2 m / 4 s ≈ 3,14 m/s.'],
+  acp:['Centripetális gyorsulás','A középpont felé mutat, nagysága a_cp = v²/r = ω²·r ≈ 4,93 m/s². Csak az irány változik, ezért a gyorsulás merőleges a sebességre.'],
+  dv:['A sebességváltozás iránya','A két sebességvektort közös pontból rajzolva a Δv különbségük (narancs). Kis Δt-nél Δv a kör középpontja felé mutat – ezért mutat oda a gyorsulás is: a = Δv/Δt.']}});
+
+/* ---------- 4.2 centripetális erő ---------- */
+P.push({id:'kor-2',fej:'kor',szam:'4.2',cim:'Mi adja a centripetális erőt?',kep:'Négy helyzet: a valódi erők eredője mutat a kör középpontja felé',
+ abra(){let h='';
+  // a) autó
+  h+=g('auto',T(130,22,'a) vízszintes kanyar (felülnézet)',{c:C.ink,w:700,s:11})+`<path d="${iv(40,150,110,-10,80)}" fill="none" stroke="#D6D7D1" stroke-width="18"/>`+`<circle cx="40" cy="150" r="3" fill="#1C1C1C"/>`+ln(40,150,40+110*Math.cos(35*D),150-110*Math.sin(35*D),C.len,1,'4 3')+alak(kp(40+110*Math.cos(35*D),150-110*Math.sin(35*D),8),C.vf)+ar(40+110*Math.cos(35*D),150-110*Math.sin(35*D),40+55*Math.cos(35*D),150-55*Math.sin(35*D),C.Fs,3)+Q(110,118,'F_t',C.Fs,{s:14,bg:1})+ar(130,87,165,137,C.v,2.2)+Q(176,140,'v',C.v,{s:14}));
+  // b) kúpinga
+  const sx=390,sy=30,bx=440,by=120;
+  h+=g('kup',T(390,22,'b) kúpinga',{c:C.ink,w:700,s:11})+ln(sx-30,sy,sx+30,sy,C.ink,2)+ln(sx,sy,sx,by+10,C.ink2,1,'4 3')+`<ellipse cx="${sx}" cy="${by}" rx="50" ry="12" fill="none" stroke="${C.ink2}" stroke-dasharray="4 3"/>`+ln(sx,sy,bx,by,C.ink,1.4)+alak(kp(bx,by,7),C.rosf)+ar(bx,by,bx,by+50,C.G,2.6)+Q(bx+8,by+48,'G',C.G,{a:'start',s:14})+ar(bx,by,bx-50*50/90,by-50,C.F,2.6)+Q(bx-30,by-48,'K',C.F,{s:14,bg:1})+ar(bx,by,bx-28,by,C.a,3)+Q(bx-34,by+4,'F_{cp}',C.a,{a:'end',s:13,bg:1}));
+  // c) döntött pálya
+  const a=20*D,ta=Math.tan(a),sy0=x=>310-(x-30)*ta,B0=[150,sy0(150)],u=[Math.cos(a),-Math.sin(a)],n=[-Math.sin(a),-Math.cos(a)],cc=[B0[0]+n[0]*8,B0[1]+n[1]*8];
+  const blk=[[B0[0]-u[0]*22,B0[1]-u[1]*22],[B0[0]+u[0]*22,B0[1]+u[1]*22],[B0[0]+u[0]*22+n[0]*16,B0[1]+u[1]*22+n[1]*16],[B0[0]-u[0]*22+n[0]*16,B0[1]-u[1]*22+n[1]*16]];
+  h+=g('dont',T(130,188,'c) döntött kanyar (keresztmetszet)',{c:C.ink,w:700,s:11})+alak(pp([[30,310],[240,310],[240,sy0(240)]]),C.road)+alak(pp(blk),C.vf)+ar(cc[0],cc[1],cc[0],cc[1]+52,C.G,2.6)+Q(cc[0]+8,cc[1]+50,'G',C.G,{a:'start',s:14})+ar(cc[0],cc[1],cc[0]-52*ta,cc[1]-52,C.F,2.6)+Q(cc[0]-52*ta-4,cc[1]-56,'F_{ny}',C.F,{a:'end',s:13,bg:1})+ar(cc[0],cc[1],cc[0]-52*ta,cc[1],C.a,3)+Q(cc[0]-52*ta-6,cc[1]+16,'F_{cp}',C.a,{a:'end',s:13,bg:1})+ln(cc[0]-52*ta,cc[1],cc[0]-52*ta,cc[1]-52,C.ink2,1,'3 3')+T(60,236,'← középpont',{c:C.ink2,s:10}));
+  // d) vödör a tetőn
+  const vx=390,vy=262,R=58;
+  h+=g('vodor',T(390,188,'d) vödör a pálya tetején',{c:C.ink,w:700,s:11})+`<circle cx="${vx}" cy="${vy}" r="${R}" fill="none" stroke="${C.ink2}" stroke-dasharray="4 3"/>`+`<circle cx="${vx}" cy="${vy}" r="3" fill="#1C1C1C"/>`+ln(vx,vy,vx,vy-R,C.ink,1.4)+alak(rp(vx-10,vy-R-14,20,16),C.wf)+ar(vx+14,vy-R-6,vx+14,vy-R+38,C.G,2.6)+Q(vx+22,vy-R+34,'G',C.G,{a:'start',s:14})+ar(vx-14,vy-R-6,vx-14,vy-R+28,C.F,2.6)+Q(vx-22,vy-R+26,'K',C.F,{a:'end',s:14})+ar(vx+80,vy-R-6,vx+80,vy-R+56,C.a,3)+Q(vx+80,vy-R+76,'F_{cp}',C.a,{s:14})+Q(vx+80,vy-R+94,'= G + K',C.a,{s:13}));
+  h+=ln(260,10,260,330,C.hair,1)+ln(10,176,510,176,C.hair,1);
+  return svg(520,330,h)},
+ szov:`<p>A centripetális erő <b>nem egy újabb erő</b>, amit be kell rajzolni! Mindig a testre ható valódi erők (súrlódás, kötélerő, nyomóerő, nehézségi erő) <b>eredője</b>, amely a kör középpontja felé mutat. Megoldási recept: rajzold be az erőket → a középpont felé eső összetevők eredője = m·v²/r.</p>`,
+ kp:[['auto','F_{cp}=m·\\f{v^2}{r}=m·ω^2·r','a sugárirányú erők eredője'],['auto','μ_0·m·g≥m·\\f{v^2}{r}','vízszintes kanyar: nem csúszik ki'],['kup','tg α=\\f{v^2}{r·g}','kúpinga, döntött kanyar (súrlódás nélkül)'],['vodor','v_{min}=\\sq{g·r}','a pálya tetején (K = 0)']],
+ d:{auto:['a) Kanyarodó autó','Vízszintes kanyarban egyedül a tapadási súrlódási erő mutat a középpont felé: F_t = m·v²/r. Ha m·v²/r > μ₀·m·g, az autó kicsúszik: v_max = √(μ₀·g·r).'],
+  kup:['b) Kúpinga','A testre csak a nehézségi erő és a kötélerő hat. Függőlegesen egyensúly: K·cos α = m·g; vízszintesen az eredő: K·sin α = m·v²/r ⇒ tg α = v²/(r·g).'],
+  dont:['c) Döntött kanyar','Súrlódás nélkül a nyomóerő és a nehézségi erő eredője vízszintes, a középpont felé mutat: tg α = v²/(r·g). Ennél a „tervezési sebességnél” nem kell súrlódás.'],
+  vodor:['d) Vödör a pálya tetején','A tetőn G és K is lefelé, a középpont felé mutat: m·g + K = m·v²/r. A víz akkor nem ömlik ki, ha K ≥ 0, azaz v ≥ √(g·r).']}});
+
+/* ---------- 5.1 vektorok ---------- */
+P.push({id:'mat-1',fej:'mat',szam:'5.1',cim:'Vektorok: felbontás, összeadás, kivonás',kep:'Merőleges összetevők; paralelogramma-szabály',
+ abra(){let h='';const a=35*D,L=190,ox=30,oy=270,ex=ox+L*Math.cos(a),ey=oy-L*Math.sin(a);
+  h+=g('felb',ln(ox,oy,ex,oy,C.F,1,'4 3')+ln(ex,oy,ex,ey,C.F,1,'4 3')+ar(ox,oy,ex,oy,C.F,2.2,'6 3')+ar(ox,oy,ox,ey,C.F,2.2,'6 3')+ln(ox,ey,ex,ey,C.F,1,'2 3')+Q((ox+ex)/2,oy+20,'F_∥ = F·cos α',C.F,{s:14})+Q(ox+8,ey-8,'F_⊥ = F·sin α',C.F,{a:'start',s:14}));
+  h+=g('pit',ar(ox,oy,ex,ey,C.F,3.2)+hit(ox,oy,ex,ey)+Q((ox+ex)/2-8,(oy+ey)/2-8,'F',C.F,{a:'end',s:17,bg:1}));
+  h+=g('szog',`<path d="${iv(ox,oy,36,0,35)}" fill="none" stroke="${C.ang}" stroke-width="1.8"/>`+Q(ox+48,oy-8,'α',C.ang,{s:15}));
+  const o2=[290,290],F1=[150,-46],F2=[54,-150];
+  h+=g('ossz',ln(o2[0]+F1[0],o2[1]+F1[1],o2[0]+F1[0]+F2[0],o2[1]+F1[1]+F2[1],C.ink2,1,'4 3')+ln(o2[0]+F2[0],o2[1]+F2[1],o2[0]+F1[0]+F2[0],o2[1]+F1[1]+F2[1],C.ink2,1,'4 3')+ar(o2[0],o2[1],o2[0]+F1[0],o2[1]+F1[1],C.F,2.6)+ar(o2[0],o2[1],o2[0]+F2[0],o2[1]+F2[1],C.G,2.6)+ar(o2[0],o2[1],o2[0]+F1[0]+F2[0],o2[1]+F1[1]+F2[1],C.ink,3.2)+Q(o2[0]+F1[0]+10,o2[1]+F1[1]+6,'F_1',C.F,{a:'start',s:15})+Q(o2[0]+F2[0]-8,o2[1]+F2[1],'F_2',C.G,{a:'end',s:15})+Q(o2[0]+F1[0]+F2[0]-10,o2[1]+F1[1]+F2[1]-8,'F_1 + F_2',C.ink,{a:'end',s:14,bg:1}));
+  h+=g('kiv',ar(o2[0]+F2[0],o2[1]+F2[1],o2[0]+F1[0],o2[1]+F1[1],C.a,2.4,'7 3')+hit(o2[0]+F2[0],o2[1]+F2[1],o2[0]+F1[0],o2[1]+F1[1])+Q(o2[0]+(F1[0]+F2[0])/2+18,o2[1]+(F1[1]+F2[1])/2+18,'F_1 − F_2',C.a,{a:'start',s:14,bg:1}));
+  return svg(520,320,h)},
+ szov:`<p>A fizikai vektorokat (sebesség, gyorsulás, erő, lendület) gyakran két, egymásra merőleges irányba bontjuk – például vízszintes és függőleges, vagy lejtővel párhuzamos és arra merőleges irányba.</p>`,
+ kp:[['felb','F_∥=F·cos α, F_⊥=F·sin α','merőleges összetevők'],['szog','tg α=\\f{F_⊥}{F_∥}','az irány'],['pit','F^2=F_∥^2+F_⊥^2','Pitagorasz-tétel'],['ossz','F=F_1+F_2','paralelogramma-szabály'],['kiv','F_1−F_2=F_1+(−F_2)','kivonás']],
+ d:{felb:['Felbontás','Az α szög a vektor és az egyik (itt a vízszintes) irány hajlásszöge. A szög melletti befogó a koszinuszos, a szemközti a szinuszos összetevő.'],
+  pit:['A vektor nagysága','Az összetevők egy derékszögű háromszög befogói, a vektor az átfogó: F = √(F_∥² + F_⊥²).'],
+  szog:['Irányszög','tg α = F_⊥ / F_∥ – ebből számolható vissza az irány.'],
+  ossz:['Összeadás','A két vektort közös kezdőpontból rajzoljuk; az összeg a paralelogramma kezdőpontból induló átlója (vagy: a második vektort az első végéhez fűzzük).'],
+  kiv:['Kivonás','F₁ − F₂ az a vektor, amely F₂ végpontjából F₁ végpontjába mutat. Így számoljuk a Δv = v₂ − v₁ sebességváltozást is.']}});
+
+/* ---------- 5.2 prefixumok ---------- */
+const PRE=[['p','piko',-12,'1 pF: kis kondenzátor kapacitása'],['n','nano',-9,'500 nm: a zöld fény hullámhossza'],['µ','mikro',-6,'70 µm: egy hajszál vastagsága'],['m','milli',-3,'1 mm: a vonalzó legkisebb osztása'],['c','centi',-2,'1 cm = 0,01 m'],['d','deci',-1,'1 dm³ = 1 L'],['h','hekto',2,'1013 hPa: a légnyomás'],['k','kilo',3,'1 km = 1000 m; 1 kWh = 3,6 MJ'],['M','mega',6,'1 MJ: kb. 30 g csoki energiája'],['G','giga',9,'2 GHz: processzor órajele'],['T','tera',12,'1 TB: nagy merevlemez']];
+P.push({id:'mat-2',fej:'mat',szam:'5.2',cim:'Prefixumok és átváltások',kep:'A prefixumok logaritmikus skálán (10⁰ = 1: az alapegység)',
+ abra(){let h='';const X=e=>40+(e+12)*18.3;h+=ar(30,170,500,170,C.ink,1.6);
+  for(let e=-12;e<=12;e+=3)h+=ln(X(e),164,X(e),176)+T(X(e),194,`10${e<0?'⁻':''}${String(Math.abs(e)).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')}`,{c:C.ink,s:11});
+  h+=ln(X(0),150,X(0),190,C.ink,2);
+  PRE.forEach(([j,n,e],k)=>{const up=k%2===0,y=up?100:250,col=e<0?C.v:C.a;h+=g('p'+k,ln(X(e),170,X(e),up?y+12:y-16,col,1.2,'2 2')+`<circle cx="${f1(X(e))}" cy="170" r="5" fill="${e<0?C.vf:C.af}" stroke="#1C1C1C"/>`+T(X(e),up?y:y,j,{c:col,w:700,s:18})+T(X(e),up?y-20:y+18,n,{c:C.ink2,s:10.5}))});
+  h+=T(140,312,'← kicsi: tizedrészek, ezredrészek',{c:C.v,w:700})+T(390,312,'nagy: ezerszeresek →',{c:C.a,w:700});
+  return svg(520,330,h)},
+ szov:`<p>A prefixum a mértékegység elé írva 10 valamelyik hatványával szoroz. Számolás előtt mindig válts alapegységre (m, kg, s), és a végeredményt írd normálalakban.</p>
+  <table class="pref"><tr><th>jel</th>${PRE.map(p=>`<th>${p[0]}</th>`).join('')}</tr><tr><td>érték</td>${PRE.map((p,k)=>`<td data-d="p${k}">10<sup>${p[2]}</sup></td>`).join('')}</tr></table>`,
+ kp:[['atv','1 \\t{m/s}=3,6 \\t{km/h}','sebesség átváltása'],['atv','1 \\t{h}=3600 \\t{s}','idő'],['atv','1 \\t{dm³}=1 \\t{L}=10^{−3} \\t{m³}','térfogat'],['atv','1 \\t{N}=1 \\t{kg·m/s²}','erő']],
+ d:Object.assign({atv:['Átváltások','km/h → m/s: osztás 3,6-tal (pl. 72 km/h = 20 m/s). Térfogatnál a prefixum is köbre emelődik: 1 cm³ = (10⁻² m)³ = 10⁻⁶ m³.']},Object.fromEntries(PRE.map((p,k)=>['p'+k,[`${p[1]} (${p[0]}) = 10^${p[2]}`,p[3]]])))});
+
+/* =================================================================
+   MEGJELENÍTÉS ÉS INTERAKCIÓ
+   ================================================================= */
+let fej=(/^#([a-z]+)/.exec(location.hash)||[])[1];if(!FEJ.some(f=>f[0]===fej))fej='kin';
+function tabok(){$('tabs').innerHTML=FEJ.map(([k,c,a])=>`<button class="tab" role="tab" aria-selected="${k===fej}" data-k="${k}">${c}<small>${a}</small></button>`).join('');
+ $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{fej=b.dataset.k;try{history.replaceState(null,'','#'+fej)}catch(e){}rajzol();scrollTo({top:$('tabs').offsetTop-10,behavior:'smooth'})})}
+const fmt=t=>t.replace(/([ΔΣ]?)([A-Za-zα-ωμ])_(\{[^}]*\}|[A-Za-z0-9áéíóöőúüű∥⊥]+)/g,(_,a,b,c)=>`<span class="m">${a}<i>${b}</i><sub>${c.replace(/[{}]/g,'')}</sub></span>`);
+const ALAP='<p class="rc">Részlet</p><p class="ures">Mutass rá (vagy koppints) az ábra egy részére vagy egy képletre!</p>';
+function rajzol(){tabok();const F=FEJ.find(f=>f[0]===fej);
+ $('fo').innerHTML=`<p class="fejezet"><span>${F[1]}</span><span>${F[2]}</span></p>`+P.filter(p=>p.fej===fej).map(p=>`<section class="tabla" id="${p.id}"><figure><div class="lap" id="l-${p.id}">${p.abra(p.cs?p.cs.val:0)}</div><figcaption>${p.kep}</figcaption>${p.cs?`<div class="csuszka noprint"><label for="c-${p.id}">${p.cs.l}</label><input type="range" id="c-${p.id}" min="${p.cs.min}" max="${p.cs.max}" step="${p.cs.step}" value="${p.cs.rev?p.cs.max-p.cs.val+p.cs.min:p.cs.val}"><output id="o-${p.id}">${p.cs.f(p.cs.val)}</output></div>`:''}<div class="reszlet" id="r-${p.id}" aria-live="polite">${ALAP}</div></figure>
+  <div class="tszov"><h2><span class="sz">${p.szam}</span>${p.cim}</h2>${p.szov}<div class="kpk">${p.kp.map(([k,f,m])=>`<div class="kp" data-d="${k}" tabindex="0">${M(f)}<span class="km">${m}</span></div>`).join('')}</div></div></section>`).join('');
+ P.filter(p=>p.fej===fej).forEach(kot);
+ const h=/^#[a-z]+-(\d)/.exec(location.hash);if(h){const el=document.getElementById(fej+'-'+h[1]);if(el)setTimeout(()=>el.scrollIntoView(),50)}}
+function kot(p){const sec=document.getElementById(p.id),lap=$('l-'+p.id),pan=$('r-'+p.id);let zar=null,akt=null;
+ const set=k=>{akt=k;sec.querySelectorAll('[data-d]').forEach(e=>e.classList.toggle('on',!!k&&e.dataset.d===k));lap.classList.toggle('fokusz',!!k&&!!lap.querySelector(`[data-d="${k}"]`));
+  const d=k&&p.d[k];pan.innerHTML=d?`<p class="rc">${fmt(d[0])}</p><p>${fmt(d[1])}</p>`:ALAP};
+ sec.addEventListener('mouseover',e=>{const t=e.target.closest('[data-d]');if(t&&t.dataset.d!==akt)set(t.dataset.d)});
+ sec.addEventListener('mouseleave',()=>set(zar));
+ sec.addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(t){zar=zar===t.dataset.d?null:t.dataset.d;set(zar||t.dataset.d)}else if(!e.target.closest('input')){zar=null;set(null)}});
+ sec.addEventListener('focusin',e=>{const t=e.target.closest('[data-d]');if(t)set(t.dataset.d)});
+ sec.addEventListener('keydown',e=>{if(e.key==='Escape'){zar=null;set(null)}});
+ if(p.cs){const inp=$('c-'+p.id),o=$('o-'+p.id);inp.addEventListener('input',()=>{let v=+inp.value;if(p.cs.rev)v=p.cs.max-v+p.cs.min;o.textContent=p.cs.f(v);lap.innerHTML=p.abra(v);set(akt)})}}
+window.addEventListener('hashchange',()=>{const f=(/^#([a-z]+)/.exec(location.hash)||[])[1];if(f&&f!==fej&&FEJ.some(x=>x[0]===f)){fej=f;rajzol()}});
+window.OSSZ={P,M};
+rajzol();
+}
+</script>
+</body>
+</html>

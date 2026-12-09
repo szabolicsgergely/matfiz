@@ -193,7 +193,38 @@ window.RF = {
     teruletlabor: { cim: 'Területlabor: (a + b)²', tema: 'alg3', targy: 'mat',
       leiras: 'Csúszkával állítsd az a és b hosszát: a négyzet négy részre esik, és a képlet minden tagja élőben számolódik.' },
     mozgas: { cim: 'Két autó: egyenletes mozgás', tema: 'kin1', targy: 'fiz',
-      leiras: 'Két autó indul különböző helyről, különböző sebességgel. Hol és mikor találkoznak? Az út–idő grafikonon a két egyenes metszéspontja a válasz.' }
+      leiras: 'Két autó indul különböző helyről, különböző sebességgel. Hol és mikor találkoznak? Az út–idő grafikonon a két egyenes metszéspontja a válasz.' },
+    'k1-hold': { cim: 'A Hold pályája: előrehaladás és „esés”', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k1.html#szim-6', lecke: 'fiz11-4-k1', feladat: '6. feladat', leiras: 'Kövesd a Holdat a pályáján: mennyit halad előre, és mennyit „esik” a Föld felé ugyanannyi idő alatt? Az esés a centripetális gyorsulásból jön.' },
+    'k1-valto': { cim: 'Kerékpárváltó: fogszám és sebesség', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k1.html#szim-7', lecke: 'fiz11-4-k1', feladat: '7. feladat', leiras: 'Állítsd a lánckerekek fogszámát és a pedálozás ütemét: hogyan függ ettől a hátsó kerék fordulatszáma és a kerékpár sebessége?' },
+    'k1-kerekek': { cim: 'Óriáskerekek: sebesség és centripetális gyorsulás', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k1.html#szim-8', lecke: 'fiz11-4-k1', feladat: '8. feladat', leiras: 'Két óriáskerék különböző sugárral és keringési idővel: melyik kabin gyorsabb, és melyikben nagyobb a centripetális gyorsulás?' },
+    'k1-fold': { cim: 'Budapest a forgó Földön', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k1.html#szim-9', lecke: 'fiz11-4-k1', feladat: '9. feladat', leiras: 'A földrajzi szélesség függvényében: mekkora sugarú körön, mekkora sebességgel és gyorsulással kering egy pont a Föld forgása miatt?' },
+    'k1-centrifuga': { cim: 'Centrifugálás: fordulatszám-program', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k1.html#szim-10', lecke: 'fiz11-4-k1', feladat: '10. feladat', leiras: 'A mosógép dobjának fordulatszám–idő grafikonja; leolvasható az aktuális fordulatszám, a fordulatok száma és a ruhára ható gyorsulás.' },
+    'k2-kanyar': { cim: 'Esős kanyar: tapadás a vízszintes kanyarban', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-1', lecke: 'fiz11-4-k2', feladat: '1. feladat', leiras: 'Sebesség, kanyarsugár, tapadási együttható: mikor elég a súrlódás a kanyarodáshoz, és mikor csúszik ki az autó?' },
+    'k2-rotor': { cim: 'A Rotor: tapadás a forgó falon', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-2', lecke: 'fiz11-4-k2', feladat: '2. feladat', leiras: 'Mekkora fordulatszámnál marad fenn az utas a falon, ha kihúzzák alóla a padlót? A nyomóerő adja a centripetális erőt, a súrlódás tartja meg.' },
+    'k2-kupinga': { cim: 'Kúpinga a patak fölött', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-3', lecke: 'fiz11-4-k2', feladat: '3. feladat', leiras: 'A kilendülés szögétől függ a kötélerő és a sebesség: meddig bírja a kötél?' },
+    'k2-repulo': { cim: 'Kanyarodó repülőgép – szimulátor', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2-repulo.html', lecke: 'fiz11-4-k2', feladat: '4. feladat (2015. okt. emelt érettségi)', leiras: 'Dőlésszög, sebesség, fordulókör sugara: a felhajtóerő és a nehézségi erő eredője adja a centripetális erőt.' },
+    'k2-dontott': { cim: 'Döntött versenypálya', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-5', lecke: 'fiz11-4-k2', feladat: '5. feladat', leiras: 'Döntött kanyar keresztmetszete: a nyomóerő és a nehézségi erő eredője – milyen sebességnél nem kell súrlódás?' },
+    'k2-vodor': { cim: 'Vödör függőleges körpályán', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-6', lecke: 'fiz11-4-k2', feladat: '6. feladat', leiras: 'Mekkora periódusidőnél ömlik ki a víz a pálya tetején? Kötélerő a pálya különböző pontjain.' },
+    'k2-hullamvasut': { cim: 'Hullámvasút-hurok', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-7', lecke: 'fiz11-4-k2', feladat: '7. feladat', leiras: 'A hurok sugara és a sebesség: mekkora erővel nyomja az ülés az utast alul és felül?' },
+    'k2-autopalya': { cim: 'Autópálya-kanyar', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-8', lecke: 'fiz11-4-k2', feladat: '8. feladat', leiras: 'Enyhén döntött autópálya-kanyar: tervezési sebesség és a szükséges súrlódás.' },
+    'k2-kupinga2': { cim: 'Kúpinga: periódusidő és szög', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-9', lecke: 'fiz11-4-k2', feladat: '9. feladat', leiras: 'A periódusidő állításával változik a kilendülés szöge és a fonálerő.' },
+    'k2-kiskocsi': { cim: 'Erőmérős forgó kiskocsi', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-10', lecke: 'fiz11-4-k2', feladat: '10. feladat', leiras: 'Tömeg, fordulatszám, sugár: mekkora erőt mutat az erőmérő? A centripetális erő mérése.' },
+    'k2-dontott-surl': { cim: 'Döntött kanyar súrlódással', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-11', lecke: 'fiz11-4-k2', feladat: '11. feladat', leiras: 'Döntött pálya és súrlódás együtt: a legkisebb és a legnagyobb biztonságos sebesség.' },
+    'k2-plato': { cim: 'Láda a platón a kanyarban', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-12', lecke: 'fiz11-4-k2', feladat: '12. feladat', leiras: 'Mikor csúszik meg a platón a láda, ha az autó kanyarodik?' },
+    'k2-gyongy': { cim: 'Gyöngy a forgó karikán', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-13', lecke: 'fiz11-4-k2', feladat: '13. feladat', leiras: 'A karika fordulatszámától függően hol áll meg a gyöngy? Egy meglepő határfordulatszám.' },
+    'k2-tolcser': { cim: 'Érme a gyűjtőtölcsérben', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-14', lecke: 'fiz11-4-k2', feladat: '14. feladat', leiras: 'Kúp alakú tölcsérben keringő érme: a sugár és a sebesség kapcsolata.' },
+    'k2-bicikli': { cim: 'Kanyarodó kerékpáros', tema: 'fiz11-4', targy: 'fiz', fajl: 'allomas-fiz11-4-k2.html#szim-15', lecke: 'fiz11-4-k2', feladat: '15. feladat', leiras: 'Miért dől be a kerékpáros a kanyarban? A dőlésszög és a sebesség kapcsolata.' }
+  },
+
+  /* Összefoglaló ábrák – az osszefoglalo-fiz11.html táblái (atlasz-stílusú, színes képlettár) */
+  abrak: {
+    fiz11: { fajl: 'osszefoglalo-fiz11.html', fejezetek: [
+      { id: 'kin', cim: 'I. Kinematika', tablak: ['A sebesség–idő grafikon: meredekség és terület', 'Mozgásgrafikonok kapcsolata', 'Négyzetes úttörvény – az 1 : 3 : 5 szabály', 'Vízszintes hajítás: két független mozgás'] },
+      { id: 'din', cim: 'II. Dinamika', tablak: ['Newton törvényei', 'Erők a lejtőn', 'Súrlódás: tapadás és csúszás', 'Rugóerő és rugók kapcsolása'] },
+      { id: 'lme', cim: 'III. Lendület, munka, energia', tablak: ['Lendület és ütközések', 'Munka és energia – a sávdiagram', 'Mi marad meg?', 'Teljesítmény és hatásfok'] },
+      { id: 'kor', cim: 'IV. Körmozgás', tablak: ['Egyenletes körmozgás', 'Mi adja a centripetális erőt?'] },
+      { id: 'mat', cim: 'Matematikai eszközök', tablak: ['Vektorok: felbontás, összeadás, kivonás', 'Prefixumok és átváltások'] }
+    ] }
   },
 
   /* Könyvtár – a könyvtáros bővíti. tipus: video | interaktiv | gyujtemeny | verseny | tankonyv | eszkoz */
