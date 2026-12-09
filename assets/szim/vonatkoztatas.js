@@ -57,11 +57,11 @@ SZ.reg('fekezes',{cim:'Fékező platós autó – ki honnan nézi?',mount(el,c={
   if(P.seb){if(fold&&S.vt>.05)h+=nyil(xf-30,pl-120,xf-30+S.vt*14,pl-120,C.v,5)+Q(xf-30+S.vt*14+6,pl-128,'v','autó',C.v);
    const vg=fold?S.vg:S.vg-S.vt;if(Math.abs(vg)>.05)h+=nyil(gc,pl-110,gc+vg*14,pl-110,C.v,5)+Q(gc+vg*14+6,pl-118,'v','láda',C.v);
    if(fold&&S.fek)h+=nyil(xf-30,pl-170,xf-30-P.a*14,pl-170,C.a,5)+Q(xf-30-P.a*14-8,pl-178,'a','autó',C.a,'end');}
-  if(P.ero){h+=nyil(gc,gy,gc,gy+70,C.g,5)+Q(gc+8,gy+74,'G','',C.g)+nyil(gc,gy,gc,gy-70,C.o,5)+Q(gc+8,gy-62,'F','ny',C.o);
+  if(P.ero){h+=nyil(gc,gy,gc,gy+100,C.g,5)+Q(gc+8,gy+104,'G','',C.g)+nyil(gc,gy,gc,gy-100,C.o,5)+Q(gc+8,gy-92,'F','ny',C.o);
    let Fs=0;if(S.fek&&!S.kont)Fs=S.csusz?P.mu*gg:P.a;
-   if(Fs>0)h+=nyil(gc,pl-4,gc-Fs*12,pl-4,C.tu,5)+Q(gc-Fs*12-6,pl+24,'F','s',C.tu,'end');
-   const fal=S.kont&&S.fek?P.a:0;if(fal>0)h+=nyil(gx,gy+10,gx-fal*12,gy+10,C.o,5)+Q(gx-fal*12-6,gy+40,'F','fal',C.o,'end');
-   if(!fold&&S.fek)h+=nyil(gx,gy-16,gx+P.a*12,gy-16,C.ros,5,'10 6')+Q(gx+P.a*12+6,gy-22,'F','teh',C.ros);}
+   if(Fs>0)h+=nyil(gc,pl-4,gc-Fs*18,pl-4,C.tu,5)+Q(gc-Fs*18-6,pl+24,'F','s',C.tu,'end');
+   const fal=S.kont&&S.fek?P.a:0;if(fal>0)h+=nyil(gx,gy+10,gx-fal*18,gy+10,C.o,5)+Q(gx-fal*18-6,gy+40,'F','fal',C.o,'end');
+   if(!fold&&S.fek)h+=nyil(gx,gy-16,gx+P.a*18,gy-16,C.ros,5,'10 6')+Q(gx+P.a*18+6,gy-22,'F','teh',C.ros);}
   g('cap').innerHTML=(fold?'Kamera a földön: inerciarendszer':'Kamera az autón: gyorsuló (fékező) rendszer')+' <span style="font-weight:400">· '+(S.vege?'Az autó megállt.':S.fek?(S.csusz?'Az autó fékez – a láda csúszik a platón.':S.kont?'Az autó fékez – a láda a fülkének támaszkodik.':'Az autó fékez – a láda tapad.'):S.t>0?'Az autó egyenletesen halad.':'Indítás')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 520" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
   g('ki').innerHTML=`a láda megcsúszik, ha <i>a</i> &gt; <i>μ g</i> = ${fmt(P.mu*gg,1)} m/s²`;};
@@ -88,8 +88,8 @@ SZ.reg('plato',{cim:'Láda a platón a kanyarban',mount(el,c={},opt={}){
    h+=`<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(ang)})">${alak(rp(-1.2*K,-3*K,2.4*K,6*K),C.vf)}${alak(rp(-1.2*K,-3*K,2.4*K,1.6*K),C.wf)}</g>`;
    // láda: off kifelé
    const[bx,by]=pt(R+S.off,th-1/R);h+=`<g transform="translate(${f1(bx)} ${f1(by)}) rotate(${f1(ang)})">${alak(rp(-.6*K,-.6*K,1.2*K,1.2*K),C.of)}</g>`;
-   if(P.ero){const ix=-Math.cos(th),iy=Math.sin(th),Fs=Math.min(A.need,P.mu)*gg*9;h+=nyil(bx,by,bx+ix*Fs,by+iy*Fs,C.tu,5)+Q(bx+ix*Fs-10,by+iy*Fs-12,'F','s',C.tu,'end');
-    const vx=-Math.sin(th),vy=-Math.cos(th);h+=nyil(bx,by,bx+vx*90,by+vy*90,C.v,5)+Q(bx+vx*90+10,by+vy*90,'v','',C.v);}
+   if(P.ero){const ix=-Math.cos(th),iy=Math.sin(th),Fs=Math.min(A.need,P.mu)*gg*14;h+=nyil(bx,by,bx+ix*Fs,by+iy*Fs,C.tu,5)+Q(bx+ix*Fs-10,by+iy*Fs-12,'F','s',C.tu,'end');
+    const vx=-Math.sin(th),vy=-Math.cos(th);h+=nyil(bx,by,bx+vx*120,by+vy*120,C.v,5)+Q(bx+vx*120+10,by+vy*120,'v','',C.v);}
    }
   else{const K=48,X0=840,Y0=330,O={x:X0-R*K,y:Y0},rot=(r,a)=>[O.x+r*K*Math.cos(a-th),O.y-r*K*Math.sin(a-th)];
    h+=`<line x1="${X0-4*K}" y1="0" x2="${X0-4*K}" y2="640" stroke="${C.path}" stroke-width="2"/>`;
@@ -98,10 +98,10 @@ SZ.reg('plato',{cim:'Láda a platón a kanyarban',mount(el,c={},opt={}){
    h+=alak(rp(X0-1.2*K,Y0-3*K,2.4*K,6*K),C.vf)+alak(rp(X0-1.2*K,Y0-3*K,2.4*K,1.6*K),C.wf);
    h+=vpont(X0-1.2*K+14,Y0+2.6*K,'vonatkoztatási pont: az autó');h+=`<line x1="${X0+1.2*K}" y1="${Y0-1.2*K}" x2="${X0+1.2*K}" y2="${Y0+3*K}" stroke="${C.ink}" stroke-width="6"/>`;
    const bx=X0+S.off*K,by=Y0+1*K;h+=alak(rp(bx-.6*K,by-.6*K,1.2*K,1.2*K),C.of);
-   if(P.ero){const Fs=Math.min(A.need,P.mu)*gg*14,Fcf=A.v*A.v/(R+S.off)*14;
+   if(P.ero){const Fs=Math.min(A.need,P.mu)*gg*20,Fcf=A.v*A.v/(R+S.off)*20;
     h+=nyil(bx-.6*K,by,bx-.6*K-Fs,by,C.tu,5)+Q(bx-.6*K-Fs-6,by-14,'F','s',C.tu,'end');
     h+=nyil(bx+.6*K,by,bx+.6*K+Fcf,by,C.ros,5,'10 6')+Q(bx+.6*K+Fcf+6,by-14,'F','cf',C.ros);
-    if(S.rog&&A.need>P.mu){const Ff=(A.need-P.mu)*gg*14;h+=nyil(X0+1.2*K,by+30,X0+1.2*K-Ff,by+30,C.o,5)+Q(X0+1.2*K-Ff-6,by+60,'F','fal',C.o,'end');}}
+    if(S.rog&&A.need>P.mu){const Ff=(A.need-P.mu)*gg*20;h+=nyil(X0+1.2*K,by+30,X0+1.2*K-Ff,by+30,C.o,5)+Q(X0+1.2*K-Ff-6,by+60,'F','fal',C.o,'end');}}
    h+=nyil(200,120,90,120,C.ink2,3)+SZ.T(210,128,'a kör középpontja',{s:20,a:'start',c:C.ink2});}
   g('cap').innerHTML=(fold?'Kamera a földön (felülnézet): inerciarendszer':'Kamera a platón: forgó rendszer')+' <span style="font-weight:400">· '+(!S.kezd?'Indítás':S.rog?'A láda kicsúszott a plató széléig.':A.ok?'A láda a platón marad.':'A láda csúszik a platón…')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 640" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
@@ -113,7 +113,7 @@ SZ.reg('plato',{cim:'Láda a platón a kanyarban',mount(el,c={},opt={}){
 
 /* ============ 3. Golyós forgató (kúpinga a tengelyen) ============ */
 SZ.reg('forgato',{cim:'A golyós forgató',mount(el,c={},opt={}){
- const g=sav(el,{k1:'a teremből',k2:'a forgóval együtt forogva',sl:[['w','szögsebesség <i>ω</i>',0,16,.1,c.w||10],['L','zsinórhossz <i>L</i>',.1,.5,.01,c.L||.2]]});
+ const g=sav(el,{k1:'a teremből',k2:'a forgóval együtt forogva',extra:'<button class="btn" type="button" data-act="komp">Komponensek</button>',sl:[['w','szögsebesség <i>ω</i>',0,16,.1,c.w||10],['L','zsinórhossz <i>L</i>',.1,.5,.01,c.L||.2]]});
  const P={kam:c.kamera||'fold',ero:!!c.erok,w:10,L:.2},gg=9.81;let S={th:0,w:0,fel:false};
  const fi=w=>{const cs=gg/(w*w*P.L);return cs>=1||!isFinite(cs)?0:Math.acos(cs);};
  const rajz=()=>{const fold=P.kam==='fold',w=S.w,phi=fi(w),K=(160+260*(P.L-.1)/.4)/P.L,ax=700,py=110,r=P.L*Math.sin(phi),yb=py+P.L*Math.cos(phi)*K;let h=SZ.DEFS;
@@ -127,7 +127,7 @@ SZ.reg('forgato',{cim:'A golyós forgató',mount(el,c={},opt={}){
   if(!behind)h+=golyo;
   if(P.ero){const F=.3*P.L*K/gg,Gl=gg*F,ux=(ax-bx),uy=(py-by),ul=Math.hypot(ux,uy)||1,Kl=gg/Math.cos(phi)*F;
    h+=nyil(bx,by,bx,by+Gl,C.g,5)+Q(bx+10,by+Gl,'G','',C.g);
-   const kk=Kl/(P.L*K);h+=nyil(bx,by,bx+ux*kk,by+uy*kk,C.o,5)+Q(bx+ux*kk+(ux<0?10:-10),by+uy*kk,'K','',C.o,ux<0?'start':'end');
+   const kk=Kl/(P.L*K);h+=nyil(bx,by,bx+ux*kk,by+uy*kk,C.o,5)+Q(bx+ux*kk+(ux<0?10:-10),by+uy*kk,'K','',C.o,ux<0?'start':'end');if(P.komp)h+=nyil(bx,by,bx+ux*kk,by,C.o,2.5,'8 5')+nyil(bx,by,bx,by+uy*kk,C.o,2.5,'8 5')+SZ.T(bx+ux*kk,by+26,'K·sin φ',{s:20,c:C.o,a:'middle'})+SZ.T(bx+(ux<0?-10:10),by+uy*kk+6,'K·cos φ',{s:20,c:C.o,a:ux<0?'end':'start'});
    const Fh=w*w*r*F,dir=Math.sign(bx-ax)||1;
    if(fold){if(Fh>2)h+=nyil(bx,by+40,bx-dir*Fh*Math.abs(Math.cos(th)),by+40,C.a,4,'10 6')+Q(bx-dir*Fh*Math.abs(Math.cos(th))/2,by+80,'F','cp',C.a,'middle');}
    else if(Fh>2)h+=nyil(bx,by,bx+Fh,by,C.ros,5,'10 6')+Q(bx+Fh+8,by-8,'F','cf',C.ros);}
@@ -139,6 +139,7 @@ SZ.reg('forgato',{cim:'A golyós forgató',mount(el,c={},opt={}){
  const wmax=()=>Math.floor(Math.sqrt(3*gg/P.L)*10)/10;const wi=g('w');
  const korlat=()=>{wi.max=wmax();if(+wi.value>wmax())wi.value=wmax();P.w=+wi.value;g('wo').textContent=fmt(P.w,1)+' 1/s';};
  csuszka(g,P,'w',x=>fmt(x,1)+' 1/s',ujra);csuszka(g,P,'L',x=>fmt(x*100,0)+' cm',ujra);g('L').addEventListener('input',()=>{korlat();ujra(false);});korlat();gombok(el,P,rajz,ujra);
- el.querySelector('[data-act=go]').textContent='Felpörgetés';S.w=P.w;rajz();L.start();
+ el.querySelector('[data-act=go]').textContent='Felpörgetés';
+ {const kb=el.querySelector('[data-act=komp]');kb.onclick=()=>{P.komp=!P.komp;kb.classList.toggle('on',P.komp);rajz();};}S.w=P.w;rajz();L.start();
  return {stop(){L.stop();}};}});
 })();

@@ -141,6 +141,7 @@ h3{font-size:22px;margin:0 0 4px}
 <script src="assets/szim/rotor.js"></script>
 <script src="assets/szim/kupinga.js"></script>
 <script src="assets/szim/dontott.js"></script>
+<script src="assets/szim/csonkakup.js"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -307,7 +308,17 @@ const TASKS=[
   {q:'Legfeljebb mekkora sebességgel veheti be a kanyart?',unit:'km/h',ans:16.1,tol:.02,sol:M(String.raw`<p>[[v_{max} = \s{μgr} ≈ 4,47 m/s ≈ 16 km/h]]</p>`)}],
  hints:[['1. Kulcsgondolat','A kerékpárt is a tapadási súrlódás tartja körpályán.'],['2. Összefüggés','[[μ ≥ v^2/(gr)]]'],['3. Dőlés','A kerékpáros úgy dől be, hogy a talajtól kapott erők eredője a súlypontján menjen át.'],['4. Szög','[[tg α = F_{s}/F_{ny} = v^2/(gr)]].']].map(([a,b])=>[a,M(b)]),
  widget:'curve',cfg:{v:18,r:10,mu:.2,obj:'bike'},
- quiz:[{q:'Állítsd be a legnagyobb sebességet (km/h), amellyel nedves úton (μ = 0,2) még nem csúszik meg!',check:()=>{const v=S2('cv'),mu=S2('cm'),r=S2('cr');return Math.abs(mu-.2)>.001||r!==10?'μ = 0,2 és r = 10 m legyen!':v>16.1?'Ez már megcsúszik.':v<15?'Gyorsabban is mehet.':true},exp:'≈ 16 km/h.'}]}
+ quiz:[{q:'Állítsd be a legnagyobb sebességet (km/h), amellyel nedves úton (μ = 0,2) még nem csúszik meg!',check:()=>{const v=S2('cv'),mu=S2('cm'),r=S2('cr');return Math.abs(mu-.2)>.001||r!==10?'μ = 0,2 és r = 10 m legyen!':v>16.1?'Ez már megcsúszik.':v<15?'Gyorsabban is mehet.':true},exp:'≈ 16 km/h.'}]},
+{id:16,grp:'Bónusz',title:'Forgó csonkakúp',level:9,
+ text:`<p>Egy vidámparki forgó „csonkakúp” fala felfelé szűkül: a fal 10°-os szöget zár be a függőlegessel, az alsó sugár 3 m, a magasság 5,6 m. A szerkezet percenként 34 fordulatot tesz, a ruha és a fal között μ = 0,5. A forgó fal belső oldalára simuló utast különböző magasságokban „elengedjük” (g = 10 m/s²).</p>`,
+ parts:[
+  {q:'<b>Dönts!</b> Hol tapad meg az utas a falon?',choice:['csak a fal alsó részén','csak a fal felső részén','mindenhol','sehol'],ok:0,sol:M(String.raw`<p>A fal felfelé szűkül, ezért a nyomóerő befelé <b>és lefelé</b> mutat, a súrlódásnak a nehézségi erőt és a nyomóerő lefelé mutató összetevőjét is tartania kell. Sugárirányban és függőlegesen: [[F_{ny} cos α + F_{s} sin α = mω^2 r]], [[F_{s} cos α = mg + F_{ny} sin α]] ⇒ [[F_{ny} = m(ω^2 r cos α − g sin α)]], [[F_{s} = m(ω^2 r sin α + g cos α)]]. A tapadás feltétele [[F_{s} ≤ μF_{ny}]]: [[ω^2 r ≥ \f{g(cos α + μ sin α)}{μ cos α − sin α} ≈ 33,6 \f{m}{s^2}]]. Nagyobb sugáron (lent) teljesül, kisebb sugáron (fent) nem: <b>csak a fal alsó részén tapad.</b></p>`)},
+  {q:'Milyen magasságig tapad az utas (a fal aljától mérve)?',unit:'m',ans:1.97,tol:.04,sol:M(String.raw`<p>[[ω = 2π · \f{34}{60} ≈ 3,56 \f{1}{s}]], [[r_{min} = \f{33,6}{ω^2} ≈ 2,65 m]], [[h = \f{3 − 2,65}{tg 10°} ≈ 2,0 m]].</p>`)},
+  {q:'<b>Dönts!</b> Ahol nem tapad, merre indul el az utas?',choice:['a fal mentén lefelé','a fal mentén felfelé','elválik a faltól és leesik'],ok:0,sol:M(String.raw`<p>A nyomóerő ott is pozitív ([[ω^2 r cos α > g sin α]]), tehát a fal mellett marad, de a súrlódás nem elég: <b>a fal mentén lefelé csúszik</b> (közben egyre nagyobb sugárra ér).</p>`)},
+  {q:'<b>Dönts!</b> Megtapad-e végül valahol?',choice:['igen, a határ (kb. 2 m) alatt, ahol már elég a súrlódás','nem, mindig leér az aljáig','nem, egyre gyorsabban csúszik'],ok:0,sol:M(String.raw`<p>Lefelé csúszva nő a sugár, nő a szükséges centripetális erő és vele a nyomóerő. A határ alatt a csúszási súrlódás már nagyobb, mint amennyi a tartáshoz kell, ezért lassul és <b>megáll – onnan tapad.</b></p>`)}],
+ hints:[['1. Kulcsgondolat','A fal felfelé szűkül: a nyomóerő a tengely felé <b>és lefelé</b> mutat.'],['2. Erők','Sugárirány: [[F_{ny} cos α + F_{s} sin α = mω^2 r]]; függőlegesen: [[F_{s} cos α = mg + F_{ny} sin α]].'],['3. Feltétel','Tapadás: [[F_{s} ≤ μ F_{ny}]], azaz [[ω^2 r ≥ g\\f{cos α + μ sin α}{μ cos α − sin α}]].'],['4. Hol?','A sugár felfelé csökken: [[r = 3 m − h · tg 10°]].']].map(([a,b])=>[a,M(b)]),
+ widget:'csonka',cfg:{R0:3,H:5.6,h:4,n:34,mu:.5,alpha:10},
+ quiz:[{q:'Mekkora fordulatszám kell ahhoz, hogy az utas a fal tetején (h = 5,6 m) is megtapadjon? Állítsd be a legkisebbet!',check:()=>{const n=S2('cn');return Math.abs(S2('cm')-.5)>.001||S2('ca')!==10?'μ = 0,5 és 10°-os fal legyen!':n<39.1?'Ennél a fal tetején még lecsúszik.':n>40.5?'Kisebb fordulatszám is elég.':true},exp:'A tetején r = 3 − 5,6 · tg 10° ≈ 2,01 m, ω² ≥ 33,6/2,01 ≈ 16,7 → ω ≈ 4,09 1/s → kb. 39,1/perc.'}]}
 ];
 
 /* ================= SZIMULÁCIÓK ================= */
@@ -329,6 +340,7 @@ W.curve=(el,c)=>{aktSzim=SZ.mount('kanyar',el,c);};
 W.rotor=(el,c)=>{aktSzim=SZ.mount('rotor',el,c);};
 W.cone=(el,c)=>{aktSzim=SZ.mount('kupinga',el,c);};
 W.bank=(el,c)=>{aktSzim=SZ.mount('dontott',el,c);};
+W.csonka=(el,c)=>{aktSzim=SZ.mount('csonkakup',el,c);};
 /* 6, 7: függőleges kör */
 W.loop=(el,c)=>{const B=c.mode==='bucket';UI(el,B?'Vödör függőleges körpályán':'Hullámvasút-hurok',B?[['lT','periódusidő (s)',0.8,3,0.01,c.T]]:[['lr','hurok sugara (m)',5,25,0.1,c.r],['lv','sebesség a tetőn (m/s)',5,20,0.5,c.v]]);
  const draw=()=>{let r,vt,m=c.m;if(B){r=c.r;const T0=S2('lT');vt=2*Math.PI*r/T0;}else{r=S2('lr');vt=S2('lv');}

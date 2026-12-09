@@ -5,20 +5,25 @@
 .szimdoboz .cap{font:700 1em Tinos,"Times New Roman",serif;margin:.3em 0 .2em}
 .szimdoboz .sl{display:grid;grid-template-columns:minmax(5em,auto) minmax(6em,1fr) minmax(4.5em,auto);gap:.5em;align-items:center;margin-top:.3em}
 .szimdoboz .sl label{white-space:nowrap;font-weight:400;color:#585A55}
-.szimdoboz .sl input{accent-color:#1C1C1C;width:100%;height:1.8em;margin:0}
-.szimdoboz .sl output{font:600 1.1em "STIX Two Text","Cambria Math",serif;white-space:nowrap;text-align:right}
+.szimdoboz .sl input{width:100%;height:1.8em;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.szimdoboz input[type=range]::-webkit-slider-runnable-track{height:2px;background:#D6D5D1}
+.szimdoboz input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:.75em;height:.75em;margin-top:calc(1px - .375em);background:#FBFAF8;border:1.5px solid #1C1C1C;border-radius:50%}
+.szimdoboz input[type=range]::-moz-range-track{height:2px;background:#D6D5D1}
+.szimdoboz input[type=range]::-moz-range-thumb{width:.65em;height:.65em;background:#FBFAF8;border:1.5px solid #1C1C1C;border-radius:50%}
+.szimdoboz input[type=range]:focus-visible{outline:1px dotted #1C1C1C;outline-offset:2px}
+.szimdoboz .sl output{font:400 1.05em "STIX Two Text","Cambria Math",serif;white-space:nowrap;text-align:right}
 .szimdoboz .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.5em;margin-top:.5em}
-.szimdoboz .rd{border:1px solid #D6D5D1;padding:.25em .5em;background:transparent}
+.szimdoboz .rd{border:0;border-top:1px solid #D6D5D1;padding:.25em 0;background:transparent}
 .szimdoboz .rd span{display:block;font-size:.75em;color:#585A55}
-.szimdoboz .rd b{font:600 1.2em "STIX Two Text","Cambria Math",serif;white-space:nowrap}
+.szimdoboz .rd b{font:400 1.15em "STIX Two Text","Cambria Math",serif;white-space:nowrap}
 .szimdoboz .verdict{margin-top:.5em;font-size:1.05em}
-.szimdoboz .verdict b{padding:.05em .45em .05em 1.5em;border:1px solid;background-repeat:no-repeat;background-position:.35em 50%;background-size:.9em .9em}
-.szimdoboz .verdict .y{border-color:#2C6B37;color:#2C6B37;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%232C6B37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
-.szimdoboz .verdict .n{border-color:#B3302A;color:#B3302A;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23B3302A' stroke-width='2.2' stroke-linecap='round'/></svg>")}
-.szimdoboz .btn{font:400 .9em Arimo,Arial,sans-serif;padding:.3em .8em;border:1px solid #D6D5D1;background:transparent;color:#1C1C1C;cursor:pointer;min-height:2.1em;border-radius:0}
-.szimdoboz .btn:hover{border-color:#1C1C1C}
-.szimdoboz .btn.on{border-color:#1C1C1C;box-shadow:inset 0 -3px 0 #1C1C1C}
-.szimdoboz .btn.main{background:#EDE168;border:1.5px solid #1C1C1C;box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.szimdoboz .verdict b{padding:0 0 0 1.25em;border:0;background-repeat:no-repeat;background-position:0 50%;background-size:.9em .9em;font-weight:400}
+.szimdoboz .verdict .y{color:#2C6B37;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%232C6B37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.szimdoboz .verdict .n{color:#B3302A;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23B3302A' stroke-width='2.2' stroke-linecap='round'/></svg>")}
+.szimdoboz .btn{font:400 .9em Arimo,Arial,sans-serif;padding:.3em .5em;border:0;background:transparent;color:#585A55;cursor:pointer;min-height:2.1em;border-radius:0}
+.szimdoboz .btn:hover{color:#1C1C1C}
+.szimdoboz .btn.on{color:#1C1C1C;box-shadow:inset 0 -2px 0 #1C1C1C}
+.szimdoboz .btn.main{color:#1C1C1C;border:1px solid #1C1C1C;padding:.3em .8em}
 .szimdoboz .btn:disabled,.szimdoboz input:disabled{opacity:.45}
 .szimdoboz .szk{display:flex;flex-wrap:wrap;gap:.45em .9em;align-items:center;margin-bottom:.45em}
 .szimdoboz .szk .sl{margin:0 1.2em 0 0;flex:1 1 16em;min-width:14em}

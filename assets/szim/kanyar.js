@@ -17,8 +17,8 @@ UI(el,c.obj==='bike'?'Kerékpáros a kanyarban':c.obj==='láda'?'Láda a platón
   px=(s0===null?cx:ccx)+(s0===null?R:Rp)*Math.cos(th);py=cy-(s0===null?R:Rp)*Math.sin(th);
   const tx=-Math.sin(th),ty=-Math.cos(th),inx=-Math.cos(th),iny=Math.sin(th);
   s+=`${SZ.fx(`<rect x="${px-9}" y="${py-6}" width="18" height="12" transform="rotate(${-90+th/D*-1+0} ${px} ${py})"/>`,'#C9D3DA',1.2)}`;
-  s+=arrow(px,py,px+40*tx,py+40*ty,C.v)+lab(px+40*tx+6,py+40*ty-4,'v',C.v);
-  const L=Math.min(70,20+40*Math.min(need,mu)/Math.max(mu,.05));s+=arrow(px,py,px+inx*L,py+iny*L,C.a,2.6)+T(px+inx*L-4,py+iny*L+16,'F'+'<tspan font-size="10" dy="3">s</tspan>',{f:'STIX Two Text,serif',i:1,s:15,c:C.a,a:'end'});
+  s+=arrow(px,py,px+58*tx,py+58*ty,C.v,2.8)+lab(px+58*tx+6,py+58*ty-4,'v',C.v);
+  const L=Math.min(110,30+70*Math.min(need,mu)/Math.max(mu,.05));s+=arrow(px,py,px+inx*L,py+iny*L,C.a,3)+T(px+inx*L-4,py+iny*L+16,'F'+'<tspan font-size="10" dy="3">s</tspan>',{f:'STIX Two Text,serif',i:1,s:15,c:C.a,a:'end'});
   if(!ok&&s0===null)s+=arrow(px,py,px+38,py-14,C.ink2,1.4,'')+T(px+40,py-18,'kicsúszik',{s:11,c:C.a});
   s+=bars(250,40,32,need,mu,'kell','van')+T(282,30,'súrlódási együttható',{s:10.5});
   if(c.obj==='bike'){const al=Math.atan(need)/D;s+=T(282,200,`bedőlés: ${fmt(al,1)}°`,{s:12});}
