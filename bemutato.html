@@ -64,7 +64,7 @@ table.mer th{font:700 20px Arimo,Arial,sans-serif;background:var(--field)}
 table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-bottom:2px solid var(--ink);background:var(--field);padding:2px 6px}
 .lista{font-size:32px;line-height:1.5;margin:0;padding-left:1.2em}
 .lista li{margin:4px 0}
-.pg{position:absolute;right:26px;bottom:16px;display:flex;gap:5px}.pg i{width:12px;height:12px;border:1px solid #D6D5D1;box-sizing:border-box;display:block}.pg i.k{background:#1C1C1C;border-color:#1C1C1C}.pg i.a{border-color:#1C1C1C;box-shadow:0 4px 0 -1px #1C1C1C}
+.pg{position:absolute;right:26px;bottom:14px;font:400 16px Arimo,Arial,sans-serif;color:#585A55;font-variant-numeric:tabular-nums}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1C1C1C;color:#fff;font:16px Arimo,Arial,sans-serif;padding:8px 16px;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.on{opacity:.92}
 /* ---- feladat-dia: előbb a szöveg, aztán a szimuláció ---- */
@@ -75,6 +75,8 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .fel .fsz .q{font-size:40px;transition:font-size .55s}
 .fel .fszim{min-width:0;overflow:hidden}
 .fel.nyit{grid-template-columns:560px 1fr;gap:34px}
+.fel.szeles.nyit{grid-template-columns:380px 1fr;gap:26px}.fel.szeles.nyit .fsz .big,.fel.szeles.nyit .fsz .q{font-size:25px}
+.fel.szeles .szimdoboz .plate svg{max-height:none}
 .fel.nyit .fsz .big{font-size:29px}.fel.nyit .fsz .q{font-size:28px;margin-top:16px}
 .slide .szimdoboz{font-size:21px}
 .fel .szimdoboz .plate svg{max-height:450px}
@@ -194,11 +196,11 @@ const tarol={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON
 /* ---------- egy dia felépítése ---------- */
 function diaHTML(d,pre){const t=d.tipus||'html';
  if(t==='video'){const yt=d.youtube;return `${d.cim?`<p class="kicker">${d.cim} · videó</p>`:''}<div class="vidbox">${/^p/.test(pre)?`<div class="video-he">Videó: ${d.cim||yt}</div>`:`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${d.cim||'videó'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><p class="video-l"><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Ha nem indul el: megnyitás a YouTube-on ↗</a></p>`;}
- if(t==='feladat')return `<div class="fel"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
+ if(t==='feladat')return `<div class="fel${d.szeles?' szeles':''}"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
  if(t==='szim')return `${d.cim?`<h2 class="kis">${d.cim}</h2>`:''}<div class="szimdoboz teljes" data-szim="${d.szim}"></div>${d.alatta?`<div class="alatta frag">${d.alatta}</div>`:''}`;
  return d.html||'';}
 function epit(i,pre){const d=DEF.diak[i];const s=document.createElement('section');s.className='slide '+(d.tipus||'html');
- s.innerHTML=`<div class="run"><span>${d.fej||''}</span><span>${DEF.cim}</span></div>`+diaHTML(d,pre)+`<div class="pg" title="${i+1}. dia / ${DEF.diak.length}">${DEF.diak.map((_,j)=>`<i class="${j<i?'k':j===i?'a':''}"></i>`).join('')}</div>`;
+ s.innerHTML=`<div class="run"><span>${d.fej||''}</span><span>${DEF.cim}</span></div>`+diaHTML(d,pre)+`<div class="pg">${i+1} / ${DEF.diak.length}</div>`;
  s.querySelectorAll('[data-m]').forEach(e=>{e.innerHTML=M(e.dataset.m)});
  s._stops=[];s._pre=pre;return s;}
 function inditas(s,i){const d=DEF.diak[i],pre=s._pre;
