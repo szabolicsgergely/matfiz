@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Bemutató</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/szim/szim.css">
+<style>
+:root{--bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--road:#D6D7D1;--hl:#EDE168;
+ --v:#1F4E8C;--vf:#8FC3E3;--a:#B3302A;--af:#EC8F86;--F:#94480C;--Ff:#F2B15E;--G:#2C6B37;--Gf:#9DCB8C;--Fs:#1C6A60;--Fsf:#9FD4C6;--ang:#773B70;--angf:#C998C6;--len:#6A4536;--lenf:#D6B866;--w:#1A6990;--wf:#AAD8EC;--ros:#A2304E;--rosf:#F0A9B4}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a2b29}
+body{font-family:Tinos,"Times New Roman",serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;flex:none;transform-origin:center center;background:var(--bg)}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+.slide{position:absolute;inset:0;display:none;padding:36px 64px 30px;box-sizing:border-box;overflow:hidden}
+.slide.active{display:block}
+aside.notes{display:none!important}
+.frag{visibility:hidden;opacity:0;transition:opacity .35s}
+.frag.shown{visibility:visible;opacity:1}
+.run{display:flex;justify-content:space-between;font:700 20px Arimo,Arial,sans-serif;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:22px}
+.run span:last-child{font-weight:400;color:var(--ink2)}
+.kicker{font:700 20px Arimo,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+h2{font-size:52px;line-height:1.1;margin:0 0 20px}
+.big{font-size:34px;line-height:1.42}
+.big p{margin:0 0 16px}
+.q{font-weight:700;border-left:8px solid var(--ink);padding:6px 0 6px 20px;margin-top:24px;font-size:36px;background:var(--hl);box-shadow:3px 3px 0 #1C1C1C;border:2px solid #1C1C1C;border-left-width:8px}
+.cols{display:grid;grid-template-columns:600px 1fr;gap:34px;align-items:start}
+.cols.half{grid-template-columns:1fr 1fr}
+.box{border:2px solid var(--ink);background:var(--bg);padding:14px 18px}
+.cap{font:700 20px Tinos,serif;margin-top:6px}
+.m{font-family:"STIX Two Text","Cambria Math",serif}
+.m i{font-style:italic}.m .up{font-style:normal}
+.m sub,.m sup{font-size:.62em;line-height:0}
+.m .op{margin:0 .22em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.1}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .12em}
+.sq{border-top:1.5px solid currentColor;padding:0 .08em}
+.vek{position:relative;display:inline-block}.vek::before{content:'';position:absolute;left:8%;right:0;top:-.1em;height:.32em;background:no-repeat right center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3h17M14 .5L19 3 14 5.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E")}
+.eq{font-size:58px;margin:18px 0}
+.eq.kozep{text-align:center}
+.lep{font-size:36px;line-height:1.5;margin:8px 0}
+.lep .m{font-size:42px}
+.kiemel{background:var(--hl);border:2px solid #1C1C1C;box-shadow:3px 3px 0 #1C1C1C;padding:8px 18px;display:inline-block}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font:20px Arimo,Arial,sans-serif;margin:0 0 10px}
+.sl{display:flex;align-items:center;gap:10px}
+.sl label{font-weight:700;white-space:nowrap}
+.sl input{width:230px;accent-color:#1C1C1C}
+.sl output{min-width:120px;font:600 24px "STIX Two Text",serif}
+.b{font:700 19px Arimo,Arial,sans-serif;padding:8px 16px;border:2px solid #1C1C1C;background:var(--field);color:var(--ink);cursor:pointer;border-radius:0}
+.b.on{background:var(--hl);box-shadow:2px 2px 0 #1C1C1C}
+.lap{border:2px solid var(--ink);background:var(--bg)}
+.lap svg{display:block;width:100%;height:auto}
+.allapot{font:700 26px Arimo,Arial,sans-serif;margin-top:10px;padding:8px 14px;border:2px solid #1C1C1C;display:inline-block;background:var(--field)}
+.allapot.jo{background:#9DCB8C}.allapot.rossz{background:#EC8F86}
+table.mer{border-collapse:collapse;font-size:32px}
+table.mer td,table.mer th{border:2px solid var(--ink);padding:8px 14px;text-align:left}
+table.mer th{font:700 20px Arimo,Arial,sans-serif;background:var(--field)}
+table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-bottom:2px solid var(--ink);background:var(--field);padding:2px 6px}
+.lista{font-size:32px;line-height:1.5;margin:0;padding-left:1.2em}
+.lista li{margin:4px 0}
+.pg{position:absolute;right:22px;bottom:14px;font:14px Arimo,Arial,sans-serif;color:var(--ink2)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1C1C1C;color:#fff;font:16px Arimo,Arial,sans-serif;padding:8px 16px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:.92}
+#fekete{position:fixed;inset:0;background:#000;display:none;z-index:9}
+/* ---- feladat-dia: előbb a szöveg, aztán a szimuláció ---- */
+.fel{display:grid;grid-template-columns:1fr 0fr;gap:0;align-items:start;transition:grid-template-columns .55s ease,gap .55s ease}
+.fel .fsz{min-width:0}
+.fel .fsz .big{font-size:40px;line-height:1.45;transition:font-size .55s}
+.fel .fsz h2{transition:font-size .55s}
+.fel .fsz .q{font-size:38px;transition:font-size .55s}
+.fel .fszim{min-width:0;overflow:hidden}
+.fel.nyit{grid-template-columns:560px 1fr;gap:34px}
+.fel.nyit .fsz .big{font-size:27px}.fel.nyit .fsz h2{font-size:40px}.fel.nyit .fsz .q{font-size:27px;margin-top:16px}
+.slide .szimdoboz{font-size:21px}
+.fel .szimdoboz .plate svg{max-height:450px}
+.szimdoboz.teljes{font-size:22px}
+.szimdoboz.teljes .plate svg{max-height:610px}
+.slide.szim h2.kis{font-size:34px;margin:0 0 10px}
+.alatta{font-size:28px;margin-top:10px}
+/* ---- eszköztár (vetítő ablak) ---- */
+#eszt{position:fixed;left:14px;bottom:14px;display:flex;gap:6px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none}
+#eszt.on{opacity:1;pointer-events:auto}
+#eszt button{font:700 15px Arimo,Arial,sans-serif;padding:8px 12px;border:2px solid #1C1C1C;background:#F5F5F2;cursor:pointer;min-height:40px}
+#eszt button.fo{background:#EDE168;box-shadow:2px 2px 0 #1C1C1C}
+/* ---- előadói nézet ---- */
+html:has(body.eloado){overflow:auto}
+body.eloado{overflow:auto;background:#ECEDE8;font-family:Arimo,Arial,sans-serif}
+#ea{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto 1fr;gap:12px 18px;padding:12px 16px;height:100vh;box-sizing:border-box}
+#ea-fej{grid-column:1/3;display:flex;align-items:center;gap:18px;border-bottom:2px solid #1C1C1C;padding-bottom:8px;font:700 20px Arimo,Arial,sans-serif}
+#ea-fej .cim{flex:1}
+#ea-fej .ido{font:700 30px Arimo,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#ea button{font:700 16px Arimo,Arial,sans-serif;padding:7px 12px;border:2px solid #1C1C1C;background:#F5F5F2;cursor:pointer;min-height:40px}
+#ea button.fo{background:#EDE168;box-shadow:2px 2px 0 #1C1C1C}
+.ea-bal,.ea-jobb{display:flex;flex-direction:column;gap:8px;min-height:0}
+.ea-cim{font:700 13px Arimo,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#585A55;display:flex;justify-content:space-between;align-items:center}
+.elonezet{position:relative;overflow:hidden;border:2px solid #1C1C1C;background:#ECEDE8;flex:none}
+.elonezet>.belso{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}
+.elonezet .slide{display:block}
+.ea-gombok{display:flex;gap:8px;flex-wrap:wrap}
+#ea-jegyzet{flex:1;min-height:120px;overflow:auto;border:2px solid #1C1C1C;background:#F5F5F2;padding:12px 16px;line-height:1.5}
+#ea-lista{position:fixed;inset:40px;background:#ECEDE8;border:2px solid #1C1C1C;box-shadow:6px 6px 0 #1C1C1C;padding:16px;overflow:auto;display:none;z-index:5}
+#ea-lista.on{display:block}
+#ea-lista button{display:block;width:100%;text-align:left;margin:4px 0;font:16px Arimo,Arial,sans-serif!important;min-height:44px}
+#ea-lista button.most{background:#EDE168}
+#nyito{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#ECEDE8;font-family:Tinos,serif;z-index:20}
+#nyito .doboz{max-width:760px;padding:30px;border:2px solid #1C1C1C;background:#F5F5F2}
+#nyito a{display:block;font:700 22px Arimo,Arial,sans-serif;color:#1C1C1C;margin:10px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<div id="viewport"><div id="stage"></div></div>
+<div id="eszt"><button id="b-h" type="button" title="Vissza (←)">◀</button><button id="b-e" type="button" title="Tovább (→)">▶</button><button id="b-ea" class="fo" type="button">Előadói nézet (E)</button><button id="b-t" type="button">Teljes képernyő (F)</button><button id="b-f" type="button">Fekete (B)</button></div>
+<div id="toast"></div><div id="fekete"></div>
+<script src="assets/szim/kozos.js"></script>
+<script>
+/* Könyv rajz- és képletsegédek a tartalomfájlokhoz (M, ar, Q, T, alak, kp, rp, pp, iv, svg, ln) */
+const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',F:'#94480C',Ff:'#F2B15E',G:'#2C6B37',Gf:'#9DCB8C',Fs:'#1C6A60',Fsf:'#9FD4C6',ang:'#773B70',angf:'#C998C6',len:'#6A4536',lenf:'#D6B866',w:'#1A6990',wf:'#AAD8EC',ros:'#A2304E',rosf:'#F0A9B4',ink:'#1C1C1C',ink2:'#585A55',road:'#D6D7D1',hair:'#C6C7C1',field:'#F5F5F2',hl:'#EDE168'};
+const D=Math.PI/180,f1=x=>Math.round(x*10)/10,hu=(x,d=2)=>(+(+x).toFixed(d)).toString().replace('.',',');
+const VC={v:C.v,a:C.a,g:C.a,r:C.len,L:C.len,l:C.len,h:C.len,s:C.len,F:C.F,K:C.F,N:C.F,A:C.F,G:C.G,M:C.G,'μ':C.Fs,'ω':C.ang,'φ':C.ang,'α':C.ang};
+function col(b,sub){if(b==='F'&&sub==='cp')return C.a;if(b==='F'&&/^(t|s|cs)$/.test(sub||''))return C.Fs;if(b==='F'&&sub==='teh')return C.ros;if(b==='a'&&sub==='rendszer')return C.a;if(b==='t'||b==='T'||b==='m'||b==='π')return C.ink;return VC[b]||C.ink}
+function M(s){let o='',k=0;const grp=()=>{if(s[k]!=='{')return s[k++]||'';let d=0,st=++k;for(;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){if(!d)break;d--}}const r=s.slice(st,k);k++;return r};
+ while(k<s.length){const c=s[k];
+  if(c==='\\'){const m=/^\\(f|sq|t)/.exec(s.slice(k));k+=m[0].length;if(m[1]==='f'){const a=grp(),b=grp();o+=`<span class="frac"><span>${M(a)}</span><span>${M(b)}</span></span>`}else if(m[1]==='sq')o+=`√<span class="sq">${M(grp())}</span>`;else o+=`<span class="up">${grp()}</span>`;continue}
+  if(c===' '){o+=' ';k++;continue}
+  if('=+−-·<>≤≥≈⇒∼'.includes(c)){o+=`<span class="op">${c==='-'?'−':c}</span>`;k++;continue}
+  if(/[0-9,()\[\]%°.\/:;!?]/.test(c)){o+=c;k++;continue}
+  if(c==='^'){k++;o+=`<sup>${M(grp())}</sup>`;continue}
+  let pre='';if((c==='Δ'||c==='Σ')&&/[A-Za-zα-ω]/.test(s[k+1]||'')){pre=c;k++}
+  const m=/^[A-Za-zα-ωμπ]+/.exec(s.slice(k));if(!m){o+=s[k++];continue}
+  if(m[0].length>1&&/^(tg|sin|cos|ctg)/.test(m[0])){const w=/^(tg|sin|cos|ctg)/.exec(m[0])[0];o+=`<span class="up">${w}</span>`;k+=w.length;continue}
+  const b=m[0][0];k++;let sub='';if(s[k]==='_'){k++;sub=grp()}
+  o+=`<span style="color:${col(b,sub)}">${pre}<i${b==='π'?' class="up"':''}>${b}</i>${sub?`<sub>${sub}</sub>`:''}</span>`}
+ return o}
+
+/* ---------------- SVG-segédek (Könyv) ---------------- */
+const ln=(x1,y1,x2,y2,c=C.ink,w=2,dash)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+function ar(x1,y1,x2,y2,c=C.ink,w=4,dash){const L=Math.hypot(x2-x1,y2-y1);if(L<3)return'';const ux=(x2-x1)/L,uy=(y2-y1)/L,hl=Math.min(18,L*.45),hw=w<3?5:7,bx=x2-ux*hl,by=y2-uy*hl;
+ return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(bx+ux)}" y2="${f1(by+uy)}" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/><path d="M${f1(x2)} ${f1(y2)}L${f1(bx-uy*hw)} ${f1(by+ux*hw)}L${f1(bx+uy*hw)} ${f1(by-ux*hw)}Z" fill="${c}"/>`}
+function Q(x,y,s,c=C.ink,o={}){const fs=o.s||26;let h='',m=/^([ΔΣ]?)([A-Za-zα-ωμ])(?:_\{([^}]*)\}|_(\S+?))?(\s.*|=.*)?$/.exec(s);
+ if(m){if(m[1])h+=`<tspan font-style="normal">${m[1]}</tspan>`;h+=`<tspan font-style="italic">${m[2]}</tspan>`;const sb=m[3]||m[4];if(sb)h+=`<tspan dy="6" font-size="${fs*.66}" font-style="normal">${sb}</tspan><tspan dy="-6"></tspan>`;if(m[5])h+=`<tspan font-style="normal">${m[5].replace(/</g,'&lt;')}</tspan>`}else h=s;
+ return `<text x="${f1(x)}" y="${f1(y)}" font-family="STIX Two Text,Cambria Math,serif" font-size="${fs}" font-weight="600" fill="${c}" text-anchor="${o.a||'middle'}" paint-order="stroke" stroke="#ECEDE8" stroke-width="5" stroke-linejoin="round">${h}</text>`}
+const T=(x,y,s,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-family="Arimo,Arial,sans-serif" font-size="${o.s||18}" fill="${o.c||C.ink2}" text-anchor="${o.a||'middle'}" font-weight="${o.w||400}"${o.i?' font-style="italic"':''}>${s}</text>`;
+function alak(d,fill,o={}){return (fill?`<path d="${d}" fill="${fill}" transform="translate(2 1.5)"/><path d="${d}" fill="url(#rast)"/>`:'')+`<path d="${d}" fill="none" stroke="${o.s||C.ink}" stroke-width="${o.w||2.2}" stroke-linejoin="round"${o.dash?` stroke-dasharray="${o.dash}"`:''} filter="url(#ink)"/>`}
+const kp=(cx,cy,r)=>`M${f1(cx-r)} ${f1(cy)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const rp=(x,y,w,h)=>`M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z`;
+const pp=a=>'M'+a.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z';
+function iv(cx,cy,r,a1,a2){const x1=cx+r*Math.cos(a1*D),y1=cy-r*Math.sin(a1*D),x2=cx+r*Math.cos(a2*D),y2=cy-r*Math.sin(a2*D);return `M${f1(x1)} ${f1(y1)}A${r} ${r} 0 ${Math.abs(a2-a1)>180?1:0} ${a2>a1?0:1} ${f1(x2)} ${f1(y2)}`}
+const DEFS=`<defs><pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" font-family="Arimo,Arial,sans-serif">${DEFS}${s}</svg>`;
+
+</script>
+<script>
+/* =====================================================================
+   BEMUTATÓ-MOTOR. Használat: bemutato.html#<id>  (pl. #kg2, #kg2/5 = 5. dia)
+   Előadói nézet: E billentyű vagy az eszköztár gombja (bemutato.html?eloado#<id>).
+   Tartalom: bemutatok/<id>.js → BEMUTATO({id,cim,modulok:[…],diak:[…],rajz:{…}})
+   Dia-típusok: 'html' (szabad HTML, .frag lépések, data-m képletek, data-rajz, data-szim)
+                'feladat' (kicker, cim, szoveg, kerdes, szim, cfg) – 1. lépés: megjelenik a szimuláció
+                'szim' (cim?, szim, cfg, alatta?) – csak a szimuláció
+   ===================================================================== */
+'use strict';
+const ELOADO=/[?&]eloado\b/.test(location.search);
+let DEF=null,cur=0,lep=0,fekete=false;
+window.BEMUTATO=d=>{DEF=d;};
+const $id=id=>document.getElementById(id);
+function betolt(src){return new Promise((ok,hiba)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>hiba(new Error(src));document.head.appendChild(s);});}
+function toast(t,ms=2200){const e=$id('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms);}
+const tarol={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- egy dia felépítése ---------- */
+function diaHTML(d){const t=d.tipus||'html';
+ if(t==='feladat')return `<div class="fel"><div class="fsz">${d.kicker?`<p class="kicker">${d.kicker}</p>`:''}<h2>${d.cim||''}</h2><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
+ if(t==='szim')return `${d.cim?`<h2 class="kis">${d.cim}</h2>`:''}<div class="szimdoboz teljes" data-szim="${d.szim}"></div>${d.alatta?`<div class="alatta frag">${d.alatta}</div>`:''}`;
+ return d.html||'';}
+function epit(i,pre){const d=DEF.diak[i];const s=document.createElement('section');s.className='slide '+(d.tipus||'html');
+ s.innerHTML=`<div class="run"><span>${d.fej||''}</span><span>${DEF.cim}</span></div>`+diaHTML(d)+`<div class="pg">${i+1} / ${DEF.diak.length}</div>`;
+ s.querySelectorAll('[data-m]').forEach(e=>{e.innerHTML=M(e.dataset.m)});
+ s._stops=[];s._pre=pre;return s;}
+function inditas(s,i){const d=DEF.diak[i],pre=s._pre;
+ s.querySelectorAll('[data-szim]').forEach((e,k)=>{let cfg=d.cfg||{};if(e.dataset.cfg)try{cfg=JSON.parse(e.dataset.cfg)}catch(x){}
+  try{const h=SZ.mount(e.dataset.szim,e,cfg,{pre:pre+'s'+k+'-'});if(h&&h.stop)s._stops.push(h.stop);}catch(x){e.textContent='Hiba a szimulációban: '+x.message;console.error(e.dataset.szim,x);}});
+ s.querySelectorAll('[data-rajz]').forEach(e=>{const f=DEF.rajz&&DEF.rajz[e.dataset.rajz];if(f){const h=f(e,s,pre);if(h&&h.stop)s._stops.push(h.stop);}});}
+function leallit(s){if(s&&s._stops)s._stops.forEach(f=>{try{f()}catch(e){}});}
+function lepesek(i){return DEF._lep[i];}
+function lepesAllit(s,k){[...s.querySelectorAll('.frag')].forEach((f,j)=>f.classList.toggle('shown',j<k));s.querySelectorAll('.fel').forEach(f=>f.classList.toggle('nyit',!!f.querySelector('.fszim.shown')));}
+
+/* ---------- vetítő ---------- */
+let aktS=null;
+function fit(){const st=$id('stage');if(!st)return;const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${k})`;}
+function mutat(i,k){i=Math.max(0,Math.min(DEF.diak.length-1,i));k=Math.max(0,Math.min(lepesek(i),k));
+ if(i!==cur||!aktS){leallit(aktS);const st=$id('stage');st.innerHTML='';aktS=epit(i,'v-');aktS.classList.add('active');st.appendChild(aktS);cur=i;lepesAllit(aktS,k);inditas(aktS,i);}
+ else lepesAllit(aktS,k);
+ lep=k;try{history.replaceState(null,'','#'+DEF.id+'/'+(cur+1))}catch(e){}kuld();}
+function elore(){if(lep<lepesek(cur))mutat(cur,lep+1);else if(cur<DEF.diak.length-1)mutat(cur+1,0);}
+function hatra(){if(lep>0)mutat(cur,lep-1);else if(cur>0)mutat(cur-1,lepesek(cur-1));}
+function feketeAllit(v){fekete=v;$id('fekete').style.display=v?'block':'none';kuld();}
+function teljes(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+
+/* ---------- kommunikáció a két ablak között ---------- */
+let csat=null,eloadoAblak=null;
+function csatorna(){try{csat=new BroadcastChannel('bemutato-'+DEF.id);csat.onmessage=e=>uzenet(e.data);}catch(e){csat=null;}addEventListener('message',e=>uzenet(e.data));}
+function post(m){m.b=DEF.id;if(ELOADO){if(window.opener&&!window.opener.closed){try{window.opener.postMessage(m,'*');return}catch(e){}}if(csat)csat.postMessage(m);}
+ else{if(eloadoAblak&&!eloadoAblak.closed){try{eloadoAblak.postMessage(m,'*')}catch(e){}}if(csat)csat.postMessage(m);}}
+function kuld(){if(!ELOADO)post({t:'allapot',i:cur,k:lep,f:fekete});}
+function uzenet(m){if(!m||m.b!==DEF.id)return;
+ if(!ELOADO){if(m.t==='hello')kuld();else if(m.t==='cmd'){if(m.c==='next')elore();else if(m.c==='prev')hatra();else if(m.c==='go')mutat(m.i,m.k||0);else if(m.c==='fekete')feketeAllit(!fekete);}}
+ else if(m.t==='allapot')eaFrissit(m.i,m.k,m.f);}
+function eloadoNyit(){if(eloadoAblak&&!eloadoAblak.closed){eloadoAblak.focus();return;}
+ const url=location.pathname+'?eloado#'+DEF.id;eloadoAblak=window.open(url,'eloado-'+DEF.id,'width=1280,height=800');
+ if(!eloadoAblak)toast('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ennél az oldalnál, majd nyomd meg újra az E-t!',5000);}
+
+/* ---------- előadói nézet ---------- */
+let eaAllapot={i:-1,k:-1},eaMost=null,eaKov=null,eaStart=Date.now(),eaSzunet=0,eaAll=false,eaAllKezd=0;
+function elonezet(doboz,i,k,pre,regi){leallit(regi);const b=doboz.querySelector('.belso');b.innerHTML='';if(i==null||i>=DEF.diak.length){b.innerHTML='<p style="font:40px Arimo,Arial,sans-serif;padding:60px">– vége –</p>';return null;}
+ const s=epit(i,pre);s.classList.add('active');b.appendChild(s);lepesAllit(s,k);inditas(s,i);return s;}
+function eaMeret(){document.querySelectorAll('.elonezet').forEach(d=>{const w=d.clientWidth;d.style.height=(w*900/1600)+'px';d.querySelector('.belso').style.transform=`scale(${w/1600})`;});}
+function eaFrissit(i,k,f){const ujDia=i!==eaAllapot.i;eaAllapot={i,k};
+ if(ujDia){eaMost=elonezet($id('ea-most'),i,k,'pm-',eaMost);}else if(eaMost)lepesAllit(eaMost,k);
+ const ki=k<lepesek(i)?i:i+1,kk=k<lepesek(i)?k+1:0;eaKov=elonezet($id('ea-kov'),ki<DEF.diak.length?ki:null,kk,'pk-',eaKov);
+ $id('ea-kovcim').textContent=k<lepesek(i)?'Következő: ugyanez a dia, '+(k+1)+'. lépés':'Következő dia';
+ const d=DEF.diak[i];$id('ea-jegyzet').innerHTML=d.jegyzet||'<i style="color:#585A55">Ehhez a diához nincs jegyzet.</i>';
+ $id('ea-sz').textContent=`${i+1} / ${DEF.diak.length}`+(lepesek(i)?` · lépés ${k}/${lepesek(i)}`:'');
+ $id('ea-fek').classList.toggle('fo',!!f);document.title=`Előadói nézet – ${i+1}. dia – ${DEF.cim}`;
+ document.querySelectorAll('#ea-lista button').forEach((b,j)=>b.classList.toggle('most',j===i));}
+function eaIdo(){const most=Date.now(),el=Math.floor(((eaAll?eaAllKezd:most)-eaStart-eaSzunet)/1000);
+ $id('ea-ora').textContent=new Date().toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'});
+ $id('ea-ido').textContent=Math.floor(el/60)+':'+String(el%60).padStart(2,'0');}
+function eloadoInit(){document.body.className='eloado';const meret=tarol.get('bemutato-jegyzet-meret',20);
+ document.body.innerHTML=`<div id="ea"><div id="ea-fej"><span class="cim">${DEF.cim} · előadói nézet</span><span id="ea-sz"></span><span>óra: <b id="ea-ora"></b></span>
+  <span class="ido" id="ea-ido">0:00</span><button id="ea-ip" type="button" title="Stopper szünet">❚❚</button><button id="ea-ir" type="button" title="Stopper nullázása">↺</button></div>
+  <div class="ea-bal"><div class="ea-cim"><span>Most a vetítőn</span></div><div class="elonezet" id="ea-most"><div class="belso"></div></div>
+   <div class="ea-gombok"><button id="ea-h" type="button">◀ Vissza</button><button id="ea-e" class="fo" type="button">Tovább ▶</button><button id="ea-fek" type="button">Fekete kép (B)</button><button id="ea-l" type="button">Diák listája</button></div>
+   <p style="margin:0;color:#585A55;font-size:14px">Billentyűk ebben az ablakban is: → / Szóköz / PgDn = tovább, ← / PgUp = vissza, B = fekete kép. A szimulációkat a vetítő ablakban kezeld.</p></div>
+  <div class="ea-jobb"><div class="ea-cim"><span id="ea-kovcim">Következő</span></div><div class="elonezet" id="ea-kov"><div class="belso"></div></div>
+   <div class="ea-cim"><span>Jegyzet</span><span><button id="ea-am" type="button">A−</button> <button id="ea-ap" type="button">A+</button></span></div><div id="ea-jegyzet" style="font-size:${meret}px"></div></div></div>
+  <div id="ea-lista"></div><div id="toast"></div>`;
+ $id('ea-lista').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Ugrás diára</b><button type="button" id="ea-lz">Bezár ✕</button></div>`+DEF.diak.map((d,j)=>`<button type="button" data-j="${j}">${j+1}. ${d.fej||''} – ${(d.lista||d.cim||'').replace(/<[^>]+>/g,'')}</button>`).join('');
+ const cmd=(c,x={})=>post(Object.assign({t:'cmd',c},x));
+ $id('ea-e').onclick=()=>cmd('next');$id('ea-h').onclick=()=>cmd('prev');$id('ea-fek').onclick=()=>cmd('fekete');
+ $id('ea-l').onclick=()=>$id('ea-lista').classList.add('on');$id('ea-lz').onclick=()=>$id('ea-lista').classList.remove('on');
+ $id('ea-lista').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{cmd('go',{i:+b.dataset.j,k:0});$id('ea-lista').classList.remove('on');});
+ const jm=d=>{const e=$id('ea-jegyzet');const v=Math.max(12,Math.min(40,parseInt(e.style.fontSize)+d));e.style.fontSize=v+'px';tarol.set('bemutato-jegyzet-meret',v);};
+ $id('ea-am').onclick=()=>jm(-2);$id('ea-ap').onclick=()=>jm(2);
+ $id('ea-ip').onclick=()=>{if(eaAll){eaSzunet+=Date.now()-eaAllKezd;eaAll=false;$id('ea-ip').textContent='❚❚';}else{eaAll=true;eaAllKezd=Date.now();$id('ea-ip').textContent='▶';}eaIdo();};
+ $id('ea-ir').onclick=()=>{eaStart=Date.now();eaSzunet=0;if(eaAll)eaAllKezd=eaStart;eaIdo();};
+ addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();cmd('next');}else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();cmd('prev');}
+  else if(k==='b'||k==='B'||k==='.')cmd('fekete');else if(k==='Home')cmd('go',{i:0});else if(k==='End')cmd('go',{i:DEF.diak.length-1});else if(k==='Escape')$id('ea-lista').classList.remove('on');});
+ addEventListener('resize',eaMeret);eaMeret();setInterval(eaIdo,500);eaIdo();
+ csatorna();post({t:'hello'});
+ setTimeout(()=>{if(eaAllapot.i<0){eaFrissit(0,0,false);toast('Nem találom a vetítő ablakot. Nyisd meg a bemutatót, és onnan indítsd az előadói nézetet (E).',6000);}},1500);
+ eaMeret();}
+
+/* ---------- vetítő ablak indítása ---------- */
+function vetitoInit(){addEventListener('resize',fit);fit();
+ const h=(location.hash.split('/')[1]|0)-1;csatorna();mutat(h>=0?h:0,0);
+ addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!=='range')return;const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){if(e.target.type==='range'&&/Arrow/.test(k))return;e.preventDefault();elore();}
+  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){if(e.target.type==='range'&&/Arrow/.test(k))return;e.preventDefault();hatra();}
+  else if(k==='Home')mutat(0,0);else if(k==='End')mutat(DEF.diak.length-1,lepesek(DEF.diak.length-1));
+  else if(k==='f'||k==='F')teljes();else if(k==='e'||k==='E'||k==='p'||k==='P')eloadoNyit();else if(k==='b'||k==='B'||k==='.')feketeAllit(!fekete);});
+ $id('stage').addEventListener('click',e=>{if(e.target.closest('button,input,a,label,select,.szimdoboz,table,[data-rajz]'))return;if(e.clientX>innerWidth*.25)elore();else hatra();});
+ const es=$id('eszt');let t=null;const mut=()=>{es.classList.add('on');clearTimeout(t);t=setTimeout(()=>{if(!es.matches(':hover'))es.classList.remove('on')},2600);};addEventListener('mousemove',mut);
+ $id('b-h').onclick=hatra;$id('b-e').onclick=elore;$id('b-ea').onclick=eloadoNyit;$id('b-t').onclick=teljes;$id('b-f').onclick=()=>feketeAllit(!fekete);
+ addEventListener('beforeunload',()=>{if(eloadoAblak&&!eloadoAblak.closed)eloadoAblak.close();});
+ mut();toast('Előadói nézet: E billentyű vagy a bal alsó „Előadói nézet” gomb · teljes képernyő: F',4500);}
+
+/* ---------- indulás ---------- */
+async function indul(){const id=(location.hash.slice(1).split('/')[0]||'').replace(/[^a-z0-9-]/gi,'');
+ if(!id){try{await betolt('bemutatok/lista.js')}catch(e){}const L=window.BEMUTATOK||[];document.body.insertAdjacentHTML('beforeend',`<div id="nyito"><div class="doboz"><h2 style="margin-top:0">Bemutatók</h2>${L.map(b=>`<a href="#${b.id}" onclick="setTimeout(()=>location.reload(),0)">${b.cim}</a>`).join('')||'<p>Nincs bemutató.</p>'}</div></div>`);return;}
+ try{await betolt('bemutatok/'+id+'.js');}catch(e){document.body.insertAdjacentHTML('beforeend',`<div id="nyito"><div class="doboz">Nem találom a bemutatót: <b>${id}</b></div></div>`);return;}
+ for(const m of DEF.modulok||[])try{await betolt('assets/szim/'+m+'.js');}catch(e){console.error('hiányzó modul',m);}
+ DEF._lep=DEF.diak.map((d,i)=>{const s=epit(i,'x-');return s.querySelectorAll('.frag').length;});
+ if(ELOADO)eloadoInit();else vetitoInit();}
+indul();
+
+</script>
+</body>
+</html>

@@ -135,6 +135,11 @@ h3{font-size:22px;margin:0 0 4px}
 
 <script src="assets/abra-fiz.js"></script>
 <script src="assets/abra-fiz11.js"></script>
+<script src="assets/szim/kozos.js"></script>
+<script src="assets/szim/kanyar.js"></script>
+<script src="assets/szim/rotor.js"></script>
+<script src="assets/szim/kupinga.js"></script>
+<script src="assets/szim/dontott.js"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -164,7 +169,7 @@ const TASKS=[
   {q:'<b>Számít?</b> Más-e a határsebesség egy kamionra?',choice:['Igen, kisebb','Nem, ugyanannyi','Igen, nagyobb'],ok:1,sol:`<p>A tömeg az egyenlet mindkét oldalán szerepel, kiesik: a határsebesség ugyanannyi. (A kamion magas súlypontja miatt előbb borulhat – ez már a forgatónyomaték témája.)</p>`}],
  hints:[['1. Kulcsgondolat','Melyik erő tartja körpályán az autót vízszintes úton? Csak egy vízszintes erő van!'],['2. Ábra','Szemből: lefelé mg, felfelé a nyomóerő, vízszintesen a kör középpontja felé a tapadási súrlódás.'],['3. Összefüggés','[[F_{s} = m\\f{v^2}{r}]] és [[F_{s} ≤ μF_{ny} = μmg]].'],['4. Kulcsátalakítás','A tömeg kiesik: [[μ ≥ v^2/(gr)]]. 54 km/h = 15 m/s.']].map(([a,b])=>[a,M(b)]),
  widget:'curve',cfg:{v:54,r:50,mu:.3},
- quiz:[{q:'Állítsd be a sebességet úgy, hogy esőben (μ = 0,3) az autó éppen ne csússzon ki (a lehető leggyorsabban)!',check:()=>{const v=S2('cv'),mu=S2('cm');return Math.abs(mu-.3)>.001?'Az együttható legyen 0,3!':v>44.1?`Most ${fmt(v,0)} km/h – ez már túl gyors.`:v<42?`Most ${fmt(v,0)} km/h – ennél gyorsabban is lehet.`:true},exp:M(String.raw`[[v_{max} = \s{μgr} ≈ 44 km/h]]. Ennél gyorsabban kicsúszik, lassabban biztonságos.`)},
+ quiz:[{q:'Állítsd be a sebességet úgy, hogy esőben (μ = 0,3) az autó éppen ne csússzon ki (a lehető leggyorsabban)!',check:()=>{const v=S2('cv'),mu=S2('cm');return S2('cr')!==50?'A sugár legyen 50 m!':Math.abs(mu-.3)>.001?'Az együttható legyen 0,3!':v>44.1?`Most ${fmt(v,0)} km/h – ez már túl gyors.`:v<42?`Most ${fmt(v,0)} km/h – ennél gyorsabban is lehet.`:true},exp:M(String.raw`[[v_{max} = \s{μgr} ≈ 44 km/h]]. Ennél gyorsabban kicsúszik, lassabban biztonságos.`)},
   {q:'Ha az autó kétszer olyan gyorsan megy, hányszor nagyobb súrlódási együttható kell ugyanabban a kanyarban?',opts:['kétszer','négyszer','√2-szer'],ok:1,exp:M(String.raw`[[μ ≥ v^2/(gr)]]: a szükséges együttható a sebesség <b>négyzetével</b> nő.`)}]},
 {id:2,grp:'Órán',title:'Óriáscentrifuga (Rotor)',level:8,
  text:`<p>A vidámparki Rotor 5 m átmérőjű, függőleges tengelyű henger. Az utasok a falnak dőlnek, a henger forogni kezd, majd a padló lesüllyed. A ruha és a fal között μ = 0,2. A gépész 40 fordulat/perc fordulatszámot állít be. <span class="small">(SZZS Fizika 3. téma alapján)</span></p>`,
@@ -175,7 +180,7 @@ const TASKS=[
   {q:'<b>Számít?</b> Előbb csúszik le egy nehezebb utas?',choice:['Igen, a nehezebb csúszik le előbb','Nem, egyszerre csúsznak','A könnyebb csúszik le előbb'],ok:1,sol:`<p>A tömeg kiesik a feltételből: a nehéz és a könnyű utas egyszerre csúszna le.</p>`}],
  hints:[['1. Kulcsgondolat','A falon „tapadó” utast nem a padló tartja: a súlyát a súrlódás egyensúlyozza ki. Mi nyomja őt a falhoz?'],['2. Ábra','Vízszintesen: a fal nyomóereje a tengely felé = centripetális erő. Függőlegesen: súrlódás fel, mg le.'],['3. Összefüggés','[[F_{ny} = mrω^2]], [[mg ≤ μF_{ny}]].'],['4. Kulcsátalakítás','[[ω ≥ \\s{g/(μr)}]], r = 2,5 m (a sugár!), f = ω/2π, percenként ·60.']].map(([a,b])=>[a,M(b)]),
  widget:'rotor',cfg:{n:40,mu:.2,r:2.5},
- quiz:[{q:'Állítsd be a legkisebb (egész) fordulatszámot, amelynél μ = 0,2 mellett az utasok fennmaradnak!',check:()=>{const n=S2('rn'),mu=S2('rm');return Math.abs(mu-.2)>.001?'Az együttható legyen 0,2!':n<43?`${n}/percnél még lecsúsznak.`:n>44?`${n}/percnél fennmaradnak, de ennél kisebb is elég.`:true},exp:'43 fordulat/perc: ekkor a súrlódás éppen eléri a súlyt.'},
+ quiz:[{q:'Állítsd be a legkisebb (egész) fordulatszámot, amelynél μ = 0,2 mellett az utasok fennmaradnak!',check:()=>{const n=S2('rn'),mu=S2('rm');return S2('rdm')!==5?'Az átmérő legyen 5 m!':Math.abs(mu-.2)>.001?'Az együttható legyen 0,2!':n<43?`${n}/percnél még lecsúsznak.`:n>44?`${n}/percnél fennmaradnak, de ennél kisebb is elég.`:true},exp:'43 fordulat/perc: ekkor a súrlódás éppen eléri a súlyt.'},
   {q:'Ha a henger sugara kétszeres lenne (ugyanakkora μ), a szükséges fordulatszám…',opts:['a felére csökken','1/√2-szeresére csökken','kétszeresére nő'],ok:1,exp:M(String.raw`[[ω ∼ 1/\s{r}]]: kétszeres sugárnál [[1/\s{2} ≈ 0,71]]-szeres fordulatszám is elég.`)}]},
 {id:3,grp:'Órán',title:'Kúpinga a patak fölött',level:7,
  text:`<p>Egy fa vízszintes ágához 8 m-es kötelet rögzítettek egy kötélhinta-karabínerrel, amely legfeljebb 1,2 kN-t bír. Egy 70 kg-os diák úgy „repül át” a 12 m széles patak fölött, hogy kúpingaként vízszintes körön kering, amelynek átmérője éppen a patak szélessége.</p>`,
@@ -187,7 +192,7 @@ const TASKS=[
   {q:'Legfeljebb mekkora szögben lendülhet ki?',unit:'°',ans:54.3,tol:.01,sol:M(String.raw`<p>[[cos φ_{max} = \f{mg}{K_{max}} = \f{700}{1200} = 0,583]] → [[φ_{max} = 54,3°]] (ekkor r ≈ 6,5 m).</p>`)}],
  hints:[['1. Kulcsgondolat','Két erő hat a diákra. Merre mutat az eredőjük, ha vízszintes körön kering?'],['2. Ábra','A kötél φ szöget zár be a függőlegessel; r = 6 m, L = 8 m → sin φ = r/L.'],['3. Összefüggések','Függőlegesen [[K cos φ = mg]], vízszintesen [[K sin φ = mv^2/r]].'],['4. Kulcsátalakítás','A kettő hányadosa: [[tg φ = v^2/(gr)]] – ugyanaz a modell, mint a repülőnél.']].map(([a,b])=>[a,M(b)]),
  widget:'cone',cfg:{L:8,m:70,phi:48.6,Kmax:1200},
- quiz:[{q:'Keresd meg a legnagyobb kilendülést (egész fokra), amelyet a karabíner még elbír!',check:()=>{const p=S2('kp');return p>54.3?'Ezt már nem bírja a karabíner!':p<53.5?'Ennél nagyobb szög is belefér.':true},exp:'cos φ = 700/1200 → φ ≈ 54°.'},
+ quiz:[{q:'Keresd meg a legnagyobb kilendülést (egész fokra), amelyet a karabíner még elbír!',check:()=>{const p=S2('kp');return S2('km')!==70||S2('kl')!==8||S2('kk')!==1200?'A feladat adatai: 70 kg, 8 m-es kötél, 1200 N-os karabíner!':p>54.3?'Ezt már nem bírja a karabíner!':p<53.5?'Ennél nagyobb szög is belefér.':true},exp:'cos φ = 700/1200 → φ ≈ 54°.'},
   {q:'Egy 90 kg-os barát is átrepülne ugyanígy. Bírja a karabíner?',opts:YN,ok:1,exp:'K = 900 N / 0,661 ≈ 1360 N &gt; 1200 N – nem bírja. (A tömeggel arányos a kötélerő.)'}]},
 {id:4,grp:'Órán',title:'Kanyarodó repülőgép',level:7,external:'allomas-fiz11-4-k2-repulo.html',
  text:`<p>Egy leszálláshoz készülődő, utasokkal együtt 200 tonnás repülőgép 300 km/h sebességgel, 30°-os dőléssel vízszintes síkú kanyart ír le. A felhajtóerő a szárnyak síkjára merőleges (itt g = 9,8 m/s²).</p><ol class="qlist"><li><b>a)</b> <b>Dönts!</b> A gépnek legfeljebb 1,5 km sugarú íven kell a leszállópálya tengelyébe fordulnia. Elég ehhez a 30°-os dőlés?</li><li><b>b)</b> Mekkora a gépre ható felhajtóerő?</li><li><b>c)</b> <b>Dönts!</b> Az utasok legfeljebb 1,2-szeres terhelést (A/G ≤ 1,2) érezhetnek. Belefér a forduló?</li></ol><p class="small">A 2015. októberi emelt szintű érettségi feladata alapján. Az eredeti érettségi feladat (pontozással, szimulátorral) külön oldalon nyílik meg.</p>`,
@@ -200,7 +205,7 @@ const TASKS=[
   {q:'<b>Számít?</b> Számít az autó tömege?',choice:YN,ok:1,sol:'<p>Nem: a tömeg kiesik. A 3., 4. és 5. feladat közös modellje: két erő (nehézségi erő + egy ferde erő), az eredő vízszintes: tg φ = v²/(gr).</p>'}],
  hints:[['1. Kulcsgondolat','Súrlódás nélkül csak két erő hat. Ismerős? A repülőnél is így volt!'],['2. Ábra','A pálya nyomóereje merőleges az útra, így α szöget zár be a függőlegessel.'],['3. Összefüggés','[[tg α = v^2/(gr)]]'],['4. Döntés','Ha az autó lassabb az ideálisnál, a két erő eredője „túl nagy” – merre viszi ez az autót?']].map(([a,b])=>[a,M(b)]),
  widget:'bank',cfg:{r:200,alpha:30,v:100,mu:0,vmax:200},
- quiz:[{q:'Állítsd be azt a sebességet, amelynél jeges úton (μ = 0) is a pályán marad!',check:()=>{const v=S2('bv'),mu=S2('bm');return mu>0?'A súrlódás legyen 0!':Math.abs(v-122)<=4?true:`Most ${v} km/h – ${v<122?'gyorsabban':'lassabban'}!`},exp:'122 km/h: ekkor a nehézségi erő és a nyomóerő eredője éppen a szükséges centripetális erő.'},
+ quiz:[{q:'Állítsd be azt a sebességet, amelynél jeges úton (μ = 0) is a pályán marad!',check:()=>{const v=S2('bv'),mu=S2('bm');return S2('br')!==200?'A sugár legyen 200 m!':Math.abs(S2('ba')-30)>.05?'A dőlés legyen 30°!':mu>0?'A súrlódás legyen 0!':Math.abs(v-122)<=4?true:`Most ${v} km/h – ${v<122?'gyorsabban':'lassabban'}!`},exp:'122 km/h: ekkor a nehézségi erő és a nyomóerő eredője éppen a szükséges centripetális erő.'},
   {q:'Ha a pálya dőlése 30°-ról 45°-ra nő, az ideális sebesség…',opts:['nő','csökken','nem változik'],ok:0,exp:'tg α nő, így v = √(gr·tg α) is nő (122 → 161 km/h).'}]},
 /* ---------- II. OTTHON ---------- */
 {id:6,grp:'Otthon',title:'Vödör függőleges körben',level:7,
@@ -232,7 +237,7 @@ const TASKS=[
   {q:'Mekkora sebességnél nincs szükség súrlódásra a 12°-os kanyarban?',unit:'km/h',ans:90.9,tol:.015,wrong:[[25,25.5,'m/s-ban jó – km/h-ban kérdezzük.']],sol:M(String.raw`<p>[[v = \s{gr tg 12°} = \s{3000 · 0,213} m/s ≈ 25,3 m/s ≈ 91 km/h]]</p>`)}],
  hints:[['1. Kulcsgondolat','Ugyanaz a modell, mint a döntött versenypályánál: két erő, vízszintes eredő.'],['2. Összefüggés','[[tg α = v^2/(gr)]]'],['3. Átváltás','108 km/h = 30 m/s.'],['4. Döntés','Hasonlítsd össze a szükséges szöget a valódival!']].map(([a,b])=>[a,M(b)]),
  widget:'bank',cfg:{r:300,alpha:12,v:108,mu:0,vmax:220},
- quiz:[{q:'Állítsd be azt a dőlésszöget, amelynél 108 km/h-val jeges úton sem kell súrlódás!',check:()=>{const a=S2('ba'),v=S2('bv'),mu=S2('bm');return v!==108?'A sebesség legyen 108 km/h!':mu>0?'A súrlódás legyen 0!':Math.abs(a-16.7)<=0.6?true:`Most ${fmt(a,1)}° – ${a<16.7?'nagyobb':'kisebb'} dőlés kell.`},exp:'α ≈ 16,7°.'},
+ quiz:[{q:'Állítsd be azt a dőlésszöget, amelynél 108 km/h-val jeges úton sem kell súrlódás!',check:()=>{const a=S2('ba'),v=S2('bv'),mu=S2('bm');return S2('br')!==300?'A sugár legyen 300 m!':v!==108?'A sebesség legyen 108 km/h!':mu>0?'A súrlódás legyen 0!':Math.abs(a-16.7)<=0.6?true:`Most ${fmt(a,1)}° – ${a<16.7?'nagyobb':'kisebb'} dőlés kell.`},exp:'α ≈ 16,7°.'},
   {q:'Nyári, száraz úton (μ = 0,7) veszélyes a 12°-os kanyar 108 km/h-val?',opts:YN,ok:1,exp:'Száraz úton a súrlódás bőven elég: a határsebesség kb. 200 km/h. A jég a veszélyes.'}]},
 {id:9,grp:'Otthon',title:'Kúpinga',level:7,
  text:`<p>Egy 100 g-os golyót 50 cm-es fonálon kúpingaként pörgetünk, egy kör 1,2 s-ig tart.</p>`,
@@ -243,7 +248,7 @@ const TASKS=[
   {q:'Legfeljebb mekkora lehet a periódusidő?',unit:'s',ans:1.405,tol:.015,sol:M(String.raw`<p>[[cos φ ≤ 1]] miatt [[T ≤ 2π\s{L/g} ≈ 1,40 s]]. 1,5 s-os keringés kúpingaként lehetetlen.</p>`)}],
  hints:[['1. Kulcsgondolat','Két erő: nehézségi erő és fonálerő, vízszintes eredővel.'],['2. Ábra','r = L·sin φ – a sugár a kilendüléssel nő.'],['3. Összefüggés','[[tg φ = rω^2/g]] és [[r = L sin φ]].'],['4. Kulcsátalakítás','[[cos φ = g/(Lω^2)]] – nem kell külön r!']].map(([a,b])=>[a,M(b)]),
  widget:'cone',cfg:{mode:'pend',L:.5,m:.1,T:1.2},
- quiz:[{q:'Állítsd be azt a periódusidőt, amelynél a fonál éppen 60°-ra lendül ki!',check:()=>{const T=S2('kT');return Math.abs(T-0.993)<=0.02?true:`Most T = ${fmt(T,2)} s – ${T>0.993?'gyorsabban':'lassabban'} kell pörgetni.`},exp:'cos 60° = 0,5 → T = 2π√(0,25/10) ≈ 0,99 s.'},
+ quiz:[{q:'Állítsd be azt a periódusidőt, amelynél a fonál éppen 60°-ra lendül ki!',check:()=>{const T=S2('kT');return S2('kl')!==50?'A fonál legyen 50 cm!':Math.abs(T-0.993)<=0.02?true:`Most T = ${fmt(T,2)} s – ${T>0.993?'gyorsabban':'lassabban'} kell pörgetni.`},exp:'cos 60° = 0,5 → T = 2π√(0,25/10) ≈ 0,99 s.'},
   {q:'Ha a fonál hosszát négyszeresére növeljük (azonos szögnél), a periódusidő…',opts:['kétszeresére nő','négyszeresére nő','nem változik'],ok:0,exp:'T = 2π√(L·cos φ/g) ∼ √L.'}]},
 {id:10,grp:'Otthon',title:'Erőmérős forgó kiskocsi',level:7,
  text:`<p>Egy kiskocsit erőmérőhöz kötve 0,4 m sugarú vízszintes körön, másodpercenként 2 fordulattal pörgetünk. Az erőmérő méréshatára 5 N, a kocsi tömege 120 g.</p>`,
@@ -265,7 +270,7 @@ const TASKS=[
   {q:'Mekkora a legkisebb sebesség?',unit:'km/h',ans:27.3,tol:.03,sol:'<p>≈ 27 km/h</p>'}],
  hints:[['1. Kulcsgondolat','Három erő: nehézségi, nyomó- és súrlódási erő. A súrlódás iránya a sebességtől függ!'],['2. Bontás','Bonts vízszintes és függőleges irányra (ne lejtő menti irányra!).'],['3. Felső határ','Vízszintesen [[N sin α + F_{s} cos α = mv^2/r]], függőlegesen [[N cos α − F_{s} sin α = mg]], [[F_{s} = μN]].'],['4. Alsó határ','Ugyanez, csak a súrlódás felfelé mutat (előjelcsere).']].map(([a,b])=>[a,M(b)]),
  widget:'bank',cfg:{r:100,alpha:20,v:60,mu:.3,vmax:140},
- quiz:[{q:'Keresd meg a legnagyobb (egész km/h) sebességet, amellyel μ = 0,3 mellett még nem csúszik ki!',check:()=>{const v=S2('bv'),mu=S2('bm');return Math.abs(mu-.3)>.001?'μ legyen 0,3!':v>98?'Ez már kicsúszik.':v<95?'Gyorsabban is mehet.':true},exp:'≈ 98 km/h.'}]},
+ quiz:[{q:'Keresd meg a legnagyobb (egész km/h) sebességet, amellyel μ = 0,3 mellett még nem csúszik ki!',check:()=>{const v=S2('bv'),mu=S2('bm');return S2('br')!==100||Math.abs(S2('ba')-20)>.05?'A kanyar adatai: r = 100 m, α = 20°!':Math.abs(mu-.3)>.001?'μ legyen 0,3!':v>98?'Ez már kicsúszik.':v<95?'Gyorsabban is mehet.':true},exp:'≈ 98 km/h.'}]},
 {id:12,grp:'Bónusz',title:'Platós autó a kanyarban',level:7,
  text:`<p>Egy platós autó platóján rögzítetlen láda áll, a láda és a plató között μ = 0,4. Az autó egy 40 m sugarú vízszintes kanyarba ér 72 km/h-val.</p>`,
  parts:[
@@ -317,70 +322,12 @@ const ln=(x1,y1,x2,y2,c=C.ink,w=1.4,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2
 const lab=(x,y,t,c,a='start')=>T(x,y,t,{f:'STIX Two Text,serif',i:1,s:15,c,a});
 function bars(x,y,w,need,have,l1,l2){const mx=Math.max(need,have)*1.15||1,h=110,b=(v,c,xx,l)=>`<rect x="${xx}" y="${y+h-h*v/mx}" width="${w}" height="${h*v/mx}" fill="${c}" stroke="${C.ink}" stroke-width="1.2"/>`+T(xx+w/2,y+h+14,l,{s:10.5});
  return ln(x-6,y+h,x+2*w+22,y+h)+b(need,C.af,x,l1)+b(have,C.gf,x+w+16,l2);}
-/* 1, 12, 15: vízszintes kanyar */
-W.curve=(el,c)=>{UI(el,c.obj==='bike'?'Kerékpáros a kanyarban':c.obj==='láda'?'Láda a platón a kanyarban':'Autó a vízszintes kanyarban',[['cv','sebesség (km/h)',5,120,1,c.v],['cr','sugár (m)',5,200,1,c.r],['cm','tapadási μ',0.05,1,0.05,c.mu]]);
- const draw=()=>{const v=S2('cv'),r=S2('cr'),mu=S2('cm'),vs=v/3.6,need=vs*vs/(10*r),ok=need<=mu+1e-9;
-  let s='';const cx=40,cy=210,R=170;s+=`<path d="M${cx+R} ${cy} A${R} ${R} 0 0 0 ${cx} ${cy-R}" fill="none" stroke="${C.path}" stroke-width="22"/>`;
-  const a=-Math.PI/4,px=cx+R*Math.cos(a),py=cy+R*Math.sin(a);s+=`<circle cx="${cx}" cy="${cy}" r="3" fill="${C.ink}"/>`+T(cx+8,cy-6,'K',{s:11});
-  s+=`<rect x="${px-9}" y="${py-6}" width="18" height="12" transform="rotate(-45 ${px} ${py})" fill="#C9D3DA" stroke="${C.ink}" stroke-width="1.2"/>`;
-  s+=arrow(px,py,px+40*Math.sin(-a)*-1+0,py-40*Math.cos(a),C.v)+lab(px+16,py-34,'v',C.v);
-  const L=Math.min(70,20+40*need/Math.max(mu,.05));s+=arrow(px,py,px+(cx-px)/R*L,py+(cy-py)/R*L,C.a,2.6)+T(px+(cx-px)/R*L-4,py+(cy-py)/R*L+16,'F'+'<tspan font-size="10" dy="3">s</tspan>',{f:'STIX Two Text,serif',i:1,s:15,c:C.a,a:'end'});
-  if(!ok)s+=arrow(px,py,px+38,py-14,C.ink2,1.4,'')+T(px+40,py-18,'kicsúszik',{s:11,c:C.a});
-  s+=bars(250,40,32,need,mu,'kell','van')+T(282,30,'súrlódási együttható',{s:10.5});
-  if(c.obj==='bike'){const al=Math.atan(need)/D;s+=T(282,200,`bedőlés: ${fmt(al,1)}°`,{s:12});}
-  $('wf').innerHTML=svg(360,230,s);
-  $('cvo').textContent=v+' km/h';$('cro').textContent=r+' m';$('cmo').textContent=fmt(mu,2);
-  $('wr').innerHTML=rd('szükséges μ',fmt(need,2))+rd('határsebesség',fmt(Math.sqrt(mu*10*r)*3.6,0)+' km/h')+rd('a_cp',fmt(vs*vs/r,1)+' m/s²');
-  $('wv').innerHTML=vd(c.obj==='láda'?'A láda':'Az '+(c.obj==='bike'?'kerékpár':'autó'),ok,'nem csúszik meg','megcsúszik');};
- bind(['cv','cr','cm'],draw);};
-/* 2: Rotor */
-W.rotor=(el,c)=>{UI(el,'A Rotor oldalnézetben: erők a falon „tapadó” utasra',[['rn','fordulatszám (1/perc)',10,80,1,c.n],['rm','μ (ruha–fal)',0.1,0.6,0.05,c.mu]]);
- const draw=()=>{const n=S2('rn'),mu=S2('rm'),w=2*Math.PI*n/60,N=c.r*w*w/10,F=Math.min(mu*N,1),ok=mu*N>=1-1e-9;
-  let s=ln(60,30,60,230,C.ink,3)+ln(300,30,300,230,C.ink,3)+ln(180,20,180,240,C.ink2,1,'8 3 2 3')+`<path d="M160 18 A20 7 0 1 0 200 18" fill="none" stroke="${C.p}" stroke-width="1.5"/>`+T(206,16,'ω',{f:'STIX Two Text,serif',i:1,s:14,c:C.p,a:'start'});
-  s+=ln(60,ok?232:232,300,232,ok?C.hair:C.ink,2,ok?'4 4':'');
-  const py=ok?120:150;s+=`<rect x="272" y="${py-45}" width="24" height="90" fill="#F2B15E" stroke="${C.ink}" stroke-width="1.2"/><circle cx="284" cy="${py-56}" r="10" fill="#F2B15E" stroke="${C.ink}" stroke-width="1.2"/>`;
-  s+=arrow(270,py,270-Math.min(150,30*N),py,C.a,2.6)+T(270-Math.min(150,30*N),py-8,'F<tspan font-size="10" dy="3">ny</tspan>',{f:'STIX Two Text,serif',i:1,s:15,c:C.a});
-  s+=arrow(300,py,300,py-60*F,C.g,2.6)+T(306,py-60*F,'F<tspan font-size="10" dy="3">s</tspan>',{f:'STIX Two Text,serif',i:1,s:15,c:C.g,a:'start'});
-  s+=arrow(284,py+46,284,py+46+60,C.ink,2.2)+T(290,py+100,'mg',{f:'STIX Two Text,serif',i:1,s:14,a:'start'});
-  if(!ok)s+=T(180,250,'a padló lesüllyedt – az utas lecsúszik',{s:11,c:C.a});
-  $('wf').innerHTML=svg(360,260,s);$('rno').textContent=n+'/perc';$('rmo').textContent=fmt(mu,2);
-  $('wr').innerHTML=rd('ω',fmt(w,2)+' 1/s')+rd('F_ny / mg',fmt(N,2))+rd('μ·F_ny / mg',fmt(mu*N,2));
-  $('wv').innerHTML=vd('Az utasok',ok,'fennmaradnak','lecsúsznak');};
- bind(['rn','rm'],draw);};
-/* 3, 9: kúpinga */
-W.cone=(el,c)=>{const P=c.mode==='pend';UI(el,P?'Kúpinga: fonálerő, nehézségi erő, eredő':'Kúpinga a patak fölött',P?[['kT','periódusidő (s)',0.5,1.5,0.01,c.T]]:[['kp','kilendülés φ (°)',10,70,0.5,c.phi],['km','tömeg (kg)',40,120,5,c.m]]);
- const draw=()=>{let phi,m=P?c.m:S2('km'),L=c.L,T0=0;if(P){T0=S2('kT');const cs=10*T0*T0/(4*Math.PI*Math.PI*L);phi=cs>=1?0:Math.acos(cs)/D;}else phi=S2('kp');
-  const r=L*Math.sin(phi*D),K=m*10/Math.cos(phi*D),v=Math.sqrt(10*r*Math.tan(phi*D)),sc=P?300:20;
-  const ox=180,oy=24,bx=ox+r*sc*(P?1:1),by=oy+L*Math.cos(phi*D)*sc;let s=ln(ox-90,oy,ox+90,oy,C.ink,P?2:4)+ln(ox,oy,ox,oy+L*sc+10,C.ink2,1,'3 4');
-  if(!P){const pw=12*sc/2;s+=`<rect x="${ox-pw}" y="${oy+L*sc+30}" width="${2*pw}" height="10" fill="#AAD8EC" stroke="${C.ink}" stroke-width="1"/>`+T(ox,oy+L*sc+56,'patak: 12 m',{s:11});}
-  s+=`<ellipse cx="${ox}" cy="${by}" rx="${Math.max(1,r*sc)}" ry="${Math.max(1,r*sc*.18)}" fill="none" stroke="${C.ink2}" stroke-dasharray="4 4"/>`+ln(ox,oy,bx,by,C.ink,1.6);
-  const fs=P?60:0.07,kx=-Math.sin(phi*D),ky=-Math.cos(phi*D);
-  s+=arrow(bx,by,bx+kx*K*fs*(P?1:1)*(P?1:1),by+ky*K*fs,C.o,2.6)+lab(bx+kx*K*fs-14,by+ky*K*fs+4,'K',C.o);
-  s+=arrow(bx,by,bx,by+m*10*fs,C.g,2.6)+lab(bx+6,by+m*10*fs,'mg',C.g);
-  if(phi>1)s+=arrow(bx,by,bx-m*10*Math.tan(phi*D)*fs,by,C.a,2.2)+T(bx-m*10*Math.tan(phi*D)*fs/2,by-6,'eredő',{s:10.5,c:C.a});
-  s+=`<circle cx="${bx}" cy="${by}" r="${P?7:9}" fill="#D6D7D1" stroke="${C.ink}" stroke-width="1.2"/>`;
-  $('wf').innerHTML=svg(360,P?220:250,s);
-  if(P){$('kTo').textContent=fmt(T0,2)+' s';$('wr').innerHTML=rd('φ',fmt(phi,1)+'°')+rd('r',fmt(r*100,1)+' cm')+rd('fonálerő',fmt(K,2)+' N');$('wv').innerHTML=phi===0?'<b class="n">ilyen lassan nem kering kúpingaként (T ≤ 1,40 s)</b>':vd('Legalább 30°',phi>=30,'igen','nem');}
-  else{$('kpo').textContent=fmt(phi,1)+'°';$('kmo').textContent=m+' kg';$('wr').innerHTML=rd('kör átmérője',fmt(2*r,1)+' m')+rd('kötélerő',fmt(K,0)+' N')+rd('sebesség',fmt(v,1)+' m/s');
-   $('wv').innerHTML=vd('A karabíner (1,2 kN)',K<=c.Kmax,'bírja','elszakad')+' · '+vd('Átér a túlpartra',2*r>=11.95,'igen','nem');}};
- bind(P?['kT']:['kp','km'],draw);};
-/* 5, 8, 11: döntött kanyar */
-W.bank=(el,c)=>{UI(el,'Döntött kanyar keresztmetszete (a kör középpontja balra)',[['bv','sebesség (km/h)',0,c.vmax,1,c.v],['ba','dőlés α (°)',0,45,0.1,c.alpha],['bm','tapadási μ',0,0.8,0.05,c.mu]]);
- const draw=()=>{const v=S2('bv')/3.6,a=S2('ba')*D,mu=S2('bm'),r=c.r,ac=v*v/r,f=ac*Math.cos(a)-10*Math.sin(a),N=10*Math.cos(a)+ac*Math.sin(a),need=f/N,vi=Math.sqrt(10*r*Math.tan(a))*3.6;
-  const st=need>mu+1e-9?'out':need<-mu-1e-9?'in':'ok';
-  const x0=40,y0=200,L=280;let s=`<polygon points="${x0},${y0} ${x0+L},${y0} ${x0+L},${y0-L*Math.tan(a)}" fill="url(#rast)" stroke="${C.ink}" stroke-width="1.4"/>`;
-  const cx=x0+L*.6,cy=y0-L*.6*Math.tan(a),ux=Math.cos(a),uy=-Math.sin(a),nx=-Math.sin(a),ny=-Math.cos(a);
-  s+=`<g transform="translate(${cx} ${cy}) rotate(${-a/D})"><rect x="-22" y="-18" width="44" height="18" fill="#C9D3DA" stroke="${C.ink}" stroke-width="1.2"/></g>`;
-  const px=cx+nx*9,py=cy+ny*9,k=5;
-  s+=arrow(px,py,px+nx*N*k,py+ny*N*k,C.o,2.4)+lab(px+nx*N*k-14,py+ny*N*k,'N',C.o);
-  s+=arrow(px,py,px,py+10*k,C.g,2.4)+lab(px+6,py+10*k+4,'mg',C.g);
-  if(Math.abs(f)>.05)s+=arrow(px,py,px-ux*f*k*(Math.abs(need)>mu?mu/Math.abs(need):1),py-uy*f*k*(Math.abs(need)>mu?mu/Math.abs(need):1),C.a,2.4)+T(px-ux*f*k*.5,py-uy*f*k*.5-10,'súrlódás',{s:10.5,c:C.a});
-  s+=arrow(60,40,20,40,C.ink2,1.4)+T(66,44,'a kör középpontja',{s:10.5,c:C.ink2,a:'start'});
-  s+=`<path d="M${x0+46} ${y0} A46 46 0 0 0 ${x0+46*Math.cos(a)} ${y0-46*Math.sin(a)}" fill="none" stroke="${C.p}" stroke-width="1.5"/>`+lab(x0+52,y0-6,'α',C.p);
-  $('wf').innerHTML=svg(360,220,s);$('bvo').textContent=S2('bv')+' km/h';$('bao').textContent=fmt(S2('ba'),1)+'°';$('bmo').textContent=fmt(mu,2);
-  $('wr').innerHTML=rd('súrlódás nélküli sebesség',fmt(vi,0)+' km/h')+rd('szükséges súrlódás / N',fmt(need,2))+rd('a_cp',fmt(ac,1)+' m/s²');
-  $('wv').innerHTML=st==='ok'?'Az autó: <b class="y">a pályán marad</b>'+(Math.abs(need)<.02?' (súrlódás nélkül is)':need>0?' (a súrlódás befelé segít)':' (a súrlódás felfelé tartja)'):`Az autó: <b class="n">${st==='out'?'kifelé kicsúszik':'befelé lecsúszik'}</b>`;};
- bind(['bv','ba','bm'],draw);};
+/* 1, 12, 15 · 2 · 3, 9 · 5, 8, 11: közös modulok (assets/szim/) – ugyanezek futnak a bemutatóban is */
+let aktSzim=null;
+W.curve=(el,c)=>{aktSzim=SZ.mount('kanyar',el,c);};
+W.rotor=(el,c)=>{aktSzim=SZ.mount('rotor',el,c);};
+W.cone=(el,c)=>{aktSzim=SZ.mount('kupinga',el,c);};
+W.bank=(el,c)=>{aktSzim=SZ.mount('dontott',el,c);};
 /* 6, 7: függőleges kör */
 W.loop=(el,c)=>{const B=c.mode==='bucket';UI(el,B?'Vödör függőleges körpályán':'Hullámvasút-hurok',B?[['lT','periódusidő (s)',0.8,3,0.01,c.T]]:[['lr','hurok sugara (m)',5,25,0.1,c.r],['lv','sebesség a tetőn (m/s)',5,20,0.5,c.v]]);
  const draw=()=>{let r,vt,m=c.m;if(B){r=c.r;const T0=S2('lT');vt=2*Math.PI*r/T0;}else{r=S2('lr');vt=S2('lv');}
@@ -446,7 +393,7 @@ function gyakGomb(){const k=state.slice(5,10).filter(s=>s.done).length,g=$('gyak
 function tabs(){gyakGomb();$('tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}"><span><span class="dot ${state[i].done?'ok':''}"></span>${t.id}. ${t.title}</span><small>${t.grp==='Órán'?'Órán · ismétlés':t.grp==='Otthon'?'Otthon · kötelező':t.grp} · ${t.level}. szint${state[i].done?' · kész':''}</small></button>`).join('');
  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
  const o=state.slice(0,5).filter(s=>s.done).length,k=state.slice(5,10).filter(s=>s.done).length,b=state.slice(10).filter(s=>s.done).length;$('prog').textContent=`kötelező (otthoni) ${k}/5 kész · órai ismétlés ${o}/5 · bónusz ${b}/5 · ${pont} pont`;}
-function show(i){szimKi();cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i],st=state[i];
+function show(i){szimKi();cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}if(aktSzim){aktSzim.stop();aktSzim=null;}const t=TASKS[i],st=state[i];
  if(t.external){st.done=extDone();$('main').innerHTML=`<section class="task1"><div class="txt"><p class="tcim">${t.id}. ${t.title}</p><div class="tszoveg">${t.text}</div><div class="ctl"><a class="btn main" href="${t.external}">Megnyitás: érettségi feladat pontozással →</a></div>${st.done?'<p class="small">Ezt a feladatot már megoldottad.</p>':''}</div><div></div></section><div class="navb noprint"><button class="btn" id="bP">← ${TASKS[i-1].id}. feladat</button><button class="btn" id="bN">${TASKS[i+1].id}. feladat →</button></div>`;tabs();$('bP').onclick=()=>show(i-1);$('bN').onclick=()=>show(i+1);return;}
  const ans=st.stage>=1;
  let h=`<section class="task1"><div class="txt"><p class="tcim">${t.id}. ${t.title}</p><div class="tszoveg">${t.text}</div><div class="parts">`;

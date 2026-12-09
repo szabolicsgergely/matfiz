@@ -1,0 +1,25 @@
+/* Közös szimulációs felület (Könyv arculat). A méret a tároló font-size-ával skálázódik. */
+.szimdoboz{font-family:Arimo,Arial,sans-serif;color:#1C1C1C}
+.szimdoboz .plate{border:1.25px solid #1C1C1C;background:#ECEDE8}
+.szimdoboz .plate svg{display:block;width:100%;height:auto}
+.szimdoboz .cap{font:700 1em Tinos,"Times New Roman",serif;margin:.3em 0 .2em}
+.szimdoboz .sl{display:grid;grid-template-columns:minmax(5em,auto) minmax(6em,1fr) minmax(4.5em,auto);gap:.5em;align-items:center;margin-top:.3em}
+.szimdoboz .sl label{white-space:nowrap;font-weight:700}
+.szimdoboz .sl input{accent-color:#1C1C1C;width:100%;height:1.8em;margin:0}
+.szimdoboz .sl output{font:600 1.1em "STIX Two Text","Cambria Math",serif;white-space:nowrap;text-align:right}
+.szimdoboz .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.5em;margin-top:.5em}
+.szimdoboz .rd{border:1px solid #1C1C1C;padding:.25em .5em;background:#F5F5F2}
+.szimdoboz .rd span{display:block;font-size:.75em;color:#585A55}
+.szimdoboz .rd b{font:600 1.2em "STIX Two Text","Cambria Math",serif;white-space:nowrap}
+.szimdoboz .verdict{margin-top:.5em;font-size:1.05em}
+.szimdoboz .verdict b{padding:.05em .4em;border:1.5px solid}
+.szimdoboz .verdict .y{border-color:#2C6B37;background:#9DCB8C}
+.szimdoboz .verdict .n{border-color:#B3302A;background:#EC8F86}
+.szimdoboz .btn{font:700 .95em Arimo,Arial,sans-serif;padding:.3em .8em;border:2px solid #1C1C1C;background:#F5F5F2;color:#1C1C1C;cursor:pointer;min-height:2.1em;border-radius:0}
+.szimdoboz .btn.on,.szimdoboz .btn.main{background:#EDE168;box-shadow:2px 2px 0 #1C1C1C}
+.szimdoboz .btn:disabled,.szimdoboz input:disabled{opacity:.45}
+.szimdoboz .szk{display:flex;flex-wrap:wrap;gap:.45em .9em;align-items:center;margin-bottom:.45em}
+.szimdoboz .szk .sl{margin:0 1.2em 0 0;flex:1 1 16em;min-width:14em}
+.szimdoboz .szk-c{font-weight:700}.szimdoboz .szk-sep{width:.6em}
+.szimdoboz .szk-ki{font-family:"STIX Two Text","Cambria Math",serif;font-size:1.05em}
+.szimdoboz .views{display:grid;grid-template-columns:1fr 1fr;gap:.8em}.szimdoboz .views figure{margin:0}
