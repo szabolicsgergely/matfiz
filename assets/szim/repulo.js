@@ -1,7 +1,7 @@
 /* Kanyarodó repülőgép (2015. okt. emelt érettségi) – közös modul. Forrás: allomas-fiz11-4-k2-repulo.html szimulátora. */
 'use strict';
 (function(){const G=9.8,D=Math.PI/180;
-const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',A:'#94480C',Af:'#F2B15E',p:'#773B70',pf:'#C998C6',ink:'#1C1C1C',ink2:'#585A55',path:'#D6D7D1',hair:'#C6C7C1'};
+const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',A:'#94480C',Af:'#F2B15E',p:'#773B70',pf:'#C998C6',ink:'#1C1C1C',ink2:'#585A55',path:'#E2E1DD',hair:'#D6D5D1'};
 const fmt=SZ.fmt,sig=SZ.sig;
 let S;
 function arrow(x1,y1,x2,y2,col,w=3,lab='',lx=0,ly=0,big=false){

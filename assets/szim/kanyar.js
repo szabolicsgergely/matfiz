@@ -6,7 +6,7 @@ function bars(x,y,w,need,have,l1,l2){const mx=Math.max(need,have)*1.15||1,h=110,
  return ln(x-6,y+h,x+2*w+22,y+h)+b(need,C.af,x,l1)+b(have,C.gf,x+w+16,l2);}
 SZ.reg('kanyar',{cim:'Vízszintes kanyar',mount(el,c,opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);const UI=(e,cap,sl)=>SZ.UI(e,cap,sl,pre);let anim=null;
 UI(el,c.obj==='bike'?'Kerékpáros a kanyarban':c.obj==='láda'?'Láda a platón a kanyarban':'Autó a vízszintes kanyarban',[['cv','sebesség (km/h)',5,120,1,c.v],['cr','sugár (m)',5,200,1,c.r],['cm','tapadási μ',0.05,1,0.05,c.mu]]);
- $('wr').insertAdjacentHTML('beforebegin',`<div style="margin-top:8px"><button class="btn" id="${pre}cgo" type="button">Indítás ▶</button></div>`);
+ $('wr').insertAdjacentHTML('beforebegin',`<div style="margin-top:8px"><button class="btn" id="${pre}cgo" type="button">Indítás</button></div>`);
  let s0=null,t0=0;
  const draw=()=>{const v=S2('cv'),r=S2('cr'),mu=S2('cm'),vs=v/3.6,need=vs*vs/(10*r),ok=need<=mu+1e-9;
   let s='';const cx=40,cy=210,R=170;s+=`<path d="M${cx+R} ${cy} A${R} ${R} 0 0 0 ${cx} ${cy-R}" fill="none" stroke="${C.path}" stroke-width="22"/>`;
@@ -29,9 +29,9 @@ UI(el,c.obj==='bike'?'Kerékpáros a kanyarban':c.obj==='láda'?'Láda a platón
   return {Rp,ok,th,px,py};};
  const stop=()=>{if(anim){cancelAnimationFrame(anim);anim=null;}};
  const step=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;const v=S2('cv');s0+=dt*(40+v*1.6);const st=draw();
-  if(st.th>(st.ok?Math.PI/2:Math.PI*.75)||st.py<40||st.px>340||s0>600){stop();$('cgo').textContent='Újra ▶';return;}anim=requestAnimationFrame(step);};
- $('cgo').onclick=()=>{stop();s0=0;t0=performance.now();$('cgo').textContent='Indítás ▶';anim=requestAnimationFrame(step);};
- ['cv','cr','cm'].forEach(i=>$(i).addEventListener('input',()=>{if(s0!==null){stop();s0=null;$('cgo').textContent='Indítás ▶';}}));
+  if(st.th>(st.ok?Math.PI/2:Math.PI*.75)||st.py<40||st.px>340||s0>600){stop();$('cgo').textContent='Újra';return;}anim=requestAnimationFrame(step);};
+ $('cgo').onclick=()=>{stop();s0=0;t0=performance.now();$('cgo').textContent='Indítás';anim=requestAnimationFrame(step);};
+ ['cv','cr','cm'].forEach(i=>$(i).addEventListener('input',()=>{if(s0!==null){stop();s0=null;$('cgo').textContent='Indítás';}}));
  bind(['cv','cr','cm'],draw);
  return {stop(){if(anim){cancelAnimationFrame(anim);anim=null;}}};}});
 })();

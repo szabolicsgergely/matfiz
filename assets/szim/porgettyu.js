@@ -22,11 +22,11 @@ SZ.reg('porgettyu',{cim:'A pörgettyű',mount(el,c={},opt={}){
   const test=`<line x1="${ax}" y1="${ty}" x2="${f1(bx)}" y2="${f1(by)}" stroke="${C.ink}" stroke-width="2.5"/>${SZ.fx(`<circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(16+4*Math.sin(th))}"/>`,C.rosf,2)}`;
   h+=orbit+(behind?test:'');
   // cső (kézben)
-  h+=`${SZ.fx(`<rect x="${ax-12}" y="${ty}" width="24" height="${tb-ty}"/>`,'#C6C7C1',2)}${SZ.fx(`<rect x="${ax-34}" y="${ty+70}" width="68" height="70" rx="0"/>`,C.brf,1.6)}`+SZ.T(ax+44,ty+110,'kéz',{s:18,a:'start',c:C.ink2});
+  h+=`${SZ.fx(`<rect x="${ax-12}" y="${ty}" width="24" height="${tb-ty}"/>`,'#D6D5D1',2)}${SZ.fx(`<rect x="${ax-34}" y="${ty+70}" width="68" height="70" rx="0"/>`,C.brf,1.6)}`+SZ.T(ax+44,ty+110,'kéz',{s:18,a:'start',c:C.ink2});
   if(!behind)h+=test;
   // zsinór a cső alatt + alátétek
   const hh=Math.max(.05,Stot-L),wy=tb+hh*K*.4;h+=`<line x1="${ax}" y1="${tb}" x2="${ax}" y2="${f1(wy)}" stroke="${C.ink}" stroke-width="2.5"/>`;
-  const n=Math.round(P.M/10);for(let k=0;k<n;k++)h+=`${SZ.fx(`<rect x="${ax-26}" y="${f1(wy+k*6.5)}" width="52" height="6"/>`,'#C6C7C1',1.2)}`;
+  const n=Math.round(P.M/10);for(let k=0;k<n;k++)h+=`${SZ.fx(`<rect x="${ax-26}" y="${f1(wy+k*6.5)}" width="52" height="6"/>`,'#D6D5D1',1.2)}`;
   h+=SZ.T(ax+40,wy+n*3.5+6,`alátétek: M = ${P.M} g`,{s:20,a:'start',w:700});
   if(P.ero){const F=60/(M*gg);const Kp=M*gg*F,ux=(ax-bx),uy=(ty-by),ul=Math.hypot(ux,uy)||1;
    h+=nyil(bx,by,bx+ux/ul*Kp*Math.min(1,.9*ul/Kp),by+uy/ul*Kp*Math.min(1,.9*ul/Kp),C.o,5)+Q(bx+ux/ul*Math.min(Kp,.9*ul)+(ux<0?8:-8),by+uy/ul*Math.min(Kp,.9*ul)-10,'K','',C.o,ux<0?'start':'end');

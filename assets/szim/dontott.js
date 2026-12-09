@@ -16,7 +16,7 @@ UI(el,'Döntött kanyar keresztmetszete (a kör középpontja balra)',[['bv','se
   const W=360,H=260,cx=180,cy=126,sc=118,w=.34,el=V3.el*D,se=Math.sin(el),ce=Math.cos(el);
   const pr=(X,Y,Z)=>[cx+X*sc,cy+(Y*se-Z*ce)*sc];const pt=(th,rad,z)=>pr(rad*Math.cos(th),rad*Math.sin(th),z);
   const edge=(sgn)=>{const rad=1+sgn*w/2*Math.cos(a),z=sgn*w/2*Math.sin(a);let d='';for(let k=0;k<=72;k++){const p=pt(k/72*2*Math.PI,rad,z);d+=(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);}return d+'Z';};
-  let s=`${SZ.fx(`<path d="${edge(1)} ${edge(-1)}" fill-rule="evenodd"/>`,'#D6D7D1',1.2)}<path d="${edge(1)} ${edge(-1)}" fill="url(#rast)" fill-rule="evenodd"/>`;
+  let s=`${SZ.fx(`<path d="${edge(1)} ${edge(-1)}" fill-rule="evenodd"/>`,'#E2E1DD',1.2)}<path d="${edge(1)} ${edge(-1)}" fill="url(#rast)" fill-rule="evenodd"/>`;
   const o=pr(0,0,0);s+=`<circle cx="${o[0]}" cy="${o[1]}" r="3" fill="${C.ink}"/>`+T(o[0]+6,o[1]-5,'a kör középpontja',{s:10,a:'start',c:C.ink2});
   if(V3.el<80){const tp=pr(0,0,.5);s+=ln(o[0],o[1],tp[0],tp[1],C.ink2,1,'3 3');}
   const th=V3.th,rad=1+V3.off*Math.cos(a),z=V3.off*Math.sin(a),P0=[rad*Math.cos(th),rad*Math.sin(th),z];

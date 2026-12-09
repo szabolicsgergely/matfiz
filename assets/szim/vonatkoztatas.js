@@ -10,7 +10,7 @@ const Q=(x,y,b,sub,c,a='start')=>SZ.Q(x,y,b,sub,c,{s:30,a});
 const alak=(d,fill)=>`<path d="${d}" fill="${fill}" transform="translate(2 1.5)"/><path d="${d}" fill="url(#rast)"/><path d="${d}" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-linejoin="round" filter="url(#ink)"/>`;
 const rp=(x,y,w,h)=>`M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z`;
 /* közös vezérlősáv */
-function sav(el,o){el.innerHTML=`<div class="szk"><button class="btn main" type="button" data-act="go">Indítás ▶</button>
+function sav(el,o){el.innerHTML=`<div class="szk"><button class="btn main" type="button" data-act="go">Indítás</button>
  <span class="szk-c">Kamera:</span><button class="btn" type="button" data-kam="fold">${o.k1}</button><button class="btn" type="button" data-kam="test">${o.k2}</button>
  <button class="btn" type="button" data-act="ero">Erők</button>${o.extra||''}</div>
  <div class="szk">${(o.sl||[]).map(([k,l,mn,mx,st,v])=>`<div class="sl"><label>${l}</label><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output data-k="${k}o"></output></div>`).join('')}<span class="szk-ki" data-k="ki"></span></div>
@@ -24,7 +24,7 @@ function gombok(el,P,rajz,ujra){const fr=()=>{el.querySelectorAll('[data-kam]').
 const csuszka=(g,P,k,fmtf,ujra)=>{const i=g(k);const fr=()=>{P[k]=+i.value;g(k+'o').textContent=fmtf(P[k]);};i.addEventListener('input',()=>{fr();ujra(false);});fr();};
 
 /* vonatkoztatási pont: kis kereszt + x tengely + felirat */
-const vpont=(x,y,t,fel)=>`<g><circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="${C.hl}" stroke="${C.ink}" stroke-width="2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="2.5" fill="${C.ink}"/>${nyil(x,y,x+70,y,C.ink,2.5)}${SZ.T(x+74,y+6,'x',{s:20,i:1,a:'start',f:'STIX Two Text,serif'})}${SZ.T(x-12,fel?y-20:y+34,t,{s:17,c:C.ink2,w:700,a:'start',halo:1})}</g>`;
+const vpont=(x,y,t,fel)=>`<g><circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="#FFFFFF" stroke="${C.ink}" stroke-width="2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="2.5" fill="${C.ink}"/>${nyil(x,y,x+70,y,C.ink,2.5)}${SZ.T(x+74,y+6,'x',{s:20,i:1,a:'start',f:'STIX Two Text,serif'})}${SZ.T(x-12,fel?y-20:y+34,t,{s:17,c:C.ink2,w:700,a:'start',halo:1})}</g>`;
 SZ.vpont=vpont;
 
 /* ============ 1. Fékező platós autó, láda a platón ============ */
@@ -62,7 +62,7 @@ SZ.reg('fekezes',{cim:'Fékező platós autó – ki honnan nézi?',mount(el,c={
    if(Fs>0)h+=nyil(gc,pl-4,gc-Fs*12,pl-4,C.tu,5)+Q(gc-Fs*12-6,pl+24,'F','s',C.tu,'end');
    const fal=S.kont&&S.fek?P.a:0;if(fal>0)h+=nyil(gx,gy+10,gx-fal*12,gy+10,C.o,5)+Q(gx-fal*12-6,gy+40,'F','fal',C.o,'end');
    if(!fold&&S.fek)h+=nyil(gx,gy-16,gx+P.a*12,gy-16,C.ros,5,'10 6')+Q(gx+P.a*12+6,gy-22,'F','teh',C.ros);}
-  g('cap').innerHTML=(fold?'Kamera a földön: inerciarendszer':'Kamera az autón: gyorsuló (fékező) rendszer')+' <span style="font-weight:400">· '+(S.vege?'Az autó megállt.':S.fek?(S.csusz?'Az autó fékez – a láda csúszik a platón.':S.kont?'Az autó fékez – a láda a fülkének támaszkodik.':'Az autó fékez – a láda tapad.'):S.t>0?'Az autó egyenletesen halad.':'Indítás ▶')+'</span>';
+  g('cap').innerHTML=(fold?'Kamera a földön: inerciarendszer':'Kamera az autón: gyorsuló (fékező) rendszer')+' <span style="font-weight:400">· '+(S.vege?'Az autó megállt.':S.fek?(S.csusz?'Az autó fékez – a láda csúszik a platón.':S.kont?'Az autó fékez – a láda a fülkének támaszkodik.':'Az autó fékez – a láda tapad.'):S.t>0?'Az autó egyenletesen halad.':'Indítás')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 520" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
   g('ki').innerHTML=`a láda megcsúszik, ha <i>a</i> &gt; <i>μ g</i> = ${fmt(P.mu*gg,1)} m/s²`;};
  const L=SZ.loop(dt=>{lep(dt);rajz();if(S.vege)return false;});
@@ -103,7 +103,7 @@ SZ.reg('plato',{cim:'Láda a platón a kanyarban',mount(el,c={},opt={}){
     h+=nyil(bx+.6*K,by,bx+.6*K+Fcf,by,C.ros,5,'10 6')+Q(bx+.6*K+Fcf+6,by-14,'F','cf',C.ros);
     if(S.rog&&A.need>P.mu){const Ff=(A.need-P.mu)*gg*14;h+=nyil(X0+1.2*K,by+30,X0+1.2*K-Ff,by+30,C.o,5)+Q(X0+1.2*K-Ff-6,by+60,'F','fal',C.o,'end');}}
    h+=nyil(200,120,90,120,C.ink2,3)+SZ.T(210,128,'a kör középpontja',{s:20,a:'start',c:C.ink2});}
-  g('cap').innerHTML=(fold?'Kamera a földön (felülnézet): inerciarendszer':'Kamera a platón: forgó rendszer')+' <span style="font-weight:400">· '+(!S.kezd?'Indítás ▶':S.rog?'A láda kicsúszott a plató széléig.':A.ok?'A láda a platón marad.':'A láda csúszik a platón…')+'</span>';
+  g('cap').innerHTML=(fold?'Kamera a földön (felülnézet): inerciarendszer':'Kamera a platón: forgó rendszer')+' <span style="font-weight:400">· '+(!S.kezd?'Indítás':S.rog?'A láda kicsúszott a plató széléig.':A.ok?'A láda a platón marad.':'A láda csúszik a platón…')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 640" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
   g('ki').innerHTML=`<i>r</i> = ${R} m · szükséges <i>μ</i> = <i>v</i>²/(<i>g r</i>) = ${fmt(A.need,2)} ${A.ok?'≤':'&gt;'} ${fmt(P.mu,2)}`;};
  const L=SZ.loop(dt=>{lep(dt);rajz();if(S.vege)return false;});
@@ -139,6 +139,6 @@ SZ.reg('forgato',{cim:'A golyós forgató',mount(el,c={},opt={}){
  const wmax=()=>Math.floor(Math.sqrt(3*gg/P.L)*10)/10;const wi=g('w');
  const korlat=()=>{wi.max=wmax();if(+wi.value>wmax())wi.value=wmax();P.w=+wi.value;g('wo').textContent=fmt(P.w,1)+' 1/s';};
  csuszka(g,P,'w',x=>fmt(x,1)+' 1/s',ujra);csuszka(g,P,'L',x=>fmt(x*100,0)+' cm',ujra);g('L').addEventListener('input',()=>{korlat();ujra(false);});korlat();gombok(el,P,rajz,ujra);
- el.querySelector('[data-act=go]').textContent='Felpörgetés ▶';S.w=P.w;rajz();L.start();
+ el.querySelector('[data-act=go]').textContent='Felpörgetés';S.w=P.w;rajz();L.start();
  return {stop(){L.stop();}};}});
 })();

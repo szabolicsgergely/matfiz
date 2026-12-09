@@ -11,13 +11,13 @@ const SZ=window.SZ=window.SZ||{};
 SZ.mod=SZ.mod||{};
 SZ.reg=(id,m)=>{SZ.mod[id]=m;};
 SZ.D=Math.PI/180;
-SZ.C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',o:'#94480C',of:'#F2B15E',p:'#773B70',pf:'#C998C6',w:'#1A6990',wf:'#AAD8EC',ros:'#A2304E',rosf:'#F0A9B4',tu:'#1C6A60',tuf:'#9FD4C6',br:'#6A4536',brf:'#D6B866',ink:'#1C1C1C',ink2:'#585A55',path:'#D6D7D1',hair:'#C6C7C1',field:'#F5F5F2',hl:'#EDE168',paper:'#ECEDE8'};
+SZ.C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',o:'#94480C',of:'#F2B15E',p:'#773B70',pf:'#C998C6',w:'#1A6990',wf:'#AAD8EC',ros:'#A2304E',rosf:'#F0A9B4',tu:'#1C6A60',tuf:'#9FD4C6',br:'#6A4536',brf:'#D6B866',ink:'#1C1C1C',ink2:'#585A55',path:'#E2E1DD',hair:'#D6D5D1',field:'#FFFFFF',surf:'#FBFAF8',hl:'#EDE168',paper:'#F4F3F0'};
 const C=SZ.C;
 SZ.fmt=(x,d=0)=>{const s=(+x).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.join(',').replace(/^-/,'−');};
 SZ.sig=(x,n=3)=>{if(!isFinite(x))return'–';if(x===0)return'0';const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x))));return SZ.fmt(x,d);};
 SZ.arrow=(x1,y1,x2,y2,col,w=2.6)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<2)return'';const ux=dx/L,uy=dy/L,h=10,hw=3.4,bx=x2-ux*h,by=y2-uy*h;
  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="${w}"/><polygon points="${x2},${y2} ${bx-uy*hw},${by+ux*hw} ${bx+uy*hw},${by-ux*hw}" fill="${col}"/>`;};
-SZ.T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Arimo,Arial,sans-serif'}" font-size="${o.s||12}" fill="${o.c||C.ink}" text-anchor="${o.a||'middle'}"${o.i?' font-style="italic"':''}${o.w?` font-weight="${o.w}"`:''}${o.halo?' paint-order="stroke" stroke="#ECEDE8" stroke-width="4" stroke-linejoin="round"':''}>${t}</text>`;
+SZ.T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Arimo,Arial,sans-serif'}" font-size="${o.s||12}" fill="${o.c||C.ink}" text-anchor="${o.a||'middle'}"${o.i?' font-style="italic"':''}${o.w?` font-weight="${o.w}"`:''}${o.halo?' paint-order="stroke" stroke="#F4F3F0" stroke-width="4" stroke-linejoin="round"':''}>${t}</text>`;
 /* fizikai mennyiség: Q(x,y,'F','cp',szín) – dőlt betű, álló index */
 SZ.Q=(x,y,b,sub,c,o={})=>SZ.T(x,y,`<tspan font-style="italic">${b}</tspan>`+(sub?`<tspan font-size="${(o.s||16)*.68}" dy="${(o.s||16)*.25}">${sub}</tspan>`:''),{f:'STIX Two Text,Cambria Math,serif',s:o.s||16,c,a:o.a||'start',halo:1});
 SZ.ln=(x1,y1,x2,y2,c=C.ink,w=1.4,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;

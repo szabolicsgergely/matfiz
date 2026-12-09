@@ -15,7 +15,7 @@ const P=c.mode==='pend';UI(el,P?'Kúpinga: fonálerő, nehézségi erő, eredő'
   s+=arrow(bx,by,bx+kx*K*fs*(P?1:1)*(P?1:1),by+ky*K*fs,C.o,2.6)+lab(bx+kx*K*fs-14,by+ky*K*fs+4,'K',C.o);
   s+=arrow(bx,by,bx,by+m*10*fs,C.g,2.6)+lab(bx+6,by+m*10*fs,'mg',C.g);
   if(phi>1)s+=arrow(bx,by,bx-m*10*Math.tan(phi*D)*fs,by,C.a,2.2)+T(bx-m*10*Math.tan(phi*D)*fs/2,by-6,'eredő',{s:10.5,c:C.a});
-  s+=`${SZ.fx(`<circle cx="${bx}" cy="${by}" r="${P?7:9}"/>`,'#D6D7D1',1.2)}`;
+  s+=`${SZ.fx(`<circle cx="${bx}" cy="${by}" r="${P?7:9}"/>`,'#E2E1DD',1.2)}`;
   $('wf').innerHTML=svg(360,Math.max(P?220:250,oy+L*sc+(P?40:70)),s);$('klo').textContent=P?S2('kl')+' cm':fmt(L,1)+' m';
   if(P){$('kTo').textContent=fmt(T0,2)+' s';$('kmmo').textContent=S2('kmm')+' g';$('wr').innerHTML=rd('φ',fmt(phi,1)+'°')+rd('r',fmt(r*100,1)+' cm')+rd('fonálerő',fmt(K,2)+' N');$('wv').innerHTML=phi===0?`<b class="n">ilyen lassan nem kering kúpingaként (T ≤ ${fmt(2*Math.PI*Math.sqrt(L/10),2)} s)</b>`:vd('Legalább 30°',phi>=30,'igen','nem');}
   else{$('kpo').textContent=fmt(phi,1)+'°';$('kmo').textContent=m+' kg';$('kwo').textContent=fmt(pw0,1)+' m';$('kko').textContent=S2('kk')+' N';$('wr').innerHTML=rd('kör átmérője',fmt(2*r,1)+' m')+rd('kötélerő',fmt(K,0)+' N')+rd('sebesség',fmt(v,1)+' m/s');

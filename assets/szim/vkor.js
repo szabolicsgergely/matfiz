@@ -34,7 +34,7 @@ SZ.reg('vkor',{cim:'A sebességvektor körbe forog (v-kör)',mount(el,c={},opt={
  const ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
  function rajz(){const ph=P.phi,R=P.r*Kr,c0=Math.cos(ph),s0=Math.sin(ph),bx=L0.x+R*c0,by=L0.y-R*s0,tx=-s0,ty=-c0,ix=-c0,iy=s0,V=P.v*Kv,A=Math.min(270,P.a*Ka);
   let h=SZ.DEFS;
-  h+=SZ.T(L0.x,40,'A test pályája',{s:26,w:700})+SZ.T(R0.x,40,'A sebességvektorok közös kezdőpontból',{s:26,w:700,c:C.v});
+  h+=SZ.T(L0.x,40,'A test pályája',{s:24,c:C.ink2})+SZ.T(R0.x,40,'A sebességvektorok közös kezdőpontból',{s:24,c:C.ink2});
   h+=`<line x1="690" y1="70" x2="690" y2="610" stroke="${C.hair}" stroke-width="2"/>`;
   h+=`<circle cx="${L0.x}" cy="${L0.y}" r="${f1(R)}" fill="none" stroke="${C.ink}" stroke-width="2.4" filter="url(#ink)"/><circle cx="${L0.x}" cy="${L0.y}" r="5" fill="${C.ink}"/>`;
   h+=nyil(L0.x,L0.y,bx,by,C.br,4)+Q((L0.x+bx)/2+22*tx*Math.sign(1),(L0.y+by)/2+22*ty+10,'r','',C.br);
@@ -45,7 +45,7 @@ SZ.reg('vkor',{cim:'A sebességvektor körbe forog (v-kör)',mount(el,c={},opt={
   h+=`<circle cx="${R0.x}" cy="${R0.y}" r="6" fill="${C.ink}"/>`;
   if(P.vk)h+=`<circle cx="${R0.x}" cy="${R0.y}" r="${f1(V)}" fill="none" stroke="${C.v}" stroke-width="2.6" stroke-dasharray="12 9"/>`;
   const ex=R0.x+tx*V,ey=R0.y+ty*V;
-  if(P.x>=1){h+=nyil(R0.x,R0.y,ex,ey,C.v,6)+Q(R0.x+tx*V*.55+26*c0,R0.y+ty*V*.55-26*s0+12,'v','',C.v)+`<circle cx="${f1(ex)}" cy="${f1(ey)}" r="8" fill="${C.hl}" stroke="${C.ink}" stroke-width="2"/>`;
+  if(P.x>=1){h+=nyil(R0.x,R0.y,ex,ey,C.v,6)+Q(R0.x+tx*V*.55+26*c0,R0.y+ty*V*.55-26*s0+12,'v','',C.v)+`<circle cx="${f1(ex)}" cy="${f1(ey)}" r="8" fill="${C.rosf}" stroke="${C.ink}" stroke-width="2"/>`;
    if(P.x===2||P.anim==='a')h+=nyil(ex,ey,ex+ix*A,ey+iy*A,C.a,6)+Q(ex+ix*A+30*ix+8,ey+iy*A+30*iy+12,'a','cp',C.a);}
   // átvitel animáció
   if(P.anim){const e=ease(P.ap);if(P.anim==='v'){const x0=bx+(R0.x-bx)*e,y0=by+(R0.y-by)*e;h+=`<g opacity=".85">${nyil(x0,y0,x0+tx*V,y0+ty*V,C.v,6)}</g>`;}
