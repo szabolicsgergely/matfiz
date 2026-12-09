@@ -174,6 +174,7 @@ nav.menu a{border:1.5px solid transparent;border-radius:0}nav.menu a:hover{backg
 nav.menu .lmenu a{min-height:44px;padding:0 12px}
 .szimcs{margin:26px 0 0}.szimcs h2{font-size:22px;margin:0 0 4px}.szimcs>.alc{margin:0 0 12px}
 .szk{display:flex;flex-direction:column;gap:8px}.szk h3{margin:0;font-size:19px}.szk h3 a{text-decoration:none}.szk h3 a:hover{text-decoration:underline}
+.szk .mini{display:block;border:1.25px solid var(--tinta,#1C1C1C);background:#ECEDE8;line-height:0;overflow:hidden}.szk .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.szk .mini:hover,.szk .mini:focus-visible{outline:2px solid var(--tinta,#1C1C1C);outline-offset:2px}
 .szk .lecke{font:13px Arimo,Arial,sans-serif;color:var(--tinta2,#585A55)}.szk .lecke a{color:inherit}
 .szk .sor2{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .ab-lista{margin:6px 0 0;padding-left:1.2em}.ab-lista li{margin:2px 0}
@@ -713,7 +714,7 @@ function szimLista() {
     const cim = t ? `${esc(t.szam)} ${esc(t.cim)}` : '';
     return `<section class="szimcs"><h2>${cim}</h2>${t ? `<p class="alc"><a href="#tema-${esc(t.id)}">A témakör a térképen →</a></p>` : ''}<div class="halo">${lst.map(([k, s]) => {
       const href = s.url ? esc(s.url) : s.fajl ? esc(s.fajl) : `#szim-${k}`, kul = s.url ? ' target="_blank" rel="noopener"' : '';
-      return `<div class="kartya szk"><div class="fs">${ico('szim')}<span class="cimke">${s.url ? 'új lapon nyílik' : esc(s.feladat || (t.szam + ' téma'))}</span></div><h3><a href="${href}"${kul}>${esc(s.cim)}</a></h3><p class="halk" style="margin:0">${esc(s.leiras)}</p>${(() => { const a = s.lecke && lk(s.lecke); return a && a.fajl ? `<p class="lecke">Lecke: <a href="${esc(a.fajl)}">${esc(a.cim)}</a></p>` : '' })()}<div class="sor2"><a class="gomb" href="${href}"${kul}>Szimuláció ${ico('tovabb')}</a></div></div>` }).join('')}</div></section>` }).join('');
+      return `<div class="kartya szk">${s.kep ? `<a class="mini" href="${href}"${kul} tabindex="-1" aria-hidden="true"><img src="${esc(s.kep)}" alt="" loading="lazy" width="600" height="400"></a>` : ''}<div class="fs">${ico('szim')}<span class="cimke">${s.url ? 'új lapon nyílik' : esc(s.feladat || (t.szam + ' téma'))}</span></div><h3><a href="${href}"${kul}>${esc(s.cim)}</a></h3><p class="halk" style="margin:0">${esc(s.leiras)}</p>${(() => { const a = s.lecke && lk(s.lecke); return a && a.fajl ? `<p class="lecke">Lecke: <a href="${esc(a.fajl)}">${esc(a.cim)}</a></p>` : '' })()}<div class="sor2"><a class="gomb" href="${href}"${kul}>Szimuláció ${ico('tovabb')}</a></div></div>` }).join('')}</div></section>` }).join('');
 }
 /* ---------- összefoglaló ábrák ---------- */
 function abrakLista() {

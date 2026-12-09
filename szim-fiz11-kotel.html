@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kötélen függő test – Fizika 11.</title>
+<meta name="claude:search" content="Interaktív fizika szimuláció: egy test a kötél felezőpontján lóg, a két felfüggesztési pont távolsága csúszkával állítható. Látszik a kötélerő, összetevői, az erőábra, a lépésenkénti számítás és a T(α) grafikon, valamint a szakítóerő (mikor szakad el a kötél). Könyvszerű, papírhatású arculat, kivetítő móddal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+<style>
+/* ===== Könyv arculat – közös CSS a fizika szimulációkhoz =====
+   Papír #ECEDE8 + szemcse, fekete tinta, citromsárga teendő-szín fekete kerettel.
+   Nincs sötét mód. A mennyiség viszi a színt (--qv, --qa, --qG, --qF, --qang). */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+ --bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--path:#D6D7D1;
+ --hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86;
+ --qv:#1F4E8C;--qvf:#8FC3E3;--qa:#B3302A;--qaf:#EC8F86;--qG:#2C6B37;--qGf:#9DCB8C;
+ --qF:#94480C;--qFf:#F2B15E;--qang:#773B70;--qangf:#C998C6;--qw:#1A6990;--qwf:#AAD8EC;
+ --kz:1}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(17px*var(--kz));background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+.m,.m i{font-family:"STIX Two Text","Cambria Math",serif}
+.m i,i.m{font-style:italic}
+.k{font-family:Arimo,Arial,sans-serif}
+sub,sup{line-height:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+html.proj .wrap{max-width:none}
+button,select,input{font:inherit}
+/* fejléc */
+.run{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px;font-weight:700;font-size:.88rem;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.run>span:first-child{padding-top:2px}
+.head{padding:22px 0 0}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.05;margin:20px 0 8px;text-wrap:balance}
+.lead{max-width:72ch;margin:0 0 4px}
+h2{font-size:1.25rem;line-height:1.15;margin:0 0 8px}
+h3{font-size:1.1rem;margin:0 0 4px}
+/* gombok */
+.btn{font-family:Arimo,Arial,sans-serif;font-size:.94rem;min-height:44px;padding:8px 14px;border:1.5px solid #1C1C1C;border-radius:0;background:var(--field);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--hl);box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.btn.main:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #1C1C1C}
+.btn.quiet{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+.btn[aria-pressed=true]{background:var(--hl);box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1F4E8C;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:400}
+.tools .btn{min-height:36px;padding:3px 10px;font-size:.82rem}
+.tools .zl{font:600 .8rem Arimo,Arial,sans-serif;min-width:3.2em;text-align:center}
+html.proj .tools{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2300;padding:6px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+/* kártya, ábradoboz */
+.card{border:1.25px solid var(--ink);background:transparent;padding:14px 16px;min-width:0;margin-bottom:16px}
+.card>h2,.sec{font-size:1.25rem;margin:0 0 8px}
+.plate{border:1.25px solid #1C1C1C;background:transparent}
+.plate svg{display:block;width:100%;height:auto}
+.cap{font-weight:700;font-size:.88rem;margin:.35em 0 0}
+.note{font-size:.86rem;color:var(--ink2);margin:10px 0 0;max-width:80ch}
+.small{font-size:.86rem;color:var(--ink2)}
+/* beállítások */
+.panel{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(236,237,232,.97);padding:10px 14px 12px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ph h2{margin:0}
+.ph .grow{flex:1 1 auto}
+.sum{display:none;font:.86rem Arimo,Arial,sans-serif;gap:4px 14px;flex-wrap:wrap}
+.panel.closed .sum{display:flex}
+.panel.closed #ctl{display:none}
+#ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 24px;margin-top:8px}
+.cg{display:flex;flex-direction:column;gap:0;min-width:0;--sc:#1C1C1C}
+.cg[hidden]{display:none}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cg label{font:.9rem/1.25 Arimo,Arial,sans-serif;color:var(--ink)}
+.cg label .ld{color:var(--ink2)}
+.cg .value{font:600 1.05rem "STIX Two Text",serif;color:var(--sc);white-space:nowrap;flex:none}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sc,#1C1C1C);cursor:pointer}
+.s-G{--sc:var(--qG)}.s-s{--sc:var(--qang)}.s-F{--sc:var(--qF)}.s-v{--sc:var(--qv)}.s-a{--sc:var(--qa)}.s-w{--sc:var(--qw)}
+.mods{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:.86rem Arimo,Arial,sans-serif}
+.mods .ml{color:var(--ink2)}
+.toggle{display:inline-flex;align-items:center}
+.toggle label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--ink);background:var(--field);cursor:pointer;font:.88rem Arimo,Arial,sans-serif}
+.toggle input{width:20px;height:20px;accent-color:#1C1C1C;margin:0;cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+/* állapot és kijelzők */
+.state{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1.5px solid var(--ink);background:var(--field);font:700 .9rem Arimo,Arial,sans-serif}
+.pill.ok{background:color-mix(in srgb,var(--okf) 55%,var(--field))}
+.pill.bad{background:color-mix(in srgb,var(--badf) 55%,var(--field))}
+.pill svg{flex:none}
+.state p{margin:0;flex:1 1 320px;max-width:80ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.rd{border:1px solid var(--ink);background:transparent;padding:6px 9px}
+.rd small{display:block;font:.76rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.rd b{font:600 1.3rem "STIX Two Text",serif;white-space:nowrap}
+.rd>span{display:block;font:.74rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.cG{color:var(--qG);font-weight:700}.cT,.cF{color:var(--qF);font-weight:700}.cs,.cang{color:var(--qang);font-weight:700}
+.cv{color:var(--qv);font-weight:700}.ca{color:var(--qa);font-weight:700}
+/* képletek, számítás */
+.eq{font-family:"STIX Two Text","Cambria Math",serif;font-size:1.05rem;line-height:1.7}
+.eq .ln{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--hair)}
+.eq .ln:last-child{border-bottom:0}
+.eq .t{font:700 .86rem Arimo,Arial,sans-serif;min-width:7.5em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.frac>span:last-child{padding:0 .2em}
+/* elrendezés */
+.mv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:0}
+.mv>.card{margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:900px){.mv,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:768px){.panel{max-height:46vh;overflow-y:auto;padding:8px 10px 10px}.mt button{height:36px;min-width:38px}}
+.plot{width:100%;min-height:340px}.plot.tall{min-height:420px}
+@media(max-width:520px){.plot,.plot.tall{min-height:300px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:.84rem Arimo,Arial,sans-serif;margin-top:10px;color:var(--ink)}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);margin-right:6px;vertical-align:-2px}
+table{width:100%;border-collapse:collapse;font:.86rem Arimo,Arial,sans-serif}
+th{padding:6px 8px;border:1px solid var(--ink);background:var(--hl);font-weight:700}
+td{padding:6px 8px;border:1px solid var(--hair);text-align:center;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+/* teljes képernyő / lebegő ablak (modulonként) */
+.mt{float:right;display:flex;gap:4px;margin:0 0 6px 10px;position:relative;z-index:6}
+.mt button{height:32px;min-width:34px;padding:0 7px;border:1px solid var(--ink);border-radius:0;background:var(--field);color:var(--ink);cursor:pointer;font:600 .8rem Arimo,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.mt button:hover,.mt button:focus-visible{background:var(--hl)}
+.mt svg,.fw-h svg{display:block;flex:none;width:14px!important;height:14px!important;max-width:none!important}
+body.fs-open{overflow:hidden}
+.fs-mod{position:fixed!important;left:0;right:0;bottom:0;top:var(--ph,0px);z-index:2000;margin:0!important;overflow:auto;background:var(--bg);padding:14px 16px!important;box-sizing:border-box;max-width:none!important;width:auto!important}
+.fs-mod .plot,.fs-mod .plot.tall{height:calc(100vh - var(--ph,0px) - 170px)!important;min-height:260px!important}
+.fs-mod svg#scene,.fs-mod .fbd svg{max-height:calc(100vh - var(--ph,0px) - 210px)}
+body.fs-open #panel{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0;margin:0!important;z-index:2100;max-height:42vh;overflow-y:auto}
+#fsGhost{display:none}
+.fw{position:fixed;z-index:2200;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);min-width:260px;min-height:170px;resize:both;overflow:hidden}
+.fw-h{cursor:move;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;background:var(--hl);border-bottom:1.5px solid var(--ink);font:700 .8rem Arimo,Arial,sans-serif;user-select:none;touch-action:none}
+.fw-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fw-h button{height:26px;min-width:28px;border:1px solid var(--ink);background:var(--field);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.fw-b{flex:1;min-height:0;overflow:auto}
+.fw-b>*{margin:0!important;border:0!important;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.fw-b>*>.mt{display:none}
+.fw-b .plot,.fw-b .plot.tall{flex:1 1 auto;min-height:200px!important;height:auto}
+.fw-ph{border:1.5px dashed var(--ink2);padding:10px 14px;margin-bottom:16px;color:var(--ink2);font:.86rem Arimo,Arial,sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fw-ph button{border:1px solid var(--ink);background:var(--field);color:var(--ink);padding:3px 10px;font:600 .8rem Arimo,Arial,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{html,body{background:#fff}body::before{display:none}.noprint,.tools,.mt{display:none!important}.panel{position:static}}
+
+
+.run a{text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.run a:hover{background:var(--hl)}
+.lab{margin-top:28px;padding-top:12px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.lab .btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.lab p{margin:0;flex:1 1 100%;font:.86rem Arimo,Arial,sans-serif;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <div class="run"><span><a href="index.html#szimulaciok">← Elmélet és szimulációk</a> · Szimulációk</span><span id="tools"></span></div>
+  <h1>Kötélen függő test</h1>
+  <p class="lead">Egy test egy kötél közepén lóg, a kötél két vége egy mennyezetre van rögzítve. Ha a két felfüggesztési pontot széthúzzuk, a kötélágak egyre laposabban fekszenek, és a kötelet feszítő erő nő. Vízszintes kötél esetén a kötélerő elvileg végtelen nagy lenne.</p>
+</header>
+
+<div class="row" id="presets" role="group" aria-label="Kész példák">
+  <button class="btn" data-p="vert">Függőleges ágak (α = 0°)</button>
+  <button class="btn" data-p="g60">α ≈ 60°: T ≈ G</button>
+  <button class="btn" data-p="flat">Majdnem vízszintes kötél</button>
+  <button class="btn" data-p="break">Szakítóerő: mikor szakad el?</button>
+  <button class="btn" data-p="horiz">Vízszintes kötél (α = 90°)</button>
+</div>
+
+<div class="card panel" id="panel">
+  <div class="ph">
+    <h2>Beállítások</h2>
+    <div class="sum grow" id="sum"></div>
+    <span class="grow"></span>
+    <button class="btn" id="fold" aria-expanded="true">Csúszkák elrejtése</button>
+  </div>
+  <div id="ctl">
+    <div class="mods"><span class="ml">Be- és kikapcsolható csúszka:</span><div class="toggle"><label><input type="checkbox" id="en_Fm"> <span><i class="m">F</i><sub>max</sub> (a kötél szakítóereje)</span></label></div></div>
+    <div class="cg s-G"><div class="ch"><label for="m"><i class="m">m</i><span class="ld"> – a test tömege</span></label><span class="value"><span id="mv"></span> kg</span></div><input type="range" id="m" min="0.5" max="20" step="0.5" value="5"></div>
+    <div class="cg"><div class="ch"><label for="L"><i class="m">L</i><span class="ld"> – a kötél teljes hossza</span></label><span class="value"><span id="Lv"></span> m</span></div><input type="range" id="L" min="1" max="6" step="0.1" value="4"></div>
+    <div class="cg s-s"><div class="ch"><label for="al"><i class="m">α</i><span class="ld"> – a kötélág szöge a függőlegessel</span></label><span class="value"><span id="alv"></span>°</span></div><input type="range" id="al" min="0" max="90" step="0.1" value="30"></div>
+    <div class="cg"><div class="ch"><label for="d"><i class="m">d</i><span class="ld"> – a két felfüggesztési pont távolsága</span></label><span class="value"><span id="dv"></span> m</span></div><input type="range" id="d" min="0" max="4" step="0.01" value="2"></div>
+    <div class="cg s-F" id="cg_Fm" hidden><div class="ch"><label for="Fm"><i class="m">F</i><sub>max</sub><span class="ld"> – a kötél szakítóereje</span></label><span class="value"><span id="Fmv"></span> N</span></div><input type="range" id="Fm" min="10" max="500" step="5" value="100"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="state"><span class="pill" id="pill"></span><p id="stateText"></p></div>
+  <div class="grid3" id="stats"></div>
+</div>
+
+<div class="mv">
+  <div class="card">
+    <h2>Ábra</h2>
+    <div class="ctrl">
+      <div class="toggle"><label><input type="checkbox" id="fr" checked> Erők az ábrán</label></div>
+    </div>
+    <div class="plate"><svg id="scene" viewBox="0 0 640 380" role="img" aria-label="A kötélen függő test"></svg></div>
+  </div>
+  <div class="card fbd"><h3>Erők a testen</h3><div class="plate"><svg id="fbd" viewBox="0 0 400 330" role="img" aria-label="Erőábra a testen"></svg></div></div>
+</div>
+
+<div class="card"><h2>A számítás</h2><div class="eq" id="calc"></div></div>
+
+<div class="card">
+  <h2>A kötélerő a kötélág szögének függvényében: <i class="m">T</i>(<i class="m">α</i>)</h2>
+  <div class="plate"><div id="gT" class="plot tall"></div></div>
+  <p class="note" id="gNote"></p>
+</div>
+
+<div class="card">
+  <h2>Modell</h2>
+  <p class="note" style="margin-top:0">g = 10 m/s². A kötél tömegtelen és nyújthatatlan, a test a kötél felezőpontjához van rögzítve, a két felfüggesztési pont egyforma magasan van. Ekkor a test a két pont között középen lóg, mindkét kötélág L/2 hosszú és α szöget zár be a függőlegessel: sinα = d/L. Egyensúlyban mindkét ágban ugyanakkora T erő ébred: 2·T·cosα = m·g. A rajzolt test mérete csak szemléltetés.</p>
+  <div class="legend" id="legend"></div>
+</div>
+<footer class="lab">
+<a class="btn" href="index.html#tema-fiz11-2">Témakör: II. Dinamika</a>
+<a class="btn main" href="gyakorlo-fiz11.html#fiz11-2">Lecke: Gyakorlás · Dinamika</a>
+<a class="btn quiet" href="index.html#szimulaciok">Összes szimuláció</a>
+</footer>
+</div>
+
+<script>
+/* ===== Könyv arculat – közös rajzoló és kezelő függvények =====
+   window.KA: színek, nyíl, kitöltött alakzat (raszter + elcsúszás + befutott szél), szöveg, ív,
+   Plotly-elrendezés, kivetítő mód (teljes képernyő + A−/A+), modulok teljes képernyője/lebegő ablaka. */
+(function () {
+  const KA = window.KA = {};
+  const C = KA.C = {
+    ink: '#1C1C1C', ink2: '#585A55', paper: '#ECEDE8', field: '#F5F5F2', hair: '#C6C7C1', path: '#D6D7D1', hl: '#EDE168',
+    v: '#1F4E8C', vf: '#8FC3E3', a: '#B3302A', af: '#EC8F86', g: '#2C6B37', gf: '#9DCB8C', o: '#94480C', of: '#F2B15E',
+    p: '#773B70', pf: '#C998C6', w: '#1A6990', wf: '#AAD8EC', r: '#A2304E', rf: '#F0A9B4', y: '#6E6010', yf: '#EDE168',
+    t: '#1C6A60', tf: '#9FD4C6', k: '#6A4536', kf: '#D6B866', ok: '#2C6B37', okf: '#9DCB8C', bad: '#B3302A', badf: '#EC8F86'
+  };
+  const SERIF = '"STIX Two Text","Cambria Math",serif', SANS = 'Arimo,Arial,sans-serif';
+  KA.SERIF = SERIF; KA.SANS = SANS;
+  KA.$ = id => document.getElementById(id);
+  KA.fmt = (x, d = 1) => { if (Math.abs(x) < 5 * Math.pow(10, -d - 1)) x = 0; return x.toFixed(d).replace('.', ',').replace('-', '−'); };
+  KA.num = (x, d = 0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return s.join(',').replace('-', '−'); };
+
+  /* ---------- SVG-definíciók: raszter és befutott vonalszél ---------- */
+  KA.defs = function () {
+    if (document.getElementById('ka-defs')) return;
+    const d = document.createElement('div');
+    d.id = 'ka-defs'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><defs>' +
+      '<pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern>' +
+      '<filter id="ink" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1600" height="1600"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+      '</defs></svg>';
+    document.body.insertBefore(d, document.body.firstChild);
+  };
+
+  /* ---------- rajzoló függvények (SVG-szövegként) ---------- */
+  const f1 = x => (+x).toFixed(1);
+  // nyíl: szár + azonos színű hegy; (x1,y1) kezdőpont, (dx,dy) a vektor; label: a hegy mellett
+  KA.arrow = function (x1, y1, dx, dy, col, w, label, o = {}) {
+    const L = Math.hypot(dx, dy); if (L < 3) return '';
+    const ux = dx / L, uy = dy / L, hl = Math.min(o.hl || 12, L * 0.6), hw = hl * 0.36, hx = x1 + dx - ux * hl, hy = y1 + dy - uy * hl;
+    const da = o.dash ? ` stroke-dasharray="${o.dash}"` : '';
+    let s = `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(hx)}" y2="${f1(hy)}" stroke="${col}" stroke-width="${w}"${da}/>` +
+      `<polygon points="${f1(x1 + dx)},${f1(y1 + dy)} ${f1(hx - uy * hw)},${f1(hy + ux * hw)} ${f1(hx + uy * hw)},${f1(hy - ux * hw)}" fill="${col}" stroke="${col}" stroke-width=".6" stroke-linejoin="round"/>`;
+    if (label) {
+      const tx = x1 + dx + ux * 8 + (o.sx || 0), ty = y1 + dy + uy * 12 + 4 + (o.sy || 0);
+      s += KA.T(tx, ty, label, { c: col, a: o.anchor || (ux < -0.3 ? 'end' : ux > 0.3 ? 'start' : 'middle'), s: o.fs || 14, q: 1, b: 1 });
+    }
+    return s;
+  };
+  // szöveg; o.q: mennyiségjel (STIX, dőlt), o.b: félkövér, o.halo: papírszínű körvonal az olvashatóságért
+  KA.T = function (x, y, t, o = {}) {
+    const fam = o.q ? SERIF : (o.f || SANS), halo = o.halo === false ? '' : ` paint-order="stroke" stroke="${C.paper}" stroke-width="${o.hw || 3.2}" stroke-linejoin="round"`;
+    return `<text x="${f1(x)}" y="${f1(y)}" font-family='${fam}' font-size="${o.s || 12}" fill="${o.c || C.ink}" text-anchor="${o.a || 'middle'}"${o.q ? ' font-style="italic"' : ''}${o.b ? ' font-weight="700"' : ''}${halo}>${t}</text>`;
+  };
+  // kitöltött alakzat: elcsúszott színes kitöltés + raszter + befutott fekete körvonal
+  // make(attrs) olyan SVG-elemet ad vissza, amelybe az attrs bekerül
+  KA.shape = function (make, fill, o = {}) {
+    const sw = o.sw || 1.6, dx = o.dx == null ? 1.6 : o.dx, dy = o.dy == null ? 1.1 : o.dy, da = o.dash ? ` stroke-dasharray="${o.dash}"` : '';
+    return `<g transform="translate(${dx} ${dy})">${make(`fill="${fill}" stroke="none"`)}</g>` +
+      (o.raster === false ? '' : `<g>${make('fill="url(#rast)" stroke="none"')}</g>`) +
+      `<g filter="url(#ink)">${make(`fill="none" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round"${da}`)}</g>`;
+  };
+  KA.disc = (cx, cy, r, fill, o) => KA.shape(a => `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" ${a}/>`, fill, o);
+  KA.rect = (x, y, w, h, fill, o) => KA.shape(a => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" ${a}/>`, fill, o);
+  KA.poly = (pts, fill, o) => KA.shape(a => `<polygon points="${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" ${a}/>`, fill, o);
+  // vonal (befutott szélű); o.dash, o.cap
+  KA.line = (x1, y1, x2, y2, col, w, o = {}) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${col}" stroke-width="${w}" stroke-linecap="${o.cap || 'round'}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.ink === false ? '' : ' filter="url(#ink)"'}/>`;
+  // szögív: középpont, sugár, kezdő- és végszög (fok, matematikai irány, y felfelé), hegy nélkül
+  KA.arc = function (cx, cy, r, a1, a2, col, w = 2.2) {
+    const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], A = p(a1), B = p(a2), sweep = a2 > a1 ? 0 : 1;
+    return `<path d="M ${f1(A[0])} ${f1(A[1])} A ${r} ${r} 0 0 ${sweep} ${f1(B[0])} ${f1(B[1])}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  };
+  // sraffozott sáv (mennyezet, talaj): téglalap + ferde vonalak
+  KA.hatch = function (x, y, w, h, o = {}) {
+    let s = KA.shape(a => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" ${a}/>`, o.fill || C.path, { raster: false });
+    const st = o.step || 9; let q = '';
+    for (let i = st / 2; i < w + h; i += st) { const xa = x + Math.min(i, w), ya = y + (i > w ? i - w : 0), xb = x + Math.max(0, i - h), yb = y + Math.min(i, h); q += `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}"/>`; }
+    return s + `<g stroke="${C.ink2}" stroke-width="1" opacity=".8">${q}</g>`;
+  };
+  // a szimulációs ábra szövegének/vonalának nagyítása keskeny képernyőn: 640 egységnyi ábra → 1…1,7
+  KA.tf = (el, base = 640) => Math.max(1, Math.min(1.7, base / Math.max(320, (el && el.clientWidth) || base)));
+
+  /* ---------- Plotly ---------- */
+  KA.fs = n => Math.round(n * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kz')) || 1));
+  KA.plotLayout = function (xt, yt, o = {}) {
+    const fs = KA.fs;
+    return Object.assign({
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: SANS, color: C.ink, size: fs(12) }, margin: { l: 62, r: 18, t: 12, b: 48 },
+      xaxis: { title: { text: xt, font: { family: SERIF, size: fs(14) } }, gridcolor: C.hair, gridwidth: 1, zerolinecolor: C.ink, linecolor: C.ink, linewidth: 1.5, tickcolor: C.ink, ticks: 'outside', showspikes: true, spikemode: 'across', spikethickness: 1, spikecolor: C.ink2, spikedash: 'dot', mirror: false },
+      yaxis: { title: { text: yt, font: { family: SERIF, size: fs(14) } }, gridcolor: C.hair, gridwidth: 1, zerolinecolor: C.ink, linecolor: C.ink, linewidth: 1.5, tickcolor: C.ink, ticks: 'outside' },
+      showlegend: true, legend: { orientation: 'h', y: -0.3, yanchor: 'top', x: 0, font: { size: fs(12) } }, hovermode: 'x unified',
+      hoverlabel: { bgcolor: C.field, bordercolor: C.ink, font: { family: SANS, color: C.ink, size: fs(12) } }
+    }, o);
+  };
+  KA.plotCfg = { responsive: true, displayModeBar: false };
+
+  /* ---------- kivetítő mód: teljes képernyő + A− / A+ (nincs sötét mód) ---------- */
+  const ZS = [1, 1.1, 1.2, 1.35, 1.5, 1.75], zoomFns = [];
+  let zi = 0, R = document.documentElement;
+  KA.onZoom = fn => zoomFns.push(fn);
+  KA.tools = function (host) {
+    if (!host) return;
+    const mk = (cls, txt, tip, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.title = tip; b.setAttribute('aria-label', tip); b.addEventListener('click', fn); return b; };
+    const zl = document.createElement('span'); zl.className = 'zl k';
+    const setZ = i => { zi = Math.max(0, Math.min(ZS.length - 1, i)); R.style.setProperty('--kz', ZS[zi]); zl.textContent = Math.round(ZS[zi] * 100) + '%'; setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} zoomFns.forEach(f => f()); }, 40); };
+    let inFS = false;
+    const bP = mk('btn', 'Kivetítő mód', 'Kivetítő mód: teljes képernyő, nagyobb írás (kilépés: Esc)', () => (R.classList.contains('proj') ? leave() : enter()));
+    bP.setAttribute('aria-pressed', 'false');
+    function enter() {
+      R.classList.add('proj'); bP.setAttribute('aria-pressed', 'true'); bP.textContent = 'Kilépés'; setZ(Math.max(zi, 2)); inFS = false;
+      try { const p = R.requestFullscreen && R.requestFullscreen(); if (p && p.then) p.then(() => { inFS = true; }, () => {}); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+    function leave() {
+      R.classList.remove('proj'); bP.setAttribute('aria-pressed', 'false'); bP.textContent = 'Kivetítő mód'; setZ(0);
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+      inFS = false;
+    }
+    host.classList.add('tools'); host.classList.add('noprint');
+    host.append(bP, mk('btn', 'A−', 'Kisebb írás', () => setZ(zi - 1)), zl, mk('btn', 'A+', 'Nagyobb írás', () => setZ(zi + 1)));
+    zl.textContent = '100%';
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && R.classList.contains('proj') && inFS) leave(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && R.classList.contains('proj') && !document.querySelector('.fs-mod')) leave(); });
+  };
+
+  /* ---------- szimulációs panel összecsukása ---------- */
+  KA.fold = function () {
+    const f = KA.$('fold'), p = KA.$('panel'); if (!f || !p) return;
+    f.addEventListener('click', () => {
+      const closed = p.classList.toggle('closed');
+      f.textContent = closed ? 'Csúszkák megjelenítése' : 'Csúszkák elrejtése'; f.setAttribute('aria-expanded', String(!closed));
+    });
+  };
+
+  /* ---------- modulok: teljes képernyő és lebegő ablak ---------- */
+  KA.modules = function () {
+    const IC = a => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${a}</svg>`;
+    const ICON = { fs: IC('<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>'), win: IC('<rect x="2" y="3" width="12" height="10"/><path d="M8 8h4v3H8z" fill="currentColor"/>'), x: IC('<path d="M3 3l10 10M13 3L3 13"/>'), back: IC('<path d="M9 3L4 8l5 5M4 8h9"/>') };
+    let cur = null, nF = 0, ghost = null, z = 2200;
+    const panel = () => document.getElementById('panel'), plots = m => m.querySelectorAll('.plot');
+    const rz = m => { if (!window.Plotly) return; requestAnimationFrame(() => requestAnimationFrame(() => plots(m).forEach(p => { if (p.classList.contains('js-plotly-plot') && p.offsetParent !== null) try { Plotly.Plots.resize(p); } catch (e) {} }))); };
+    const ttl = m => { const h = m.querySelector('h2,h3'); return h ? h.textContent.trim() : 'Modul'; };
+    const setPH = () => { const p = panel(); R.style.setProperty('--ph', (cur && p ? Math.ceil(p.getBoundingClientRect().bottom) : 0) + 'px'); };
+    function tools(m, st) {
+      const t = m._mt; t.innerHTML = '';
+      const b = (ic, tx, tip, fn) => { const e = document.createElement('button'); e.type = 'button'; e.title = tip; e.setAttribute('aria-label', tip); e.innerHTML = ic + (tx ? `<span>${tx}</span>` : ''); e.addEventListener('click', ev => { ev.stopPropagation(); fn(); }); t.appendChild(e); };
+      if (st === 'fs') b(ICON.x, 'Kilépés', 'Kilépés a teljes képernyőből (Esc)', () => closeFS());
+      else { b(ICON.win, '', 'Lebegő ablak (ablak az ablakban)', () => floatIt(m)); b(ICON.fs, '', 'Teljes képernyő', () => openFS(m)); }
+    }
+    function openFS(m) {
+      if (cur) closeFS(); if (m._fw) return;
+      const p = panel(); if (p && ghost) { ghost.style.height = (p.offsetHeight + 16) + 'px'; ghost.style.display = 'block'; }
+      cur = m; m.classList.add('fs-mod'); document.body.classList.add('fs-open'); tools(m, 'fs');
+      requestAnimationFrame(() => { setPH(); rz(m); setTimeout(() => { setPH(); rz(m); }, 120); });
+      try { const r = R.requestFullscreen && R.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    }
+    function closeFS() {
+      if (!cur) return; const m = cur; cur = null; m.classList.remove('fs-mod'); document.body.classList.remove('fs-open'); tools(m, 'n');
+      if (ghost) ghost.style.display = 'none'; setPH();
+      try { if (document.fullscreenElement && !R.classList.contains('proj')) document.exitFullscreen(); } catch (e) {}
+      m.scrollTop = 0; rz(m); setTimeout(() => rz(m), 120);
+    }
+    function floatIt(m) {
+      if (m._fw) return; if (cur === m) closeFS();
+      const ph = document.createElement('div'); ph.className = 'fw-ph'; ph.innerHTML = '<span>Lebegő ablakban látható: <b></b></span>'; ph.querySelector('b').textContent = ttl(m);
+      const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = 'Visszahelyezés'; bk.addEventListener('click', () => unfloat(m)); ph.appendChild(bk);
+      const hasSvg = !!m.querySelector('svg#scene'), hasPlot = !!plots(m).length, w = Math.min(innerWidth - 16, hasSvg ? 660 : hasPlot ? 520 : 440), h = Math.min(innerHeight - 16, hasSvg ? 480 : hasPlot ? 400 : 330);
+      const fw = document.createElement('div'); fw.className = 'fw'; fw.style.width = w + 'px'; fw.style.height = h + 'px';
+      fw.style.left = Math.max(8, innerWidth - w - 16 - 26 * nF) + 'px'; fw.style.top = Math.max(8, innerHeight - h - 16 - 26 * nF) + 'px'; nF = (nF + 1) % 6; fw.style.zIndex = ++z;
+      fw.innerHTML = `<div class="fw-h"><span></span><button type="button" title="Visszahelyezés az oldalba" aria-label="Visszahelyezés">${ICON.back}</button><button type="button" title="Bezárás (visszahelyezés)" aria-label="Bezárás">${ICON.x}</button></div><div class="fw-b"></div>`;
+      fw.querySelector('span').textContent = ttl(m);
+      const hb = fw.querySelectorAll('.fw-h button'); hb[0].addEventListener('click', () => unfloat(m)); hb[1].addEventListener('click', () => unfloat(m));
+      m.parentNode.insertBefore(ph, m); fw.querySelector('.fw-b').appendChild(m); document.body.appendChild(fw);
+      m._fw = fw; m._ph = ph; fw.hidden = m.hidden; ph.hidden = m.hidden;
+      m._mo = new MutationObserver(() => { fw.hidden = m.hidden; ph.hidden = m.hidden; if (!m.hidden) rz(m); }); m._mo.observe(m, { attributes: true, attributeFilter: ['hidden'] });
+      m._ro = new ResizeObserver(() => rz(m)); m._ro.observe(fw.querySelector('.fw-b'));
+      fw.addEventListener('pointerdown', () => { fw.style.zIndex = ++z; });
+      const hd = fw.querySelector('.fw-h'); let dx = 0, dy = 0, dr = false;
+      hd.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dr = true; dx = e.clientX - fw.offsetLeft; dy = e.clientY - fw.offsetTop; hd.setPointerCapture(e.pointerId); });
+      hd.addEventListener('pointermove', e => { if (!dr) return; fw.style.left = Math.min(Math.max(-fw.offsetWidth + 80, e.clientX - dx), innerWidth - 80) + 'px'; fw.style.top = Math.min(Math.max(0, e.clientY - dy), innerHeight - 30) + 'px'; });
+      hd.addEventListener('pointerup', () => { dr = false; });
+      rz(m); setTimeout(() => rz(m), 150);
+    }
+    function unfloat(m) {
+      if (!m._fw) return; m._mo.disconnect(); m._ro.disconnect(); m._ph.parentNode.insertBefore(m, m._ph); m._ph.remove(); m._fw.remove(); m._fw = m._ph = null; rz(m); setTimeout(() => rz(m), 120);
+    }
+    const p = panel(); if (p) { ghost = document.createElement('div'); ghost.id = 'fsGhost'; p.parentNode.insertBefore(ghost, p); if (window.ResizeObserver) new ResizeObserver(() => { if (cur) setPH(); }).observe(p); }
+    const mods = new Set(); document.querySelectorAll('.card:not(.panel)').forEach(c => mods.add(c));
+    document.querySelectorAll('.grid2 > div, .mv > .fbd').forEach(d => { if (d.classList.contains('fbd') || d.querySelector('.plot')) mods.add(d); });
+    document.querySelectorAll('.plot').forEach(pl => { const q = pl.parentElement; if (q && !q.classList.contains('card') && !q.classList.contains('plate') && !q.classList.contains('grid2') && !q.classList.contains('fw-b')) mods.add(q); });
+    mods.forEach(m => { const t = document.createElement('div'); t.className = 'mt'; m._mt = t; m.insertBefore(t, m.firstChild); tools(m, 'n'); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeFS(); });
+    addEventListener('resize', () => { if (cur) { setPH(); rz(cur); } });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && cur) closeFS(); });
+  };
+
+  document.addEventListener('DOMContentLoaded', KA.defs);
+  if (document.readyState !== 'loading') KA.defs();
+})();
+
+</script>
+<script>
+const $ = KA.$, fmt = KA.fmt, C = KA.C;
+const IC_OK = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#9DCB8C" stroke="#1C1C1C" stroke-width="1.3"/><path d="M5.5 10.5 L8.7 13.5 L14.5 6.8" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>';
+const IC_BAD = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#EC8F86" stroke="#1C1C1C" stroke-width="1.3"/><path d="M6.5 6.5 L13.5 13.5 M13.5 6.5 L6.5 13.5" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>';
+
+KA.tools($('tools'));
+KA.fold();
+
+const G = 10, D2R = Math.PI / 180, TCAP = 4;
+let P, W = null, disp = null, raf = 0, drv = 'd';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- fizikai modell (változatlan) ---- */
+function params() {
+  const m = +$('m').value, L = +$('L').value, d = drv === 'al' ? L * Math.sin(+$('al').value * D2R) : Math.min(+$('d').value, L), on = $('en_Fm').checked;
+  return { m, L, d, G: m * G, Fmax: on ? +$('Fm').value : null, fr: $('fr').checked, wb: 0.22 + 0.07 * Math.sqrt(m), hb: (0.22 + 0.07 * Math.sqrt(m)) * 0.6 };
+}
+function calc(P, d) {
+  if (d == null) d = P.d;
+  const s = Math.min(1, d / P.L), th = Math.asin(s), c = Math.cos(th), inf = s >= 1 - 1e-9, T = inf ? Infinity : P.G / (2 * c);
+  return { s, th, thD: th / D2R, be: 90 - th / D2R, c, inf, T, Tx: inf ? Infinity : (P.G / 2) * Math.tan(th), Ty: P.G / 2, H: (P.L / 2) * c };
+}
+function critical(P) { // a szakadás határa
+  if (P.Fmax == null) return null;
+  if (P.Fmax <= P.G / 2) return { always: true };
+  const thc = Math.acos(P.G / (2 * P.Fmax)); return { always: false, thD: thc / D2R, dmax: P.L * Math.sin(thc) };
+}
+const brokenAt = (P, k) => P.Fmax != null && (k.inf || k.T > P.Fmax);
+
+/* ---- állapot ---- */
+function renderStatus() {
+  const f = (x, d = 1) => fmt(x, d), k = calc(P), cr = critical(P), br = brokenAt(P, k);
+  let pill, ok, txt;
+  if (k.inf) {
+    pill = 'Vízszintes kötél: T → ∞'; ok = false;
+    txt = `A felfüggesztési pontok távolsága egyenlő a kötél hosszával (α = 90°), a kötél vízszintes (α = 90°). A függőleges összetevő T·cosα = 0 lenne, ezért semekkora véges erő nem tudná megtartani a testet: T = m·g/(2·cosα) → ∞. Ideális, nyújthatatlan kötéllel a vízszintes állapot nem érhető el, valódi kötél előbb elszakad.`;
+  } else if (br) {
+    pill = 'A kötél elszakad'; ok = false;
+    txt = `A kötélerő T = ${f(k.T)} N, ez nagyobb a kötél szakítóerejénél (F_max = ${f(P.Fmax, 0)} N), ezért a kötél elszakad.` + (cr.always ? ' A kötél már függőleges ágaknál is elszakadna (F_max ≤ m·g/2).' : ` A szakadás határa α = ${f(cr.thD)}° vagyis d = ${f(cr.dmax, 2)} m; ennél nagyobb távolságnál elszakad.`);
+  } else {
+    pill = 'Egyensúly'; ok = true;
+    txt = `Mindkét kötélágban T = m·g/(2·cosα) = ${f(P.G, 0)}/(2·${f(k.c, 3)}) = ${f(k.T)} N erő ébred. A két vízszintes összetevő (T·sinα = ${f(k.Tx)} N) kiegyenlíti egymást, a két függőleges összetevő összege tartja a testet: 2·T·cosα = ${f(2 * k.T * k.c)} N = G.` + (cr && !cr.always ? ` A kötél α = ${f(cr.thD)}°-nál (d = ${f(cr.dmax, 2)} m) szakadna el.` : '');
+  }
+  $('pill').className = 'pill ' + (ok ? 'ok' : 'bad'); $('pill').innerHTML = (ok ? IC_OK : IC_BAD) + '<span></span>'; $('pill').lastChild.textContent = pill; $('stateText').textContent = txt;
+  const T = k.inf ? '∞' : f(k.T) + ' N', Tx = k.inf ? '∞' : f(k.Tx) + ' N', ra = k.inf ? '∞' : f(k.T / P.G, 2);
+  const cards = [
+    ['Szög a függőlegessel (α)', `<b class="cs">${f(k.thD)}°</b>`, 'sinα = d/L'],
+    ['Szög a vízszintessel (β)', `<b class="cs">${f(k.be)}°</b>`, 'β = 90° − α'],
+    ['Kötélerő (mindkét ágban)', `<b class="cT">${T}</b>`, 'T = m·g/(2·cosα)'],
+    ['Vízszintes összetevő', `<b class="cT">${Tx}</b>`, 'T·sinα = (m·g/2)·tgα'],
+    ['Függőleges összetevő', `<b class="cT">${f(P.G / 2)} N</b>`, 'T·cosα = m·g/2, mindig ugyanennyi'],
+    ['T / G', `<b>${ra}</b>`, '= 1/(2·cosα)']
+  ];
+  $('stats').innerHTML = cards.map(c => `<div class="rd"><small>${c[0]}</small>${c[1]}<span>${c[2]}</span></div>`).join('');
+}
+function renderCalc() {
+  const f = (x, d = 1) => fmt(x, d), k = calc(P), L = (t, h) => `<div class="ln"><span class="t">${t}</span><span>${h}</span></div>`, cr = critical(P);
+  let h = '';
+  h += L('Geometria', `sinα = (d/2)/(L/2) = d/L = ${f(P.d, 2)}/${f(P.L, 1)} = ${f(k.s, 3)} &nbsp;→&nbsp; α = <b>${f(k.thD)}°</b>, β = 90° − α = <b>${f(k.be)}°</b>. A test a mennyezet alatt H = (L/2)·cosα = ${f(k.H, 2)} m-re függ.`);
+  h += L('Szimmetria', `A két ág egyforma hosszú és egyformán hajlik, ezért a vízszintes erők egyenlők: T₁·sinα = T₂·sinα &nbsp;→&nbsp; T₁ = T₂ = <span class="cT">T</span>.`);
+  h += L('Függőlegesen', k.inf ? `2·<span class="cT">T</span>·cosα = <span class="cG">G</span> &nbsp;→&nbsp; cosα = 0, ezért T = G/(2·cosα) → <b>∞</b>` : `2·<span class="cT">T</span>·cosα = <span class="cG">G</span> &nbsp;→&nbsp; <span class="cT">T</span> = G/(2·cosα) = ${f(P.G, 0)}/(2·${f(k.c, 3)}) = <b>${f(k.T)} N</b>`);
+  h += L('Összetevők', k.inf ? 'A függőleges összetevő 0, a vízszintes végtelen nagy.' : `T<sub>x</sub> = T·sinα = ${f(k.Tx)} N (a két ágban ellentétes irányú), T<sub>y</sub> = T·cosα = ${f(P.G / 2)} N = G/2 (nem függ a szögtől).`);
+  h += L('Határesetek', `α = 0° (függőleges ágak): T = G/2 = ${f(P.G / 2, 0)} N &nbsp;·&nbsp; α = 60°: T = G = ${f(P.G, 0)} N &nbsp;·&nbsp; α → 90° (vízszintes kötél): T → ∞.`);
+  if (cr) h += L('Szakítóerő', cr.always ? `F_max = ${f(P.Fmax, 0)} N ≤ G/2 = ${f(P.G / 2, 0)} N: a kötél már függőleges ágaknál elszakad.` : `T ≤ F_max → cosα ≥ G/(2·F_max) = ${f(P.G / (2 * P.Fmax), 3)} &nbsp;→&nbsp; α ≤ <b>${f(cr.thD)}°</b>, d ≤ L·sinα = <b>${f(cr.dmax, 2)} m</b>.`);
+  $('calc').innerHTML = h;
+}
+
+/* ---- rajz ---- */
+function scale() { const k = calc(P), Tv = k.inf ? TCAP * P.G : Math.min(k.T, TCAP * P.G); return { KF: 90 / Math.max(P.G, Tv), cap: k.inf || k.T > TCAP * P.G }; }
+function drawFbd() {
+  const k = calc(P), sc = scale(), tf = KA.tf($('fbd'), 400), f = (x, d = 1) => fmt(x, d);
+  const cx = 200, cy = 175, bw = 70, bh = 42, KF = sc.KF, Tl = Math.min(k.inf ? TCAP * P.G : k.T, TCAP * P.G) * KF, th = k.th, br = brokenAt(P, k);
+  const fs = 15 * tf;
+  let h = KA.rect(cx - bw / 2, cy, bw, bh, C.kf) + KA.T(cx, cy + bh / 2 + 5 * tf, 'm', { q: 1, b: 1, s: 17 * tf, halo: false });
+  const sx = Math.sin(th), co = Math.cos(th), tlab = k.inf ? 'T → ∞' : `T = ${f(k.T)} N`;
+  [-1, 1].forEach(sg => {
+    h += KA.arrow(cx, cy, sg * sx * Tl, -co * Tl, C.o, 4, sg < 0 ? 'T₁' : 'T₂', sx < 0.2 ? { anchor: 'middle', sx: sg * 16, sy: -2, fs } : { sx: sg * 4, sy: -2, fs });
+    h += KA.arrow(cx + sg * 7, cy - 1, 0, -co * Tl, C.o, 2, '', { dash: '5 4' });
+    h += KA.arrow(cx, cy + 2, sg * sx * Tl, 0, C.o, 2, sg > 0 ? 'T·sinα' : '', { dash: '5 4', fs: 12.5 * tf, sy: 15 * tf });
+  });
+  h += KA.arrow(cx, cy + bh / 2, 0, P.G * KF, C.g, 4, `G = ${f(P.G, 0)} N`, { sx: 8, anchor: 'start', fs });
+  h += KA.T(14, 22 * tf, `${tlab}${br ? ' (szakad)' : ''}`, { c: C.o, a: 'start', b: 1, s: 14 * tf });
+  h += KA.T(14, 322, `${sc.cap ? 'a T nyilak nem méretarányosak (levágva); ' : ''}szaggatva: összetevők`, { c: C.ink2, a: 'start', s: 11.5 * tf, halo: false });
+  $('fbd').innerHTML = h;
+}
+function buildScene() {
+  const k = calc(P), sc = scale(), mg = 22, aw = 640 - 2 * mg;
+  let s = 100, ymin = 0; const ytop = 0.5, xmin = -P.L / 2 - 0.45, xmax = P.L / 2 + 0.45;
+  for (let it = 0; it < 5; it++) { ymin = -P.L / 2 - P.hb - (sc.KF * P.G + 30) / s; s = Math.min(aw / (xmax - xmin), 150, 420 / (ytop - ymin)); }
+  const VH = Math.round(s * (ytop - ymin) + 2 * mg), ox = mg + (aw - s * (xmax - xmin)) / 2, oy = mg + s * ytop;
+  W = { s, X: x => ox + (x - xmin) * s, Y: y => oy - y * s, VH, ox, oy, KF: sc.KF };
+  $('scene').setAttribute('viewBox', `0 0 640 ${VH}`);
+}
+function drawScene() {
+  if (!W) return;
+  const tf = KA.tf($('scene')), kt = calc(P), kd = calc(P, disp == null ? P.d : disp);
+  const X = W.X, Y = W.Y, s = W.s, br = brokenAt(P, kt), sc = scale(), f = (x, d = 1) => fmt(x, d);
+  const xr = P.L * kd.s / 2, px = 0, py = -kd.H;
+  let h = KA.hatch(X(-P.L / 2 - 0.45), Y(0) - 14, X(P.L / 2 + 0.45) - X(-P.L / 2 - 0.45), 14);
+  // d méretvonal (T-végű)
+  const yd = Y(0) - 30 * Math.min(tf, 1.25), tk = 5;
+  h += `<g stroke="${C.ink}" stroke-width="1.4"><line x1="${X(-xr)}" y1="${yd}" x2="${X(xr)}" y2="${yd}"/><line x1="${X(-xr)}" y1="${yd - tk}" x2="${X(-xr)}" y2="${yd + tk}"/><line x1="${X(xr)}" y1="${yd - tk}" x2="${X(xr)}" y2="${yd + tk}"/></g>`;
+  h += KA.T(X(0), yd - 7, `<tspan font-style="italic">d</tspan> = ${f(kd.s * P.L, 2)} m`, { f: KA.SERIF, b: 1, s: 15 * tf });
+  // kötelek
+  const ropeCol = br || kt.inf ? C.bad : C.ink, ropeDash = br || kt.inf ? '7 5' : null;
+  [-1, 1].forEach(sg => { h += KA.line(X(sg * xr), Y(0), X(px), Y(py), ropeCol, 2.8, { dash: ropeDash }); });
+  [-1, 1].forEach(sg => { h += KA.disc(X(sg * xr), Y(0), 5.5, C.field); });
+  // szögek
+  const P0 = [X(px), Y(py)];
+  if (kd.thD > 1.5) {
+    const r = 38;
+    h += KA.line(P0[0], P0[1], P0[0], P0[1] - r - 14, C.ink2, 1.3, { dash: '4 3', ink: false });
+    h += KA.arc(P0[0], P0[1], r, 90 - kd.thD, 90, C.p);
+    const am = (90 - kd.thD / 2) * D2R;
+    h += KA.T(P0[0] + (r + 34 * Math.min(tf, 1.4)) * Math.cos(am) + 2, P0[1] - (r + 34 * Math.min(tf, 1.4)) * Math.sin(am) + 5, 'α', { c: C.p, q: 1, b: 1, s: 16 * tf });
+  }
+  if (kd.be > 1.5 && kd.thD > 1.5) {
+    const r = 30, H0 = [X(xr), Y(0)], b = kd.be;
+    h += KA.arc(H0[0], H0[1], r, 180, 180 + b, C.p);
+    const am = b / 2 * D2R;
+    h += KA.T(H0[0] - (r + 12 * tf) * Math.cos(am) - 3, H0[1] + (r + 12 * tf) * Math.sin(am) + 5, 'β', { c: C.p, q: 1, b: 1, s: 16 * tf, a: 'end' });
+  }
+  // test
+  const bx0 = X(px - P.wb / 2), by0 = Y(py), bw = P.wb * s, bh = P.hb * s;
+  h += KA.rect(bx0, by0, bw, bh, C.kf) + KA.T(X(px), by0 + bh / 2 + 5, 'm', { q: 1, b: 1, s: 15 * Math.min(tf, 1.3), halo: false }) + `<circle cx="${X(px).toFixed(1)}" cy="${by0.toFixed(1)}" r="4" fill="${C.ink}"/>`;
+  // erők
+  if (P.fr) {
+    const KF = sc.KF, Tv = Math.min(kt.inf ? TCAP * P.G : kt.T, TCAP * P.G) * KF, cx = X(px), cy0 = by0, cyc = by0 + bh / 2, fs = 15 * Math.min(tf, 1.35);
+    [-1, 1].forEach(sg => {
+      h += KA.arrow(cx, cy0, sg * Math.sin(kd.th) * Tv, -Math.cos(kd.th) * Tv, C.o, 3.4, sg < 0 ? 'T₁' : 'T₂', Math.sin(kd.th) < 0.2 ? { anchor: 'middle', sx: sg * 17, sy: -4, fs } : { anchor: 'middle', sx: -sg * 19, sy: -6, fs });
+    });
+    h += KA.arrow(cx, cyc, 0, P.G * KF, C.g, 3.4, 'G', { sx: 10, anchor: 'start', fs });
+    if (sc.cap) h += KA.T(X(P.L / 2 + 0.4), W.VH - 12, 'a T nyilak nem méretarányosak (levágva)', { c: C.ink2, a: 'end', s: 11.5 * tf, halo: false });
+    else { const nc = [1, 2, 5, 10, 20, 50, 100, 200, 500].reduce((q, v) => Math.abs(v * KF - 50) < Math.abs(q * KF - 50) ? v : q), bl = nc * KF, bx2 = X(P.L / 2 + 0.4) - bl; h += `<g stroke="${C.ink}" stroke-width="1.6"><line x1="${bx2.toFixed(1)}" y1="${W.VH - 18}" x2="${(bx2 + bl).toFixed(1)}" y2="${W.VH - 18}"/><line x1="${bx2.toFixed(1)}" y1="${W.VH - 23}" x2="${bx2.toFixed(1)}" y2="${W.VH - 13}"/><line x1="${(bx2 + bl).toFixed(1)}" y1="${W.VH - 23}" x2="${(bx2 + bl).toFixed(1)}" y2="${W.VH - 13}"/></g>` + KA.T(bx2, W.VH - 27, `erő: ${nc} N`, { c: C.ink2, a: 'start', s: 11.5 * tf, halo: false }); }
+  }
+  if (br || kt.inf) h += KA.T(X(0), Y(-P.L / 4), kt.inf ? 'vízszintes kötél: T → ∞' : 'ELSZAKAD!', { c: C.bad, b: 1, s: 17 * tf, hw: 4 });
+  $('scene').innerHTML = h;
+}
+function animate() {
+  cancelAnimationFrame(raf);
+  const step = () => { if (disp == null || reduced) disp = P.d; disp = Math.min(disp, P.L); const diff = P.d - disp; if (Math.abs(diff) < 2e-3) { disp = P.d; drawScene(); return; } disp += diff * 0.25; drawScene(); raf = requestAnimationFrame(step); };
+  step();
+}
+
+/* ---- grafikon ---- */
+function renderGraphs() {
+  const k = calc(P), cT = C.o, cG = C.g, cB = C.bad, f = (x, d = 1) => fmt(x, d), G0 = P.G, fs = KA.fs;
+  const ths = [], Ts = []; for (let a = 0; a <= 89.95; a += 0.05) { ths.push(a); Ts.push(G0 / (2 * Math.cos(a * D2R))); }
+  const yMax = Math.max(4 * G0, Math.min(40 * G0, (k.inf ? 0 : k.T) * 1.25), P.Fmax != null ? Math.min(P.Fmax * 1.2, 40 * G0) : 0);
+  const shapes = [{ type: 'line', xref: 'x', yref: 'paper', x0: 90, x1: 90, y0: 0, y1: 1, line: { color: cB, width: 2, dash: 'dash' } }, { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: G0, y1: G0, line: { color: cG, width: 1.6, dash: 'dot' } }];
+  const ann = [{ x: 90, xref: 'x', y: 0.97, yref: 'paper', text: 'α = 90°: vízszintes kötél, T → ∞', showarrow: false, xanchor: 'right', xshift: -6, yanchor: 'top', font: { size: fs(12), color: cB, family: KA.SANS } },
+    { x: 0, xref: 'x', y: G0, yref: 'y', text: 'G', showarrow: false, xanchor: 'left', yanchor: 'bottom', font: { size: fs(14), color: cG, family: KA.SERIF } }];
+  if (P.Fmax != null) { shapes.push({ type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: P.Fmax, y1: P.Fmax, line: { color: cB, width: 1.8, dash: 'dashdot' } }); ann.push({ x: 0, xref: 'x', y: P.Fmax, yref: 'y', text: 'F<sub>max</sub>', showarrow: false, xanchor: 'left', yanchor: 'bottom', font: { size: fs(14), color: cB, family: KA.SERIF } }); }
+  const L = KA.plotLayout('α – szög a függőlegessel (°)', 'T (N)', { showlegend: true }); L.xaxis.range = [0, 90]; L.yaxis.range = [0, yMax]; L.shapes = shapes; L.annotations = ann; L.hovermode = 'closest';
+  const tr = [{ x: ths, y: Ts, mode: 'lines', line: { color: cT, width: 3.2 }, name: 'T', hovertemplate: 'α = %{x:.1f}°<br>T = %{y:.1f} N<extra></extra>' },
+    { x: [0, 60], y: [G0 / 2, G0], mode: 'markers+text', marker: { size: 10, color: [C.gf, C.gf], symbol: 'diamond', line: { color: C.ink, width: 1.5 } }, text: ['G/2', 'G'], textposition: ['top right', 'top center'], textfont: { size: fs(12), color: C.ink2, family: KA.SANS }, name: 'nevezetes pontok (α = 0°, 60°)', hovertemplate: 'α = %{x:.0f}°<br>T = %{y:.1f} N<extra></extra>' }];
+  if (!k.inf) tr.push({ x: [k.thD], y: [k.T], mode: 'markers', marker: { size: 14, color: C.hl, line: { color: C.ink, width: 2 } }, name: 'a beállított helyzet', hovertemplate: 'α = %{x:.1f}°<br>T = %{y:.1f} N<extra></extra>' });
+  Plotly.react('gT', tr, L, KA.plotCfg);
+  $('gNote').innerHTML = `T = m·g/(2·cosα), sinα = d/L. A görbe α = 0°-nál G/2-ről indul, α = 60°-nál éri el a G értéket (ekkor d = L·sin60° = ${f(P.L * Math.sin(60 * D2R), 2)} m), és a vízszintes kötélhez közeledve minden határon túl nő. Az y tengely csak a ${f(yMax, 0)} N-ig látszik. A szaggatott függőleges vonal a vízszintes kötelet jelöli.`;
+}
+
+/* ---- vezérlők ---- */
+const CTL = ['m', 'L', 'al', 'd', 'Fm'];
+function labels() {
+  $('d').max = P.L; if (+$('d').value > P.L) $('d').value = P.L;
+  $('mv').textContent = fmt(P.m); $('Lv').textContent = fmt(P.L); const aD = Math.asin(Math.min(1, P.d / P.L)) / D2R; if (drv === 'al') $('d').value = P.d; else $('al').value = aD; $('alv').textContent = fmt(aD, 1); $('dv').textContent = fmt(P.d, 2); $('Fmv').textContent = fmt(+$('Fm').value, 0);
+  $('cg_Fm').hidden = !$('en_Fm').checked;
+  $('sum').innerHTML = `<span class="cG">m = ${fmt(P.m)} kg</span><span>L = ${fmt(P.L)} m</span><span>d = ${fmt(P.d, 2)} m</span>${P.Fmax != null ? `<span class="cT">F_max = ${fmt(P.Fmax, 0)} N</span>` : ''}`;
+}
+function update() { $('d').max = +$('L').value; P = params(); labels(); renderStatus(); renderCalc(); buildScene(); drawFbd(); renderGraphs(); animate(); }
+let pend = false;
+function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; update(); }); }
+CTL.forEach(i => $(i).addEventListener('input', () => { if (i === 'al' || i === 'd') drv = i; schedule(); }));
+$('en_Fm').addEventListener('change', () => update());
+$('fr').addEventListener('change', () => { P.fr = $('fr').checked; drawScene(); });
+const PRE = { vert: { m: 5, L: 4, al: 0 }, g60: { m: 5, L: 4, al: 60 }, flat: { m: 5, L: 4, al: 85 }, break: { m: 5, L: 4, al: 80, Fm: 100 }, horiz: { m: 5, L: 4, al: 90 } };
+$('presets').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return; const v = PRE[b.dataset.p];
+  $('m').value = v.m; $('L').value = v.L; $('d').max = v.L; $('al').value = v.al; drv = 'al'; $('en_Fm').checked = v.Fm != null; if (v.Fm != null) $('Fm').value = v.Fm; update();
+});
+$('legend').innerHTML = `<span><i style="background:var(--qGf)"></i>G nehézségi erő</span><span><i style="background:var(--qFf)"></i>T kötélerő (szaggatva: összetevői)</span><span><i style="background:var(--qangf)"></i>α a függőlegessel, β a vízszintessel</span>`;
+KA.onZoom(() => { renderGraphs(); drawFbd(); drawScene(); });
+if (window.ResizeObserver) { let lw = 0; new ResizeObserver(() => { const w = $('scene').clientWidth; if (Math.abs(w - lw) > 8) { lw = w; drawFbd(); drawScene(); } }).observe($('scene')); }
+update();
+setTimeout(KA.modules, 0);
+
+</script>
+</body>
+</html>

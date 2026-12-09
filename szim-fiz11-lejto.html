@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lejtőn mozgó test – Fizika 11.</title>
+<meta name="claude:search" content="Interaktív lejtő szimuláció: a lejtő szöge, a súrlódás, a testre ható erők, a húzóerő és a ki-be kapcsolható hatások állíthatók. Erőábra, ΣF(φ) grafikon, optimális szög és erőtérkép. Könyvszerű, papírhatású arculat, kivetítő móddal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+<style>
+/* ===== Könyv arculat – közös CSS a fizika szimulációkhoz =====
+   Papír #ECEDE8 + szemcse, fekete tinta, citromsárga teendő-szín fekete kerettel.
+   Nincs sötét mód. A mennyiség viszi a színt (--qv, --qa, --qG, --qF, --qang). */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+ --bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--path:#D6D7D1;
+ --hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86;
+ --qv:#1F4E8C;--qvf:#8FC3E3;--qa:#B3302A;--qaf:#EC8F86;--qG:#2C6B37;--qGf:#9DCB8C;
+ --qF:#94480C;--qFf:#F2B15E;--qang:#773B70;--qangf:#C998C6;--qw:#1A6990;--qwf:#AAD8EC;
+ --kz:1}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(17px*var(--kz));background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+.m,.m i{font-family:"STIX Two Text","Cambria Math",serif}
+.m i,i.m{font-style:italic}
+.k{font-family:Arimo,Arial,sans-serif}
+sub,sup{line-height:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+html.proj .wrap{max-width:none}
+button,select,input{font:inherit}
+/* fejléc */
+.run{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px;font-weight:700;font-size:.88rem;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
+.run>span:first-child{padding-top:2px}
+.head{padding:22px 0 0}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.05;margin:20px 0 8px;text-wrap:balance}
+.lead{max-width:72ch;margin:0 0 4px}
+h2{font-size:1.25rem;line-height:1.15;margin:0 0 8px}
+h3{font-size:1.1rem;margin:0 0 4px}
+/* gombok */
+.btn{font-family:Arimo,Arial,sans-serif;font-size:.94rem;min-height:44px;padding:8px 14px;border:1.5px solid #1C1C1C;border-radius:0;background:var(--field);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--hl);box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.btn.main:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #1C1C1C}
+.btn.quiet{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px}
+.btn[aria-pressed=true]{background:var(--hl);box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1F4E8C;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:400}
+.tools .btn{min-height:36px;padding:3px 10px;font-size:.82rem}
+.tools .zl{font:600 .8rem Arimo,Arial,sans-serif;min-width:3.2em;text-align:center}
+html.proj .tools{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2300;padding:6px;background:var(--bg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+/* kártya, ábradoboz */
+.card{position:relative;border:1.25px solid var(--ink);background:transparent;padding:14px 16px;min-width:0;margin-bottom:16px}
+.card>h2,.card>h3{padding-right:86px}
+.card>h2,.sec{font-size:1.25rem;margin:0 0 8px}
+.plate{border:1.25px solid #1C1C1C;background:transparent}
+.plate svg{display:block;width:100%;height:auto}
+.cap{font-weight:700;font-size:.88rem;margin:.35em 0 0}
+.note{font-size:.86rem;color:var(--ink2);margin:10px 0 0;max-width:80ch}
+.small{font-size:.86rem;color:var(--ink2)}
+/* beállítások */
+.panel{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(236,237,232,.97);padding:10px 14px 12px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ph h2{margin:0}
+.ph .grow{flex:1 1 auto}
+.sum{display:none;font:.86rem Arimo,Arial,sans-serif;gap:4px 14px;flex-wrap:wrap}
+.panel.closed .sum{display:flex}
+.panel.closed #ctl{display:none}
+#ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 24px;margin-top:8px}
+.cg{display:flex;flex-direction:column;gap:0;min-width:0;--sc:#1C1C1C}
+.cg[hidden]{display:none}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cg label{font:.9rem/1.25 Arimo,Arial,sans-serif;color:var(--ink)}
+.cg label .ld{color:var(--ink2)}
+.cg .value{font:600 1.05rem "STIX Two Text",serif;color:var(--sc);white-space:nowrap;flex:none}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--sc,#1C1C1C);cursor:pointer}
+.s-G{--sc:var(--qG)}.s-s{--sc:var(--qang)}.s-F{--sc:var(--qF)}.s-v{--sc:var(--qv)}.s-a{--sc:var(--qa)}.s-w{--sc:var(--qw)}
+.mods{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:.86rem Arimo,Arial,sans-serif}
+.mods .ml{color:var(--ink2)}
+.toggle{display:inline-flex;align-items:center}
+.toggle label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--ink);background:var(--field);cursor:pointer;font:.88rem Arimo,Arial,sans-serif}
+.toggle input{width:20px;height:20px;accent-color:#1C1C1C;margin:0;cursor:pointer}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+/* állapot és kijelzők */
+.state{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1.5px solid var(--ink);background:var(--field);font:700 .9rem Arimo,Arial,sans-serif}
+.pill.ok{background:color-mix(in srgb,var(--okf) 55%,var(--field))}
+.pill.bad{background:color-mix(in srgb,var(--badf) 55%,var(--field))}
+.pill svg{flex:none}
+.state p{margin:0;flex:1 1 320px;max-width:80ch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.rd{border:1px solid var(--ink);background:transparent;padding:6px 9px}
+.rd small{display:block;font:.76rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.rd b{font:600 1.3rem "STIX Two Text",serif;white-space:nowrap}
+.rd>span{display:block;font:.74rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.cG{color:var(--qG);font-weight:700}.cT,.cF{color:var(--qF);font-weight:700}.cs,.cang{color:var(--qang);font-weight:700}
+.cv{color:var(--qv);font-weight:700}.ca{color:var(--qa);font-weight:700}
+/* képletek, számítás */
+.eq{font-family:"STIX Two Text","Cambria Math",serif;font-size:1.05rem;line-height:1.7}
+.eq .ln{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--hair)}
+.eq .ln:last-child{border-bottom:0}
+.eq .t{font:700 .86rem Arimo,Arial,sans-serif;min-width:7.5em}
+.eq .ln>span:last-child{flex:1 1 18em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.frac>span:last-child{padding:0 .2em}
+/* elrendezés */
+.mv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:0}
+.mv>.card{margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:900px){.mv,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:768px){.panel{max-height:46vh;overflow-y:auto;padding:8px 10px 10px}.mt button{height:36px;min-width:38px}}
+.plot{width:100%;min-height:340px}.plot.tall{min-height:420px}
+@media(max-width:520px){.plot,.plot.tall{min-height:300px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:.84rem Arimo,Arial,sans-serif;margin-top:10px;color:var(--ink)}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);margin-right:6px;vertical-align:-2px}
+table{width:100%;border-collapse:collapse;font:.86rem Arimo,Arial,sans-serif}
+th{padding:6px 8px;border:1px solid var(--ink);background:var(--hl);font-weight:700}
+td{padding:6px 8px;border:1px solid var(--hair);text-align:center;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+/* teljes képernyő / lebegő ablak (modulonként) */
+.mt{position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:6}
+.mt button{height:32px;min-width:34px;padding:0 7px;border:1px solid var(--ink);border-radius:0;background:var(--field);color:var(--ink);cursor:pointer;font:600 .8rem Arimo,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.mt button:hover,.mt button:focus-visible{background:var(--hl)}
+.mt svg,.fw-h svg{display:block;flex:none;width:14px!important;height:14px!important;max-width:none!important}
+body.fs-open{overflow:hidden}
+.fs-mod{position:fixed!important;left:0;right:0;bottom:0;top:var(--ph,0px);z-index:2000;margin:0!important;overflow:auto;background:var(--bg);padding:14px 16px!important;box-sizing:border-box;max-width:none!important;width:auto!important}
+.fs-mod .plot,.fs-mod .plot.tall{height:calc(100vh - var(--ph,0px) - 170px)!important;min-height:260px!important}
+.fs-mod svg#scene,.fs-mod .fbd svg{max-height:calc(100vh - var(--ph,0px) - 210px)}
+body.fs-open #panel{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0;margin:0!important;z-index:2100;max-height:42vh;overflow-y:auto}
+#fsGhost{display:none}
+.fw{position:fixed;z-index:2200;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);min-width:260px;min-height:170px;resize:both;overflow:hidden}
+.fw-h{cursor:move;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;background:var(--hl);border-bottom:1.5px solid var(--ink);font:700 .8rem Arimo,Arial,sans-serif;user-select:none;touch-action:none}
+.fw-h span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fw-h button{height:26px;min-width:28px;border:1px solid var(--ink);background:var(--field);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.fw-b{flex:1;min-height:0;overflow:auto}
+.fw-b>*{margin:0!important;border:0!important;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.fw-b>*>.mt{display:none}
+.fw-b .plot,.fw-b .plot.tall{flex:1 1 auto;min-height:200px!important;height:auto}
+.fw-ph{border:1.5px dashed var(--ink2);padding:10px 14px;margin-bottom:16px;color:var(--ink2);font:.86rem Arimo,Arial,sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fw-ph button{border:1px solid var(--ink);background:var(--field);color:var(--ink);padding:3px 10px;font:600 .8rem Arimo,Arial,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{html,body{background:#fff}body::before{display:none}.noprint,.tools,.mt{display:none!important}.panel{position:static}}
+[hidden]{display:none!important}
+
+/* ===== Régi sablon → Könyv arculat: kompatibilitási réteg =====
+   A régi szimulációk változónevei a Könyv színeire mutatnak; nincs sötét mód. */
+:root,:root[data-theme=dark],:root[data-theme=light]{
+ --bg2:#ECEDE8;--fg:#1C1C1C;--fg2:#585A55;--line:#C6C7C1;--accent:#1C1C1C;--accent-soft:#EDE168;--accent-dark:#1C1C1C;
+ --c-v:#1F4E8C;--c-s:#2C6B37;--c-a:#B3302A;--c-t:#94480C;--c-x:#1A6990;--c-y:#1C6A60;--c-r:#773B70;--c-k:#6A4536;--odd:#94480C;
+ --c-G:#2C6B37;--c-N:#1A6990;--c-F:#A2304E;--c-F2:#1C6A60;--c-S:#94480C;--c-f:#6A4536;--c-tkp:#A2304E;
+ --body-lo:#AAD8EC;--body-up:#D6B866;--body-edge:#1C1C1C;--ground:#D6D7D1;
+ --r-rest:#8FC3E3;--r-tog:#9DCB8C;--r-sr:#F2B15E;--r-sl:#EC8F86}
+/* színes szövegek és csúszkák */
+.ct{color:var(--c-t);font-weight:700}.cv{color:var(--c-v);font-weight:700}.cs{color:var(--c-s);font-weight:700}.ca{color:var(--c-a);font-weight:700}
+.cx{color:var(--c-x);font-weight:700}.cy{color:var(--c-y);font-weight:700}.cr{color:var(--c-r);font-weight:700}.ck{color:var(--c-k);font-weight:700}
+.codd{color:var(--odd);font-weight:700}.ctkp{color:var(--c-tkp);font-weight:700}
+.cG{color:var(--c-G);font-weight:700}.cN{color:var(--c-N);font-weight:700}.cF{color:var(--c-F);font-weight:700}.cF2{color:var(--c-F2);font-weight:700}
+.cS{color:var(--c-S);font-weight:700}.cf{color:var(--c-f);font-weight:700}
+.s-t{--sc:var(--c-t)}.s-v{--sc:var(--c-v)}.s-s{--sc:var(--c-s)}.s-a{--sc:var(--c-a)}.s-x{--sc:var(--c-x)}.s-y{--sc:var(--c-y)}.s-r{--sc:var(--c-r)}
+.s-k{--sc:var(--c-k)}.s-odd{--sc:var(--odd)}.s-G{--sc:var(--c-G)}.s-N{--sc:var(--c-N)}.s-F{--sc:var(--c-F)}.s-F2{--sc:var(--c-F2)}.s-S{--sc:var(--c-S)}.s-f{--sc:var(--c-f)}
+/* régi elemnevek */
+.container{max-width:1180px;margin:0 auto}
+.btn.ghost{background:var(--field)}
+.stat{border:1px solid var(--ink);background:transparent;padding:6px 9px}
+.stat small{display:block;font:.76rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.stat b{font:600 1.25rem "STIX Two Text",serif;white-space:nowrap}
+.stat>span{display:block;font:.74rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.stage{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.sw{overflow-x:auto}
+svg{max-width:100%}
+.readout{font:.88rem Arimo,Arial,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 8px}
+.tt{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto 6px;font:.84rem Arimo,Arial,sans-serif}
+.tt input{flex:1;margin:0}
+tr.cur td{background:var(--hl);font-weight:700}
+th{text-transform:none}
+.ctrl .toggle,.ph .toggle,.mods .toggle,.tog-row .toggle{}
+.ctrl{justify-content:flex-start}
+#ctl.auto{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+#ctl.sep{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ind{height:9px;margin:-2px 9px 0;box-shadow:inset 0 0 0 1px var(--ink)}
+.indl{position:relative;height:15px;margin:0 9px;font:.7rem/15px Arimo,Arial,sans-serif;color:var(--ink2);font-variant-numeric:tabular-nums}
+.indl span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.indl span::before{content:'';position:absolute;left:50%;top:-3px;width:1px;height:3px;background:var(--ink2)}
+.indleg{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font:.74rem Arimo,Arial,sans-serif;color:var(--ink2)}
+.indleg span{display:inline-flex;align-items:center;gap:4px}
+.indleg i{width:10px;height:8px;display:inline-block;border:1px solid var(--ink)}
+.panel.closed .indleg{display:none}
+.gh{margin:0 0 2px;font:700 .9rem Arimo,Arial,sans-serif}
+.fbd h3,.fbds h3{margin:0 0 3px;font:700 .8rem Arimo,Arial,sans-serif;letter-spacing:.02em;color:var(--ink2)}
+.fbd svg,.fbds svg,#scene{background:transparent;border:1.25px solid var(--ink)}
+.fbd .plate svg,.plate #scene{border:0}
+.fbds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+svg text{font-family:inherit}
+@media(max-width:768px){#ctl .indl{display:none}#ctl{gap:2px 14px}.ld{display:none}.cg label{font-size:.85rem}}
+@media(max-width:760px){#scene{min-width:0!important}}
+
+
+
+.run a{text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.run a:hover{background:var(--hl)}
+.lab{margin-top:28px;padding-top:12px;border-top:1.5px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.lab .btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.lab p{margin:0;flex:1 1 100%;font:.86rem Arimo,Arial,sans-serif;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+  <div class="run"><span><a href="index.html#szimulaciok">← Elmélet és szimulációk</a> · Szimulációk</span><span id="tools"></span></div>
+  <h1>Lejtőn mozgó test</h1>
+  <p class="lead">Egy test a lejtő (α = 0°-nál vízszintes felület) egy pontjáról kezdősebességgel indul, és egy külső erő is húzhatja vagy nyomhatja. A súrlódás mindig a mozgással szemben hat. A mozgás addig tart, amíg a test megáll és marad, elhagyja a lejtőt, vagy ha a külső erő felfelé húzza a felülettől, elemelkedik.</p>
+</header>
+
+
+<div class="row" id="presets" role="group" aria-label="Kész példák">
+  <button class="btn ghost" data-p="up">Felfelé lökés (30°, μ = 0,2)</button>
+  <button class="btn ghost" data-p="free">Súrlódásmentes lejtő</button>
+  <button class="btn ghost" data-p="stay">Megáll és marad</button>
+  <button class="btn ghost" data-p="down">Lefelé lassul (μ > tgα)</button>
+  <button class="btn ghost" data-p="stat">Tapadás > csúszás (μ₀ > μ)</button>
+  <button class="btn ghost" data-p="top">Átszalad a lejtő tetején</button>
+  <button class="btn ghost" data-p="huzas">Húzás vízszintes talajon (F, φ)</button>
+  <button class="btn ghost" data-p="lejtoF">Húzás a lejtőn felfelé</button>
+  <button class="btn ghost" data-p="lift">Elemelkedés (F⊥ &gt; G⊥)</button>
+</div>
+
+<div class="card panel" id="panel">
+  <div class="ph">
+    <h2>Beállítások</h2>
+    <div class="toggle"><label><input type="checkbox" id="sep"> Külön tapadási és csúszási együttható</label></div>
+    <div class="toggle"><label><input type="checkbox" id="muExt"> Irreálisan nagy μ megengedése (max. 100)</label></div>
+    <div class="sum grow" id="sum"></div>
+    <span class="grow"></span>
+    <button class="btn ghost" id="fold" aria-expanded="true">Csúszkák elrejtése</button>
+  </div>
+  <div id="ctl" class="auto">
+    <div class="mods" id="mods"><span class="ml">Be- és kikapcsolható csúszkák (kikapcsolva az érték 0):</span><div class="toggle"><label><input type="checkbox" id="en_al"> α (lejtő szöge)</label></div><div class="toggle"><label><input type="checkbox" id="en_v0"> v₀ (kezdősebesség)</label></div><div class="toggle"><label><input type="checkbox" id="en_F"> F (külső erő)</label></div></div>
+    <div class="cg s-G"><div class="ch"><label for="m">m<span class="ld"> – a test tömege</span></label><span class="value"><span id="mv"></span> kg</span></div><input type="range" id="m" min="0.5" max="10" step="0.5" value="2"></div>
+    <div class="cg s-G" id="cg_al"><div class="ch"><label for="al">α<span class="ld"> – a lejtő hajlásszöge</span></label><span class="value"><span id="alv"></span>°</span></div><input type="range" id="al" min="0" max="80" step="1" value="0"><div class="ind" id="indA"></div><div class="indl" id="indAl"></div></div>
+    <div class="cg s-S"><div class="ch"><label for="mu" id="l_mu">μ<span class="ld"> – súrlódási együttható</span></label><span class="value"><input type="number" id="muN" class="nn" min="0" max="100" step="0.01" hidden><span id="muv"></span></span></div><input type="range" id="mu" min="0" max="2" step="0.01" value="0.2"></div>
+    <div class="cg s-S" id="cg_mu0" hidden><div class="ch"><label for="mu0">μ₀ tapadási<span class="ld"> – együttható</span></label><span class="value"><input type="number" id="mu0N" class="nn" min="0" max="100" step="0.01" hidden><span id="mu0v"></span></span></div><input type="range" id="mu0" min="0" max="2" step="0.01" value="0.3"></div>
+    <div class="cg s-v" id="cg_v0"><div class="ch"><label for="v0">v₀<span class="ld"> – kezdősebesség (felfelé: +)</span></label><span class="value"><span id="v0v"></span> m/s</span></div><input type="range" id="v0" min="-10" max="10" step="0.1" value="0"></div>
+    <div class="cg s-F" id="cg_F" hidden><div class="ch"><label for="F">F<span class="ld"> – a külső erő nagysága</span></label><span class="value"><span id="Fv"></span> N</span></div><input type="range" id="F" min="0" max="250" step="1" value="0"><div class="ind" id="indF"></div><div class="indl" id="indFl"></div></div>
+    <div class="cg s-F" id="cg_phi" hidden><div class="ch"><label for="phi">φ<span class="ld"> – az erő iránya a vízszintessel (felfelé: +)</span></label><span class="value"><span id="phiv"></span>°</span></div><input type="range" id="phi" min="-90" max="90" step="1" value="0"><div class="ind" id="indPhi"></div><div class="indl" id="indPhil"></div></div>
+    <div class="cg"><div class="ch"><label for="L">L<span class="ld"> – a lejtő hossza</span></label><span class="value"><span id="Lv"></span> m</span></div><input type="range" id="L" min="2" max="10" step="0.5" value="5"></div>
+    <div class="cg"><div class="ch"><label for="p">x₀<span class="ld"> – kezdőhely a lejtő aljától</span></label><span class="value"><span id="pv"></span> m</span></div><input type="range" id="p" min="0" max="10" step="0.1" value="1"></div>
+  </div>
+  <div class="indleg" id="indleg"></div>
+</div>
+
+<div class="card" style="margin-bottom:14px">
+  <div class="state"><span class="pill" id="pill"></span><p id="stateText"></p></div>
+  <div class="grid3" id="stats"></div>
+</div>
+
+<div class="mv" style="margin-bottom:14px">
+<div class="card" style="min-width:0">
+  <h2>Mozgás és erők</h2>
+  <div class="ctrl">
+    <button class="btn" id="play">Szünet</button>
+    <button class="btn ghost" id="restart">Újraindítás</button>
+    <div class="toggle"><label><input type="checkbox" id="slow"> Lassított (×0,3)</label></div>
+    <div class="toggle"><label><input type="checkbox" id="fr" checked> Erők az ábrán</label></div>
+    <div class="toggle"><label><input type="checkbox" id="va"> Sebesség- és gyorsulásvektor</label></div>
+  </div>
+  <div class="tt"><span class="ct">t</span><input type="range" id="tt" min="0" max="1" step="any" value="0" style="--sc:var(--c-t)" aria-label="Idő"><span class="ct" id="ttv" style="min-width:5.5em;text-align:right"></span></div>
+  <div class="readout" id="readout"></div>
+  <div class="sw"><svg id="scene" viewBox="0 0 640 380" role="img" aria-label="A lejtő és a rajta mozgó test" style="width:100%;height:auto;min-width:300px"><g id="sStatic"></g><g id="sDyn"></g></svg></div>
+</div>
+<div class="card fbd" style="min-width:0"><h3>Erők a testen (a lejtő irányú tengelyekkel)</h3><svg id="fbd" viewBox="0 0 400 300"></svg></div>
+</div>
+
+<div class="card" id="alCard" style="margin-bottom:14px" hidden>
+  <div class="ctrl" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0;text-transform:none">Az erők a lejtő hajlásszögének függvényében</h2>
+    <div class="ctrl" style="margin:0" id="aqTog">
+      <div class="toggle"><label><input type="checkbox" id="aq_G" checked> <span class="sw" style="background:var(--c-G)"></span>G</label></div>
+      <div class="toggle"><label><input type="checkbox" id="aq_Gp" checked> <span class="sw" style="background:var(--c-G)"></span>G∥ = G·sinα</label></div>
+      <div class="toggle"><label><input type="checkbox" id="aq_Gn" checked> <span class="sw" style="background:var(--c-G)"></span>G⊥ = G·cosα</label></div>
+      <div class="toggle"><label><input type="checkbox" id="aq_N" checked> <span class="sw" style="background:var(--c-N)"></span>N</label></div>
+      <div class="toggle"><label><input type="checkbox" id="aq_S" checked> <span class="sw" style="background:var(--c-S)"></span>S</label></div>
+      <div class="toggle" id="aq_Fw"><label><input type="checkbox" id="aq_F" checked> <span class="sw" style="background:var(--c-F)"></span>F</label></div>
+      <div class="toggle"><label><input type="checkbox" id="aq_T" checked> <span class="sw" style="background:#9b59b6"></span>tgα (jobb tengely)</label></div>
+      <div class="toggle"><label><input type="checkbox" id="aq_B" checked> állapotsávok</label></div>
+    </div></div>
+  <div id="gAl" class="plot tall"></div>
+  <p class="note" id="alNote" style="margin-bottom:0"></p>
+</div>
+
+<div class="card" id="phiCard" style="margin-bottom:14px" hidden>
+  <div class="ctrl" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0;text-transform:none">Merre érdemes húzni? Az erő a φ szög függvényében</h2><div class="ctrl" style="margin:0"><div class="toggle"><label><input type="radio" name="gmode" value="start" checked> megindító erő F(φ)</label></div><div class="toggle"><label><input type="radio" name="gmode" value="sumF"> eredő erő ΣF(φ) (csúszás közben)</label></div><button type="button" class="btn ghost" id="trailClr" title="A maximum nyomának törlése">Nyom törlése</button><div class="toggle"><label><input type="checkbox" id="neg1" checked> negatív φ mutatása</label></div></div></div>
+  <p class="note" id="phiHint" style="margin-top:0" hidden>Állíts be nullánál nagyobb F erőt, hogy a grafikonok megjelenjenek.</p>
+  <div id="phiPlots" class="grid2">
+    <div><h3 class="gh" id="gRh">Eredő erő a lejtő mentén: ΣF(φ)</h3><div id="gR" class="plot tall"></div></div>
+    <div><h3 class="gh" id="gOh">Az optimális szög a súrlódás függvényében: φ<sub>opt</sub>(μ)</h3><div id="gO" class="plot tall"></div></div>
+  </div>
+  <p class="note" id="phiNote" style="margin-bottom:0"></p>
+</div>
+
+<div class="card" id="mapCard" style="margin-bottom:14px" hidden>
+  <div class="ctrl" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0;text-transform:none">F–φ állapottérkép</h2>
+    <div class="ctrl" style="margin:0"><div class="toggle"><label><input type="radio" name="mapmode" value="force" checked> erőviszonyok (tapad / megindul)</label></div><div class="toggle"><label><input type="radio" name="mapmode" value="fate"> a mozgás vége (megáll-e?)</label></div><div class="toggle"><label><input type="checkbox" id="neg2" checked> negatív φ</label></div><div class="toggle"><label><input type="checkbox" id="muLines" checked> μ-szintvonalak</label></div><div class="toggle"><label><input type="checkbox" id="fullF"> teljes F-tartomány</label></div></div></div>
+  <div id="gM" class="plot tall" style="min-height:400px"></div>
+  <div class="legend" id="mapLeg"></div>
+  <p class="note" id="mapNote" style="margin-bottom:0"></p>
+</div>
+
+<div class="grid2">
+  <div class="card"><h2>A dinamika alaptörvénye</h2><div class="eq" id="newton"></div></div>
+  <div class="card"><h2>Határesetek</h2><div id="limits"></div></div>
+</div>
+
+<div class="card" style="margin-bottom:14px">
+  <div class="ctrl" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0;text-transform:none">x(t), v(t), a(t) közös koordináta-rendszerben</h2><div class="toggle"><label><input type="checkbox" id="gsep"> Külön grafikonok</label></div></div>
+  <div id="gAll" class="plot tall"></div>
+  <div id="sepWrap" hidden>
+    <div class="grid2" style="margin-top:12px">
+      <div><h2 style="text-transform:none">Helyzet–idő: x(t)</h2><div id="gS" class="plot"></div></div>
+      <div><h2 style="text-transform:none">Sebesség–idő: v(t)</h2><div id="gV" class="plot"></div></div>
+    </div>
+    <div><h2 style="text-transform:none">Gyorsulás–idő: a(t)</h2><div id="gA" class="plot"></div></div>
+  </div>
+</div>
+<div class="card" style="margin-bottom:14px"><h2 style="text-transform:none">Energia: E<sub>mozgási</sub>, E<sub>helyzeti</sub>, E<sub>mechanikai</sub> és a súrlódás miatti hő</h2><div id="gE" class="plot tall"></div></div>
+<p class="note" style="margin:-4px 0 14px">x a test távolsága a lejtő aljától a lejtő mentén mérve, felfelé pozitív; v és a is felfelé pozitív. A közös grafikonon x (m), v (m/s) és a (m/s²) számértéke szerepel ugyanazon a tengelyen. A helyzeti energia a lejtő aljához (a vízszintes talajhoz) viszonyított magasságra számolt: E<sub>h</sub> = m·g·x·sinα. A hő a súrlódási erő munkája: Q = μ·N·(megtett út).</p>
+
+<div class="card" style="margin-bottom:14px">
+  <h2>Modell</h2>
+  <p class="note" style="margin-top:0">g = 10 m/s². A test a lejtő mentén csúszik. A külső erő F, iránya a vízszintessel φ szöget zár be (felfelé: +, a lejtő emelkedő oldala felé); a lejtőhöz képest ψ = φ − α. Összetevői: F∥ = F·cosψ (a lejtő mentén, felfelé) és F⊥ = F·sinψ (a lejtőre merőlegesen, a felülettől el). N = m·g·cosα − F·sinψ. Mozgás közben a súrlódási erő nagysága μ·N, iránya a sebességgel ellentétes. Nyugalomban a tapadási súrlódás legfeljebb μ₀·N lehet (alapesetben μ₀ = μ; a Beállítások kapcsolójával külön is megadható, μ₀ ≥ μ). A nyugvó test marad, ha |F∥ − m·g·sinα| ≤ μ₀·N (F nélkül: tgα ≤ μ₀). Ha N &lt; 0 lenne, a test elemelkedik a felületről: onnantól nincs nyomóerő és súrlódás, a test állandó gyorsulással repül. Az R(φ) grafikon a lejtő menti eredő erőt mutatja csúszó testre (R = F∥ − m·g·sinα − μ·N). A testet pontszerűnek tekintjük, a rajzolt méret csak szemléltetés. Közegellenállás nincs.</p>
+  <div class="legend" id="legend"></div>
+</div>
+<footer class="lab">
+<a class="btn" href="index.html#tema-fiz11-2">Témakör: II. Dinamika</a>
+<a class="btn main" href="gyakorlo-fiz11.html#fiz11-2">Lecke: Gyakorlás · Dinamika</a>
+<a class="btn quiet" href="index.html#szimulaciok">Összes szimuláció</a>
+</footer>
+</div>
+<script>
+/* ===== Könyv arculat – közös rajzoló és kezelő függvények =====
+   window.KA: színek, nyíl, kitöltött alakzat (raszter + elcsúszás + befutott szél), szöveg, ív,
+   Plotly-elrendezés, kivetítő mód (teljes képernyő + A−/A+), modulok teljes képernyője/lebegő ablaka. */
+(function () {
+  const KA = window.KA = {};
+  const C = KA.C = {
+    ink: '#1C1C1C', ink2: '#585A55', paper: '#ECEDE8', field: '#F5F5F2', hair: '#C6C7C1', path: '#D6D7D1', hl: '#EDE168',
+    v: '#1F4E8C', vf: '#8FC3E3', a: '#B3302A', af: '#EC8F86', g: '#2C6B37', gf: '#9DCB8C', o: '#94480C', of: '#F2B15E',
+    p: '#773B70', pf: '#C998C6', w: '#1A6990', wf: '#AAD8EC', r: '#A2304E', rf: '#F0A9B4', y: '#6E6010', yf: '#EDE168',
+    t: '#1C6A60', tf: '#9FD4C6', k: '#6A4536', kf: '#D6B866', ok: '#2C6B37', okf: '#9DCB8C', bad: '#B3302A', badf: '#EC8F86'
+  };
+  const SERIF = '"STIX Two Text","Cambria Math",serif', SANS = 'Arimo,Arial,sans-serif';
+  KA.SERIF = SERIF; KA.SANS = SANS;
+  KA.$ = id => document.getElementById(id);
+  KA.fmt = (x, d = 1) => { if (Math.abs(x) < 5 * Math.pow(10, -d - 1)) x = 0; return x.toFixed(d).replace('.', ',').replace('-', '−'); };
+  KA.num = (x, d = 0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return s.join(',').replace('-', '−'); };
+
+  /* ---------- SVG-definíciók: raszter és befutott vonalszél ---------- */
+  KA.defs = function () {
+    if (document.getElementById('ka-defs')) return;
+    const d = document.createElement('div');
+    d.id = 'ka-defs'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<svg width="0" height="0"><defs>' +
+      '<pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern>' +
+      '<filter id="ink" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1600" height="1600"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+      '</defs></svg>';
+    document.body.insertBefore(d, document.body.firstChild);
+  };
+
+  /* ---------- rajzoló függvények (SVG-szövegként) ---------- */
+  const f1 = x => (+x).toFixed(1);
+  // nyíl: szár + azonos színű hegy; (x1,y1) kezdőpont, (dx,dy) a vektor; label: a hegy mellett
+  KA.arrow = function (x1, y1, dx, dy, col, w, label, o = {}) {
+    const L = Math.hypot(dx, dy); if (L < 3) return '';
+    const ux = dx / L, uy = dy / L, hl = Math.min(o.hl || 12, L * 0.6), hw = hl * 0.36, hx = x1 + dx - ux * hl, hy = y1 + dy - uy * hl;
+    const da = o.dash ? ` stroke-dasharray="${o.dash}"` : '';
+    let s = `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(hx)}" y2="${f1(hy)}" stroke="${col}" stroke-width="${w}"${da}/>` +
+      `<polygon points="${f1(x1 + dx)},${f1(y1 + dy)} ${f1(hx - uy * hw)},${f1(hy + ux * hw)} ${f1(hx + uy * hw)},${f1(hy - ux * hw)}" fill="${col}" stroke="${col}" stroke-width=".6" stroke-linejoin="round"/>`;
+    if (label) {
+      const tx = x1 + dx + ux * 8 + (o.sx || 0), ty = y1 + dy + uy * 12 + 4 + (o.sy || 0);
+      s += KA.T(tx, ty, label, { c: col, a: o.anchor || (ux < -0.3 ? 'end' : ux > 0.3 ? 'start' : 'middle'), s: o.fs || 14, q: 1, b: 1 });
+    }
+    return s;
+  };
+  // szöveg; o.q: mennyiségjel (STIX, dőlt), o.b: félkövér, o.halo: papírszínű körvonal az olvashatóságért
+  KA.T = function (x, y, t, o = {}) {
+    const fam = o.q ? SERIF : (o.f || SANS), halo = o.halo === false ? '' : ` paint-order="stroke" stroke="${C.paper}" stroke-width="${o.hw || 3.2}" stroke-linejoin="round"`;
+    return `<text x="${f1(x)}" y="${f1(y)}" font-family='${fam}' font-size="${o.s || 12}" fill="${o.c || C.ink}" text-anchor="${o.a || 'middle'}"${o.q ? ' font-style="italic"' : ''}${o.b ? ' font-weight="700"' : ''}${halo}>${t}</text>`;
+  };
+  // kitöltött alakzat: elcsúszott színes kitöltés + raszter + befutott fekete körvonal
+  // make(attrs) olyan SVG-elemet ad vissza, amelybe az attrs bekerül
+  KA.shape = function (make, fill, o = {}) {
+    const sw = o.sw || 1.6, dx = o.dx == null ? 1.6 : o.dx, dy = o.dy == null ? 1.1 : o.dy, da = o.dash ? ` stroke-dasharray="${o.dash}"` : '';
+    return `<g transform="translate(${dx} ${dy})">${make(`fill="${fill}" stroke="none"`)}</g>` +
+      (o.raster === false ? '' : `<g>${make('fill="url(#rast)" stroke="none"')}</g>`) +
+      `<g filter="url(#ink)">${make(`fill="none" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round"${da}`)}</g>`;
+  };
+  KA.disc = (cx, cy, r, fill, o) => KA.shape(a => `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" ${a}/>`, fill, o);
+  KA.rect = (x, y, w, h, fill, o) => KA.shape(a => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" ${a}/>`, fill, o);
+  KA.poly = (pts, fill, o) => KA.shape(a => `<polygon points="${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" ${a}/>`, fill, o);
+  // vonal (befutott szélű); o.dash, o.cap
+  KA.line = (x1, y1, x2, y2, col, w, o = {}) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${col}" stroke-width="${w}" stroke-linecap="${o.cap || 'round'}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.ink === false ? '' : ' filter="url(#ink)"'}/>`;
+  // szögív: középpont, sugár, kezdő- és végszög (fok, matematikai irány, y felfelé), hegy nélkül
+  KA.arc = function (cx, cy, r, a1, a2, col, w = 2.2) {
+    const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)], A = p(a1), B = p(a2), sweep = a2 > a1 ? 0 : 1;
+    return `<path d="M ${f1(A[0])} ${f1(A[1])} A ${r} ${r} 0 0 ${sweep} ${f1(B[0])} ${f1(B[1])}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  };
+  // sraffozott sáv (mennyezet, talaj): téglalap + ferde vonalak
+  KA.hatch = function (x, y, w, h, o = {}) {
+    let s = KA.shape(a => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" ${a}/>`, o.fill || C.path, { raster: false });
+    const st = o.step || 9; let q = '';
+    for (let i = st / 2; i < w + h; i += st) { const xa = x + Math.min(i, w), ya = y + (i > w ? i - w : 0), xb = x + Math.max(0, i - h), yb = y + Math.min(i, h); q += `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}"/>`; }
+    return s + `<g stroke="${C.ink2}" stroke-width="1" opacity=".8">${q}</g>`;
+  };
+  // a szimulációs ábra szövegének/vonalának nagyítása keskeny képernyőn: 640 egységnyi ábra → 1…1,7
+  KA.tf = (el, base = 640) => Math.max(1, Math.min(1.7, base / Math.max(320, (el && el.clientWidth) || base)));
+
+  // állapotjelző (pill): a megadott színből halvány háttér, fekete szöveg és keret
+  KA.pill = function (el, col) {
+    el.style.background = `color-mix(in srgb, ${col} 38%, #F5F5F2)`; el.style.color = '#1C1C1C'; el.style.borderColor = '#1C1C1C';
+  };
+
+  /* ---------- Plotly ---------- */
+  KA.fs = n => Math.round(n * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kz')) || 1));
+  KA.plotLayout = function (xt, yt, o = {}) {
+    const fs = KA.fs;
+    return Object.assign({
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: SANS, color: C.ink, size: fs(12) }, margin: { l: 62, r: 18, t: 12, b: 48 },
+      xaxis: { title: { text: xt, font: { family: SERIF, size: fs(14) } }, gridcolor: C.hair, gridwidth: 1, zerolinecolor: C.ink, linecolor: C.ink, linewidth: 1.5, tickcolor: C.ink, ticks: 'outside', showspikes: true, spikemode: 'across', spikethickness: 1, spikecolor: C.ink2, spikedash: 'dot', mirror: false },
+      yaxis: { title: { text: yt, font: { family: SERIF, size: fs(14) } }, gridcolor: C.hair, gridwidth: 1, zerolinecolor: C.ink, linecolor: C.ink, linewidth: 1.5, tickcolor: C.ink, ticks: 'outside' },
+      showlegend: true, legend: { orientation: 'h', y: -0.3, yanchor: 'top', x: 0, font: { size: fs(12) } }, hovermode: 'x unified',
+      hoverlabel: { bgcolor: C.field, bordercolor: C.ink, font: { family: SANS, color: C.ink, size: fs(12) } }
+    }, o);
+  };
+  KA.plotCfg = { responsive: true, displayModeBar: false };
+
+  /* ---------- kivetítő mód: teljes képernyő + A− / A+ (nincs sötét mód) ---------- */
+  const ZS = [1, 1.1, 1.2, 1.35, 1.5, 1.75], zoomFns = [];
+  let zi = 0, R = document.documentElement;
+  KA.onZoom = fn => zoomFns.push(fn);
+  KA.tools = function (host) {
+    if (!host) return;
+    const mk = (cls, txt, tip, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.title = tip; b.setAttribute('aria-label', tip); b.addEventListener('click', fn); return b; };
+    const zl = document.createElement('span'); zl.className = 'zl k';
+    const setZ = i => { zi = Math.max(0, Math.min(ZS.length - 1, i)); R.style.setProperty('--kz', ZS[zi]); zl.textContent = Math.round(ZS[zi] * 100) + '%'; setTimeout(() => { try { window.dispatchEvent(new Event('resize')); } catch (e) {} zoomFns.forEach(f => f()); }, 40); };
+    let inFS = false;
+    const bP = mk('btn', 'Kivetítő mód', 'Kivetítő mód: teljes képernyő, nagyobb írás (kilépés: Esc)', () => (R.classList.contains('proj') ? leave() : enter()));
+    bP.setAttribute('aria-pressed', 'false');
+    function enter() {
+      R.classList.add('proj'); bP.setAttribute('aria-pressed', 'true'); bP.textContent = 'Kilépés'; setZ(Math.max(zi, 2)); inFS = false;
+      try { const p = R.requestFullscreen && R.requestFullscreen(); if (p && p.then) p.then(() => { inFS = true; }, () => {}); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+    function leave() {
+      R.classList.remove('proj'); bP.setAttribute('aria-pressed', 'false'); bP.textContent = 'Kivetítő mód'; setZ(0);
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+      inFS = false;
+    }
+    host.classList.add('tools'); host.classList.add('noprint');
+    host.append(bP, mk('btn', 'A−', 'Kisebb írás', () => setZ(zi - 1)), zl, mk('btn', 'A+', 'Nagyobb írás', () => setZ(zi + 1)));
+    zl.textContent = '100%';
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && R.classList.contains('proj') && inFS) leave(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && R.classList.contains('proj') && !document.querySelector('.fs-mod')) leave(); });
+  };
+
+  /* ---------- szimulációs panel összecsukása ---------- */
+  KA.fold = function () {
+    const f = KA.$('fold'), p = KA.$('panel'); if (!f || !p) return;
+    f.addEventListener('click', () => {
+      const closed = p.classList.toggle('closed');
+      f.textContent = closed ? 'Csúszkák megjelenítése' : 'Csúszkák elrejtése'; f.setAttribute('aria-expanded', String(!closed));
+    });
+  };
+
+  /* ---------- modulok: teljes képernyő és lebegő ablak ---------- */
+  KA.modules = function () {
+    const IC = a => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${a}</svg>`;
+    const ICON = { fs: IC('<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>'), win: IC('<rect x="2" y="3" width="12" height="10"/><path d="M8 8h4v3H8z" fill="currentColor"/>'), x: IC('<path d="M3 3l10 10M13 3L3 13"/>'), back: IC('<path d="M9 3L4 8l5 5M4 8h9"/>') };
+    let cur = null, nF = 0, ghost = null, z = 2200;
+    const panel = () => document.getElementById('panel'), plots = m => m.querySelectorAll('.plot');
+    const rz = m => { if (!window.Plotly) return; requestAnimationFrame(() => requestAnimationFrame(() => plots(m).forEach(p => { if (p.classList.contains('js-plotly-plot') && p.offsetParent !== null) try { Plotly.Plots.resize(p); } catch (e) {} }))); };
+    const ttl = m => { const h = m.querySelector('h2,h3'); return h ? h.textContent.trim() : 'Modul'; };
+    const setPH = () => { const p = panel(); R.style.setProperty('--ph', (cur && p ? Math.ceil(p.getBoundingClientRect().bottom) : 0) + 'px'); };
+    function tools(m, st) {
+      const t = m._mt; t.innerHTML = '';
+      const b = (ic, tx, tip, fn) => { const e = document.createElement('button'); e.type = 'button'; e.title = tip; e.setAttribute('aria-label', tip); e.innerHTML = ic + (tx ? `<span>${tx}</span>` : ''); e.addEventListener('click', ev => { ev.stopPropagation(); fn(); }); t.appendChild(e); };
+      if (st === 'fs') b(ICON.x, 'Kilépés', 'Kilépés a teljes képernyőből (Esc)', () => closeFS());
+      else { b(ICON.win, '', 'Lebegő ablak (ablak az ablakban)', () => floatIt(m)); b(ICON.fs, '', 'Teljes képernyő', () => openFS(m)); }
+    }
+    function openFS(m) {
+      if (cur) closeFS(); if (m._fw) return;
+      const p = panel(); if (p && ghost) { ghost.style.height = (p.offsetHeight + 16) + 'px'; ghost.style.display = 'block'; }
+      cur = m; m.classList.add('fs-mod'); document.body.classList.add('fs-open'); tools(m, 'fs');
+      requestAnimationFrame(() => { setPH(); rz(m); setTimeout(() => { setPH(); rz(m); }, 120); });
+      try { const r = R.requestFullscreen && R.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    }
+    function closeFS() {
+      if (!cur) return; const m = cur; cur = null; m.classList.remove('fs-mod'); document.body.classList.remove('fs-open'); tools(m, 'n');
+      if (ghost) ghost.style.display = 'none'; setPH();
+      try { if (document.fullscreenElement && !R.classList.contains('proj')) document.exitFullscreen(); } catch (e) {}
+      m.scrollTop = 0; rz(m); setTimeout(() => rz(m), 120);
+    }
+    function floatIt(m) {
+      if (m._fw) return; if (cur === m) closeFS();
+      const ph = document.createElement('div'); ph.className = 'fw-ph'; ph.innerHTML = '<span>Lebegő ablakban látható: <b></b></span>'; ph.querySelector('b').textContent = ttl(m);
+      const bk = document.createElement('button'); bk.type = 'button'; bk.textContent = 'Visszahelyezés'; bk.addEventListener('click', () => unfloat(m)); ph.appendChild(bk);
+      const hasSvg = !!m.querySelector('svg#scene'), hasPlot = !!plots(m).length, w = Math.min(innerWidth - 16, hasSvg ? 660 : hasPlot ? 520 : 440), h = Math.min(innerHeight - 16, hasSvg ? 480 : hasPlot ? 400 : 330);
+      const fw = document.createElement('div'); fw.className = 'fw'; fw.style.width = w + 'px'; fw.style.height = h + 'px';
+      fw.style.left = Math.max(8, innerWidth - w - 16 - 26 * nF) + 'px'; fw.style.top = Math.max(8, innerHeight - h - 16 - 26 * nF) + 'px'; nF = (nF + 1) % 6; fw.style.zIndex = ++z;
+      fw.innerHTML = `<div class="fw-h"><span></span><button type="button" title="Visszahelyezés az oldalba" aria-label="Visszahelyezés">${ICON.back}</button><button type="button" title="Bezárás (visszahelyezés)" aria-label="Bezárás">${ICON.x}</button></div><div class="fw-b"></div>`;
+      fw.querySelector('span').textContent = ttl(m);
+      const hb = fw.querySelectorAll('.fw-h button'); hb[0].addEventListener('click', () => unfloat(m)); hb[1].addEventListener('click', () => unfloat(m));
+      m.parentNode.insertBefore(ph, m); fw.querySelector('.fw-b').appendChild(m); document.body.appendChild(fw);
+      m._fw = fw; m._ph = ph; fw.hidden = m.hidden; ph.hidden = m.hidden;
+      m._mo = new MutationObserver(() => { fw.hidden = m.hidden; ph.hidden = m.hidden; if (!m.hidden) rz(m); }); m._mo.observe(m, { attributes: true, attributeFilter: ['hidden'] });
+      m._ro = new ResizeObserver(() => rz(m)); m._ro.observe(fw.querySelector('.fw-b'));
+      fw.addEventListener('pointerdown', () => { fw.style.zIndex = ++z; });
+      const hd = fw.querySelector('.fw-h'); let dx = 0, dy = 0, dr = false;
+      hd.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dr = true; dx = e.clientX - fw.offsetLeft; dy = e.clientY - fw.offsetTop; hd.setPointerCapture(e.pointerId); });
+      hd.addEventListener('pointermove', e => { if (!dr) return; fw.style.left = Math.min(Math.max(-fw.offsetWidth + 80, e.clientX - dx), innerWidth - 80) + 'px'; fw.style.top = Math.min(Math.max(0, e.clientY - dy), innerHeight - 30) + 'px'; });
+      hd.addEventListener('pointerup', () => { dr = false; });
+      rz(m); setTimeout(() => rz(m), 150);
+    }
+    function unfloat(m) {
+      if (!m._fw) return; m._mo.disconnect(); m._ro.disconnect(); m._ph.parentNode.insertBefore(m, m._ph); m._ph.remove(); m._fw.remove(); m._fw = m._ph = null; rz(m); setTimeout(() => rz(m), 120);
+    }
+    const p = panel(); if (p) { ghost = document.createElement('div'); ghost.id = 'fsGhost'; p.parentNode.insertBefore(ghost, p); if (window.ResizeObserver) new ResizeObserver(() => { if (cur) setPH(); }).observe(p); }
+    const mods = new Set(); document.querySelectorAll('.card:not(.panel)').forEach(c => mods.add(c));
+    document.querySelectorAll('.grid2 > div, .mv > .fbd').forEach(d => { if (d.classList.contains('fbd') || d.querySelector('.plot')) mods.add(d); });
+    document.querySelectorAll('.plot').forEach(pl => { const q = pl.parentElement; if (q && !q.classList.contains('card') && !q.classList.contains('plate') && !q.classList.contains('grid2') && !q.classList.contains('fw-b')) mods.add(q); });
+    mods.forEach(m => { const t = document.createElement('div'); t.className = 'mt'; m._mt = t; m.insertBefore(t, m.firstChild); tools(m, 'n'); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeFS(); });
+    addEventListener('resize', () => { if (cur) { setPH(); rz(cur); } });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && cur) closeFS(); });
+  };
+
+  document.addEventListener('DOMContentLoaded', KA.defs);
+  if (document.readyState !== 'loading') KA.defs();
+})();
+
+</script>
+<script>
+
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 1) => { if (Math.abs(x) < 5 * Math.pow(10, -d - 1)) x = 0; return x.toFixed(d).replace('.', ',').replace('-', '−'); };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function onTheme(fn) { KA.onZoom(fn); }
+function wireFold() { KA.fold(); }
+const plotLayout = KA.plotLayout;
+KA.tools($('tools')); setTimeout(KA.modules, 0);
+const nice = r => { const raw = r / 8, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+function paint(ids) { ids.forEach(id => { const el = $(id); el.style.setProperty('--pct', ((+el.value - +el.min) / (+el.max - +el.min) * 100) + '%'); }); }
+
+
+const G = 10, D2R = Math.PI / 180, EPS = 1e-9;
+const REG = {
+  stay: { name: 'nyugalomban marad, a mozgó test lassul és megáll (|D| ≤ μ·N)', short: 'tapad', col: '#585A55' },
+  mid: { name: 'a nyugvó test marad, de a már mozgó test a D irányába gyorsul (μ·N < |D| ≤ μ₀·N)', short: 'csak a már mozgó gyorsul', col: '#94480C' },
+  slide: { name: 'a nyugvó test is megindul (|D| > μ₀·N), a mozgó pedig gyorsul', short: 'nyugalomból is megindul', col: '#773B70' },
+  fly: { name: 'elemelkedik a lejtőről (N < 0)', short: 'elemelkedik', col: '#B3302A' }
+};
+const KEYS = ['stay', 'mid', 'slide', 'fly'];
+let KF = 1, P, S, tEnd = 0, t = 0, playing = true, holding = false, hold = 0, last = 0, speed = 1, raf = 0, fc = 0, W = null, scrubbing = false, gdReady = false, R = {}, DATA = null;
+
+const bsize = P => { const wb = P.L * 0.08 * (0.8 + 0.12 * Math.sqrt(P.m)); return { wb, hb: wb * 0.6 }; };
+function params() {
+  const sep = $('sep').checked, mu = +$('mu').value, L = +$('L').value, m = +$('m').value, z = bsize({ L, m });
+  return { m, al: +$('al').value, mu, mu0: sep ? Math.max(mu, +$('mu0').value) : mu, sep, v0: +$('v0').value, F: +$('F').value, phi: +$('phi').value, L, p0: Math.min(Math.max(+$('p').value, z.wb / 2), L - z.wb / 2), qlo: z.wb / 2, qhi: L - z.wb / 2, wb: z.wb, hb: z.hb, fr: $('fr').checked, va: $('va').checked };
+}
+// erők a lejtő α szögénél: a külső erő összetevői a lejtőhöz képest (ψ = φ − α)
+function geom(P, al) {
+  const a = al * D2R, psi = (P.phi - al) * D2R, G0 = P.m * G, Fu = P.F * Math.cos(psi), Fn = P.F * Math.sin(psi), Gpar = G0 * Math.sin(a), Gperp = G0 * Math.cos(a);
+  return { psi, G0, Fu, Fn, Gpar, Gperp, N: Gperp - Fn, D: Fu - Gpar };
+}
+function regimeAt(al, Q = P) {
+  const g = geom(Q, al); if (g.N < -EPS) return 'fly';
+  const A = Math.abs(g.D), n = Math.max(g.N, 0); return A <= Q.mu * n + EPS ? 'stay' : A <= Q.mu0 * n + EPS ? 'mid' : 'slide';
+}
+function reach(q, v, a, target) { // legkisebb pozitív τ: q + vτ + ½aτ² = target
+  const c = q - target; if (Math.abs(a) < 1e-12) { if (Math.abs(v) < 1e-12) return Infinity; const r = -c / v; return r > 1e-12 ? r : Infinity; }
+  const disc = v * v - 2 * a * c; if (disc < 0) return Infinity;
+  const sq = Math.sqrt(disc), r = [(-v - sq) / a, (-v + sq) / a].filter(x => x > 1e-12); return r.length ? Math.min(...r) : Infinity;
+}
+function solveFly(P, g, sn, cs) { // N < 0: a test elhagyja a felületet; állandó gyorsulással mozog (nincs súrlódás)
+  const au = g.D / P.m, an = -g.N / P.m, hEnd = 0.8 * P.L;
+  let tE = 6, why = 'time'; const th = Math.sqrt(2 * hEnd / an); if (th < tE) { tE = th; why = 'height'; }
+  const tb = Math.min(reach(P.p0, P.v0, au, -0.3 * P.L), reach(P.p0, P.v0, au, 1.3 * P.L)); if (tb < tE) { tE = tb; why = 'side'; }
+  return { fly: true, why, sn, cs, ...g, N: 0, Nraw: g.N, fk: 0, aUp: au, aDn: au, au, an, stay: false, segs: [], end: 'fly', qEnd: P.p0 + P.v0 * tE + 0.5 * au * tE * tE, hEnd: 0.5 * an * tE * tE, vEnd: P.v0 + au * tE, tEnd: tE, qmax: P.p0, tUpStop: null, Smax: 0, hmax: hEnd };
+}
+function solve(P) {
+  const g = geom(P, P.al), sn = Math.sin(P.al * D2R), cs = Math.cos(P.al * D2R);
+  if (g.N < -EPS) return solveFly(P, g, sn, cs);
+  const N = Math.max(g.N, 0), fk = P.mu * N, aUp = (g.D - fk) / P.m, aDn = (g.D + fk) / P.m, stay = Math.abs(g.D) <= P.mu0 * N + EPS;
+  const segs = []; let q = P.p0, v = P.v0, tc = 0, end = 'stay';
+  for (let it = 0; it < 6; it++) {
+    let dir = Math.abs(v) > EPS ? Math.sign(v) : 0;
+    if (dir === 0) { if (stay) { end = 'stay'; break; } dir = Math.sign(g.D) || -1; }
+    const a = dir > 0 ? aUp : aDn, tStop = (v !== 0 && a * dir < 0) ? -v / a : Infinity, tTop = reach(q, v, a, P.qhi), tBot = reach(q, v, a, P.qlo);
+    const tau = Math.min(tStop, tTop, tBot);
+    if (!isFinite(tau)) { end = 'stay'; break; }
+    segs.push({ t0: tc, q0: q, v0: v, a, tau, dir, f: -dir * fk });
+    const qn = q + v * tau + 0.5 * a * tau * tau, vn = v + a * tau; tc += tau;
+    if (tau === tStop) { q = qn; v = 0; continue; }
+    if (tau === tTop) { q = P.qhi; v = vn; end = 'top'; break; }
+    q = P.qlo; v = vn; end = 'bottom'; break;
+  }
+  const last = segs.length ? segs[segs.length - 1] : null, qEnd = last ? (end === 'top' ? P.qhi : end === 'bottom' ? P.qlo : last.q0 + last.v0 * last.tau + 0.5 * last.a * last.tau * last.tau) : P.p0;
+  const vEnd = last ? last.v0 + last.a * last.tau : 0, tEnd = last ? last.t0 + last.tau : 0;
+  let qmax = P.p0; segs.forEach(s => { qmax = Math.max(qmax, s.q0, s.q0 + s.v0 * s.tau + 0.5 * s.a * s.tau * s.tau); });
+  let tUpStop = null; if (segs.length && segs[0].dir > 0 && segs[0].tau === -segs[0].v0 / segs[0].a) tUpStop = segs[0].tau;
+  return { fly: false, sn, cs, ...g, N, fk, aUp, aDn, stay, segs, end, qEnd, vEnd, tEnd, qmax, tUpStop, Smax: P.mu0 * N };
+}
+function st(tt) { // állapot a t időpillanatban
+  if (S.fly) {
+    const T = Math.min(tt, S.tEnd);
+    return { q: P.p0 + P.v0 * T + 0.5 * S.au * T * T, h: 0.5 * S.an * T * T, v: P.v0 + S.au * T, vn: S.an * T, a: S.au, an: S.an, f: 0, rest: false, path: 0 };
+  }
+  if (!S.segs.length) return { q: P.p0, h: 0, v: 0, vn: 0, a: 0, an: 0, f: S.stay ? -S.D : -S.fk, rest: true, path: 0 };
+  const T = Math.min(tt, S.tEnd); let path = 0;
+  for (const s of S.segs) {
+    if (T <= s.t0 + s.tau + 1e-12 || s === S.segs[S.segs.length - 1]) {
+      const d = Math.min(Math.max(T - s.t0, 0), s.tau), q = s.q0 + s.v0 * d + 0.5 * s.a * d * d, v = s.v0 + s.a * d;
+      const done = tt >= S.tEnd - 1e-12 && S.end === 'stay';
+      return { q, h: 0, v: done ? 0 : v, vn: 0, a: done ? 0 : s.a, an: 0, f: done ? -S.D : s.f, rest: done, path: path + Math.abs(q - s.q0) };
+    }
+    path += Math.abs(s.v0 * s.tau + 0.5 * s.a * s.tau * s.tau);
+  }
+}
+function compute() {
+  P = params(); S = solve(P); tEnd = S.tEnd;
+  KF = 90 / Math.max(S.G0, S.N, S.fk, S.Gpar, P.F, 1e-9);
+  const T = tEnd || 1, n = 240; DATA = { T: [], x: [], h: [], v: [], a: [], ek: [], ep: [], em: [], q: [], wf: [] };
+  for (let i = 0; i <= n; i++) {
+    const tt = T * i / n, s = st(tt); DATA.T.push(tt); DATA.x.push(s.q); DATA.h.push(s.h); DATA.v.push(s.v); DATA.a.push(s.a);
+    const ek = 0.5 * P.m * (s.v * s.v + s.vn * s.vn), ep = P.m * G * (s.q * S.sn + s.h * S.cs);
+    DATA.ek.push(ek); DATA.ep.push(ep); DATA.em.push(ek + ep); DATA.q.push(S.fk * s.path); DATA.wf.push(S.Fu * (s.q - P.p0) + S.Fn * s.h);
+  }
+}
+
+// ---- állapot ----
+function renderStatus() {
+  const f = (x, d = 1) => fmt(x, d), tan = Math.tan(P.al * D2R), seg = S.segs, on = P.F > 0;
+  const nm = { top: 'elhagyja a lejtőt a tetején', bottom: 'leér a lejtő aljára', stay: S.segs.length ? 'megáll, és nyugalomban marad' : 'nem mozdul el' };
+  const part = s => s.dir > 0 ? (s.a > 0 ? 'felfelé gyorsul' : 'felfelé lassul') : (s.a < 0 ? 'lefelé gyorsul' : 'lefelé lassul');
+  let txt, pill, col;
+  if (S.fly) {
+    const why = { height: `a test ${f(S.hmax, 1)} m-nél távolabb került a lejtőtől`, side: 'a test a lejtő fölötti sávot is elhagyta', time: 'ennyi ideig tart a rajz' }[S.why];
+    pill = 'Elemelkedik a lejtőről'; col = '#B3302A';
+    txt = `A külső erő felfelé húzza a felülettől: N = G·cosα − F·sinψ = ${f(S.Gperp)} − ${f(S.Fn)} = ${f(S.Nraw)} N < 0, ezért a felület nem tudja megtartani a testet, elemelkedik. Nincs nyomóerő, így súrlódás sincs. A lejtő mentén a∥ = ${f(S.au, 2)} m/s², a lejtőre merőlegesen a⊥ = ${f(S.an, 2)} m/s² állandó gyorsulással mozog. A rajz ${f(S.tEnd, 2)} s-ig tart (${why}).`;
+  } else {
+    const chain = seg.map(part); if (!seg.length) chain.push('áll'); else if (S.end === 'stay') chain.push('megáll');
+    pill = !seg.length ? (S.stay ? 'Nem mozdul el' : 'Megindul') : chain.join(' → ').replace(/^./, c => c.toUpperCase());
+    col = S.end === 'top' ? '#94480C' : S.end === 'bottom' ? '#2C6B37' : '#585A55';
+    if (!seg.length) txt = on
+      ? `A test nyugalomban marad: az eredő erő a lejtő mentén súrlódás nélkül D = F·cosψ − G·sinα = ${f(S.D)} N, a tapadási súrlódás legfeljebb μ₀·N = ${f(S.Smax)} N lehet, ez elég (|D| ≤ μ₀·N). A súrlódás pontosan egyensúlyt tart: S = ${f(Math.abs(S.D))} N, ${S.D > 0 ? 'lefelé' : 'felfelé'} hat.`
+      : `A test nyugalomban marad: a lejtő menti súlyerő G·sinα = ${f(S.Gpar)} N, a tapadási súrlódás legfeljebb μ₀·N = ${f(S.Smax)} N lehet, ez elég (tgα = ${f(tan, 2)} ≤ μ₀ = ${f(P.mu0, 2)}). A súrlódás pontosan egyensúlyt tart: S = ${f(S.Gpar)} N.`;
+    else {
+      const parts = seg.map(s => `${s.dir > 0 ? 'Felfelé' : 'Lefelé'} a = ${f(Math.abs(s.a), 2)} m/s² ${s.a * s.dir > 0 ? 'gyorsulással' : 'lassulással'} mozog`);
+      txt = parts.map((q, i) => i ? q.charAt(0).toLowerCase() + q.slice(1) : q).join(', majd ') + '. ';
+      if (S.tUpStop != null) txt += `A legmagasabb pontot ${f(S.tUpStop, 2)} s-nál éri el (x = ${f(S.qmax, 2)} m, magasság ${f(S.qmax * S.sn, 2)} m). `;
+      txt += `${f(S.tEnd, 2)} s után a test ${nm[S.end]}${S.end === 'stay' ? ' (x = ' + f(S.qEnd, 2) + ' m)' : ', ' + f(Math.abs(S.vEnd), 2) + ' m/s sebességgel'}.`;
+    }
+  }
+  $('pill').textContent = pill; KA.pill($('pill'), col);
+  $('stateText').textContent = txt;
+  const Q = seg.length ? DATA.q[DATA.q.length - 1] : 0;
+  const cards = S.fly ? [
+    ['Gyorsulás a lejtő mentén', `<b class="ca">${f(S.au, 2)} m/s²</b>`, 'a∥ = (F·cosψ − G·sinα)/m'],
+    ['Gyorsulás a lejtőre merőlegesen', `<b class="ca">${f(S.an, 2)} m/s²</b>`, 'a⊥ = (F·sinψ − G·cosα)/m'],
+    ['Nyomóerő', `<b class="cN">0 N</b>`, `a felület nem érinti (N < 0 lenne: ${f(S.Nraw)} N)`],
+    ['Súrlódási erő', `<b class="cS">0 N</b>`, 'nincs nyomóerő, nincs súrlódás'],
+    ['A rajz ideje', `<b class="ct">${f(tEnd, 2)} s</b>`, 'az elemelkedés szakasza'],
+    ['Disszipált hő', `<b class="cq">0 J</b>`, 'nincs súrlódás']
+  ] : [
+    ['Gyorsulás felfelé mozgáskor', `<b class="ca">${f(S.aUp, 2)} m/s²</b>`, on ? 'a = (D − μ·N)/m' : '−g·(sinα + μ·cosα)'],
+    ['Gyorsulás lefelé mozgáskor', `<b class="ca">${f(S.aDn, 2)} m/s²</b>`, on ? 'a = (D + μ·N)/m' : (S.aDn < 0 ? '−g·(sinα − μ·cosα): gyorsul lefelé' : 'lassul lefelé (μ > tgα)')],
+    ['Súrlódási erő', `<b class="cS">${f(S.fk)} N</b>`, 'mozgás közben μ·N'],
+    ['Nyomóerő', `<b class="cN">${f(S.N)} N</b>`, on ? 'N = G·cosα − F·sinψ' : 'N = m·g·cosα'],
+    ['Mozgásidő', `<b class="ct">${tEnd ? f(tEnd, 2) + ' s' : '–'}</b>`, 'a mozgás végéig'],
+    ['Disszipált hő', `<b class="cq">${f(Q)} J</b>`, 'Q = μ·N·út']
+  ];
+  $('stats').innerHTML = cards.map(c => `<div class="stat"><small>${c[0]}</small>${c[1]}<span>${c[2]}</span></div>`).join('');
+}
+function renderNewton() {
+  const f = (x, d = 1) => fmt(x, d), L = (t, h) => `<div class="ln"><span class="t">${t}</span><span>${h}</span></div>`, on = P.F > 0, psiD = P.phi - P.al;
+  let h = '';
+  if (on) h += L('A külső erő', `F = ${f(P.F)} N, φ = ${f(P.phi, 0)}° a vízszintessel; a lejtőhöz képest ψ = φ − α = ${f(psiD, 0)}°. &nbsp; <span class="cF">F</span>∥ = F·cosψ = <b>${f(S.Fu)} N</b> (a lejtő mentén, felfelé), <span class="cF">F</span>⊥ = F·sinψ = <b>${f(S.Fn)} N</b> (a lejtőre merőlegesen, a felülettől el)`);
+  if (S.fly) {
+    h += L('Merőlegesen', `<span class="cN">N</span> = <span class="cG">G</span>·cosα − <span class="cF">F</span>⊥ = ${f(S.Gperp)} − ${f(S.Fn)} = ${f(S.Nraw)} N &nbsp;<b>&lt; 0</b> → a test elemelkedik, N = 0, S = 0`);
+    h += L('A lejtő mentén', `<span class="cF">F</span>∥ − <span class="cG">G</span>·sinα = m·a∥ &nbsp;→&nbsp; a∥ = (${f(S.Fu)} − ${f(S.Gpar)})/${f(P.m)} = <span class="ca">${f(S.au, 2)} m/s²</span>`);
+    h += L('Merőlegesen (gyorsulás)', `<span class="cF">F</span>⊥ − <span class="cG">G</span>·cosα = m·a⊥ &nbsp;→&nbsp; a⊥ = (${f(S.Fn)} − ${f(S.Gperp)})/${f(P.m)} = <span class="ca">${f(S.an, 2)} m/s²</span>`);
+    h += L('Feltétel', `Elemelkedik, ha <span class="cF">F</span>·sinψ &gt; <span class="cG">G</span>·cosα, vagyis ha az erő felfelé mutató összetevője nagyobb, mint a súlyerő merőleges összetevője. Vízszintes felületen: F·sinφ &gt; m·g.`);
+    $('newton').innerHTML = h; return;
+  }
+  h += L('Merőlegesen', on ? `<span class="cN">N</span> + <span class="cF">F</span>⊥ − <span class="cG">G</span>·cosα = 0 &nbsp;→&nbsp; <span class="cN">N</span> = ${f(S.Gperp)} − ${f(S.Fn)} = ${f(S.N)} N`
+    : `<span class="cN">N</span> − <span class="cG">G</span>·cosα = 0 &nbsp;→&nbsp; <span class="cN">N</span> = ${f(S.G0)}·cos(${f(P.al, 0)}°) = ${f(S.N)} N`);
+  h += L('Súrlódás', `<span class="cS">S</span> = μ·<span class="cN">N</span> = ${f(P.mu, 2)}·${f(S.N)} = ${f(S.fk)} N`);
+  if (on) h += L('Eredő súrlódás nélkül', `D = <span class="cF">F</span>∥ − <span class="cG">G</span>·sinα = ${f(S.Fu)} − ${f(S.Gpar)} = <b>${f(S.D)} N</b> (a lejtő mentén, felfelé pozitív)`);
+  h += L('Felfelé mozog', on ? `D − <span class="cS">S</span> = m·a &nbsp;→&nbsp; a = (${f(S.D)} − ${f(S.fk)})/${f(P.m)} = <span class="ca">${f(S.aUp, 2)} m/s²</span>`
+    : `−<span class="cG">G</span>·sinα − <span class="cS">S</span> = m·a &nbsp;→&nbsp; a = −g·(sinα + μ·cosα) = <span class="ca">${f(S.aUp, 2)} m/s²</span>`);
+  h += L('Lefelé mozog', on ? `D + <span class="cS">S</span> = m·a &nbsp;→&nbsp; a = (${f(S.D)} + ${f(S.fk)})/${f(P.m)} = <span class="ca">${f(S.aDn, 2)} m/s²</span>`
+    : `−<span class="cG">G</span>·sinα + <span class="cS">S</span> = m·a &nbsp;→&nbsp; a = −g·(sinα − μ·cosα) = <span class="ca">${f(S.aDn, 2)} m/s²</span> ${S.aDn < 0 ? '(lefelé gyorsul)' : '(lefelé lassul)'}`);
+  if (P.v0 > 0 && S.aUp < 0) {
+    const dq = P.v0 * P.v0 / (2 * Math.abs(S.aUp)), up = dq * S.sn;
+    h += L('Emelkedés', `Δx = v₀² / (2·|a|) = ${f(P.v0)}² / (2·${f(Math.abs(S.aUp), 2)}) = <b>${f(dq, 2)} m</b> a lejtő mentén (${f(up, 2)} m magasságot) ${P.p0 + dq > P.qhi ? '— ez több, mint ami a lejtőből hátra van: a test elhagyja a tetejét' : ''}`);
+    h += L('Energiával', `½·m·v₀² + <span class="cF">F</span>∥·Δx = m·g·Δx·sinα + μ·N·Δx &nbsp;→&nbsp; ${f(0.5 * P.m * P.v0 * P.v0 + S.Fu * dq)} J = ${f(S.Gpar * dq)} J + ${f(S.fk * dq)} J`);
+  }
+  h += L('Megmarad-e?', on ? `A nyugvó test marad, ha |D| ≤ μ₀·N: ${f(Math.abs(S.D))} ${S.stay ? '≤' : '>'} ${f(S.Smax)} &nbsp;${S.stay ? '✓ marad (S = ' + f(Math.abs(S.D)) + ' N)' : '→ megindul'}`
+    : `A nyugvó test marad, ha tgα ≤ μ₀: ${f(Math.tan(P.al * D2R), 2)} ${S.stay ? '≤' : '>'} ${f(P.mu0, 2)} &nbsp;${S.stay ? '✓ marad (S = G·sinα = ' + f(S.Gpar) + ' N ≤ ' + f(S.Smax) + ' N)' : '→ lecsúszik'}`);
+  $('newton').innerHTML = h;
+}
+
+// ---- erőábra ----
+function arrow(x1, y1, dx, dy, col, w, label, o = {}) {
+  return KA.arrow(x1, y1, dx, dy, col, w, label, { dash: o.dash, sx: o.sx, sy: o.sy, anchor: o.anchor, fs: o.fs });
+}
+function renderFbd(s) {
+  s = s || st(Math.min(t, tEnd));
+  const cG = css('--c-G'), cN = css('--c-N'), cS = css('--c-S'), cF = css('--c-F'), fg = css('--fg'), up = css('--body-up'), edge = css('--body-edge'), gr = css('--ground'), fg2 = css('--fg2'), f = (x, d = 1) => fmt(x, d);
+  const k = 105 / Math.max(S.G0, S.N, Math.abs(s.f), S.Gpar, P.F, 1e-9), cx = 200, cy = 150, bw = 100, bh = 56;
+  let h = KA.hatch(30, cy + bh / 2, 340, 12, { fill: KA.C.path, step: 8 });
+  h += KA.rect(cx - bw / 2, cy - bh / 2, bw, bh, up) + `<text x="${cx - bw / 2 + 8}" y="${cy - bh / 2 + 20}" font-size="15" font-weight="600" style="fill:${fg}">m</text>`;
+  h += `<text x="14" y="288" font-size="11.5" style="fill:${fg2}">a vízszintes tengely a lejtő iránya (felfelé →)</text>`;
+  h += arrow(cx, cy, -S.Gpar * k, 0, cG, 2.5, `G·sinα = ${f(S.Gpar)} N`, { dash: '5 4', sy: -26, anchor: 'end' });
+  h += arrow(cx, cy, 0, S.Gperp * k, cG, 2.5, `G·cosα = ${f(S.Gperp)} N`, { dash: '5 4', sx: 8, sy: -2, anchor: 'start' });
+  h += arrow(cx, cy, -S.Gpar * k, S.Gperp * k, cG, 4.5, `G = ${f(S.G0)} N`, { sx: -6, anchor: 'end' });
+  if (S.N > 1e-9) h += arrow(cx, cy - bh / 2, 0, -S.N * k, cN, 4.5, `N = ${f(S.N)} N`, { sx: 10, anchor: 'start' });
+  if (Math.abs(s.f) > 1e-9) { const fv = s.f * k; h += arrow(cx, cy + bh / 2, fv, 0, cS, 4.5, `S = ${f(Math.abs(s.f))} N`, { sy: 34, anchor: fv >= 0 ? 'start' : 'end' }); }
+  if (P.F > 0) {
+    h += arrow(cx, cy, S.Fu * k, 0, cF, 2.5, `F∥ = ${f(S.Fu)} N`, { dash: '5 4', sy: 20, fs: 11.5 });
+    h += arrow(cx, cy, 0, -S.Fn * k, cF, 2.5, `F⊥ = ${f(S.Fn)} N`, { dash: '5 4', sx: -8, anchor: 'end', fs: 11.5 });
+    h += arrow(cx, cy, S.Fu * k, -S.Fn * k, cF, 4.5, `F = ${f(P.F)} N`, { sx: 4 });
+  }
+  $('fbd').innerHTML = h;
+}
+
+// ---- jelenet ----
+function corners(c, u, n, a, b) { return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([p, q]) => [c[0] + p * a / 2 * u[0] + q * b / 2 * n[0], c[1] + p * a / 2 * u[1] + q * b / 2 * n[1]]); }
+function bodyAt(q, hh = 0) { const al = P.al * D2R, u = [Math.cos(al), Math.sin(al)], n = [-Math.sin(al), Math.cos(al)], bs = [q * u[0] + hh * n[0], q * u[1] + hh * n[1]]; return { u, n, c: [bs[0] + P.hb / 2 * n[0], bs[1] + P.hb / 2 * n[1]], base: bs }; }
+function fvec(g, s) {
+  const Lp = F => F * KF, o = [], u = g.u, n = g.n, W2 = (vx, vy) => ({ dx: vx * KF, dy: -vy * KF });
+  o.push({ p: g.c, ...W2(-u[0] * S.Gpar, -u[1] * S.Gpar), col: 'var(--c-G)', lab: 'G∥', o: { dash: '5 4', fs: 12, sy: 2 } });
+  o.push({ p: g.c, ...W2(-n[0] * S.Gperp, -n[1] * S.Gperp), col: 'var(--c-G)', lab: 'G⊥', o: { dash: '5 4', fs: 12, sx: 10, anchor: 'start', sy: -10 } });
+  o.push({ p: g.c, dx: 0, dy: Lp(S.G0), col: 'var(--c-G)', lab: 'G', o: { sx: -8, anchor: 'end' } });
+  if (S.N > 1e-9) o.push({ p: g.c, ...W2(n[0] * S.N, n[1] * S.N), col: 'var(--c-N)', lab: 'N' });
+  if (Math.abs(s.f) > 1e-9) o.push({ p: g.base, ...W2(u[0] * s.f, u[1] * s.f), col: 'var(--c-S)', lab: 'S', o: { sy: 4 } });
+  if (P.F > 0) {
+    o.push({ p: g.c, ...W2(u[0] * S.Fu, u[1] * S.Fu), col: 'var(--c-F)', lab: 'F∥', o: { dash: '5 4', fs: 12, sy: 8 } });
+    o.push({ p: g.c, ...W2(n[0] * S.Fn, n[1] * S.Fn), col: 'var(--c-F)', lab: 'F⊥', o: { dash: '5 4', fs: 12, sx: -8, anchor: 'end' } });
+    o.push({ p: g.c, ...W2(P.F * Math.cos(P.phi * D2R), P.F * Math.sin(P.phi * D2R)), col: 'var(--c-F)', lab: 'F', o: { sx: 4 } });
+  }
+  return o;
+}
+function buildScene() {
+  const al = P.al * D2R, X1 = P.L * Math.cos(al), Y1 = P.L * Math.sin(al), mg = 28, aw = 640 - 2 * mg;
+  let s = 100, ext = [], b;
+  const fp = []; if (S.fly) for (let i = 0; i <= 10; i++) { const st0 = st(S.tEnd * i / 10), g = bodyAt(st0.q, st0.h); fp.push(g.c); }
+  const bb = () => { const pts = [[-0.3, -0.1], [X1 + 0.3, Y1 + 0.35], [X1 + 0.3, -0.1], ...ext, ...fp.map(c => [c[0] - 0.2, c[1] - 0.2]), ...fp.map(c => [c[0] + 0.2, c[1] + 0.2])]; let a = [Infinity, -Infinity, Infinity, -Infinity]; pts.forEach(q => { a = [Math.min(a[0], q[0]), Math.max(a[1], q[0]), Math.min(a[2], q[1]), Math.max(a[3], q[1])]; }); return a; };
+  for (let it = 0; it < 5; it++) {
+    ext = [];
+    if (P.fr) (S.fly ? [P.p0] : [P.qlo, P.qhi, P.p0]).forEach(q => { const g = bodyAt(q); fvec(g, { f: S.fk }).forEach(v => { const Ln = Math.hypot(v.dx, v.dy); if (Ln < 3) return; ext.push([v.p[0] + (v.dx + v.dx / Ln * 26) / s, v.p[1] - (v.dy + v.dy / Ln * 20) / s]); }); });
+    b = bb(); s = Math.min(aw / (b[1] - b[0]), 130, 400 / (b[3] - b[2]));
+  }
+  const [xmin, xmax, ymin, ymax] = b, VH = Math.round(s * (ymax - ymin) + 2 * mg), ox = mg + (aw - s * (xmax - xmin)) / 2, oy = mg + s * (ymax - ymin);
+  $('scene').setAttribute('viewBox', `0 0 640 ${VH}`);
+  W = { s, X: x => ox + (x - xmin) * s, Y: y => oy - (y - ymin) * s };
+  const c = {}; ['--fg', '--fg2', '--ground', '--c-G'].forEach(k => c[k] = css(k));
+  const X = W.X, Y = W.Y;
+  let h = KA.hatch(+X(xmin), +Y(0), X(xmax) - X(xmin), 14, { fill: KA.C.path, step: 8 }) + `<line x1="${X(xmin)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(0)}" stroke="${c['--fg']}" stroke-width="2"/>`;
+  h += P.al > 0.1 ? KA.poly([[+X(0), +Y(0)], [+X(X1), +Y(Y1)], [+X(X1), +Y(0)]], KA.C.path, { raster: false, sw: 2 }) : '';
+  h += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(X1)}" y2="${Y(Y1)}" stroke="${c['--fg']}" stroke-width="3"/>`;
+  for (let i = 1; i < P.L + 1e-9; i += (P.L > 6 ? 2 : 1)) { const px = X(i * Math.cos(al)), py = Y(i * Math.sin(al)); h += `<circle cx="${px}" cy="${py}" r="2.5" fill="${c['--fg']}"/><text x="${px + 6 * Math.sin(al) + 2}" y="${py + 14 * Math.cos(al) + 6}" font-size="10.5" style="fill:${c['--fg2']}">${i} m</text>`; }
+  if (P.al > 0.5) { const r = 52, ex = X(0) + r * Math.cos(al), ey = Y(0) - r * Math.sin(al); h += `<path d="M ${X(0) + r} ${Y(0)} A ${r} ${r} 0 0 0 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${c['--c-G']}" stroke-width="2"/><text x="${X(0) + r + 8}" y="${Y(0) - 8}" font-size="13" font-weight="700" style="fill:${c['--c-G']}">α = ${fmt(P.al, 0)}°</text>`; }
+  const g0 = bodyAt(P.p0); h += `<polygon points="${corners(g0.c, g0.u, g0.n, P.wb, P.hb).map(q => X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c['--fg2']}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>`;
+  const bx = X(xmin) + 4, by = Y(ymin) - 4; h += `<line x1="${bx}" y1="${by}" x2="${bx + 0.5 * s}" y2="${by}" stroke="${c['--fg']}" stroke-width="2"/><text x="${bx}" y="${by - 6}" font-size="11" style="fill:${c['--fg2']}">0,5 m</text>`;
+  if (P.fr) {
+    const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500].reduce((q, v) => Math.abs(v * KF - 50) < Math.abs(q * KF - 50) ? v : q), bl = nice * KF, bx2 = X(xmax) - 8 - bl;
+    h += `<line x1="${bx2.toFixed(1)}" y1="${by}" x2="${(bx2 + bl).toFixed(1)}" y2="${by}" stroke="${c['--fg']}" stroke-width="2"/><text x="${bx2.toFixed(1)}" y="${by - 6}" font-size="11" style="fill:${c['--fg2']}">erő: ${nice} N</text>`;
+  }
+  $('sStatic').innerHTML = h;
+}
+function draw(tt) {
+  const s = st(tt), g = bodyAt(s.q, s.h), c = {}; ['--fg', '--fg2', '--body-up', '--body-edge', '--c-v', '--c-a', '--c-tkp', '--bg'].forEach(q => c[q] = css(q));
+  const X = W.X, Y = W.Y;
+  let h = KA.poly(corners(g.c, g.u, g.n, P.wb, P.hb).map(q => [+X(q[0]), +Y(q[1])]), c['--body-up']);
+  if (P.fr) fvec(g, s).forEach(v => { h += arrow(+X(v.p[0]), +Y(v.p[1]), v.dx, v.dy, css(v.col.slice(4, -1)), 3.5, v.lab, v.o || {}); });
+  if (P.va) {
+    const vmax = Math.max(...DATA.v.map((x, i) => Math.hypot(x, S.fly ? S.an * Math.min(DATA.T[i], S.tEnd) : 0)), 1e-9), amax = Math.max(Math.hypot(S.fly ? S.au : S.aUp, S.fly ? S.an : 0), Math.abs(S.aDn), 1e-9);
+    const top = [g.c[0] + (P.hb / 2 + 22 / W.s) * g.n[0], g.c[1] + (P.hb / 2 + 22 / W.s) * g.n[1]], top2 = [g.c[0] + (P.hb / 2 + 44 / W.s) * g.n[0], g.c[1] + (P.hb / 2 + 44 / W.s) * g.n[1]];
+    const vx = (g.u[0] * s.v + g.n[0] * (s.vn || 0)) * 60 / vmax, vy = (g.u[1] * s.v + g.n[1] * (s.vn || 0)) * 60 / vmax, ax = (g.u[0] * s.a + g.n[0] * (s.an || 0)) * 60 / amax, ay = (g.u[1] * s.a + g.n[1] * (s.an || 0)) * 60 / amax;
+    h += arrow(+X(top[0]), +Y(top[1]), vx, -vy, c['--c-v'], 3, 'v', { anchor: 'middle', sy: -2 });
+    h += arrow(+X(top2[0]), +Y(top2[1]), ax, -ay, c['--c-a'], 3, 'a', { anchor: 'middle', sy: -2 });
+  }
+  $('sDyn').innerHTML = h;
+  $('ttv').textContent = fmt(tt, 2) + ' s'; if (!scrubbing) $('tt').value = tt;
+  $('readout').innerHTML = `<span class="ct">t = ${fmt(tt, 2)} s</span><span class="cs">x = ${fmt(s.q, 2)} m</span>${S.fly ? `<span class="cs">h⊥ = ${fmt(s.h, 2)} m</span>` : `<span class="cs">h = ${fmt(s.q * S.sn, 2)} m</span>`}<span class="cv">v${S.fly ? '∥' : ''} = ${fmt(s.v, 2)} m/s</span>${S.fly ? `<span class="cv">v⊥ = ${fmt(s.vn, 2)} m/s</span>` : ''}<span class="ca">a${S.fly ? '∥' : ''} = ${fmt(s.a, 2)} m/s²</span><span class="cS">S = ${fmt(s.f, 1)} N</span>`;
+  if (!scrubbing) { const key = Math.round(s.f * 100) + '|' + s.rest; if (key !== W.fk) { W.fk = key; renderFbd(s); } }
+  if (gdReady && (!playing || (++fc & 1) === 0 || holding)) cursors(s, tt);
+}
+function cursors(s, tt) {
+  if ($('gsep').checked) { const m = (id, v, r) => Plotly.restyle(id, { x: [[tt, tt], [tt]], y: [[r[0], r[1]], [v]] }, [1, 2]); m('gS', s.q, R.x); m('gV', s.v, R.v); m('gA', s.a, R.a); }
+  else { const vals = [s.q, s.v, s.a].concat(S.fly ? [s.h] : []), n = vals.length; Plotly.restyle('gAll', { x: [[tt, tt], vals.map(() => tt)], y: [[R.all[0], R.all[1]], vals] }, [n, n + 1]); }
+  const ek = 0.5 * P.m * (s.v * s.v + s.vn * s.vn), ep = P.m * G * (s.q * S.sn + s.h * S.cs), pi = Math.min(DATA.T.length - 1, Math.round(Math.min(tt, tEnd) / (tEnd || 1) * (DATA.T.length - 1)));
+  const ev = [ek, ep, ek + ep, DATA.q[pi]].concat(P.F > 0 ? [DATA.wf[pi]] : []), n = ev.length;
+  Plotly.restyle('gE', { x: [[tt, tt], ev.map(() => tt)], y: [[R.e[0], R.e[1]], ev] }, [n, n + 1]);
+}
+function frame(ts) {
+  if (!playing) return;
+  if (!last) last = ts;
+  const dt = Math.min(0.1, (ts - last) / 1000) * speed; last = ts;
+  if (holding) { hold -= dt; if (hold <= 0) { holding = false; t = 0; } }
+  else { t += dt; if (t >= tEnd) { t = tEnd; holding = true; hold = 1; } }
+  draw(t); raf = requestAnimationFrame(frame);
+}
+function restart() { cancelAnimationFrame(raf); t = 0; holding = false; last = 0; W.fk = null; $('tt').max = tEnd || 1; draw(t); if (playing && tEnd > 0) raf = requestAnimationFrame(frame); }
+
+// ---- grafikonok ----
+function renderGraphs() {
+  const cs = css('--c-s'), cv = css('--c-v'), ca = css('--c-a'), fg = css('--fg'), fg2 = css('--fg2'), ck = css('--c-k'), cfg = { responsive: true, displayModeBar: false };
+  const rng = a => { let lo = Math.min(...a, 0), hi = Math.max(...a, 0), d = hi - lo; if (d < 1e-9) { lo -= 1; hi += 1; d = 2; } return [lo - d * 0.08, hi + d * 0.08]; };
+  const T = DATA.T, tl = [-(tEnd || 1) * 0.02, (tEnd || 1) * 1.03];
+  const endTxt = { top: 'elhagyja a lejtő tetejét', bottom: 'leér az aljára', stay: 'megáll', fly: 'elemelkedett' }[S.end];
+  const note = tEnd ? [{ x: tEnd, y: 1, xref: 'x', yref: 'paper', text: endTxt, showarrow: false, xanchor: 'right', yanchor: 'top', yshift: -4, font: { size: 11, color: fg2 } }] : [{ x: 0.5, y: 0.5, xref: 'paper', yref: 'paper', text: 'a test nem mozdul el', showarrow: false, font: { size: 13, color: fg2 } }];
+  const mk = (id, ys, cols, names, yt, rr, extra) => {
+    const lines = ys.map((y, i) => ({ x: T, y, mode: 'lines', line: { color: cols[i], width: 3 }, name: names[i], hovertemplate: names[i] + ' = %{y:.3f}<extra></extra>' }));
+    const L = plotLayout('t (s)', yt, { showlegend: false }); L.xaxis.range = tl; L.yaxis.range = rr; if (extra) Object.assign(L, extra);
+    return [id, [...lines, { x: [0, 0], y: rr, mode: 'lines', line: { color: fg2, width: 1, dash: 'dot' }, hoverinfo: 'skip', showlegend: false }, { x: [0], y: [0], mode: 'markers', marker: { size: 10, color: [cols[0]], line: { color: fg, width: 2 } }, hoverinfo: 'skip', showlegend: false }], L];
+  };
+  R.x = rng(DATA.x); R.v = rng(DATA.v); R.a = rng(DATA.a); R.all = rng([...DATA.x, ...DATA.v, ...DATA.a, ...(S.fly ? DATA.h : [])]);
+  const sepOn = $('gsep').checked; $('sepWrap').hidden = !sepOn; $('gAll').hidden = sepOn;
+  if (!sepOn) {
+    const L = plotLayout('t (s)', 'x (m), v (m/s), a (m/s²)', { showlegend: true }); L.xaxis.range = tl; L.yaxis.range = R.all; L.annotations = note;
+    const ln = (y, col, nm, u, dash) => ({ x: T, y, mode: 'lines', line: { color: col, width: 3, dash }, name: nm, hovertemplate: nm + ' = %{y:.3f} ' + u + '<extra></extra>' });
+    const lines = [ln(DATA.x, cs, 'x(t)', 'm'), ln(DATA.v, cv, 'v(t)', 'm/s'), ln(DATA.a, ca, 'a(t)', 'm/s²')], cols = [cs, cv, ca];
+    if (S.fly) { lines.push(ln(DATA.h, ck, 'h⊥(t) – távolság a lejtőtől', 'm', 'dash')); cols.push(ck); }
+    Plotly.react('gAll', [...lines, { x: [0, 0], y: R.all, mode: 'lines', line: { color: fg2, width: 1, dash: 'dot' }, hoverinfo: 'skip', showlegend: false },
+      { x: cols.map(() => 0), y: cols.map(() => 0), mode: 'markers', marker: { size: 10, color: cols, line: { color: fg, width: 2 } }, hoverinfo: 'skip', showlegend: false }], L, cfg);
+  } else [mk('gS', [DATA.x], [cs], ['x(t)'], 'x (m)', R.x, { annotations: note }), mk('gV', [DATA.v], [cv], ['v(t)'], 'v (m/s)', R.v), mk('gA', [DATA.a], [ca], ['a(t)'], 'a (m/s²)', R.a)].forEach(([id, tr, L]) => Plotly.react(id, tr, L, cfg));
+  const ek = css('--c-ek'), ep = css('--c-ep'), em = css('--c-em'), cq = css('--c-q'), cF = css('--c-F'), onF = P.F > 0;
+  R.e = rng([...DATA.ek, ...DATA.ep, ...DATA.em, ...DATA.q, ...(onF ? DATA.wf : [])]);
+  const L = plotLayout('t (s)', 'energia (J)'); L.xaxis.range = tl; L.yaxis.range = R.e; L.annotations = note;
+  const ln = (y, col, nm, dash) => ({ x: T, y, mode: 'lines', line: { color: col, width: 3, dash }, name: nm, hovertemplate: nm + ' = %{y:.2f} J<extra></extra>' });
+  const el = [ln(DATA.ek, ek, 'E mozgási'), ln(DATA.ep, ep, 'E helyzeti'), ln(DATA.em, em, 'E mechanikai', 'dash'), ln(DATA.q, cq, 'Q (súrlódási hő)')], ecol = [ek, ep, em, cq];
+  if (onF) { el.push(ln(DATA.wf, cF, 'W_F (a külső erő munkája)', 'dot')); ecol.push(cF); }
+  Plotly.react('gE', [...el, { x: [0, 0], y: R.e, mode: 'lines', line: { color: fg2, width: 1, dash: 'dot' }, hoverinfo: 'skip', showlegend: false },
+    { x: ecol.map(() => 0), y: ecol.map(() => 0), mode: 'markers', marker: { size: 10, color: ecol, line: { color: fg, width: 2 } }, hoverinfo: 'skip', showlegend: false }], L, cfg);
+  gdReady = true;
+}
+
+// ---- az erők a lejtő hajlásszögének függvényében ----
+function renderAlpha() {
+  const on = $('en_al').checked; $('alCard').hidden = !on; if (!on) return;
+  const hasF = P.F > 0; $('aq_Fw').hidden = !hasF;
+  const cG = css('--c-G'), cN = css('--c-N'), cS = css('--c-S'), cF = css('--c-F'), fg = css('--fg'), fg2 = css('--fg2'), cfg = { responsive: true, displayModeBar: false }, f = (x, d = 1) => fmt(x, d);
+  const G0 = P.m * G, xs = [], Gp = [], Gn = [], Nn = [], Ss = [];
+  for (let a = 0; a <= 80 + 1e-9; a += 0.5) {
+    const g = geom(P, a), N = Math.max(g.N, 0), A = Math.abs(g.D);
+    xs.push(a); Gp.push(g.Gpar); Gn.push(g.Gperp); Nn.push(N);
+    Ss.push(N <= 0 ? 0 : A <= P.mu0 * N + EPS ? A : P.mu * N); // nyugalomból indulva: tapadásnál S = |D|, csúszásnál μ·N
+  }
+  const tr = [], on1 = id => $(id).checked;
+  if (on1('aq_G')) tr.push({ x: [0, 80], y: [G0, G0], mode: 'lines', line: { color: cG, width: 2.5 }, name: 'G = m·g', hovertemplate: 'G = %{y:.2f} N<extra></extra>' });
+  if (on1('aq_Gp')) tr.push({ x: xs, y: Gp, mode: 'lines', line: { color: cG, width: 2.5, dash: 'dash' }, name: 'G∥ = G·sinα', hovertemplate: 'α = %{x:.1f}°<br>G∥ = %{y:.2f} N<extra></extra>' });
+  if (on1('aq_Gn')) tr.push({ x: xs, y: Gn, mode: 'lines', line: { color: cG, width: 2.5, dash: 'dot' }, name: 'G⊥ = G·cosα', hovertemplate: 'α = %{x:.1f}°<br>G⊥ = %{y:.2f} N<extra></extra>' });
+  if (on1('aq_N')) tr.push({ x: xs, y: Nn, mode: 'lines', line: { color: cN, width: 3 }, name: 'N', hovertemplate: 'α = %{x:.1f}°<br>N = %{y:.2f} N<extra></extra>' });
+  if (on1('aq_S')) tr.push({ x: xs, y: Ss, mode: 'lines', line: { color: cS, width: 3 }, name: 'S (súrlódás)', hovertemplate: 'α = %{x:.1f}°<br>S = %{y:.2f} N<extra></extra>' });
+  if (hasF && on1('aq_F')) tr.push({ x: [0, 80], y: [P.F, P.F], mode: 'lines', line: { color: cF, width: 3 }, name: 'F (külső erő)', hovertemplate: 'F = %{y:.2f} N<extra></extra>' });
+  // tgα a jobb oldali tengelyen, μ₀ (és μ) vízszintes vonalként
+  const cT = '#773B70', tgNow = Math.tan(P.al * D2R), showT = on1('aq_T');
+  const tmax = Math.min(6, Math.max(1.2, 1.7 * P.mu0, 1.15 * tgNow));
+  if (showT) {
+    tr.push({ x: xs, y: xs.map(a => Math.tan(a * D2R)), yaxis: 'y2', mode: 'lines', line: { color: cT, width: 3, dash: 'dashdot' }, name: 'tgα (jobb tengely)', hovertemplate: 'α = %{x:.1f}°<br>tgα = %{y:.3f}<extra></extra>' });
+    tr.push({ x: [0, 80], y: [P.mu0, P.mu0], yaxis: 'y2', mode: 'lines', line: { color: cT, width: 1.6, dash: 'dot' }, name: P.sep ? 'μ₀ (jobb tengely)' : 'μ (jobb tengely)', hovertemplate: (P.sep ? 'μ₀' : 'μ') + ' = %{y:.2f}<extra></extra>' });
+    if (P.sep) tr.push({ x: [0, 80], y: [P.mu, P.mu], yaxis: 'y2', mode: 'lines', line: { color: cT, width: 1.2, dash: 'dot' }, name: 'μ (jobb tengely)', hovertemplate: 'μ = %{y:.2f}<extra></extra>' });
+    tr.push({ x: [P.al], y: [tgNow], yaxis: 'y2', mode: 'markers+text', text: ['tgα = ' + fmt(tgNow, 2)], textposition: tgNow > tmax * 0.8 ? 'bottom right' : 'top left', textfont: { size: 12, color: cT }, marker: { size: 10, color: cT, line: { color: fg, width: 2 } }, showlegend: false, hoverinfo: 'skip', cliponaxis: false });
+  }
+  // az aktuális α-hoz tartozó pontok
+  const g0 = geom(P, P.al), N0 = Math.max(g0.N, 0), A0 = Math.abs(g0.D), S0 = N0 <= 0 ? 0 : A0 <= P.mu0 * N0 + EPS ? A0 : P.mu * N0;
+  const pts = []; if (on1('aq_G')) pts.push([G0, cG]); if (on1('aq_Gp')) pts.push([g0.Gpar, cG]); if (on1('aq_Gn')) pts.push([g0.Gperp, cG]); if (on1('aq_N')) pts.push([N0, cN]); if (on1('aq_S')) pts.push([S0, cS]); if (hasF && on1('aq_F')) pts.push([P.F, cF]);
+  if (pts.length) tr.push({ x: pts.map(() => P.al), y: pts.map(q => q[0]), mode: 'markers', marker: { size: 10, color: pts.map(q => q[1]), line: { color: fg, width: 2 } }, showlegend: false, hoverinfo: 'skip' });
+  const sc = scan(a => regimeAt(a), 0, 80, 0.25), shapes = [], ann = [], notes = [];
+  if (on1('aq_B')) { const pp = [0, ...sc.edges, 80]; sc.cols.forEach((k, i) => shapes.push({ type: 'rect', xref: 'x', yref: 'paper', x0: pp[i], x1: pp[i + 1], y0: 0, y1: 1, fillcolor: REG[k].col, opacity: 0.16, line: { width: 0 }, layer: 'below' })); }
+  shapes.push({ type: 'line', xref: 'x', yref: 'paper', x0: P.al, x1: P.al, y0: 0, y1: 1, line: { color: fg2, width: 1.2, dash: 'dot' } });
+  let row = 0, nMain = 0;
+  sc.edges.forEach((e, i) => {
+    const a = sc.cols[i], b = sc.cols[i + 1]; let t = null, main = false;
+    const nf = k => k !== 'fly';
+    if ((a === 'slide' && (b === 'stay' || b === 'mid')) || (b === 'slide' && (a === 'stay' || a === 'mid'))) { t = `megcsúszás határszöge: α₀ = ${f(e, 1)}°`; main = true; }
+    else if (a === 'stay' && b === 'mid') t = `α = ${f(e, 1)}°: a mozgó test már nem áll meg`;
+    else if (a === 'mid' && b === 'stay') t = `α = ${f(e, 1)}°: a mozgó test újra megáll`;
+    else if (b === 'fly') t = `α = ${f(e, 1)}°: elemelkedik`;
+    else if (a === 'fly') t = `α = ${f(e, 1)}°: újra a lejtőn van`;
+    if (!t) return;
+    notes.push(t); if (main) nMain++;
+    shapes.push({ type: 'line', xref: 'x', yref: 'paper', x0: e, x1: e, y0: 0, y1: 1, line: { color: main ? '#B3302A' : fg2, width: main ? 2.4 : 1.4, dash: main ? 'solid' : 'dash' } });
+    ann.push({ x: e, y: 1 - 0.075 * (row++ % 4), xref: 'x', yref: 'paper', text: t, showarrow: false, xanchor: e > 40 ? 'right' : 'left', xshift: e > 40 ? -4 : 4, yanchor: 'top', font: { size: 11, color: main ? '#B3302A' : fg }, bgcolor: css('--bg2'), borderpad: 2 });
+  });
+  const ymax = Math.max(G0, hasF ? P.F : 0, 1) * 1.1;
+  const L = plotLayout('α – a lejtő hajlásszöge (°)', 'erő (N)', { showlegend: true }); L.xaxis.range = [0, 80]; L.yaxis.range = [0, ymax]; L.xaxis.dtick = 10; L.shapes = shapes; L.annotations = ann; L.hovermode = 'closest';
+  if (showT) { L.yaxis2 = { overlaying: 'y', side: 'right', range: [0, tmax], tick0: 0, dtick: tmax <= 1.6 ? 0.2 : tmax <= 3.2 ? 0.5 : 1, title: { text: 'tgα', font: { color: cT } }, tickfont: { color: cT }, linecolor: cT, tickcolor: cT, showgrid: false, zeroline: false }; L.margin.r = 52; }
+  Plotly.react('gAl', tr, L, cfg);
+  const a0 = Math.atan(P.mu0) / D2R;
+  $('alNote').innerHTML = `G∥ = G·sinα hajtja lefelé a testet, G⊥ = G·cosα nyomja a lejtőre; N = G·cosα${hasF ? ' − F·sin(φ−α)' : ''}. Nyugalomból indulva a súrlódás tapadásnál éppen annyi, amennyi egyensúlyhoz kell (S = ${hasF ? '|F·cos(φ−α) − G·sinα|' : 'G·sinα'}, a grafikonon felfelé nő), a határon túl csúszási súrlódás lép fel: S = μ·N, ezért S ott <b>lecsökken</b>. `
+    + (hasF ? `A megcsúszás határszöge F = ${f(P.F, 1)} N és φ = ${f(P.phi, 0)}° mellett ${nMain > 1 ? 'a piros vonalaknál van (köztük a test nyugalomban marad, mert F és a súly lejtő menti összetevője egyensúlyt tart)' : nMain === 1 ? 'a piros vonalnál van' : 'ebben a tartományban nincs'} (F nélkül tgα₀ = μ₀ miatt α₀ = ${f(a0, 1)}°). ` : `A megcsúszás határszöge: tgα₀ = μ₀ = ${f(P.mu0, 2)}, azaz <b>α₀ = ${f(a0, 1)}°</b>. `)
+    + `A lila pontvonal a tgα (jobb oldali tengely): most tgα = <b>${f(Math.tan(P.al * D2R), 2)}</b>, ${P.sep ? 'μ = ' + f(P.mu, 2) + ', μ₀ = ' + f(P.mu0, 2) : 'μ = ' + f(P.mu, 2)}. F nélkül a megcsúszás feltétele tgα &gt; μ₀: ott csúszik meg a test, ahol a lila görbe metszi a vízszintes μ₀ vonalat. A háttérszínek a lejtő különböző állapotait mutatják (tapad / csak a már mozgó gyorsul / nyugalomból is megindul / elemelkedik).`;
+}
+
+// ---- az eredő erő a húzás szögének függvényében ----
+// ΣF(φ): a lejtő menti eredő erő (felfelé +), ha a test csúszik felfelé; N < 0 esetén nincs súrlódás
+function rOf(P, al, phi, mu) { const g = geom({ m: P.m, F: P.F, phi }, al), n = Math.max(g.N, 0); return { R: g.Fu - g.Gpar - mu * n, lift: g.N < 0 }; }
+function psiStar(P, al, mu) { // az optimális ψ = φ − α: tgψ = μ, de legfeljebb az elemelkedés határáig
+  const Gp = P.m * G * Math.cos(al * D2R); let ps = Math.atan(mu); if (P.F > Gp) ps = Math.min(ps, Math.asin(Gp / P.F)); return ps / D2R;
+}
+// ---- a test megindításához szükséges erő (felfelé, a lejtő mentén vagy elemelkedéssel) ----
+// F_csúsz(φ) = G(sinα + μ₀cosα)/(cosψ + μ₀sinψ), F_emel(φ) = G·cosα/sinψ (ψ = φ − α); a kettő közül a kisebb kell
+function Fstart(m, alD, mu, phi) {
+  const a = alD * D2R, ps = (phi - alD) * D2R, G0 = m * G, den = Math.cos(ps) + mu * Math.sin(ps), sn = Math.sin(ps);
+  const Fs = den > 1e-9 ? G0 * (Math.sin(a) + mu * Math.cos(a)) / den : Infinity, Fl = sn > 1e-9 ? G0 * Math.cos(a) / sn : Infinity;
+  return Math.min(Fs, Fl);
+}
+function optStart(m, alD, mu) { // két lokális minimum: a csúszásé (tgψ = μ₀) és az elemelkedésé (ψ = 90°, F = G·cosα); a kisebb a globális
+  const a = alD * D2R, G0 = m * G, ps = Math.atan(mu), Fs = G0 * (Math.sin(a) + mu * Math.cos(a)) / Math.sqrt(1 + mu * mu), Fl = G0 * Math.cos(a), lift = Fl < Fs - 1e-9;
+  const phi = alD + (lift ? 90 : ps / D2R);
+  return { phi, F: lift ? Fl : Fs, lift };
+}
+const TRAIL = { key: '', set: new Set(), last: null };
+function renderPhi() {
+  const on = $('en_F').checked; $('phiCard').hidden = !on; if (!on) return;
+  const mode = document.querySelector('input[name=gmode]:checked').value;
+  $('gRh').innerHTML = mode === 'start' ? 'A test megindításához szükséges erő: F(φ)' : 'Eredő erő a lejtő mentén: ΣF(φ)';
+  $('gOh').innerHTML = mode === 'start' ? 'Az optimális szög a súrlódás függvényében: φ<sub>opt</sub>(μ₀)' : 'Az optimális szög a súrlódás függvényében: φ<sub>opt</sub>(μ)';
+  if (mode === 'start') renderPhiStart(); else renderPhiSum();
+}
+function renderPhiStart() {
+  $('phiHint').hidden = true; $('phiPlots').hidden = false;
+  const cF = css('--c-F'), fg = css('--fg'), fg2 = css('--fg2'), cG = css('--c-G'), cS = css('--c-S'), cfg = { responsive: true, displayModeBar: false }, f = (x, d = 1) => fmt(x, d);
+  const G0 = P.m * G, al = P.al, mu = P.mu0, o = optStart(P.m, al, mu), ext = $('muExt').checked;
+  // a minimum nyoma: a μ₀ változtatása közben bejárt értékek
+  const tkey = [P.m, P.al, 's'].join('|'), mi = Math.round(mu * 100);
+  if (TRAIL.key !== tkey) { TRAIL.key = tkey; TRAIL.set = new Set(); TRAIL.last = null; }
+  if (TRAIL.last == null) TRAIL.set.add(mi); else for (let i = Math.min(TRAIL.last, mi); i <= Math.max(TRAIL.last, mi); i++) TRAIL.set.add(i);
+  TRAIL.last = mi;
+  let idx = [...TRAIL.set].sort((a, b) => a - b); if (idx.length > 300) { const k = Math.ceil(idx.length / 300); idx = idx.filter((_, j) => j % k === 0 || j === idx.length - 1); }
+  const tpts = TRAIL.set.size > 1 ? idx.map(i => { const m = i / 100, q = optStart(P.m, al, m); return { mu: m, phi: q.phi, F: q.F }; }) : [];
+  const lo = $('neg1').checked ? -90 : 0, hi = Math.min(180, Math.max(90, Math.ceil(Math.max(o.phi, ...tpts.map(q => q.phi)) / 10) * 10 + 10));
+  const ymax = Math.max(1.7 * G0, 1.15 * P.F, 1.3 * Math.max(o.F, ...tpts.map(q => q.F)));
+  const xs = [], ys = [], top = []; for (let p = lo; p <= hi + 1e-9; p += 0.25) { xs.push(p); ys.push(Math.min(Fstart(P.m, al, mu, p), ymax * 2)); top.push(ymax * 2); }
+  const Fc = Fstart(P.m, al, mu, P.phi);
+  const shapes = [{ type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: G0, y1: G0, line: { color: cG, width: 2.2, dash: 'dash' } },
+    { type: 'line', xref: 'x', yref: 'paper', x0: P.phi, x1: P.phi, y0: 0, y1: 1, line: { color: fg2, width: 1, dash: 'dot' } },
+    { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: P.F, y1: P.F, line: { color: fg2, width: 1, dash: 'dot' } }];
+  const ann = [{ x: 0.01, xref: 'paper', y: G0, yref: 'y', text: `G = m·g = ${f(G0, 1)} N`, showarrow: false, xanchor: 'left', yanchor: 'bottom', font: { size: 12, color: cG } },
+    { x: o.phi, y: o.F, xref: 'x', yref: 'y', text: `min: φ<sub>opt</sub> = ${f(o.phi, 1)}°, F<sub>min</sub> = ${f(o.F, 1)} N`, showarrow: true, arrowhead: 0, ax: o.phi > (lo + hi) / 2 ? -80 : 80, ay: 40, font: { size: 12, color: fg }, bgcolor: css('--bg2'), bordercolor: fg2, borderwidth: 1 }];
+  const L = plotLayout('φ – az erő iránya a vízszintessel (°)', 'F – a megindításhoz szükséges erő (N)', { showlegend: true }); L.xaxis.range = [lo, hi]; L.yaxis.range = [0, ymax]; L.shapes = shapes; L.annotations = ann; L.hovermode = 'closest';
+  const tr = [{ x: xs, y: top, mode: 'lines', line: { width: 0 }, hoverinfo: 'skip', showlegend: false },
+    { x: xs, y: ys, mode: 'lines', line: { color: cF, width: 3 }, fill: 'tonexty', fillcolor: 'rgba(46,158,87,0.13)', name: 'F(φ): efölött megindul a test', hovertemplate: 'φ = %{x:.1f}°<br>F = %{y:.2f} N<extra></extra>' }];
+  if (tpts.length) tr.push({ x: tpts.map(q => q.phi), y: tpts.map(q => q.F), customdata: tpts.map(q => q.mu), mode: 'lines+markers', line: { color: '#6E6010', width: 2, dash: 'dash' }, marker: { size: 4, color: '#6E6010' }, name: 'a minimum nyoma (μ₀ változtatásakor)', hovertemplate: 'μ₀ = %{customdata:.2f}<br>min: φ = %{x:.1f}°, F = %{y:.2f} N<extra></extra>' });
+  tr.push({ x: [o.phi], y: [o.F], mode: 'markers', marker: { size: 14, symbol: 'star', color: '#EDE168', line: { color: fg, width: 2 } }, name: 'minimum (φ_opt)', hovertemplate: 'minimum: φ = %{x:.1f}°<br>F = %{y:.2f} N<extra></extra>' });
+  tr.push({ x: [P.phi], y: [P.F], mode: 'markers', marker: { size: 12, color: '#fff', line: { color: '#000', width: 3 } }, name: 'beállított (φ, F)', hovertemplate: 'beállított: φ = %{x:.1f}°<br>F = %{y:.2f} N<extra></extra>' });
+  Plotly.react('gR', tr, L, cfg);
+  // φ_opt(μ₀)
+  const mus = []; if (ext) { for (let k = 0; k <= 160; k++) mus.push(0.01 * Math.pow(10000, k / 160)); } else for (let m = 0; m <= 2 + 1e-9; m += 0.01) mus.push(m);
+  const pos = mus.map(m => optStart(P.m, al, m).phi), mxP = Math.max(...pos, o.phi);
+  const L2 = plotLayout('μ' + (P.sep ? '₀' : '') + ' – ' + (P.sep ? 'tapadási' : 'súrlódási') + ' együttható', 'φ_opt (°)', { showlegend: true }); L2.hovermode = 'closest';
+  L2.xaxis.range = ext ? [-2, Math.log10(Math.max(100, mu * 1.2))] : [0, 2]; if (ext) L2.xaxis.type = 'log'; L2.yaxis.range = [Math.min(0, al) - 3, mxP * 1.06 + 3];
+  const ct = al > 0 && al < 45 ? 1 / Math.tan(2 * al * D2R) : null; L2.shapes = []; L2.annotations = [];
+  if (ct != null && (ext ? ct >= 0.01 && ct <= 100 : ct <= 2)) { L2.shapes.push({ type: 'line', xref: 'x', yref: 'paper', x0: ct, x1: ct, y0: 0, y1: 1, line: { color: fg2, width: 1.5, dash: 'dash' } }); L2.annotations.push({ x: ct, xref: 'x', y: 0.02, yref: 'paper', text: 'μ₀ = ctg 2α: efölött elemelkedéssel indul', showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { size: 11, color: fg2 } }); }
+  Plotly.react('gO', [{ x: mus, y: pos, mode: 'lines', line: { color: cG, width: 3 }, name: 'φ_opt', hovertemplate: 'μ₀ = %{x:.2f}<br>φ_opt = %{y:.1f}°<extra></extra>' },
+    { x: [mu], y: [o.phi], mode: 'markers', marker: { size: 12, color: cS, line: { color: fg, width: 2 } }, name: 'a beállított μ₀', hovertemplate: 'μ₀ = %{x:.2f}<br>φ_opt = %{y:.1f}°<extra></extra>' }], L2, cfg);
+  const a = Math.sin(al * D2R), c = Math.cos(al * D2R), Fm = G0 * (a + mu * c) / Math.sqrt(1 + mu * mu);
+  $('phiNote').innerHTML = `A test felfelé megindul, ha D = F·cos(φ−α) − G·sinα &gt; μ₀·N, ahol N = G·cosα − F·sin(φ−α). A határesetből <b>F(φ) = G·(sinα + μ₀·cosα) / (cos(φ−α) + μ₀·sin(φ−α))</b>. Ennek minimuma ott van, ahol tg(φ−α) = μ₀, vagyis <b>φ<sub>opt</sub> = α + arctg μ₀</b>, és F<sub>min</sub> = G·(sinα + μ₀cosα)/√(1+μ₀²).`
+    + (o.lift ? ` <b>Most a test elemelkedése olcsóbb a megcsúsztatásnál</b> (G·cosα = ${f(o.F, 1)} N &lt; ${f(Fm, 1)} N): a legkisebb erő a lejtőre merőleges húzásnál (φ<sub>opt</sub> = α + 90° = ${f(o.phi, 1)}°) kell, F<sub>min</sub> = G·cosα = ${f(o.F, 1)} N, és a test <i>elemelkedik</i>. Ez akkor áll fenn, ha μ₀ &gt; ctg 2α (α ≥ 45°-nál mindig).`
+      : ` Most φ<sub>opt</sub> = ${f(al, 0)}° + ${f(Math.atan(mu) / D2R, 1)}° = <b>${f(o.phi, 1)}°</b>, F<sub>min</sub> = <b>${f(o.F, 1)} N</b> (a súly ${f(G0, 1)} N, tehát a legjobb szögben a súly ${f(o.F / G0 * 100, 0)}%-át kell kifejteni). Ha μ₀ &gt; ctg 2α, a lejtőre merőleges húzás (elemelkedés, F = G·cosα) válik olcsóbbá, és φ<sub>opt</sub> ugrik α + 90°-ra.`)
+    + ` A vízszintes szaggatott vonal a test G súlya; a zöld sáv a megindulás tartománya, a fehér pont a beállított (φ, F). A függvény görbéje két részből áll: a minimumtól balra a megcsúsztatás, jobbra (az elemelkedési határ elérése után) az elemelkedés feltétele határozza meg az erőt. A lejtő szögét (α) és m-et változtatva a nyom törlődik.`;
+}
+function renderPhiSum() {
+  const on = $('en_F').checked; $('phiCard').hidden = !on; if (!on) return;
+  const ok = P.F > 0; $('phiHint').hidden = ok; $('phiPlots').hidden = !ok; if (!ok) { $('phiNote').textContent = ''; return; }
+  const cF = css('--c-F'), fg = css('--fg'), fg2 = css('--fg2'), cG = css('--c-G'), cS = css('--c-S'), cfg = { responsive: true, displayModeBar: false }, f = (x, d = 1) => fmt(x, d);
+  const phiOpt = P.al + psiStar(P, P.al, P.mu);
+  // a maximum nyoma: a μ változtatása közben bejárt értékek (a többi paraméter változtatására törlődik)
+  const tkey = [P.m, P.al, P.F].join('|'), mi = Math.round(P.mu * 100);
+  if (TRAIL.key !== tkey) { TRAIL.key = tkey; TRAIL.set = new Set(); TRAIL.last = null; }
+  if (TRAIL.last == null) TRAIL.set.add(mi); else for (let i = Math.min(TRAIL.last, mi); i <= Math.max(TRAIL.last, mi); i++) TRAIL.set.add(i);
+  TRAIL.last = mi;
+  const tpts = TRAIL.set.size > 1 ? [...TRAIL.set].sort((a, b) => a - b).map(i => { const mu = i / 100, ph = P.al + psiStar(P, P.al, mu); return { mu, phi: ph, R: rOf(P, P.al, ph, mu).R }; }) : [];
+  const lo = $('neg1').checked ? -90 : 0, hi = Math.min(180, Math.max(90, Math.ceil(Math.max(phiOpt, ...tpts.map(q => q.phi)) / 10) * 10 + 10));
+  const xs = [], ys = [], y0 = []; for (let p = lo; p <= hi + 1e-9; p += 0.5) { xs.push(p); ys.push(rOf(P, P.al, p, P.mu).R); y0.push(rOf(P, P.al, p, P.mu0).R); }
+  const Rm = rOf(P, P.al, phiOpt, P.mu).R, Rc = rOf(P, P.al, P.phi, P.mu).R, all = [...ys, ...(P.sep ? y0 : []), ...tpts.map(q => q.R)], yl = Math.min(...all, 0), yh = Math.max(...all, 0), pd = (yh - yl) * 0.12 || 1, yr = [yl - pd, yh + pd];
+  const Gp = P.m * G * Math.cos(P.al * D2R), shapes = [], ann = [];
+  if (P.F > Gp) { const a0 = P.al + Math.asin(Gp / P.F) / D2R, a1 = P.al + 180 - Math.asin(Gp / P.F) / D2R; if (a0 < hi) { shapes.push({ type: 'rect', xref: 'x', yref: 'paper', x0: a0, x1: Math.min(a1, hi), y0: 0, y1: 1, fillcolor: 'rgba(192,57,43,0.12)', line: { width: 0 }, layer: 'below' }); ann.push({ x: (a0 + Math.min(a1, hi)) / 2, y: 0.04, xref: 'x', yref: 'paper', text: 'elemelkedik (N < 0)', showarrow: false, font: { size: 11, color: fg2 } }); } }
+  shapes.push({ type: 'line', xref: 'x', yref: 'paper', x0: P.phi, x1: P.phi, y0: 0, y1: 1, line: { color: fg2, width: 1, dash: 'dot' } });
+  ann.push({ x: phiOpt, y: Rm, xref: 'x', yref: 'y', text: `max: φ = ${f(phiOpt, 1)}°, ΣF = ${f(Rm, 1)} N`, showarrow: true, arrowhead: 0, ax: phiOpt > (lo + hi) / 2 ? -70 : 70, ay: -34, font: { size: 12, color: fg }, bgcolor: css('--bg2'), bordercolor: fg2, borderwidth: 1 });
+  const L = plotLayout('φ – az erő iránya a vízszintessel (°)', 'ΣF (N)', { showlegend: true }); L.xaxis.range = [lo, hi]; L.yaxis.range = yr; L.shapes = shapes; L.annotations = ann; L.hovermode = 'closest';
+  const tr = [{ x: xs, y: ys, mode: 'lines', line: { color: cF, width: 3 }, name: P.sep ? 'ΣF (csúszási μ)' : 'ΣF(φ)', hovertemplate: 'φ = %{x:.1f}°<br>ΣF = %{y:.2f} N<extra></extra>' }];
+  if (P.sep) tr.push({ x: xs, y: y0, mode: 'lines', line: { color: cS, width: 2, dash: 'dash' }, name: 'megindulás: F∥ − G∥ − μ₀·N', hovertemplate: 'φ = %{x:.1f}°<br>%{y:.2f} N<extra></extra>' });
+  if (tpts.length) tr.push({ x: tpts.map(q => q.phi), y: tpts.map(q => q.R), customdata: tpts.map(q => q.mu), mode: 'lines+markers', line: { color: '#6E6010', width: 2, dash: 'dash' }, marker: { size: 4, color: '#6E6010' }, name: 'a maximum nyoma (μ változtatásakor)', hovertemplate: 'μ = %{customdata:.2f}<br>max: φ = %{x:.1f}°, ΣF = %{y:.2f} N<extra></extra>' });
+  tr.push({ x: [phiOpt], y: [Rm], mode: 'markers', marker: { size: 14, symbol: 'star', color: '#EDE168', line: { color: fg, width: 2 } }, name: 'maximum', hovertemplate: 'maximum: φ = %{x:.1f}°<br>ΣF = %{y:.2f} N<extra></extra>' });
+  tr.push({ x: [P.phi], y: [Rc], mode: 'markers', marker: { size: 11, color: cF, line: { color: fg, width: 2 } }, name: 'beállított φ', hovertemplate: 'φ = %{x:.1f}°<br>ΣF = %{y:.2f} N<extra></extra>' });
+  Plotly.react('gR', tr, L, cfg);
+  // φ_opt(μ)
+  const mus = [], pos = []; for (let m = 0; m <= 2 + 1e-9; m += 0.01) { mus.push(m); pos.push(P.al + psiStar(P, P.al, m)); }
+  const L2 = plotLayout('μ – súrlódási együttható', 'φ_opt (°)', { showlegend: true }); L2.xaxis.range = [0, 2]; L2.hovermode = 'closest'; const mx = Math.max(...pos, 5); L2.yaxis.range = [Math.min(0, P.al) - 3, mx * 1.08 + 3];
+  const lift = P.F > Gp ? P.al + Math.asin(Gp / P.F) / D2R : null;
+  L2.shapes = lift != null && lift < mx * 1.08 + 3 ? [{ type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: lift, y1: lift, line: { color: fg2, width: 1.5, dash: 'dash' } }] : [];
+  L2.annotations = lift != null ? [{ x: 0.99, xref: 'paper', y: lift, yref: 'y', text: 'az elemelkedés határa', showarrow: false, xanchor: 'right', yanchor: 'bottom', font: { size: 11, color: fg2 } }] : [];
+  Plotly.react('gO', [{ x: mus, y: pos, mode: 'lines', line: { color: cG, width: 3 }, name: 'φ_opt = α + arctg μ', hovertemplate: 'μ = %{x:.2f}<br>φ_opt = %{y:.1f}°<extra></extra>' },
+    { x: [P.mu], y: [phiOpt], mode: 'markers', marker: { size: 12, color: cS, line: { color: fg, width: 2 } }, name: 'a beállított μ', hovertemplate: 'μ = %{x:.2f}<br>φ_opt = %{y:.1f}°<extra></extra>' }], L2, cfg);
+  const cap = P.F > Gp && Math.atan(P.mu) / D2R > Math.asin(Gp / P.F) / D2R;
+  $('phiNote').innerHTML = `ΣF(φ) = F·cos(φ−α) − G·sinα − μ·N, N = G·cosα − F·sin(φ−α): az eredő erő a lejtő mentén, ha a test csúszik. A maximum helye tg(φ−α) = μ, vagyis <b>φ<sub>opt</sub> = α + arctg μ = ${f(P.al, 0)}° + ${f(Math.atan(P.mu) / D2R, 1)}° = ${f(P.al + Math.atan(P.mu) / D2R, 1)}°</b>${cap ? `; ennél a F erőnél azonban a test már előbb elemelkedik, ezért a maximum az elemelkedés határánál van (${f(phiOpt, 1)}°)` : ''}. A maximum értéke (ha nincs elemelkedés): ΣF<sub>max</sub> = F·√(1+μ²) − μ·G·cosα − G·sinα = ${f(Math.sqrt(1 + P.mu * P.mu) * P.F - P.mu * Gp - S.Gpar, 1)} N. A szaggatott függőleges vonal a beállított φ-t jelöli.`;
+}
+
+// ---- határesetek ----
+function scan(fn, lo, hi, st) {
+  const xs = [], ks = []; for (let x = lo; x <= hi + 1e-9; x += st) { xs.push(x); ks.push(fn(x)); }
+  const edges = [], cols = [ks[0]];
+  for (let i = 1; i < xs.length; i++) if (ks[i] !== ks[i - 1]) { let a = xs[i - 1], b = xs[i]; for (let q = 0; q < 30; q++) { const m = (a + b) / 2; fn(m) === ks[i - 1] ? a = m : b = m; } edges.push((a + b) / 2); cols.push(ks[i]); }
+  return { edges, cols, lo, hi };
+}
+function strip(id, sc, unit, dg) {
+  const pts = [sc.lo, ...sc.edges, sc.hi], pc = x => ((x - sc.lo) / (sc.hi - sc.lo) * 100).toFixed(2) + '%', bar = $('ind' + id);
+  bar.style.background = 'linear-gradient(to right, ' + sc.cols.map((k, i) => `${REG[k].col} ${pc(pts[i])}, ${REG[k].col} ${pc(pts[i + 1])}`).join(', ') + ')';
+  bar.title = sc.cols.map((k, i) => `${fmt(pts[i])} … ${fmt(pts[i + 1])} ${unit}: ${REG[k].name}`).join('\n');
+  let h = '', lp = -100; sc.edges.forEach(e => { const p = (e - sc.lo) / (sc.hi - sc.lo) * 100; if (p - lp >= 9) { h += `<span style="left:${p.toFixed(2)}%">${fmt(e, dg)}${unit === '°' ? '°' : ''}</span>`; lp = p; } }); $('ind' + id + 'l').innerHTML = h;
+}
+// F–φ állapottérkép: a (φ, F) sík minden pontjára az állapot (az α, m, μ rögzítve)
+const FATE = [{ n: 'megáll / nyugalomban marad', c: '#585A55' }, { n: 'a lejtő mentén felfelé mozog', c: '#2C6B37' }, { n: 'a lejtő mentén lefelé mozog', c: '#773B70' }, { n: 'elemelkedik a lejtőről', c: '#B3302A' }];
+function mapIdx(F, phi, mode) {
+  const Q = { ...P, F, phi }, k = regimeAt(P.al, Q);
+  if (mode === 'force') return KEYS.indexOf(k);
+  if (k === 'fly') return 3; if (k === 'stay') return 0;
+  const D = geom(Q, P.al).D;
+  if (k === 'mid') return (P.v0 !== 0 && P.v0 * D > 0) ? (D > 0 ? 1 : 2) : 0;
+  return D > 0 ? 1 : 2;
+}
+function renderMap() {
+  const on = $('en_F').checked; $('mapCard').hidden = !on; if (!on) return;
+  const mode = document.querySelector('input[name=mapmode]:checked').value, neg = $('neg2').checked, lo = neg ? -90 : 0, ext = $('muExt').checked;
+  const cfg = { responsive: true, displayModeBar: false }, fg = css('--fg'), bg2 = css('--bg2'), Fall = +$('F').max, G0 = P.m * G, al = P.al * D2R, Gp = G0 * Math.cos(al), f = (x, d = 1) => fmt(x, d), Fmax = $('fullF').checked ? Fall : Math.min(Fall, Math.ceil(Math.max(40, 2.2 * G0, 2 * P.F) / 10) * 10);
+  const cols = mode === 'force' ? KEYS.map(k => REG[k].col) : FATE.map(x => x.c), names = mode === 'force' ? KEYS.map(k => REG[k].short) : FATE.map(x => x.n);
+  const optC = optStart(P.m, P.al, P.mu0), famAll = ext ? [0.1, 0.3, 1, 3, 10, 100] : [0.1, 0.3, 0.5, 1, 2];
+  const hi = Math.min(180, Math.max(90, Math.ceil(Math.max(optC.phi, ...($('muLines').checked ? famAll : []).map(q => optStart(P.m, P.al, q).phi)) / 15) * 15));
+  const px = [], py = [], z = [], tx = [];
+  const fstep = Fmax / 125; for (let F = 0; F <= Fmax + 1e-9; F += fstep) { py.push(F); const row = [], tr = []; for (let p = lo; p <= hi + 1e-9; p += 1) { if (F === 0) px.push(p); const k = mapIdx(F, p, mode); row.push(k); tr.push(names[k]); } z.push(row); tx.push(tr); }
+  const cs = []; cols.forEach((c, i) => { cs.push([i / 4, c], [(i + 1) / 4, c]); });
+  const L = plotLayout('φ – az erő iránya a vízszintessel (°)', 'F (N)', { showlegend: false }); L.xaxis.range = [lo, hi]; L.yaxis.range = [0, Fmax]; L.hovermode = 'closest'; L.margin.b = 50; L.xaxis.dtick = 15;
+  L.shapes = [{ type: 'line', xref: 'x', yref: 'paper', x0: P.phi, x1: P.phi, y0: 0, y1: 1, line: { color: fg, width: 1, dash: 'dot' } }, { type: 'line', xref: 'paper', yref: 'y', x0: 0, x1: 1, y0: P.F, y1: P.F, line: { color: fg, width: 1, dash: 'dot' } }];
+  const tr = [{ type: 'heatmap', x: px, y: py, z, zmin: -0.5, zmax: 3.5, colorscale: cs, showscale: false, text: tx, hovertemplate: 'φ = %{x}°<br>F = %{y} N<br>%{text}<extra></extra>' }];
+  // a megindulás küszöbe más μ értékeknél (μ₀ = μ): F(cosψ + μ·sinψ) = G(sinα + μ·cosα)
+  const Fst = (phi, mu) => { const v = Fstart(P.m, P.al, mu, phi); return isFinite(v) && v <= Fmax ? v : null; };
+  const ph = []; for (let p = lo; p <= hi + 1e-9; p += 0.5) ph.push(p);
+  const fam = famAll, ann = [], minx = [], miny = [];
+  const showMu = $('muLines').checked;
+  if (showMu) fam.forEach(mu => {
+    tr.push({ x: ph, y: ph.map(p => Fst(p, mu)), mode: 'lines', connectgaps: false, line: { color: '#ffffff', width: 1.6, dash: 'dot' }, hoverinfo: 'skip', showlegend: false });
+    const oq = optStart(P.m, P.al, mu), pm = oq.phi, Fm = Fst(pm, mu); if (Fm != null && pm <= hi && pm >= lo) { minx.push(pm); miny.push(Fm); ann.push({ x: pm, y: Fm, xref: 'x', yref: 'y', text: 'μ = ' + f(mu, 1), showarrow: false, yshift: 12, font: { size: 11, color: '#111' }, bgcolor: 'rgba(255,255,255,.78)', borderpad: 1 }); }
+  });
+  const cur = (() => { const pm = optC.phi, Fm = Fst(pm, P.mu0); return Fm != null && pm <= hi && pm >= lo ? [pm, Fm] : null; })();
+  const ox = [], oy = []; const msam = []; for (let k = 0; k <= 125; k++) msam.push(0.02 * k); if (ext) for (let k = 1; k <= 120; k++) msam.push(2.5 * Math.pow(40, k / 120)); msam.forEach(mm => { const q = optStart(P.m, P.al, mm), Fm = Fst(q.phi, mm); ox.push(q.phi <= hi && Fm != null ? q.phi : null); oy.push(Fm); });
+  if (showMu) tr.push({ x: ox, y: oy, mode: 'lines', connectgaps: false, line: { color: '#ffffff', width: 2.2, dash: 'dash' }, hoverinfo: 'skip', showlegend: false });
+  if (showMu) tr.push({ x: minx, y: miny, mode: 'markers', marker: { size: 7, color: '#fff', line: { color: '#111', width: 1.5 } }, hovertemplate: 'legkisebb F: %{y:.1f} N, φ = %{x:.1f}°<extra></extra>', showlegend: false });
+  if (cur) tr.push({ x: [cur[0]], y: [cur[1]], mode: 'markers', marker: { size: 15, symbol: 'star', color: '#EDE168', line: { color: '#111', width: 1.5 } }, hovertemplate: `a beállított μ₀ = ${f(P.mu0, 2)}: legkisebb F = %{y:.1f} N, φ = %{x:.1f}°<extra></extra>`, showlegend: false });
+  tr.push({ x: [P.phi], y: [P.F], mode: 'markers', marker: { size: 14, color: '#fff', line: { color: '#000', width: 3 } }, hovertemplate: 'beállított: φ = %{x}°, F = %{y} N<extra></extra>', showlegend: false });
+  // a legjobb húzási szög (adott μ mellett): függőleges vonal – minden F-nél ez a φ a leghatékonyabb
+  const popt = mu => P.al + Math.atan(mu) / D2R, poptS = mu => optStart(P.m, P.al, mu).phi, goldL = (x, dash) => ({ type: 'line', xref: 'x', yref: 'paper', x0: x, x1: x, y0: 0, y1: 1, line: { color: '#EDE168', width: 2.4, dash } });
+  const po0 = poptS(P.mu0), po1 = popt(P.mu), optTxt = [];
+  if (po0 <= hi && po0 >= lo) { L.shapes.push(goldL(po0, 'solid')); ann.push({ x: po0, y: 0.99, xref: 'x', yref: 'paper', text: 'φ<sub>opt</sub> = ' + f(po0, 1) + '°', showarrow: false, yanchor: 'top', bgcolor: 'rgba(255,255,255,.8)', font: { size: 11, color: '#111' }, borderpad: 2, xanchor: po0 > 70 ? 'right' : 'left' }); }
+  if (Math.abs(po1 - po0) > 0.05 && po1 <= hi && po1 >= lo) { L.shapes.push(goldL(po1, 'dot')); ann.push({ x: po1, y: 0, xref: 'x', yref: 'paper', text: 'φ<sub>opt</sub> mozgó testre = ' + f(po1, 1) + '°', showarrow: false, yanchor: 'bottom', bgcolor: 'rgba(255,255,255,.8)', borderpad: 2, xanchor: po1 > 70 ? 'right' : 'left', font: { size: 11, color: '#111' } }); }
+  L.annotations = ann;
+  Plotly.react('gM', tr, L, cfg);
+  const used = new Set(z.flat());
+  $('mapLeg').innerHTML = names.map((n, i) => used.has(i) ? `<span><i style="background:${cols[i]}"></i>${n}</span>` : '').join('') + '<span><i style="background:#fff;box-shadow:inset 0 0 0 2px #000;border-radius:50%"></i>a beállított (φ, F)</span><span><i style="background:#EDE168;height:3px;width:16px;border-radius:0;vertical-align:3px"></i>a legjobb húzási szög φ<sub>opt</sub> (★: itt a legkisebb a megindító erő, F<sub>min</sub>)</span>' + (showMu ? '<span><i style="border-top:2px dotted var(--fg);height:0;background:none;border-radius:0"></i>a megindulás határa más μ-nél (szintvonalak)</span><span><i style="border-top:2px dashed var(--fg);height:0;background:none;border-radius:0"></i>φ<sub>opt</sub> és a legkisebb F más μ-nél</span>' : '');
+  const mu0 = P.mu0, note = mode === 'force'
+    ? `Az állapotokat az |D| = |F∥ − G∥| és a súrlódás határai döntik el: <b>tapad</b>, ha |D| ≤ μ·N; <b>csak a már mozgó gyorsul</b>, ha μ·N &lt; |D| ≤ μ₀·N (ez csak μ₀ &gt; μ esetén létezik: a nyugvó testet még megtartja a tapadás, a csúszó testet már nem fékezi eléggé a csúszási súrlódás); <b>nyugalomból is megindul</b>, ha |D| &gt; μ₀·N; <b>elemelkedik</b>, ha N &lt; 0.`
+    : `A térkép a beállított v₀ = ${f(P.v0, 1)} m/s kezdősebességre vonatkozik, a lejtő hosszától eltekintve (végtelen hosszú lejtő). <b>Megáll</b>: a súrlódás előbb-utóbb lefékezi a testet (tapadási tartományban mindig, a „csak a már mozgó gyorsul” tartományban csak ha a test D-vel ellentétesen mozog, vagy nyugalomban van). <b>Mozog</b>: a test a D irányába gyorsul; ez a „nyugalomból is megindul” tartományban mindig igaz (az ellentétesen mozgó test előbb megáll, majd megfordul).`;
+  $('mapNote').innerHTML = note + (!showMu ? '' : ` A pontozott fehér vonalak azt mutatják, hogyan tolódik el a megindulás határa más μ értékeknél (μ₀ = μ), a vonalak minimuma a legjobb húzási szög (φ = α + arctg μ, vagy α + 90°, ha az elemelkedés olcsóbb); a csillag a beállított μ₀ = ${f(mu0, 2)} értékhez tartozik. A színes mezők a csúszkák által beállított μ-hez tartoznak, ezért a μ csúszka mozgatásakor a határ együtt mozog.`);
+}
+function renderLimits() {
+  const sc = scan(al => regimeAt(al), 0, 80, 0.25); strip('A', sc, '°', 1);
+  const Fon = $('en_F').checked, Fmx = +$('F').max, sF = Fon ? scan(x => regimeAt(P.al, { ...P, F: x }), 0, Fmx, 0.5) : null, sP = Fon ? scan(x => regimeAt(P.al, { ...P, phi: x }), -90, 90, 0.25) : null;
+  if (Fon) { strip('F', sF, 'N', 1); strip('Phi', sP, '°', 1); }
+  const f = (x, d = 2) => fmt(x, d), aM = Math.atan(P.mu) / D2R, aM0 = Math.atan(P.mu0) / D2R, on = P.F > 0;
+  let h = `<div class="tw"><table><thead><tr><th>α</th><th>Mi történik?</th></tr></thead><tbody>`;
+  const rows = []; const pts = [0, ...sc.edges, 80]; sc.cols.forEach((k, i) => rows.push(`<tr><td><b>${f(pts[i], 1)}° … ${f(pts[i + 1], 1)}°</b></td><td style="text-align:left">${REG[k].name}</td></tr>`));
+  h += rows.join('') + `</tbody></table></div>` + (on
+    ? `<p class="note">A sávok a beállított F = ${f(P.F, 0)} N és φ = ${f(P.phi, 0)}° mellett, az α változtatásával készültek (D = F·cos(φ−α) − G·sinα). A φ szöget a vízszintessel mérjük, ezért α változásakor a lejtőhöz képesti szög is változik.</p>`
+    : `<p class="note">Súrlódásmentes lejtőn (μ = 0) a test akármilyen kis szögnél lecsúszik. A tapadási határszög: tgα₀ = μ₀ → α₀ = ${f(aM0, 1)}°; a csúszási határszög: tgα = μ → α = ${f(aM, 1)}°.</p>`);
+  if (Fon) {
+    const rw = (sc, nm, u, d) => sc.edges.length ? sc.edges.map((e, i) => `<tr><td><b>${nm} = ${f(e, d)} ${u}</b></td><td style="text-align:left">${REG[sc.cols[i]].short} → ${REG[sc.cols[i + 1]].short}</td></tr>`).join('') : `<tr><td colspan="2" style="text-align:left">${nm} = ${f(sc.lo, 0)}…${f(sc.hi, 0)} ${u} között nem változik az állapot: ${REG[sc.cols[0]].short}.</td></tr>`;
+    h += `<div class="tw" style="margin-top:12px"><table><thead><tr><th>Határ</th><th>Állapotváltozás</th></tr></thead><tbody>${rw(sF, 'F', 'N', 1)}${rw(sP, 'φ', '°', 1)}</tbody></table></div><p class="note">Az első sor a külső erő nagysága szerinti határokat adja φ = ${f(P.phi, 0)}° mellett, a második az iránya szerintieket F = ${f(P.F, 0)} N mellett. A „megindul" azt jelenti, hogy a nyugvó test is elmozdul, az „elemelkedik" pedig azt, hogy N < 0.</p>`;
+  }
+  $('limits').innerHTML = h;
+}
+
+// ---- vezérlők ----
+const CTL = ['m', 'al', 'mu', 'mu0', 'v0', 'F', 'phi', 'L', 'p'];
+const ENB = { al: { chk: 'en_al', cgs: ['cg_al'], sl: ['al'], def: [30] }, v0: { chk: 'en_v0', cgs: ['cg_v0'], sl: ['v0'], def: [6] }, F: { chk: 'en_F', cgs: ['cg_F', 'cg_phi'], sl: ['F', 'phi'], def: [20, 20] } };
+const memo = {};
+function showEn() { Object.values(ENB).forEach(e => e.cgs.forEach(id => { $(id).hidden = !$(e.chk).checked; })); $('indleg').hidden = !($('en_al').checked || $('en_F').checked); }
+function onEn(k) {
+  const e = ENB[k], on = $(e.chk).checked;
+  e.sl.forEach((id, i) => { if (!on) { if (+$(id).value !== 0) memo[id] = +$(id).value; $(id).value = 0; } else $(id).value = memo[id] != null ? memo[id] : e.def[i]; });
+  showEn(); update();
+}
+function labels() {
+  $('p').max = P.L; paint(['p']);
+  $('mv').textContent = fmt(P.m); $('alv').textContent = fmt(P.al, 0); $('muv').textContent = $('muExt').checked ? '' : fmt(P.mu, 2); $('mu0v').textContent = $('muExt').checked ? '' : fmt(P.mu0, 2); if ($('muExt').checked) { if (document.activeElement !== $('muN')) $('muN').value = P.mu; if (document.activeElement !== $('mu0N')) $('mu0N').value = P.mu0; } $('v0v').textContent = fmt(P.v0); $('Fv').textContent = fmt(P.F, 0); $('phiv').textContent = fmt(P.phi, 0); $('Lv').textContent = fmt(P.L); $('pv').textContent = fmt(P.p0, 1);
+  $('cg_mu0').hidden = !P.sep;
+  $('l_mu').innerHTML = (P.sep ? 'μ csúszási' : 'μ') + '<span class="ld"> – súrlódási együttható</span>';
+  paint(CTL);
+  $('sum').innerHTML = `<span class="cG">m = ${fmt(P.m)} kg</span>${$('en_al').checked ? `<span class="cG">α = ${fmt(P.al, 0)}°</span>` : ''}<span class="cS">μ = ${fmt(P.mu, 2)}</span>${P.sep ? `<span class="cS">μ₀ = ${fmt(P.mu0, 2)}</span>` : ''}${$('en_v0').checked ? `<span class="cv">v₀ = ${fmt(P.v0)} m/s</span>` : ''}${$('en_F').checked ? `<span class="cF">F = ${fmt(P.F, 0)} N, φ = ${fmt(P.phi, 0)}°</span>` : ''}<span>L = ${fmt(P.L)} m</span>`;
+}
+function update() { P = params(); $('p').max = P.L; compute(); labels(); renderStatus(); renderNewton(); renderLimits(); buildScene(); renderGraphs(); renderAlpha(); renderPhi(); renderMap(); restart(); }
+let pend = false;
+function schedule() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; update(); }); }
+CTL.forEach(i => $(i).addEventListener('input', () => {
+  if ((i === 'mu' || i === 'mu0') && +$('mu0').value < +$('mu').value) $('mu0').value = $('mu').value;
+  schedule();
+}));
+Object.keys(ENB).forEach(k => $(ENB[k].chk).addEventListener('change', () => onEn(k)));
+$('sep').addEventListener('change', e => { if (e.target.checked) $('mu0').value = Math.min(+$('mu0').max, +$("mu").value + 0.1).toFixed(2); update(); });
+wireFold();
+$('fr').addEventListener('change', () => { P.fr = $('fr').checked; buildScene(); draw(t); });
+$('va').addEventListener('change', () => { P.va = $('va').checked; draw(t); });
+document.querySelectorAll('input[name=mapmode]').forEach(r => r.addEventListener('change', renderMap));
+$('fullF').addEventListener('change', renderMap);
+$('muLines').addEventListener('change', renderMap);
+$('trailClr').addEventListener('click', () => { const sm = document.querySelector('input[name=gmode]:checked').value === 'start', i = Math.round((sm ? P.mu0 : P.mu) * 100); TRAIL.set = new Set([i]); TRAIL.last = i; renderPhi(); });
+['aq_G', 'aq_Gp', 'aq_Gn', 'aq_N', 'aq_S', 'aq_F', 'aq_T', 'aq_B'].forEach(i => $(i).addEventListener('change', renderAlpha));
+document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener('change', renderPhi));
+// irreálisan nagy μ: a csúszka max. 100, pontos beírásra számmező is megjelenik
+function muExt() {
+  const ext = $('muExt').checked, mx = ext ? 100 : 2;
+  ['mu', 'mu0'].forEach(i => { const e = $(i); e.max = mx; if (+e.value > mx) e.value = mx; $(i + 'N').hidden = !ext; $(i + 'N').max = mx; });
+  update();
+}
+$('muExt').addEventListener('change', muExt);
+['mu', 'mu0'].forEach(i => $(i + 'N').addEventListener('input', e => { const v = Math.max(0, Math.min(+$(i).max, +e.target.value || 0)); $(i).value = v; $(i).dispatchEvent(new Event('input', { bubbles: true })); }));
+$('neg1').addEventListener('change', () => { $('neg2').checked = $('neg1').checked; renderPhi(); renderMap(); });
+$('neg2').addEventListener('change', () => { $('neg1').checked = $('neg2').checked; renderPhi(); renderMap(); });
+$('gsep').addEventListener('change', () => { renderGraphs(); draw(t); });
+$('slow').addEventListener('change', e => { speed = e.target.checked ? 0.3 : 1; });
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Szünet' : 'Lejátszás'; if (playing) { last = 0; if (tEnd > 0) raf = requestAnimationFrame(frame); } });
+$('restart').addEventListener('click', () => { playing = true; $('play').textContent = 'Szünet'; restart(); });
+$('tt').addEventListener('input', e => { scrubbing = true; playing = false; cancelAnimationFrame(raf); $('play').textContent = 'Lejátszás'; t = Math.min(+e.target.value, tEnd); draw(t); renderFbd(st(t)); scrubbing = false; });
+const PRE = {
+  up: { m: 2, al: 30, mu: .2, v0: 6, L: 5, p: 1 }, free: { m: 2, al: 30, mu: 0, v0: 0, L: 5, p: 4 }, stay: { m: 2, al: 20, mu: .5, v0: 4, L: 5, p: 1 }, down: { m: 2, al: 15, mu: .4, v0: -4, L: 5, p: 4 }, stat: { m: 2, al: 30, mu: .3, v0: 0, L: 5, p: 3, mu0: .7 }, top: { m: 2, al: 25, mu: .1, v0: 9, L: 4, p: 1 },
+  huzas: { m: 3, al: 0, mu: .3, v0: 0, L: 6, p: 1, F: 20, phi: 17 }, lejtoF: { m: 2, al: 20, mu: .2, v0: 0, L: 6, p: 1, F: 25, phi: 35 }, lift: { m: 2, al: 0, mu: .2, v0: 0, L: 6, p: 3, F: 30, phi: 60 }
+};
+$('presets').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return; const v = PRE[b.dataset.p], hasF = v.F > 0;
+  ['m', 'al', 'mu', 'v0', 'L', 'p'].forEach(id => $(id).value = v[id]); $('F').value = v.F || 0; $('phi').value = v.phi || 0;
+  $('sep').checked = v.mu0 != null; if (v.mu0 != null) $('mu0').value = v.mu0;
+  $('en_al').checked = v.al > 0; $('en_v0').checked = !hasF; $('en_F').checked = hasF; showEn();
+  playing = true; $('play').textContent = 'Szünet'; update();
+});
+$('indleg').innerHTML = 'A csúszkák alatti sávok az állapotot mutatják az adott csúszka mentén (a többi érték rögzítve): ' + KEYS.map(k => `<span><i style="background:${REG[k].col}"></i>${REG[k].short}</span>`).join('');
+$('legend').innerHTML = `<span><i style="background:var(--c-G)"></i>G nehézségi erő (szaggatva: összetevői G∥ = G·sinα és G⊥ = G·cosα)</span><span><i style="background:var(--c-N)"></i>N nyomóerő</span><span><i style="background:var(--c-S)"></i>S súrlódási erő</span><span><i style="background:var(--c-F)"></i>F külső erő (szaggatva: F∥ és F⊥)</span><span><i style="background:var(--c-v)"></i>v sebesség</span><span><i style="background:var(--c-a)"></i>a gyorsulás</span>`;
+onTheme(() => { W.fk = null; renderFbd(); buildScene(); renderGraphs(); renderAlpha(); renderPhi(); renderMap(); renderLimits(); draw(t); });
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; $('play').textContent = 'Lejátszás'; }
+showEn(); update();
+</script>
+</body>
+</html>
