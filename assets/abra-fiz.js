@@ -10,7 +10,7 @@
 (function () {
   const C = { v: '#1F4E8C', vf: '#8FC3E3', a: '#B3302A', af: '#EC8F86', G: '#2C6B37', Gf: '#9DCB8C', N: '#94480C', Nf: '#F2B15E',
     Fs: '#1C6A60', Fsf: '#9FD4C6', ang: '#773B70', angf: '#C998C6', len: '#6A4536', w: '#1A6990', wf: '#AAD8EC',
-    ink: '#1C1C1C', ink2: '#585A55', road: '#D6D7D1', hair: '#C6C7C1', body: '#F5F5F2', y: '#EDE168', ok: '#D6B866', ros: '#F0A9B4' };
+    ink: '#1C1C1C', ink2: '#585A55', road: '#E2E1DD', hair: '#D6D5D1', body: '#FBFAF8', y: '#EDE168', ok: '#D6B866', ros: '#F0A9B4' };
   const KC = { v: C.v, a: C.a, G: C.G, N: C.N, K: C.N, F: C.N, A: C.N, Fs: C.Fs, ang: C.ang, w: C.ang, len: C.len, I: C.ang, Em: C.N, Eh: C.v, Er: '#6E6010', Q: C.a };
   const D = Math.PI / 180, f1 = x => Math.round(x * 10) / 10;
 

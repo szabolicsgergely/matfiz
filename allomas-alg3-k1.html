@@ -112,6 +112,48 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .fej{transition:transform .25s ease}.fej.rejt{transform:translateY(-100%)}@media(prefers-reduced-motion:reduce){.fej{transition:none}}
 @media(max-width:600px){.fej{padding:6px 12px;gap:2px 4px}.fej h1{flex:1 1 calc(100% - 100px);min-width:0;font-size:17px;line-height:1.25}.fej h1 span{display:block;margin:0!important;font-size:12px!important}.fej nav{order:3;flex:1 1 auto}.fej nav a{min-height:40px;padding:0 10px}#pont{order:4;font-size:12px!important}.sor{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:6px 8px}.javitas{margin-left:30px}}
 @media(max-width:640px){.kartyak{grid-template-columns:repeat(2,minmax(0,1fr))}.ossze{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.elem{font-size:15px;padding:6px 8px}.sor{font-size:16px}}
+
+/* ===== Csendes UI (2026. dec. 9.): a feladat a főszereplő, képernyőnként egy sárga ===== */
+.fej{border-bottom:1px solid var(--vonal2)}
+.fej nav a,.fej nav a.akt{font-family:var(--mono);font-size:14px;color:var(--tinta2)}
+.fej nav a.akt{background:transparent;color:var(--tinta);box-shadow:inset 0 -2px 0 var(--tinta);font-weight:700}
+.ib[aria-pressed=true]{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+#pont{display:inline-flex;align-items:center;gap:10px}
+.hn{display:inline-flex;gap:4px}.hn i{width:12px;height:12px;border:1px solid var(--tinta2);display:inline-block}.hn i.k{background:var(--tinta);border-color:var(--tinta)}
+.vissza{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--tinta2)}
+.hogyan{margin:6px 0 10px;font-family:var(--mono);font-size:14px;color:var(--tinta2)}
+.hogyan summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:12px;list-style:none}
+.hogyan summary::-webkit-details-marker{display:none}
+.hogyan summary span{text-decoration:underline;text-underline-offset:3px}
+.hogyan[open] summary span{display:none}
+.hogyan .alc{font-family:var(--betu);font-size:16px;margin:4px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.feladat{position:relative;padding:30px 0 34px;gap:16px}
+.ffej{gap:12px;align-items:baseline}
+.fsz{font-family:var(--betu);font-weight:700;font-size:30px;line-height:1}
+.ffej h3{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--tinta2);letter-spacing:.02em}
+.fszint{font-weight:400}
+@media(min-width:1060px){.fsz{position:absolute;left:-58px;top:26px;width:44px;text-align:right}}
+.utas{font-size:clamp(19px,1.1vw + 9px,22px);line-height:1.5;max-width:64ch;color:var(--tinta)}
+.cimke.kesz{background:transparent;border:0;color:var(--helyes);padding:0}
+.gomb{font-family:var(--mono);font-size:14px}
+.gomb.halk{color:var(--tinta2);padding:0 10px}
+.gomb.teendo{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.feladat.most .gomb.teendo{background:var(--kiemelo);color:var(--kiemelo-t);box-shadow:inset 0 0 0 1.5px var(--tinta),2px 2px 0 var(--tinta)}
+.gomb.fo{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.gyak{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--tinta2)}
+/* halk válaszelemek: kitöltés nélkül, hajszálvonallal; kijelölés = tintakeret, nem sárga */
+.elem,.kartya{background:transparent;box-shadow:inset 0 0 0 1px var(--vonal2)}
+.elem:hover,.kartya:hover{background:var(--mezo)}
+.elem.kij{background:var(--mezo);color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.elem.kotve{box-shadow:inset 0 0 0 1px var(--vonal2),inset 3px 0 0 var(--tinta)}
+.kartya[data-g="1"]{background:var(--c1h)}
+.sor.kij{background:var(--mezo);box-shadow:inset 0 0 0 2px var(--tinta)}
+.szintsor button{background:transparent;box-shadow:inset 0 0 0 1px var(--vonal2)}
+.szintsor button[aria-pressed=true]{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.tipp{border-left-color:var(--tinta)}
+/* telefon: a fő gomb alul, rögzített sávban, a hüvelykujj alatt */
+@media(max-width:640px){.vez{position:sticky;bottom:0;z-index:5;background:var(--ko);margin:0 -16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--vonal2)}.fsz{font-size:26px}}
 </style>
 </head>
 <body class="racs">

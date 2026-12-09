@@ -122,7 +122,7 @@ window.ABRA_MAP = {
 'kg2-17': { tip: 'fuggkor', mod: 'kotel', pts: ['fent', 'lent', 'oldal'], cap: 'Fent K = 0; a vízszintes helyzetben a fonálerő a centripetális erő' },
 'kg2-18': { tip: 'kupinga', two: true, phi: 60, Lpx: 92, cap: 'Határeset: az alsó fonál egyenes, de még nem feszül' },
 /* ---- állomások: KG1 (otthoni 6–10.) ---- */
-'k1-6': { tip: 'kor', center: 'Föld', cr: 20, R: 86, cap: 'A Hold pályája a Föld körül', fill: '#D6D7D1', br: 7 },
+'k1-6': { tip: 'kor', center: 'Föld', cr: 20, R: 86, cap: 'A Hold pályája a Föld körül', fill: '#E2E1DD', br: 7 },
 'k1-7': { tip: 'lanc', z1: 48, z2: 16, cap: 'A lánc mindkét keréken ugyanakkora kerületi sebességgel fut' },
 'k1-8': { tip: 'kor', center: '', cr: 5, R: 82, cap: 'Az óriáskerék kabinjai egyenletes körmozgást végeznek', body: 'kocka', fill: '#F2B15E' },
 'k1-9': { tip: 'fold', cap: 'Budapest a szélességi körön kering: r = R·cos φ' },

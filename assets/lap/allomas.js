@@ -19,7 +19,9 @@ function naplo(tip, all, L) {
   try { const N = JSON.parse(tar.getItem('rf-naplo') || '[]'); N.push({ t: Date.now(), a: A.id, tip, ered, p, lv: L }); tar.setItem('rf-naplo', JSON.stringify(N.slice(-5000))) } catch (e) {}
   S.pont += p; ment(); pontFrissit(); return ered;
 }
-function pontFrissit() { const e = $('#pont'); if (e) e.textContent = `${S.kesz.filter(Boolean).length}/${A.kotelezo.length} kész · ${S.pont} pont` }
+function pontFrissit() { const e = $('#pont'); if (e) e.innerHTML = `<span class="hn" aria-label="${S.kesz.filter(Boolean).length} / ${A.kotelezo.length} kész">${A.kotelezo.map((_, i) => `<i class="${S.kesz[i] ? 'k' : ''}"></i>`).join('')}</span> ${S.pont} pont`; mostFrissit() }
+/* csendes UI: képernyőnként egy sárga – csak az első, még meg nem oldott feladat Ellenőrzés gombja */
+function mostFrissit() { const L = $$('.feladat[data-kot]'); let m = null; L.forEach(f => { f.classList.remove('most'); const k = $('[data-kesz]', f); if (!m && k && k.hidden) m = f }); if (m) m.classList.add('most') }
 
 /* ---------- MathLive-mezők és képernyő-billentyűzet ---------- */
 const KP = { on: !!olvas('rf-kp', false) };
@@ -111,7 +113,7 @@ function futtato(F, test, ellenorizGomb) {
     };
   }
   if (F.tipus === 'harmas') {
-    test.innerHTML = `<div class="csoportjel"><span><i style="background:var(--kiemelo-h)"></i>1. hármas</span><span><i style="background:var(--papir2)"></i>2. hármas</span><span><i style="background:var(--ko);border-style:dashed"></i>3. hármas</span></div>
+    test.innerHTML = `<div class="csoportjel"><span><i style="background:var(--c1h)"></i>1. hármas</span><span><i style="background:var(--papir2)"></i>2. hármas</span><span><i style="background:var(--ko);border-style:dashed"></i>3. hármas</span></div>
       <div class="kartyak">${F.kartyak.map((K, n) => `<button class="kartya" data-k="${n}" data-g="0" aria-label="Kártya ${n + 1}, nincs hármasban"><span class="jel"></span>${K.html}</button>`).join('')}</div>`;
     const g = F.kartyak.map(() => 0);
     const rajz = (jel) => $$('[data-k]', test).forEach(e => { const n = +e.dataset.k; e.dataset.g = g[n]; $('.jel', e).textContent = g[n] ? g[n] + '.' : ''; e.setAttribute('aria-label', `Kártya ${n + 1}, ${g[n] ? g[n] + '. hármas' : 'nincs hármasban'}`); e.classList.remove('ok', 'bad'); if (jel) e.classList.add(jel[n] ? 'ok' : 'bad') });
@@ -212,8 +214,8 @@ function abraSVG(A) {
 /* ---------- egy feladat blokkja ---------- */
 function blokk(hely, F, o) {
   const id = 'f' + Math.random().toString(36).slice(2, 8);
-  hely.innerHTML = `<section class="feladat" aria-labelledby="${id}">
-    <div class="ffej"><span class="cimke">${o.szam ? o.szam + '. feladat · ' : ''}${F.L}. szint</span><h3 id="${id}">${escH(TIPUSOK[F.tipus].nev)}</h3><span class="cimke kesz" data-kesz ${o.voltKesz ? '' : 'hidden'}>kész</span></div>
+  hely.innerHTML = `<section class="feladat"${o.szam ? ' data-kot' : ''} aria-labelledby="${id}">
+    <div class="ffej">${o.szam ? `<span class="fsz" aria-hidden="true">${o.szam}.</span>` : ''}<h3 id="${id}">${o.szam ? `<span class="sr">${o.szam}. feladat: </span>` : ''}${escH(TIPUSOK[F.tipus].nev)}<span class="fszint"> · ${F.L}. szint</span></h3><span class="cimke kesz" data-kesz ${o.voltKesz ? '' : 'hidden'}>kész</span></div>
     ${UTAS[F.tipus] ? `<p class="utas">${UTAS[F.tipus]}</p>` : ''}
     <div data-test></div>
     <div class="tipp" data-tipp hidden></div>
@@ -226,7 +228,7 @@ function blokk(hely, F, o) {
   const R = futtato(F, $('[data-test]', s), ell);
   const all = { hibak: 0, tipp: 0, megoldas: false, kesz: false };
   const uz = (t, cls) => { vj.className = 'vj lat ' + cls; vj.textContent = t };
-  const zar = () => { all.kesz = true; ell.disabled = true; $('[data-mo]', s).disabled = true; $('[data-seg]', s).disabled = true; $('[data-kesz]', s).hidden = false; const k = $('[data-kov]', s); if (k) { k.hidden = false; k.focus() } o.kesz && o.kesz(all) };
+  const zar = () => { all.kesz = true; ell.disabled = true; $('[data-mo]', s).disabled = true; $('[data-seg]', s).disabled = true; $('[data-kesz]', s).hidden = false; mostFrissit(); const k = $('[data-kov]', s); if (k) { k.hidden = false; k.focus() } o.kesz && o.kesz(all) };
   ell.onclick = () => { if (all.kesz) return; const e = R.ell(); if (e.ok) { uz(e.uzenet + (all.hibak || all.tipp ? '' : ' Elsőre sikerült!'), 'jo'); zar() } else { if (e.hiba) all.hibak++; uz(e.uzenet, e.hiba ? 'rossz' : 'info') } };
   $('[data-seg]', s).onclick = () => { const t = TIPP[F.tipus]; const d = $('[data-tipp]', s); d.hidden = false; d.textContent = t[Math.min(all.tipp, t.length - 1)]; all.tipp++ };
   $('[data-mo]', s).onclick = () => { R.megold(); all.megoldas = true; uz('Itt a megoldás. Nézd át, és próbáld ki a következőt!', 'info'); zar() };
@@ -239,7 +241,7 @@ function feladatok() {
   const t = $('#tart'), FO = A.kotelezo;
   const d = olvas('rf-diak', null);
   t.innerHTML = `<a class="vissza" href="index.html#tema-${A.tema}"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>Vissza a térképre</a>
-    <section><h2>${escH(A.cim)}</h2><p class="alc">${FO.length} kötelező feladat, mind ${A.szint}. szintű. Vegyél elő füzetet: ott dolgozz, ide csak az eredményt írd. Ha mind kész, a térképen megnyílik a következő lecke; gyakorolni utána is lehet.${d ? '' : ' <a href="index.html#haladas">Jelentkezz be</a>, hogy a pontjaid a saját haladásodban is látsszanak.'}</p>
+    <section><h2>${escH(A.cim)}</h2><details class="hogyan"${olvas('rf-hogyan-' + A.id, null) ? '' : ' open'}><summary>${FO.length} feladat · ${A.szint}. szint · füzetben dolgozz <span>Hogyan működik?</span></summary><p class="alc">Vegyél elő füzetet: ott dolgozz, ide csak az eredményt írd. Ha mind kész, a térképen megnyílik a következő lecke; gyakorolni utána is lehet.${d ? '' : ' <a href="index.html#haladas">Jelentkezz be</a>, hogy a pontjaid a saját haladásodban is látsszanak.'}</p></details>
     <div class="vj" data-allkesz role="status"></div></section>${FO.map((_, i) => `<div data-hely="${i}"></div>`).join('')}`;
   const allKesz = () => { const e = $('[data-allkesz]', t); if (S.kesz.filter(Boolean).length >= FO.length) { e.className = 'vj lat jo'; e.textContent = 'Az állomás kötelező része kész! A térképen megnyílt a következő lecke. A Gyakorlás menüben tovább gyakorolhatsz.' } };
   const egy = i => {
@@ -251,7 +253,7 @@ function feladatok() {
       else { const b = document.createElement('button'); b.className = 'gomb fo'; b.textContent = 'Új változat'; b.onclick = () => { S.magok[i] = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0; ment(); egy(i) }; $('.vez', sec).appendChild(b); b.focus() }
     } });
   };
-  FO.forEach((_, i) => egy(i)); allKesz();
+  FO.forEach((_, i) => egy(i)); allKesz(); mostFrissit(); try { tar.setItem('rf-hogyan-' + A.id, '1') } catch (e) {}
 }
 function gyakLista() {
   const t = $('#tart'), sz = olvas(A.id + '-szint', {});

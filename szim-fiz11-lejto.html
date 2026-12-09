@@ -11,10 +11,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
 <style>
 /* ===== Könyv arculat – közös CSS a fizika szimulációkhoz =====
-   Papír #ECEDE8 + szemcse, fekete tinta, citromsárga teendő-szín fekete kerettel.
+   Papír #F4F3F0 + szemcse, fekete tinta, citromsárga teendő-szín fekete kerettel.
    Nincs sötét mód. A mennyiség viszi a színt (--qv, --qa, --qG, --qF, --qang). */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
- --bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--path:#D6D7D1;
+ --bg:#F4F3F0;--ink:#1C1C1C;--ink2:#585A55;--field:#FFFFFF;--hair:#D6D5D1;--path:#E2E1DD;
  --hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86;
  --qv:#1F4E8C;--qvf:#8FC3E3;--qa:#B3302A;--qaf:#EC8F86;--qG:#2C6B37;--qGf:#9DCB8C;
  --qF:#94480C;--qFf:#F2B15E;--qang:#773B70;--qangf:#C998C6;--qw:#1A6990;--qwf:#AAD8EC;
@@ -22,7 +22,7 @@
 *{box-sizing:border-box;min-width:0}
 html{font-size:calc(17px*var(--kz));background:var(--bg);scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.32;background:radial-gradient(120% 90% at 50% 40%,transparent 65%,rgba(60,60,58,.05)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .34  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
 .m,.m i{font-family:"STIX Two Text","Cambria Math",serif}
 .m i,i.m{font-style:italic}
 .k{font-family:Arimo,Arial,sans-serif}
@@ -147,10 +147,10 @@ body.fs-open #panel{position:fixed!important;top:env(safe-area-inset-top,0px);le
 /* ===== Régi sablon → Könyv arculat: kompatibilitási réteg =====
    A régi szimulációk változónevei a Könyv színeire mutatnak; nincs sötét mód. */
 :root,:root[data-theme=dark],:root[data-theme=light]{
- --bg2:#ECEDE8;--fg:#1C1C1C;--fg2:#585A55;--line:#C6C7C1;--accent:#1C1C1C;--accent-soft:#EDE168;--accent-dark:#1C1C1C;
+ --bg2:#F4F3F0;--fg:#1C1C1C;--fg2:#585A55;--line:#D6D5D1;--accent:#1C1C1C;--accent-soft:#EDE168;--accent-dark:#1C1C1C;
  --c-v:#1F4E8C;--c-s:#2C6B37;--c-a:#B3302A;--c-t:#94480C;--c-x:#1A6990;--c-y:#1C6A60;--c-r:#773B70;--c-k:#6A4536;--odd:#94480C;
  --c-G:#2C6B37;--c-N:#1A6990;--c-F:#A2304E;--c-F2:#1C6A60;--c-S:#94480C;--c-f:#6A4536;--c-tkp:#A2304E;
- --body-lo:#AAD8EC;--body-up:#D6B866;--body-edge:#1C1C1C;--ground:#D6D7D1;
+ --body-lo:#AAD8EC;--body-up:#D6B866;--body-edge:#1C1C1C;--ground:#E2E1DD;
  --r-rest:#8FC3E3;--r-tog:#9DCB8C;--r-sr:#F2B15E;--r-sl:#EC8F86}
 /* színes szövegek és csúszkák */
 .ct{color:var(--c-t);font-weight:700}.cv{color:var(--c-v);font-weight:700}.cs{color:var(--c-s);font-weight:700}.ca{color:var(--c-a);font-weight:700}
@@ -343,7 +343,7 @@ svg text{font-family:inherit}
 (function () {
   const KA = window.KA = {};
   const C = KA.C = {
-    ink: '#1C1C1C', ink2: '#585A55', paper: '#ECEDE8', field: '#F5F5F2', hair: '#C6C7C1', path: '#D6D7D1', hl: '#EDE168',
+    ink: '#1C1C1C', ink2: '#585A55', paper: '#F4F3F0', field: '#FFFFFF', hair: '#D6D5D1', path: '#E2E1DD', hl: '#EDE168',
     v: '#1F4E8C', vf: '#8FC3E3', a: '#B3302A', af: '#EC8F86', g: '#2C6B37', gf: '#9DCB8C', o: '#94480C', of: '#F2B15E',
     p: '#773B70', pf: '#C998C6', w: '#1A6990', wf: '#AAD8EC', r: '#A2304E', rf: '#F0A9B4', y: '#6E6010', yf: '#EDE168',
     t: '#1C6A60', tf: '#9FD4C6', k: '#6A4536', kf: '#D6B866', ok: '#2C6B37', okf: '#9DCB8C', bad: '#B3302A', badf: '#EC8F86'
@@ -416,7 +416,7 @@ svg text{font-family:inherit}
 
   // állapotjelző (pill): a megadott színből halvány háttér, fekete szöveg és keret
   KA.pill = function (el, col) {
-    el.style.background = `color-mix(in srgb, ${col} 38%, #F5F5F2)`; el.style.color = '#1C1C1C'; el.style.borderColor = '#1C1C1C';
+    el.style.background = `color-mix(in srgb, ${col} 38%, #FBFAF8)`; el.style.color = '#1C1C1C'; el.style.borderColor = '#1C1C1C';
   };
 
   /* ---------- Plotly ---------- */
@@ -1159,5 +1159,18 @@ onTheme(() => { W.fk = null; renderFbd(); buildScene(); renderGraphs(); renderAl
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; $('play').textContent = 'Lejátszás'; }
 showEn(); update();
 </script>
+<style>
+/* ===== Csendes UI (2026. dec. 9.): képernyőnként egy sárga – a kiválasztott/aktív állapot fekete aláhúzás vagy keret ===== */
+.tab[aria-selected=true],.sg[aria-pressed=true],.btn[aria-pressed=true]{background:transparent!important;box-shadow:inset 0 -2.5px 0 #1C1C1C!important;font-weight:700}
+.lv,.tag.lv,.tg.lv{background:transparent!important}
+.sq.cur{background:transparent!important;box-shadow:inset 0 0 0 2px #1C1C1C}
+.opt[aria-pressed=true]{background:var(--field,#FFFFFF)!important;box-shadow:inset 0 0 0 1px #1C1C1C}
+th{background:#E2E1DD!important}
+tr.cur td{background:#E2E1DD!important}
+.fw-h{background:#E2E1DD!important}
+.run a:hover,.mt button:hover,.mt button:focus-visible{background:#E2E1DD!important}
+.tszov [data-d].on{background:#E2E1DD!important}
+.run{border-bottom-color:#D6D5D1}
+</style>
 </body>
 </html>

@@ -12,16 +12,16 @@
 /* VOICE: nyugodt tankönyvi hang, tegező, lépésenként érvelő.
    IDEA: az SH atlasz Fizika egy lapja – bal oldalt ábratáblák, mellettük szöveg; a feladat egy kinyitott tankönyvoldal.
    PICTURE: a megdőlt gép erőábrája (G, A, eredő) és a felülnézeti körpálya, élőben a csúszkákra.
-   COLOUR and TYPE: Könyv arculat – #ECEDE8 papír, fekete tinta, citromsárga teendő; Tinos szöveg, Arimo kezelők, STIX képletek.
+   COLOUR and TYPE: Könyv arculat – #F4F3F0 papír, fekete tinta, citromsárga teendő; Tinos szöveg, Arimo kezelők, STIX képletek.
    LAYOUT: egy hasáb a feladatnak, két hasáb (szimulátor + lépések) a kísérletezésnek, telefonon egymás alatt. */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
- --bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;
- --card:transparent;--field:#F5F5F2;--hair:#C6C7C1;
+ --bg:#F4F3F0;--ink:#1C1C1C;--ink2:#585A55;
+ --card:transparent;--field:#FFFFFF;--hair:#D6D5D1;
  --hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.32;background:radial-gradient(120% 90% at 50% 40%,transparent 65%,rgba(60,60,58,.05)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .34  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
 .k{font-family:Arimo,Arial,sans-serif}
 .m{font-family:"STIX Two Text","Cambria Math",serif}
 .m i,i.m{font-style:italic}
@@ -274,7 +274,7 @@ input[type=range]{width:100%;height:44px;accent-color:#1C1C1C;margin:0}
 .opt .let{font-family:Arimo,Arial,sans-serif;font-weight:700;width:1.4em;flex:none}
 .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .pics .opt{flex-direction:column;padding:6px}
-.pics .opt svg{width:100%;height:auto;border:1px solid #C6C7C1}
+.pics .opt svg{width:100%;height:auto;border:1px solid #D6D5D1}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
 .task2{display:none}.task2.on{display:block}
 .exp{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--ink);background:var(--field)}
@@ -313,7 +313,7 @@ input[type=range]{width:100%;height:44px;accent-color:#1C1C1C;margin:0}
 <script>
 {
 const G=9.8, D=Math.PI/180;
-const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',A:'#94480C',Af:'#F2B15E',p:'#773B70',pf:'#C998C6',ink:'#1C1C1C',ink2:'#585A55',path:'#D6D7D1',hair:'#C6C7C1'};
+const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',A:'#94480C',Af:'#F2B15E',p:'#773B70',pf:'#C998C6',ink:'#1C1C1C',ink2:'#585A55',path:'#E2E1DD',hair:'#D6D5D1'};
 const $=id=>document.getElementById(id);
 const fmt=(x,d=0)=>{const s=x.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.join(',');};
 const sig=(x,n=3)=>{if(x===0)return'0';const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x))));return fmt(x,d);};
@@ -560,5 +560,18 @@ function drawPlot(){const el=$('mplot');if(!el)return;const W=360,H=200,x0=44,y0
 show(0);render();requestAnimationFrame(loop);
 }
 </script>
+<style>
+/* ===== Csendes UI (2026. dec. 9.): képernyőnként egy sárga – a kiválasztott/aktív állapot fekete aláhúzás vagy keret ===== */
+.tab[aria-selected=true],.sg[aria-pressed=true],.btn[aria-pressed=true]{background:transparent!important;box-shadow:inset 0 -2.5px 0 #1C1C1C!important;font-weight:700}
+.lv,.tag.lv,.tg.lv{background:transparent!important}
+.sq.cur{background:transparent!important;box-shadow:inset 0 0 0 2px #1C1C1C}
+.opt[aria-pressed=true]{background:var(--field,#FFFFFF)!important;box-shadow:inset 0 0 0 1px #1C1C1C}
+th{background:#E2E1DD!important}
+tr.cur td{background:#E2E1DD!important}
+.fw-h{background:#E2E1DD!important}
+.run a:hover,.mt button:hover,.mt button:focus-visible{background:#E2E1DD!important}
+.tszov [data-d].on{background:#E2E1DD!important}
+.run{border-bottom-color:#D6D5D1}
+</style>
 </body>
 </html>

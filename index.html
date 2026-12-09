@@ -164,21 +164,36 @@ nav.menu a{border:1.5px solid transparent;border-radius:0}nav.menu a:hover{backg
 .minta{border:1px solid var(--vonal2);border-radius:0}
 #bBeall{display:none}
 
+
 .lenyilo{position:relative}
 .lgomb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid transparent;border-radius:0;background:transparent;color:var(--tinta);font:500 16px Arimo,Arial,sans-serif;cursor:pointer}
 .lgomb:hover{border-color:var(--tinta)}
 .lgomb.akt{background:var(--kiemelo);color:#1C1C1C;border:1.5px solid #1C1C1C;box-shadow:2px 2px 0 #1C1C1C;font-weight:700}
 .lgomb[aria-expanded=true] svg{transform:rotate(180deg)}
-.lmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:230px;background:var(--papir,#F5F5F2);border:1.5px solid #1C1C1C;box-shadow:3px 3px 0 #1C1C1C;display:flex;flex-direction:column;padding:4px}
+.lmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:230px;background:var(--papir,#FBFAF8);border:1.5px solid #1C1C1C;box-shadow:3px 3px 0 #1C1C1C;display:flex;flex-direction:column;padding:4px}
 .lmenu[hidden]{display:none}
 nav.menu .lmenu a{min-height:44px;padding:0 12px}
 .szimcs{margin:26px 0 0}.szimcs h2{font-size:22px;margin:0 0 4px}.szimcs>.alc{margin:0 0 12px}
 .szk{display:flex;flex-direction:column;gap:8px}.szk h3{margin:0;font-size:19px}.szk h3 a{text-decoration:none}.szk h3 a:hover{text-decoration:underline}
-.szk .mini{display:block;border:1.25px solid var(--tinta,#1C1C1C);background:#ECEDE8;line-height:0;overflow:hidden}.szk .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.szk .mini:hover,.szk .mini:focus-visible{outline:2px solid var(--tinta,#1C1C1C);outline-offset:2px}
+.szk .mini{display:block;border:1.25px solid var(--tinta,#1C1C1C);background:#F4F3F0;line-height:0;overflow:hidden}.szk .mini img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.szk .mini:hover,.szk .mini:focus-visible{outline:2px solid var(--tinta,#1C1C1C);outline-offset:2px}
 .szk .lecke{font:13px Arimo,Arial,sans-serif;color:var(--tinta2,#585A55)}.szk .lecke a{color:inherit}
 .szk .sor2{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .ab-lista{margin:6px 0 0;padding-left:1.2em}.ab-lista li{margin:2px 0}
 @media(max-width:600px){.lmenu{position:fixed;left:12px;right:12px;top:auto}}
+
+/* ===== Csendes UI (2026. dec. 9.): halk kezelőfelület, képernyőnként egy sárga ===== */
+.fej{border-bottom:1px solid var(--vonal2)}
+nav.menu a.akt,.lgomb.akt,.belep.akt{background:transparent;border-color:transparent;box-shadow:inset 0 -2.5px 0 var(--tinta);font-weight:700;color:var(--tinta)}
+.valaszto select,.belep{border-color:var(--vonal2)}
+.kapcsolo{border:1px solid var(--vonal2);background:transparent}
+.kapcsolo button+button{border-left:1px solid var(--vonal2)}
+.kapcsolo button{color:var(--tinta2);font-weight:500}
+.kapcsolo button[aria-pressed=true]{background:var(--papir);color:var(--tinta);box-shadow:inset 0 -2.5px 0 var(--tinta);font-weight:700}
+.tzoom .ib2{border:1px solid var(--vonal2);background:var(--papir)}
+.gomb{border-color:var(--vonal2)}
+.terkep .talso{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;background:var(--papir);border:1px solid var(--vonal2);padding:10px 14px;right:auto;max-width:min(760px,calc(100% - 120px))}
+.terkep.jmlat .talso{opacity:1;transform:none}
+@media(max-width:600px){.terkep.jmlat .talso{display:flex}.terkep .talso .jm{display:flex}}
 </style>
 </head>
 <body class="racs">
@@ -380,14 +395,14 @@ function nHelyekEvf(t, G) {
     x = 0;
     tem.forEach((g, i) => {
       const r = NR + (g.rE - NR) * t; maxR = Math.max(maxR, r);
-      if (i) { const p = tem[i - 1], rp = NR + (p.rE - NR) * t; x += Math.max(300, rp + r + 150) }
-      H[g.id] = { x: x + sor * 150, y: (i % 2 ? 80 : -80) * (1 + .4 * t) + sor * (430 + 2 * (maxR - NR)), r };
+      if (i) { const p = tem[i - 1], rp = NR + (p.rE - NR) * t; x += Math.max(230, rp + r + 110) }
+      H[g.id] = { x: x + sor * 115, y: (i % 2 ? 140 : -140) * (1 + .3 * t) + sor * (560 + 2 * (maxR - NR)), r };
     });
   });
   G.filter(g => g.kit).forEach((g, i) => {
     const forras = [...new Set(g.allomasok.flatMap((a, k) => elof(g, k)).map(p => TG.M[p] && TG.M[p].g.id).filter(id => H[id]))];
     const r = NR * .8 + (g.rE - NR * .8) * t;
-    if (forras.length) { const xs = forras.map(id => H[id].x), ys = forras.map(id => H[id].y + H[id].r); H[g.id] = { x: xs.reduce((a, b) => a + b, 0) / xs.length + 150 + i * 220, y: Math.max(...ys) + 170 + r, r } }
+    if (forras.length) { const xs = forras.map(id => H[id].x), ys = Object.values(H).map(p => p.y + p.r); H[g.id] = { x: xs.reduce((a, b) => a + b, 0) / xs.length + 150 + i * 220, y: Math.max(...ys) + 130 + r, r } }
     else H[g.id] = { x: x + 320 + i * 220, y: 160, r };
   });
   return H;
@@ -417,7 +432,7 @@ function kCsucsSVG(id, x, y, r, all, kij, cimke, alfa, felirat) {
   else if (all === 'zart') s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir)" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="5 4"/><rect x="${x - r * .27}" y="${y - r * .09}" width="${r * .54}" height="${r * .41}" rx="1" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/><path d="M${x - r * .16} ${y - r * .09}v${-r * .14}a${r * .16} ${r * .16} 0 0 1 ${r * .32} 0v${r * .14}" fill="none" stroke="var(--tinta2)" stroke-width="1.5"/>`;
   else s += `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--papir2)" stroke="var(--vonal)" stroke-width="1.75" stroke-dasharray="4 4"/><text x="${x}" y="${y + r * .25}" text-anchor="middle" font-family="Arimo,Arial,sans-serif" font-size="${r * .6}" fill="var(--tinta2)">${cimke}</text>`;
   if (felirat && TK.allo) s += oldalSzoveg(x + r + 16, y, felirat, 18, `font-size="16" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"${HALO}`, 19);
-  else if (felirat) s += szoveg2(x, y + r + 26, felirat, 18, `font-size="14" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"`, 17);
+  else if (felirat) s += szoveg2(x, y + r + 28, felirat, 18, `font-size="16" font-weight="${all === 'terv' ? 400 : 600}" fill="${all === 'zart' || all === 'terv' ? 'var(--tinta2)' : 'var(--tinta)'}"`, 17);
   return `<g class="csucs" data-tip="k" data-id="${id}" tabindex="0" role="button" aria-label="${esc(TG.M[id].a.cim + ' – ' + AN[all])}" opacity="${alfa}">${s}</g>`;
 }
 function nCsucsSVG(g, p, t, alfa) {
@@ -428,7 +443,7 @@ function nCsucsSVG(g, p, t, alfa) {
     s += `<text x="${x}" y="${y - 4}" text-anchor="middle" font-family="Arimo,Arial,sans-serif" font-size="11" letter-spacing=".06em" fill="var(--tinta2)" opacity="${1 - t}">KITEKINTÉS</text>`;
     if (TK.allo && t > .5) s += szoveg2(x, y - r - 16, g.cim, 24, `font-size="16" font-weight="600" fill="var(--tinta2)"`, 20);
     else if (TK.allo) s += oldalSzoveg(Math.max(x + r, 64 + NR) + 20, y, g.cim, 16, `font-size="16" font-weight="600" fill="var(--tinta2)"`, 20);
-    else s += szoveg2(x, y + 14 + (r + 22 - 14) * t, g.cim, 18, `font-size="13" font-weight="600" fill="var(--tinta2)"`, 16);
+    else s += szoveg2(x, y + 14 + (r + 26 - 14) * t, g.cim, 18, `font-size="16" font-weight="600" fill="var(--tinta2)"`, 19);
   } else {
     const kesz = all === 'kesz', terv = all === 'terv';
     if (all === 'aktiv') s += `<g opacity="${1 - t}">${gyuruSVG(x, y, r + 9, g.arany, 5)}</g>`;
@@ -438,7 +453,7 @@ function nCsucsSVG(g, p, t, alfa) {
     if (g.emelt) s += `<text x="${x}" y="${y + 32}" text-anchor="middle" font-family="Arimo,Arial,sans-serif" font-size="10" letter-spacing=".08em" fill="var(--tinta2)" opacity="${1 - t}">EMELT</text>`;
     if (TK.allo && t > .5) { const L = tsorok(g.szam + ' ' + g.cim, 24).length; s += szoveg2(x, y - r - 16 - (L - 1) * 21, g.szam + ' ' + g.cim, 24, `font-size="17" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"${HALO}`, 21) }
     else if (TK.allo) s += oldalSzoveg(Math.max(x + r, 64 + NR) + 20, y, g.cim, 16, `font-size="17" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"${HALO}`, 21);
-    else s += szoveg2(x, y + r + 34, (t > .5 ? g.szam + ' ' : '') + g.cim, 22, `font-size="15" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"`, 19);
+    else s += szoveg2(x, y + r + 38, (t > .5 ? g.szam + ' ' : '') + g.cim, 20, `font-size="19" font-weight="600" fill="${terv ? 'var(--tinta2)' : 'var(--tinta)'}"`, 23);
   }
   return `<g class="csucs" data-tip="g" data-id="${g.id}" tabindex="0" role="button" aria-label="${esc(gNev(g) + ' – ' + (all === 'terv' ? 'tervezés alatt' : all === 'kesz' ? 'kész' : 'aktív') + '. Megnyitás: belenagyítás')}" opacity="${alfa}">${s}</g>`;
 }
@@ -507,7 +522,7 @@ const kamSzoveg = c => `translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${c
 const kozep = c => ({ cx: (TK.W / 2 - c.x) / c.k, cy: (TK.H / 2 - c.y) / c.k, k: c.k });
 const kamera = (cx, cy, k) => ({ k, x: TK.W / 2 - cx * k, y: TK.H / 2 - cy * k });
 function illesztKam() {
-  const W = TK.W, H = TK.H, padX = W > 700 ? 160 : 40, tf = $('#tFelso'), fent = TK.mod === 'N' ? (tf && tf.offsetHeight ? tf.offsetTop + tf.offsetHeight + 24 : W > 700 ? 200 : 170) : 90, lent = 70, padY = fent + lent;
+  const W = TK.W, H = TK.H, padX = W > 700 ? 96 : 40, tf = $('#tFelso'), fent = TK.mod === 'N' ? (tf && tf.offsetHeight ? tf.offsetTop + tf.offsetHeight + 24 : W > 700 ? 200 : 170) : 90, lent = 40, padY = fent + lent;
   let x0, x1, y0, y1;
   if (TK.mod === 'N') { const Hh = nHelyek(TK.t), v = Object.values(Hh).filter(p => p.a == null || p.a > 0); if (!v.length) return kamera(0, 0, 1); x0 = Math.min(...v.map(p => p.x - p.r - 60)) - (TK.mind ? 230 * TK.e : 0); x1 = Math.max(...v.map(p => p.x + p.r + 60)); y0 = Math.min(...v.map(p => p.y - p.r - 30)); y1 = Math.max(...v.map(p => p.y + p.r + 80)) }
   else { const RR = TG.byId[TK.g].L.R; x0 = -RR - 150; x1 = RR + 150; y0 = -RR - 30; y1 = RR + 90 }
@@ -640,7 +655,7 @@ function terkepOldal() {
     <div class="talso"><ul class="jm" aria-label="Jelmagyarázat"><li><span class="pt kesz"></span>kész</li><li><span class="pt elerheto"></span>megnyitva</li><li><span class="pt zart"></span>zárt</li><li><span class="pt terv"></span>tervezés alatt</li>
       <li><svg width="28" height="8" aria-hidden="true"><path d="M0 4h28" stroke="var(--tinta)" stroke-width="2.5"/></svg>nyitott él</li><li><svg width="28" height="8" aria-hidden="true"><path d="M0 4h28" stroke="var(--tinta2)" stroke-width="1.75" stroke-dasharray="7 6"/></svg>lezárt él</li><li><svg width="28" height="8" aria-hidden="true"><path d="M0 4h28" stroke="var(--tinta2)" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/></svg>kapcsolat más téma leckéjével</li></ul>
       <p class="halk" id="tSugo"></p></div>
-    <div class="tzoom"><button class="ib2" id="zPlusz" aria-label="Nagyítás">${ico('plusz')}</button><button class="ib2" id="zMinusz" aria-label="Kicsinyítés">${ico('minusz')}</button><button class="ib2" id="zIllo" aria-label="Teljes nézet">${ico('illeszt')}</button></div>
+    <div class="tzoom"><button class="ib2" id="zJm" aria-label="Jelmagyarázat" aria-expanded="false" onclick="const t=this.closest('.terkep');t.classList.toggle('jmlat');this.setAttribute('aria-expanded',t.classList.contains('jmlat'))"><span style="font:700 18px Tinos,serif">?</span></button><button class="ib2" id="zPlusz" aria-label="Nagyítás">${ico('plusz')}</button><button class="ib2" id="zMinusz" aria-label="Kicsinyítés">${ico('minusz')}</button><button class="ib2" id="zIllo" aria-label="Teljes nézet">${ico('illeszt')}</button></div>
   </section>`;
 }
 let terkepRO = null;
