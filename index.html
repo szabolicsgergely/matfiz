@@ -707,13 +707,13 @@ function szimLista() {
   const L = Object.entries(R.szim).filter(([k, s]) => { const t = tema(s.tema); return t && t.targy === targy && t.evf === evf });
   const fej = `<section><h1>Szimulációk · ${esc(targyNev())}, ${evf}. évfolyam</h1><p class="alc">Mozgasd a csúszkákat, és figyeld, mi változik. A színek ugyanazt jelentik, mint a feladatokban. Minden szimulációnál ott a lecke is, amelyikben szerepel.</p></section>`;
   if (!L.length) return fej + '<p class="ures">Ehhez a tárgyhoz és évfolyamhoz még nincs szimuláció.</p>';
-  const csop = {}; L.forEach(([k, s]) => { const g = s.lecke || s.tema; (csop[g] = csop[g] || []).push([k, s]) });
+  const csop = {}; L.forEach(([k, s]) => { const g = s.tema; (csop[g] = csop[g] || []).push([k, s]) });
   return fej + Object.entries(csop).map(([g, lst]) => {
-    const t = tema(lst[0][1].tema), all = t && t.allomasok.find(a => a.id === g);
-    const cim = all ? `${esc(t.szam)} ${esc(t.cim)} · ${esc(all.cim)}` : t ? `${esc(t.szam)} ${esc(t.cim)}` : '';
-    return `<section class="szimcs"><h2>${cim}</h2>${all ? `<p class="alc"><a href="${esc(all.fajl)}">A lecke megnyitása →</a></p>` : ''}<div class="halo">${lst.map(([k, s]) => {
-      const href = s.fajl ? esc(s.fajl) : `#szim-${k}`;
-      return `<div class="kartya szk"><div class="fs">${ico('szim')}<span class="cimke">${esc(s.feladat || (t.szam + ' téma'))}</span></div><h3><a href="${href}">${esc(s.cim)}</a></h3><p class="halk" style="margin:0">${esc(s.leiras)}</p>${all ? `<p class="lecke">Lecke: <a href="${esc(all.fajl)}">${esc(all.cim)}</a></p>` : ''}<div class="sor2"><a class="gomb" href="${href}">Szimuláció ${ico('tovabb')}</a></div></div>` }).join('')}</div></section>` }).join('');
+    const t = tema(lst[0][1].tema), all = t && t.allomasok.find(a => a.id === g), lk = id => t && t.allomasok.find(a => a.id === id);
+    const cim = t ? `${esc(t.szam)} ${esc(t.cim)}` : '';
+    return `<section class="szimcs"><h2>${cim}</h2>${t ? `<p class="alc"><a href="#tema-${esc(t.id)}">A témakör a térképen →</a></p>` : ''}<div class="halo">${lst.map(([k, s]) => {
+      const href = s.url ? esc(s.url) : s.fajl ? esc(s.fajl) : `#szim-${k}`, kul = s.url ? ' target="_blank" rel="noopener"' : '';
+      return `<div class="kartya szk"><div class="fs">${ico('szim')}<span class="cimke">${s.url ? 'új lapon nyílik' : esc(s.feladat || (t.szam + ' téma'))}</span></div><h3><a href="${href}"${kul}>${esc(s.cim)}</a></h3><p class="halk" style="margin:0">${esc(s.leiras)}</p>${(() => { const a = s.lecke && lk(s.lecke); return a && a.fajl ? `<p class="lecke">Lecke: <a href="${esc(a.fajl)}">${esc(a.cim)}</a></p>` : '' })()}<div class="sor2"><a class="gomb" href="${href}"${kul}>Szimuláció ${ico('tovabb')}</a></div></div>` }).join('')}</div></section>` }).join('');
 }
 /* ---------- összefoglaló ábrák ---------- */
 function abrakLista() {
