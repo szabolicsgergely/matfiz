@@ -14,7 +14,7 @@ function sav(el,o){el.innerHTML=`<div class="szk"><button class="btn main" type=
  <span class="szk-c">Kamera:</span><button class="btn" type="button" data-kam="fold">${o.k1}</button><button class="btn" type="button" data-kam="test">${o.k2}</button>
  <button class="btn" type="button" data-act="ero">Erők</button>${o.extra||''}</div>
  <div class="szk">${(o.sl||[]).map(([k,l,mn,mx,st,v])=>`<div class="sl"><label>${l}</label><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output data-k="${k}o"></output></div>`).join('')}<span class="szk-ki" data-k="ki"></span></div>
- <div class="plate" data-k="rajz"></div>`;
+ <div class="plate" data-k="rajz"></div><p class="cap" data-k="cap"></p>`;
  return k=>el.querySelector('[data-k="'+k+'"]');}
 function gombok(el,P,rajz,ujra){const fr=()=>{el.querySelectorAll('[data-kam]').forEach(b=>b.classList.toggle('on',b.dataset.kam===P.kam));el.querySelector('[data-act=ero]').classList.toggle('on',P.ero);const v=el.querySelector('[data-act=sebesseg]');if(v)v.classList.toggle('on',P.seb);};
  el.querySelectorAll('[data-kam]').forEach(b=>b.onclick=()=>{P.kam=b.dataset.kam;fr();rajz();});
@@ -41,7 +41,7 @@ SZ.reg('fekezes',{cim:'Fékező platós autó – ki honnan nézi?',mount(el,c={
   if(S.kont){S.vg=S.vt;S.xg=S.xt-Lc;S.csusz=false;}
   if(S.vt===0&&S.vg<1e-6&&S.t>tpre+v0/P.a+.8)S.vege=true;};
  const rajz=()=>{const fold=P.kam==='fold',K=fold?36:66,z=K/36,X=x=>fold?40+x*K:700+(x-S.xt+Lt/2)*K,road=420;let h=SZ.DEFS;
-  h+=`<rect x="0" y="${road}" width="1400" height="40" fill="${C.path}"/>`;for(let x=-60;x<100;x+=5){const sx=X(x);if(sx<-20||sx>1420)continue;h+=`<line x1="${f1(sx)}" y1="${road-170}" x2="${f1(sx)}" y2="${road}" stroke="${C.br}" stroke-width="5"/><circle cx="${f1(sx)}" cy="${road-180}" r="16" fill="${C.gf}" stroke="${C.ink}" stroke-width="1.5"/>`;}
+  h+=`<rect x="0" y="${road}" width="1400" height="40" fill="${C.path}"/>`;for(let x=-60;x<100;x+=5){const sx=X(x);if(sx<-20||sx>1420)continue;h+=`<line x1="${f1(sx)}" y1="${road-170}" x2="${f1(sx)}" y2="${road}" stroke="${C.br}" stroke-width="5"/>${SZ.fx(`<circle cx="${f1(sx)}" cy="${road-180}" r="16"/>`,C.gf,1.5)}`;}
   for(let x=-60;x<100;x+=2){const sx=X(x);if(sx<-60||sx>1420)continue;h+=`<line x1="${f1(sx)}" y1="${road+20}" x2="${f1(sx+K)}" y2="${road+20}" stroke="#fff" stroke-width="4"/>`;}
   // vonatkoztatási pont
   h+=fold?vpont(X(2),road+44,'vonatkoztatási pont: az út'):'';
@@ -62,7 +62,7 @@ SZ.reg('fekezes',{cim:'Fékező platós autó – ki honnan nézi?',mount(el,c={
    if(Fs>0)h+=nyil(gc,pl-4,gc-Fs*12,pl-4,C.tu,5)+Q(gc-Fs*12-6,pl+24,'F','s',C.tu,'end');
    const fal=S.kont&&S.fek?P.a:0;if(fal>0)h+=nyil(gx,gy+10,gx-fal*12,gy+10,C.o,5)+Q(gx-fal*12-6,gy+40,'F','fal',C.o,'end');
    if(!fold&&S.fek)h+=nyil(gx,gy-16,gx+P.a*12,gy-16,C.ros,5,'10 6')+Q(gx+P.a*12+6,gy-22,'F','teh',C.ros);}
-  h+=SZ.T(20,44,fold?'Kamera a földön: inerciarendszer':'Kamera az autón: gyorsuló (fékező) rendszer',{s:28,w:700,a:'start'})+SZ.T(20,80,S.vege?'Az autó megállt.':S.fek?(S.csusz?'Az autó fékez – a láda csúszik a platón.':S.kont?'Az autó fékez – a láda a fülkének támaszkodik.':'Az autó fékez – a láda tapad.'):S.t>0?'Az autó egyenletesen halad.':'Indítás ▶',{s:22,a:'start',c:C.ink2});
+  g('cap').innerHTML=(fold?'Kamera a földön: inerciarendszer':'Kamera az autón: gyorsuló (fékező) rendszer')+' <span style="font-weight:400">· '+(S.vege?'Az autó megállt.':S.fek?(S.csusz?'Az autó fékez – a láda csúszik a platón.':S.kont?'Az autó fékez – a láda a fülkének támaszkodik.':'Az autó fékez – a láda tapad.'):S.t>0?'Az autó egyenletesen halad.':'Indítás ▶')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 520" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
   g('ki').innerHTML=`a láda megcsúszik, ha <i>a</i> &gt; <i>μ g</i> = ${fmt(P.mu*gg,1)} m/s²`;};
  const L=SZ.loop(dt=>{lep(dt);rajz();if(S.vege)return false;});
@@ -83,18 +83,18 @@ SZ.reg('plato',{cim:'Láda a platón a kanyarban',mount(el,c={},opt={}){
   if(fold){const K=12,O={x:150,y:598},pt=(r,a)=>[O.x+r*K*Math.cos(a),O.y-r*K*Math.sin(a)];
    h+=`<path d="M${O.x+(R+4)*K} ${O.y}A${(R+4)*K} ${(R+4)*K} 0 0 0 ${O.x} ${O.y-(R+4)*K}L${O.x} ${O.y-(R-4)*K}A${(R-4)*K} ${(R-4)*K} 0 0 1 ${O.x+(R-4)*K} ${O.y}Z" fill="${C.path}"/>`;
    h+=vpont(O.x,O.y,'vonatkoztatási pont: az út (a kör középpontja)');
-   for(let k=0;k<7;k++){const[x,y]=pt(R+6.5,k*Math.PI/12);h+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="13" fill="${C.gf}" stroke="${C.ink}" stroke-width="1.5"/>`;}
+   for(let k=0;k<7;k++){const[x,y]=pt(R+6.5,k*Math.PI/12);h+=`${SZ.fx(`<circle cx="${f1(x)}" cy="${f1(y)}" r="13"/>`,C.gf,1.5)}`;}
    const[tx,ty]=pt(R,th),ang=-th/SZ.D;
    h+=`<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(ang)})">${alak(rp(-1.2*K,-3*K,2.4*K,6*K),C.vf)}${alak(rp(-1.2*K,-3*K,2.4*K,1.6*K),C.wf)}</g>`;
    // láda: off kifelé
    const[bx,by]=pt(R+S.off,th-1/R);h+=`<g transform="translate(${f1(bx)} ${f1(by)}) rotate(${f1(ang)})">${alak(rp(-.6*K,-.6*K,1.2*K,1.2*K),C.of)}</g>`;
    if(P.ero){const ix=-Math.cos(th),iy=Math.sin(th),Fs=Math.min(A.need,P.mu)*gg*9;h+=nyil(bx,by,bx+ix*Fs,by+iy*Fs,C.tu,5)+Q(bx+ix*Fs-10,by+iy*Fs-12,'F','s',C.tu,'end');
     const vx=-Math.sin(th),vy=-Math.cos(th);h+=nyil(bx,by,bx+vx*90,by+vy*90,C.v,5)+Q(bx+vx*90+10,by+vy*90,'v','',C.v);}
-   h+=SZ.T(20,44,'Kamera a földön (felülnézet): inerciarendszer',{s:28,w:700,a:'start'});}
+   }
   else{const K=48,X0=840,Y0=330,O={x:X0-R*K,y:Y0},rot=(r,a)=>[O.x+r*K*Math.cos(a-th),O.y-r*K*Math.sin(a-th)];
    h+=`<line x1="${X0-4*K}" y1="0" x2="${X0-4*K}" y2="640" stroke="${C.path}" stroke-width="2"/>`;
    h+=`<rect x="${X0-4*K}" y="0" width="${8*K}" height="640" fill="${C.path}" opacity=".7"/>`;
-   for(let k=-3;k<12;k++){const[x,y]=rot(R+6,k*Math.PI/40);if(y>-30&&y<670)h+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="24" fill="${C.gf}" stroke="${C.ink}" stroke-width="1.5"/>`;}
+   for(let k=-3;k<12;k++){const[x,y]=rot(R+6,k*Math.PI/40);if(y>-30&&y<670)h+=`${SZ.fx(`<circle cx="${f1(x)}" cy="${f1(y)}" r="24"/>`,C.gf,1.5)}`;}
    h+=alak(rp(X0-1.2*K,Y0-3*K,2.4*K,6*K),C.vf)+alak(rp(X0-1.2*K,Y0-3*K,2.4*K,1.6*K),C.wf);
    h+=vpont(X0-1.2*K+14,Y0+2.6*K,'vonatkoztatási pont: az autó');h+=`<line x1="${X0+1.2*K}" y1="${Y0-1.2*K}" x2="${X0+1.2*K}" y2="${Y0+3*K}" stroke="${C.ink}" stroke-width="6"/>`;
    const bx=X0+S.off*K,by=Y0+1*K;h+=alak(rp(bx-.6*K,by-.6*K,1.2*K,1.2*K),C.of);
@@ -102,8 +102,8 @@ SZ.reg('plato',{cim:'Láda a platón a kanyarban',mount(el,c={},opt={}){
     h+=nyil(bx-.6*K,by,bx-.6*K-Fs,by,C.tu,5)+Q(bx-.6*K-Fs-6,by-14,'F','s',C.tu,'end');
     h+=nyil(bx+.6*K,by,bx+.6*K+Fcf,by,C.ros,5,'10 6')+Q(bx+.6*K+Fcf+6,by-14,'F','cf',C.ros);
     if(S.rog&&A.need>P.mu){const Ff=(A.need-P.mu)*gg*14;h+=nyil(X0+1.2*K,by+30,X0+1.2*K-Ff,by+30,C.o,5)+Q(X0+1.2*K-Ff-6,by+60,'F','fal',C.o,'end');}}
-   h+=SZ.T(X0-R*K>-1e9?20:20,44,'Kamera a platón: forgó rendszer',{s:28,w:700,a:'start'})+nyil(200,120,90,120,C.ink2,3)+SZ.T(210,128,'a kör középpontja',{s:20,a:'start',c:C.ink2});}
-  h+=SZ.T(20,80,!S.kezd?'Indítás ▶':S.rog?'A láda kicsúszott a plató széléig.':A.ok?'A láda a platón marad.':'A láda csúszik a platón…',{s:22,a:'start',c:C.ink2});
+   h+=nyil(200,120,90,120,C.ink2,3)+SZ.T(210,128,'a kör középpontja',{s:20,a:'start',c:C.ink2});}
+  g('cap').innerHTML=(fold?'Kamera a földön (felülnézet): inerciarendszer':'Kamera a platón: forgó rendszer')+' <span style="font-weight:400">· '+(!S.kezd?'Indítás ▶':S.rog?'A láda kicsúszott a plató széléig.':A.ok?'A láda a platón marad.':'A láda csúszik a platón…')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 640" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
   g('ki').innerHTML=`<i>r</i> = ${R} m · szükséges <i>μ</i> = <i>v</i>²/(<i>g r</i>) = ${fmt(A.need,2)} ${A.ok?'≤':'&gt;'} ${fmt(P.mu,2)}`;};
  const L=SZ.loop(dt=>{lep(dt);rajz();if(S.vege)return false;});
@@ -122,7 +122,7 @@ SZ.reg('forgato',{cim:'A golyós forgató',mount(el,c={},opt={}){
   h+=`<line x1="${ax}" y1="60" x2="${ax}" y2="560" stroke="${C.ink}" stroke-width="10"/><rect x="${ax-60}" y="556" width="120" height="22" fill="${C.ink2}"/><line x1="0" y1="578" x2="1400" y2="578" stroke="${C.ink}" stroke-width="2"/>`;
   h+=fold?vpont(260,578,'vonatkoztatási pont: a terem'):vpont(ax,470,'vonatkoztatási pont: a forgó tengelye');
   if(fold&&r>0)h+=`<ellipse cx="${ax}" cy="${f1(yb)}" rx="${f1(r*K)}" ry="${f1(r*K*.18)}" fill="none" stroke="${C.ink2}" stroke-width="2" stroke-dasharray="8 6"/>`;
-  const behind=fold&&depth<0;const golyo=`<line x1="${ax}" y1="${py}" x2="${f1(bx)}" y2="${f1(by)}" stroke="${C.ink}" stroke-width="3"/><circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(22*(fold?1+.12*depth:1))}" fill="${C.rosf}" stroke="${C.ink}" stroke-width="2"/>`;
+  const behind=fold&&depth<0;const golyo=`<line x1="${ax}" y1="${py}" x2="${f1(bx)}" y2="${f1(by)}" stroke="${C.ink}" stroke-width="3"/>${SZ.fx(`<circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(22*(fold?1+.12*depth:1))}"/>`,C.rosf,2)}`;
   h+=`<circle cx="${ax}" cy="${py}" r="8" fill="${C.ink}"/>`;h+=behind?golyo:'';
   if(!behind)h+=golyo;
   if(P.ero){const F=.3*P.L*K/gg,Gl=gg*F,ux=(ax-bx),uy=(py-by),ul=Math.hypot(ux,uy)||1,Kl=gg/Math.cos(phi)*F;
@@ -131,8 +131,7 @@ SZ.reg('forgato',{cim:'A golyós forgató',mount(el,c={},opt={}){
    const Fh=w*w*r*F,dir=Math.sign(bx-ax)||1;
    if(fold){if(Fh>2)h+=nyil(bx,by+40,bx-dir*Fh*Math.abs(Math.cos(th)),by+40,C.a,4,'10 6')+Q(bx-dir*Fh*Math.abs(Math.cos(th))/2,by+80,'F','cp',C.a,'middle');}
    else if(Fh>2)h+=nyil(bx,by,bx+Fh,by,C.ros,5,'10 6')+Q(bx+Fh+8,by-8,'F','cf',C.ros);}
-  h+=SZ.T(20,44,fold?'Kamera a teremben: inerciarendszer':'Kamera a forgóhoz rögzítve: forgó rendszer',{s:28,w:700,a:'start'});
-  const w0=Math.sqrt(gg/P.L);h+=SZ.T(20,80,phi>0?`φ = ${fmt(phi/SZ.D,1)}° (cos φ = g/(ω²L))`:`ω < √(g/L) = ${fmt(w0,1)} 1/s: a golyó lent marad`,{s:22,a:'start',c:C.ink2});
+  const w0=Math.sqrt(gg/P.L);g('cap').innerHTML=(fold?'Kamera a teremben: inerciarendszer':'Kamera a forgóhoz rögzítve: forgó rendszer')+' <span style="font-weight:400">· '+(phi>0?`φ = ${fmt(phi/SZ.D,1)}° (cos φ = g/(ω²L))`:`ω < √(g/L) = ${fmt(w0,1)} 1/s: a golyó lent marad`+' · a forgás 4× lassítva')+'</span>';
   g('rajz').innerHTML=`<svg viewBox="0 0 1400 630" xmlns="http://www.w3.org/2000/svg" font-family="Arimo,Arial,sans-serif">${h}</svg>`;
   g('ki').innerHTML=`küszöb: <i>ω</i><sub>0</sub> = √(<i>g</i>/<i>L</i>) = ${fmt(w0,2)} 1/s`;};
  const L=SZ.loop(dt=>{if(S.fel){S.w=Math.min(P.w,S.w+P.w*dt/4);if(S.w>=P.w)S.fel=false;}S.th+=S.w*dt*.25;rajz();});

@@ -17,13 +17,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2b29}
 body{font-family:Tinos,"Times New Roman",serif;color:var(--ink)}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{width:1600px;height:900px;position:relative;flex:none;transform-origin:center center;background:var(--bg)}
-#stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:1;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 62%,rgba(70,70,60,.10) 100%),radial-gradient(circle at 18% 28%,rgba(60,60,50,.035),transparent 34%),radial-gradient(circle at 82% 74%,rgba(60,60,50,.04),transparent 38%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
 .slide{position:absolute;inset:0;display:none;padding:36px 64px 30px;box-sizing:border-box;overflow:hidden}
 .slide.active{display:block}
 aside.notes{display:none!important}
 .frag{visibility:hidden;opacity:0;transition:opacity .35s}
 .frag.shown{visibility:visible;opacity:1}
-.run{display:flex;justify-content:space-between;font:700 20px Arimo,Arial,sans-serif;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:22px}
+.run{display:flex;justify-content:space-between;align-items:baseline;font:700 23px Tinos,'Times New Roman',serif;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:22px}
 .run span:last-child{font-weight:400;color:var(--ink2)}
 .kicker{font:700 20px Arimo,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
 h2{font-size:52px;line-height:1.1;margin:0 0 20px}
@@ -64,22 +64,23 @@ table.mer th{font:700 20px Arimo,Arial,sans-serif;background:var(--field)}
 table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-bottom:2px solid var(--ink);background:var(--field);padding:2px 6px}
 .lista{font-size:32px;line-height:1.5;margin:0;padding-left:1.2em}
 .lista li{margin:4px 0}
-.pg{position:absolute;right:22px;bottom:14px;font:14px Arimo,Arial,sans-serif;color:var(--ink2)}
+.pg{position:absolute;right:26px;bottom:16px;display:flex;gap:5px}.pg i{width:13px;height:13px;border:1.5px solid #1C1C1C;box-sizing:border-box;display:block}.pg i.k{background:#1C1C1C}.pg i.a{background:#EDE168}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1C1C1C;color:#fff;font:16px Arimo,Arial,sans-serif;padding:8px 16px;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.on{opacity:.92}
 /* ---- feladat-dia: előbb a szöveg, aztán a szimuláció ---- */
 .fel{display:grid;grid-template-columns:1fr 0fr;gap:0;align-items:start;transition:grid-template-columns .55s ease,gap .55s ease}
 .fel .fsz{min-width:0}
-.fel .fsz .big{font-size:40px;line-height:1.45;transition:font-size .55s}
+.fel .fsz .big{font-size:46px;line-height:1.4;transition:font-size .55s}.fel .fsz .big p{margin:0 0 14px}
 .fel .fsz h2{transition:font-size .55s}
-.fel .fsz .q{font-size:38px;transition:font-size .55s}
+.fel .fsz .q{font-size:40px;transition:font-size .55s}
 .fel .fszim{min-width:0;overflow:hidden}
 .fel.nyit{grid-template-columns:560px 1fr;gap:34px}
-.fel.nyit .fsz .big{font-size:27px}.fel.nyit .fsz h2{font-size:40px}.fel.nyit .fsz .q{font-size:27px;margin-top:16px}
+.fel.nyit .fsz .big{font-size:29px}.fel.nyit .fsz .q{font-size:28px;margin-top:16px}
 .slide .szimdoboz{font-size:21px}
 .fel .szimdoboz .plate svg{max-height:450px}
 .szimdoboz.teljes{font-size:22px}
-.szimdoboz.teljes .plate svg{max-height:610px}
+.szimdoboz.teljes .plate svg{max-height:585px}
+.slide .szimdoboz .cap{font:700 22px Tinos,'Times New Roman',serif;margin:6px 0 0}.slide .szimdoboz .cap span{font-weight:400}
 .slide.szim h2.kis{font-size:34px;margin:0 0 10px}
 .alatta{font-size:28px;margin-top:10px}
 .vidbox{width:1180px;height:664px;margin:0 auto;background:#1C1C1C;border:2px solid #1C1C1C}
@@ -97,8 +98,9 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 /* ---- eszköztár (vetítő ablak) ---- */
 #eszt{position:fixed;left:14px;bottom:14px;display:flex;gap:6px;z-index:8;opacity:0;transition:opacity .3s;pointer-events:none}
 #eszt.on{opacity:1;pointer-events:auto}
-#eszt button{font:700 15px Arimo,Arial,sans-serif;padding:8px 12px;border:2px solid #1C1C1C;background:#F5F5F2;cursor:pointer;min-height:40px}
+#eszt button{display:inline-flex;align-items:center;gap:6px;font:700 15px Arimo,Arial,sans-serif;padding:8px 12px;border:2px solid #1C1C1C;background:#F5F5F2;cursor:pointer;min-height:40px}
 #eszt button.fo{background:#EDE168;box-shadow:2px 2px 0 #1C1C1C}
+#eszt button:focus-visible,#ea button:focus-visible{outline:2px solid #1C1C1C;outline-offset:2px}
 /* ---- előadói nézet ---- */
 html:has(body.eloado){overflow:auto}
 body.eloado{overflow:auto;background:#1B1C1B;color:#E8E8E4;font-family:Arimo,Arial,sans-serif}
@@ -106,13 +108,13 @@ body.eloado{overflow:auto;background:#1B1C1B;color:#E8E8E4;font-family:Arimo,Ari
 #ea-fej{grid-column:1/3;display:flex;align-items:center;gap:18px;border-bottom:2px solid #55574F;padding-bottom:8px;font:700 20px Arimo,Arial,sans-serif}
 #ea-fej .cim{flex:1}
 #ea-fej .ido{font:700 30px Arimo,Arial,sans-serif;font-variant-numeric:tabular-nums}
-#ea-fej button,.ea-gombok button,.ea-cim button,#ea-lista button{font:700 16px Arimo,Arial,sans-serif;padding:7px 12px;border:2px solid #1C1C1C;background:#F5F5F2;color:#1C1C1C;cursor:pointer;min-height:40px}
+#ea-fej button,.ea-gombok button,.ea-cim button,#ea-lista button{display:inline-flex;align-items:center;gap:6px;font:700 16px Arimo,Arial,sans-serif;padding:7px 12px;border:2px solid #1C1C1C;background:#F5F5F2;color:#1C1C1C;cursor:pointer;min-height:40px}
 .ea-gombok button.fo{background:#EDE168;box-shadow:2px 2px 0 #000}
 .ea-bal,.ea-jobb{display:flex;flex-direction:column;gap:8px;min-height:0}
 .ea-cim{font:700 13px Arimo,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#A9AAA3;display:flex;justify-content:space-between;align-items:center}
 .elonezet{position:relative;overflow:hidden;border:0;outline:1px solid #000;background:#ECEDE8;flex:none;box-shadow:0 0 0 4px #000}
 #ea-most .belso{pointer-events:auto}
-.elonezet>.belso{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}
+.elonezet>.belso{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none;color:#1C1C1C;font-family:Tinos,"Times New Roman",serif}
 .elonezet .slide{display:block}
 .ea-gombok{display:flex;gap:8px;flex-wrap:wrap}
 #ea-jegyzet{flex:1;min-height:120px;overflow:auto;border:1px solid #55574F;background:#262725;color:#F2F2EE;padding:12px 16px;line-height:1.5}
@@ -128,7 +130,7 @@ body.eloado{overflow:auto;background:#1B1C1B;color:#E8E8E4;font-family:Arimo,Ari
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div id="viewport"><div id="stage"></div></div>
-<div id="eszt"><button id="b-h" type="button" title="Vissza (←)">◀</button><button id="b-e" type="button" title="Tovább (→)">▶</button><button id="b-ea" class="fo" type="button">Előadói nézet (E)</button><button id="b-t" type="button">Teljes képernyő (F)</button></div>
+<div id="eszt"><button id="b-h" type="button" title="Vissza (←)" aria-label="Vissza"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10L12.5 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="b-e" type="button" title="Tovább (→)" aria-label="Tovább"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="b-ea" class="fo" type="button">Előadói nézet (E)</button><button id="b-t" type="button">Teljes képernyő (F)</button></div>
 <div id="toast"></div>
 <script src="assets/szim/kozos.js"></script>
 <script>
@@ -178,6 +180,7 @@ const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" font-family="Arimo,Arial,sans-s
                 'szim' (cim?, szim, cfg, alatta?) – csak a szimuláció
    ===================================================================== */
 'use strict';
+const IKON={p:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4V16M13 4V16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>',l:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4L15 10L7 16Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const ELOADO=/[?&]eloado\b/.test(location.search);
 let DEF=null,cur=0,lep=0;
 window.BEMUTATO=d=>{DEF=d;};
@@ -188,12 +191,12 @@ const tarol={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON
 
 /* ---------- egy dia felépítése ---------- */
 function diaHTML(d,pre){const t=d.tipus||'html';
- if(t==='video'){const yt=d.youtube;return `${d.cim?`<h2 class="kis">${d.cim}</h2>`:''}<div class="vidbox">${/^p/.test(pre)?`<div class="video-he">Videó: ${d.cim||yt}</div>`:`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${d.cim||'videó'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><p class="video-l"><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Ha nem indul el: megnyitás a YouTube-on ↗</a></p>`;}
- if(t==='feladat')return `<div class="fel"><div class="fsz">${d.kicker?`<p class="kicker">${d.kicker}</p>`:''}<h2>${d.cim||''}</h2><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
+ if(t==='video'){const yt=d.youtube;return `${d.cim?`<p class="kicker">${d.cim} · videó</p>`:''}<div class="vidbox">${/^p/.test(pre)?`<div class="video-he">Videó: ${d.cim||yt}</div>`:`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${d.cim||'videó'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><p class="video-l"><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Ha nem indul el: megnyitás a YouTube-on ↗</a></p>`;}
+ if(t==='feladat')return `<div class="fel"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
  if(t==='szim')return `${d.cim?`<h2 class="kis">${d.cim}</h2>`:''}<div class="szimdoboz teljes" data-szim="${d.szim}"></div>${d.alatta?`<div class="alatta frag">${d.alatta}</div>`:''}`;
  return d.html||'';}
 function epit(i,pre){const d=DEF.diak[i];const s=document.createElement('section');s.className='slide '+(d.tipus||'html');
- s.innerHTML=`<div class="run"><span>${d.fej||''}</span><span>${DEF.cim}</span></div>`+diaHTML(d,pre)+`<div class="pg">${i+1} / ${DEF.diak.length}</div>`;
+ s.innerHTML=`<div class="run"><span>${d.fej||''}</span><span>${DEF.cim}</span></div>`+diaHTML(d,pre)+`<div class="pg" title="${i+1}. dia / ${DEF.diak.length}">${DEF.diak.map((_,j)=>`<i class="${j<i?'k':j===i?'a':''}"></i>`).join('')}</div>`;
  s.querySelectorAll('[data-m]').forEach(e=>{e.innerHTML=M(e.dataset.m)});
  s._stops=[];s._pre=pre;return s;}
 function inditas(s,i){const d=DEF.diak[i],pre=s._pre;
@@ -254,9 +257,9 @@ function eaIdo(){const most=Date.now(),el=Math.floor(((eaAll?eaAllKezd:most)-eaS
  $id('ea-ido').textContent=Math.floor(el/60)+':'+String(el%60).padStart(2,'0');}
 function eloadoInit(){document.body.className='eloado';const meret=tarol.get('bemutato-jegyzet-meret',20);
  document.body.innerHTML=`<div id="ea"><div id="ea-fej"><span class="cim">${DEF.cim} · előadói nézet</span><span id="ea-sz"></span><span>óra: <b id="ea-ora"></b></span>
-  <span class="ido" id="ea-ido">0:00</span><button id="ea-ip" type="button" title="Stopper szünet">❚❚</button><button id="ea-ir" type="button" title="Stopper nullázása">↺</button></div>
+  <span class="ido" id="ea-ido">0:00</span><button id="ea-ip" type="button" title="Stopper szünet" aria-label="Stopper szünet"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4V16M13 4V16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="ea-ir" type="button" title="Stopper nullázása" aria-label="Stopper nullázása"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10A5.5 5.5 0 1 0 6.2 6M4.5 3.8V7.2H7.9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div class="ea-bal"><div class="ea-cim"><span>Most a vetítőn</span></div><div class="elonezet" id="ea-most"><div class="belso"></div></div>
-   <div class="ea-gombok"><button id="ea-h" type="button">◀ Vissza</button><button id="ea-e" class="fo" type="button">Tovább ▶</button><button id="ea-l" type="button">Diák listája</button></div>
+   <div class="ea-gombok"><button id="ea-h" type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10L12.5 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> Vissza</button><button id="ea-e" class="fo" type="button">Tovább <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4L13.5 10L7.5 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="ea-l" type="button">Diák listája</button></div>
    <p style="margin:0;color:#A9AAA3;font-size:14px">Billentyűk ebben az ablakban is: → / Szóköz / PgDn = tovább, ← / PgUp = vissza. A szimulációt itt, a „Most” képen is kezelheted – a vetítőn ugyanaz történik.</p></div>
   <div class="ea-jobb"><div class="ea-cim"><span id="ea-kovcim">Következő</span></div><div class="elonezet" id="ea-kov"><div class="belso"></div></div>
    <div class="ea-cim"><span>Jegyzet</span><span><button id="ea-am" type="button">A−</button> <button id="ea-ap" type="button">A+</button></span></div><div id="ea-jegyzet" style="font-size:${meret}px"></div></div></div>
@@ -268,7 +271,7 @@ function eloadoInit(){document.body.className='eloado';const meret=tarol.get('be
  $id('ea-lista').querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{cmd('go',{i:+b.dataset.j,k:0});$id('ea-lista').classList.remove('on');});
  const jm=d=>{const e=$id('ea-jegyzet');const v=Math.max(12,Math.min(40,parseInt(e.style.fontSize)+d));e.style.fontSize=v+'px';tarol.set('bemutato-jegyzet-meret',v);};
  $id('ea-am').onclick=()=>jm(-2);$id('ea-ap').onclick=()=>jm(2);
- $id('ea-ip').onclick=()=>{if(eaAll){eaSzunet+=Date.now()-eaAllKezd;eaAll=false;$id('ea-ip').textContent='❚❚';}else{eaAll=true;eaAllKezd=Date.now();$id('ea-ip').textContent='▶';}eaIdo();};
+ $id('ea-ip').onclick=()=>{if(eaAll){eaSzunet+=Date.now()-eaAllKezd;eaAll=false;$id('ea-ip').innerHTML=IKON.p;}else{eaAll=true;eaAllKezd=Date.now();$id('ea-ip').innerHTML=IKON.l;}eaIdo();};
  $id('ea-ir').onclick=()=>{eaStart=Date.now();eaSzunet=0;if(eaAll)eaAllKezd=eaStart;eaIdo();};
  addEventListener('keydown',e=>{const k=e.key;if(e.target&&e.target.type==='range'&&/Arrow/.test(k))return;if(e.target&&/BUTTON/.test(e.target.tagName)&&(k===' '||k==='Enter')&&e.target.closest('#ea-most'))return;if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();cmd('next');}else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();cmd('prev');}
   else if(k==='Home')cmd('go',{i:0});else if(k==='End')cmd('go',{i:DEF.diak.length-1});else if(k==='Escape')$id('ea-lista').classList.remove('on');});

@@ -76,7 +76,7 @@ BEMUTATO({
    const vx=-Math.sin(ph),vy=-Math.cos(ph);h+=ar(Px,Py,Px+vx*130,Py+vy*130,C.v,5)+Q(Px+vx*130-10,Py+vy*130-6,'v',C.v,{s:30,a:'end'});
    h+=ar(Px,Py,Px-Math.cos(ph)*95,Py+Math.sin(ph)*95,C.a,5)+Q(Px-Math.cos(ph)*95+6,Py+Math.sin(ph)*95+34,'a_{cp}',C.a,{s:28});
    h+=alak(kp(Px,Py,13),C.rosf)+Q(Px+18,Py-14,'m',C.ink,{s:26,a:'start'});
-   h+=T(1472,780,'Összefoglaló ábra · Körmozgás',{s:18,a:'end',c:C.ink2,w:700});
+   h+=T(1472,700,'Összefoglaló ábra · Körmozgás',{s:18,a:'end',c:C.ink2,w:700});
    el.innerHTML=`<svg viewBox="0 0 1472 790" xmlns="http://www.w3.org/2000/svg">${DEFS}${h}</svg>`;}
  }
 });

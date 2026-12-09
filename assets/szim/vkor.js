@@ -38,7 +38,7 @@ SZ.reg('vkor',{cim:'A sebességvektor körbe forog (v-kör)',mount(el,c={},opt={
   h+=`<line x1="690" y1="70" x2="690" y2="610" stroke="${C.hair}" stroke-width="2"/>`;
   h+=`<circle cx="${L0.x}" cy="${L0.y}" r="${f1(R)}" fill="none" stroke="${C.ink}" stroke-width="2.4" filter="url(#ink)"/><circle cx="${L0.x}" cy="${L0.y}" r="5" fill="${C.ink}"/>`;
   h+=nyil(L0.x,L0.y,bx,by,C.br,4)+Q((L0.x+bx)/2+22*tx*Math.sign(1),(L0.y+by)/2+22*ty+10,'r','',C.br);
-  h+=`<circle cx="${f1(bx)}" cy="${f1(by)}" r="14" fill="${C.rosf}" stroke="${C.ink}" stroke-width="2"/>`;
+  h+=`${SZ.fx(`<circle cx="${f1(bx)}" cy="${f1(by)}" r="14"/>`,C.rosf,2)}`;
   h+=nyil(bx,by,bx+tx*V,by+ty*V,C.v,6)+Q(bx+tx*(V+28),by+ty*(V+28)+12,'v','',C.v);
   if(P.x===2)h+=nyil(bx,by,bx+ix*A,by+iy*A,C.a,6)+Q(bx+ix*A*.55+26*tx,by+iy*A*.55+26*ty+12,'a','cp',C.a);
   // jobb oldal

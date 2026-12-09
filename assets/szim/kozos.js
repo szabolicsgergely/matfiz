@@ -22,6 +22,8 @@ SZ.T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Arimo,Arial,san
 SZ.Q=(x,y,b,sub,c,o={})=>SZ.T(x,y,`<tspan font-style="italic">${b}</tspan>`+(sub?`<tspan font-size="${(o.s||16)*.68}" dy="${(o.s||16)*.25}">${sub}</tspan>`:''),{f:'STIX Two Text,Cambria Math,serif',s:o.s||16,c,a:o.a||'start',halo:1});
 SZ.ln=(x1,y1,x2,y2,c=C.ink,w=1.4,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
 SZ.DEFS=`<defs><pattern id="rast" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="1.7" cy="1.7" r=".8" fill="#1C1C1C" opacity=".16"/></pattern><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+/* nyomdai hatás (Könyv): színelcsúszott kitöltés + raszter + befutott fekete körvonal. el: alakzat fill/stroke nélkül */
+SZ.fx=(el,fill,w=1.6)=>`<g transform="translate(1.6 1.1)" fill="${fill}" stroke="none">${el}</g><g fill="url(#rast)" stroke="none">${el}</g><g fill="none" stroke="#1C1C1C" stroke-width="${w}" stroke-linejoin="round" filter="url(#ink)">${el}</g>`;
 SZ.svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 SZ.rd=(l,v)=>`<div class="rd"><span>${l}</span><b>${v}</b></div>`;
 SZ.vd=(t,ok,y,n)=>`${t}: <b class="${ok?'y':'n'}">${ok?y:n}</b>`;
