@@ -71,10 +71,10 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap
 <header class="head">
  <div class="run"><span><a class="back" href="index.html#tema-fiz11-4">← IV. Körmozgás és bolygómozgás</a> · KG2 · A centripetális erő</span><span class="k" id="prog"></span></div>
  <h1>A centripetális erő: döntések a kanyarban</h1>
- <details class="hogyan" id="hogyan"><summary>Kötelező: 6–10. · ismétlés: 1–5. · bónusz: 11–16. · füzetben dolgozz · <span class="m">g = 10 m/s²</span> <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Ha elakadsz, kérj segítséget. A <b>Megoldás</b> gombbal ellenőrizheted az eredményeidet, utána jön a szimuláció és néhány kérdés. Minden kérdés döntés: előbb számolj, aztán dönts! Kötelező az otthoni 6–10. feladat. Az órai 1–5. feladatot ismétlésként bármikor újra megnézheted, a 11–15. bónusz.</p></details>
+ <details class="hogyan" id="hogyan"><summary>Ugyanaz a feladatsor, mint a nyomtatott lapon · kattints egy feladatra a megoldáshoz · ★ = bónusz · <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Kattints a feladatra: a részkérdések alatt beírhatod az eredményeidet, ha elakadsz, kérj segítséget. Ha megvan a megoldás, jön a szimuláció és néhány kérdés. Órán annyit oldunk meg, amennyi belefér, a többit otthon fejezd be. Kötelező minden feladat, ami nem bónusz (★): 1–10..</p></details>
  <script>try{const k='rf-hogyan-fiz11-4-k2',d=document.getElementById('hogyan');if(!localStorage.getItem(k))d.open=true;localStorage.setItem(k,'1')}catch(e){}</script>
  <div class="ctl noprint" id="gyak" hidden></div>
- <nav class="tabs" id="tabs" role="tablist" aria-label="Feladatok"></nav>
+ 
 </header>
 
 <style>
@@ -131,7 +131,8 @@ h3{font-size:22px;margin:0 0 4px}
 .exp{display:none;margin-top:8px;padding:8px 12px;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--field) 60%,transparent)}.exp.on{display:block}
 .navb{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--hair);padding-top:14px}
 </style>
-<main id="main"></main>
+<section id="lap" class="lap"></section>
+<main id="main" hidden></main>
 </div>
 
 <script src="assets/abra-fiz.js"></script>
@@ -323,6 +324,9 @@ const TASKS=[
 
 /* ================= SZIMULÁCIÓK ================= */
 const FIG={};
+const LAP={"1": {"fej": "<b>1. Esős kanyar.</b> Egy autó 54 km/h-val érkezik egy 50 m sugarú, vízszintes kanyarba. Esős úton a gumi és az aszfalt közti tapadási súrlódási együttható μ = 0,3.", "reszek": ["<i>a) Dönts!</i> Elég ez ahhoz, hogy az autó ne csússzon ki a kanyarból?", "<i>b)</i> Legfeljebb mekkora sebességgel (km/h) vehető be a kanyar esőben?", "<i>c) Számít?</i> Más-e a határ egy személyautóra és egy kamionra? Rajzold meg az autóra ható erőket szemből!"]}, "2": {"fej": "<b>2. Óriáscentrifuga (Rotor).</b> A vidámparki Rotor 5 m átmérőjű, függőleges tengelyű henger. Az utasok a falnak dőlnek, a henger forogni kezd, majd a padló lesüllyed. A ruha és a fal között μ = 0,2.", "reszek": ["<i>a)</i> Rajzold meg a falon „tapadó” utasra ható erőket! Melyik erő a centripetális erő, és melyik tartja meg a súlyát?", "<i>b) Dönts!</i> A gépész 40 fordulat/perc fordulatszámot állít be. Fennmaradnak az utasok a falon?", "<i>c)</i> Legalább hány fordulat/perc kell?", "<i>d) Számít?</i> Előbb csúszik le egy nehezebb utas? Hányszor akkora erővel nyomja a fal az utast, mint a súlya? (SZZS Fizika 3. téma alapján)"]}, "3": {"fej": "<b>3. Kanyarodó repülőgép.</b> Egy leszálláshoz készülődő, utasokkal együtt 200 tonnás repülőgép 300 km/h sebességgel, 30°-os dőléssel vízszintes síkú kanyart ír le. A felhajtóerő (A) a szárnyak síkjára merőleges (itt g = 9,8 m/s²).", "reszek": ["<i>a) Dönts!</i> A gépnek legfeljebb 1,5 km sugarú íven kell a leszállópálya tengelyébe fordulnia. Elég ehhez a 30°-os dőlés?", "<i>b)</i> Mekkora a gépre ható felhajtóerő?", "<i>c) Dönts!</i> Az utasok legfeljebb 1,2-szeres terhelést (A/G ≤ 1,2) érezhetnek. Belefér a forduló? (A 2015. októberi emelt szintű érettségi feladata alapján.)"]}, "4": {"fej": "<b>4. Döntött versenypálya.</b> Egy versenypálya íve 200 m sugarú, az út 30°-kal dől a kör középpontja felé.", "reszek": ["<i>a)</i> Mekkora sebességnél nincs szükség súrlódásra ahhoz, hogy az autó a pályán maradjon?", "<i>b) Dönts!</i> Jeges úton (súrlódás nélkül) egy autó 100 km/h-val halad. Megtartja a pályát? Ha nem, merre csúszik?", "<i>c) Számít?</i> Számít az autó tömege?"]}, "5": {"fej": "<b>5. Kúpinga a patak fölött.</b> Egy fa vízszintes ágához 8 m-es kötelet rögzítettek egy kötélhinta-karabínerrel, amely legfeljebb 1,2 kN-t bír. Egy 70 kg-os diák úgy „repül át” a 12 m széles patak fölött, hogy kúpingaként vízszintes körön kering, amelynek átmérője éppen a patak szélessége.", "reszek": ["<i>a)</i> Mekkora szöget zár be a kötél a függőlegessel?", "<i>b) Dönts!</i> Bírja a karabíner?", "<i>c)</i> Mekkora sebességgel kering, és mennyi idő alatt ér át a túlpartra (fél kör)?", "<i>d)</i> Legfeljebb mekkora szögben lendülhet ki?", "<i>e)</i> Mi a közös a 3., 4. és 5. feladatban? Mitől függ a szög?"]}, "6": {"fej": "<b>6. Vödör függőleges körben.</b> Egy vödörben 2 kg víz van, 0,8 m sugarú függőleges körön forgatjuk.", "reszek": ["<i>a) Dönts!</i> Ha egy kör 2 s-ig tart, kiömlik a víz a pálya tetején?", "<i>b)</i> Legfeljebb mekkora lehet a periódusidő?", "<i>c)</i> Ha egy kör 1,2 s, mekkora erővel nyomja a vödör alja a vizet a pálya tetején és alján? Rajzold meg az erőket!"]}, "7": {"fej": "<b>7. Hullámvasút.</b> Egy hullámvasút kocsija 12 m/s-mal ér a 16 m sugarú függőleges hurok tetejére.", "reszek": ["<i>a) Dönts!</i> Végigmegy a hurkon úgy, hogy a kocsi a sínen marad (biztosító kerekek nélkül)?", "<i>b)</i> Legfeljebb mekkora sugarú lehet a hurok ennél a sebességnél?", "<i>c)</i> Egy 14,4 m sugarú hurok tetején a kocsi 12 m/s-mal halad. Mekkora erővel nyomja az ülés a 60 kg-os utast a hurok alján? (Használd az energiamegmaradást, a súrlódás elhanyagolható!)"]}, "8": {"fej": "<b>8. Autópálya-kanyar.</b> Egy 300 m sugarú autópálya-kanyart 12°-kal döntöttek meg a kör középpontja felé.", "reszek": ["<i>a) Dönts!</i> Elég ez ahhoz, hogy jeges úton 108 km/h-nál se kelljen súrlódás?", "<i>b)</i> Mekkora dőlésszög kellene?", "<i>c)</i> Mekkora sebességnél nincs szükség súrlódásra a 12°-os kanyarban?"]}, "9": {"fej": "<b>9. Kúpinga.</b> Egy 100 g-os golyót 50 cm-es fonálon kúpingaként pörgetünk, egy kör 1,2 s-ig tart.", "reszek": ["<i>a) Dönts!</i> Kilendül a fonál legalább 30°-ra?", "<i>b)</i> Mekkora a fonálerő?", "<i>c) Számít?</i> Lehet-e a periódusidő 1,5 s? Mekkora a legnagyobb lehetséges periódusidő?"]}, "10": {"fej": "<b>10. Erőmérős forgó kiskocsi.</b> Egy kiskocsit erőmérőhöz kötve 0,4 m sugarú vízszintes körön, másodpercenként 2 fordulattal pörgetünk. Az erőmérő méréshatára 5 N.", "reszek": ["<i>a) Dönts!</i> Megpörgethető így a 120 g-os kocsi?", "<i>b)</i> Legfeljebb mekkora tömegű kocsi pörgethető így?", "<i>c)</i> A 120 g-os kocsit legfeljebb hány fordulat/s-mal pörgethetjük?"]}, "11": {"fej": "<b>11. Döntött kanyar súrlódással.</b> Egy 100 m sugarú kanyar 20°-kal dől befelé, a tapadási súrlódási együttható 0,3.", "reszek": ["<i>a) Dönts!</i> Bármilyen sebességgel bevehető a kanyar 30 és 100 km/h között?", "<i>b)</i> Mekkora a legkisebb és a legnagyobb sebesség, amellyel az autó nem csúszik meg?"]}, "12": {"fej": "<b>12. Platós autó a kanyarban.</b> Egy platós autó platóján rögzítetlen láda áll, a láda és a plató között μ = 0,4.", "reszek": ["<i>a) Dönts!</i> Bevehető a 40 m sugarú vízszintes kanyar 72 km/h-val úgy, hogy a láda nem csúszik meg?", "<i>b)</i> Legfeljebb mekkora sebesség engedhető meg?", "<i>c)</i> Magyarázd meg a láda mozgását a földről (inerciarendszerből) és a platóról (forgó rendszerből) nézve is!"]}, "13": {"fej": "<b>13. Gyöngy a forgó karikán.</b> Egy 20 cm sugarú, függőleges síkú drótkarikán súrlódás nélkül mozgó gyöngy van. A karika a függőleges átmérője körül forog.", "reszek": ["<i>a) Dönts!</i> Felemelkedik a gyöngy a karika aljáról, ha a karika másodpercenként 1 fordulatot tesz?", "<i>b)</i> Másodpercenként 2 fordulatnál mekkora θ szögnél nyugszik meg a gyöngy?", "<i>c)</i> Mekkora fordulatszám fölött emelkedik fel?"]}, "14": {"fej": "<b>14. Érme a gyűjtőtölcsérben.</b> Egy kúp alakú adománygyűjtő tölcsér fala 30°-os szöget zár be a vízszintessel. Az érme a falon vízszintes köröket ír le (a súrlódást hanyagoljuk el).", "reszek": ["<i>a)</i> Mekkora sebességgel kering az érme 20 cm sugarú körön, és mennyi ideig tart egy kör?", "<i>b) Dönts!</i> Igaz, hogy kétszer akkora sugárnál egy kör kétszer annyi ideig tart?"]}, "15": {"fej": "<b>15. Kanyarodó kerékpáros.</b> Egy kerékpáros 18 km/h-val halad egy 10 m sugarú kanyarban nedves úton, ahol μ = 0,2.", "reszek": ["<i>a) Dönts!</i> Megcsúszik a kerékpár?", "<i>b)</i> Mekkora szögben kell bedőlnie?", "<i>c)</i> Legfeljebb mekkora sebességgel (km/h) veheti be a kanyart?"]}, "16": {"fej": "<b>16. Forgó csonkakúp. </b>Egy vidámparki forgó „csonkakúp” fala felfelé szűkül: a fal 10°-ot zár be a függőlegessel, az alsó sugár 3 m, a magasság 5,6 m. Percenként 34 fordulatot tesz, a ruha és a fal között μ = 0,5. A fal belső oldalára simuló utast különböző magasságokban „elengedjük” (g = 10 m/s²).", "reszek": ["<i>a) Dönts! Hol tapad meg az utas: csak a fal alsó részén, csak a felső részén, mindenhol vagy sehol?</i>", "<i>b) Milyen magasságig tapad (a fal aljától mérve)?</i>", "<i>c) Dönts! Ahol nem tapad, merre indul el? Megtapad-e végül valahol?</i>"]}};
+const LAPKEP={"2": "bemutatok/kep/rotor.jpg", "3": "assets/kep/kg2/f3.png", "4": "assets/kep/kg2/f4.png", "5": "assets/kep/kg2/f5.png", "13": "assets/kep/kg2/f13.png", "16": "assets/kep/kg2/f16.png"};
+const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>a</i><sub>cp</sub> = <i>v</i>²/<i>r</i> = <i>r</i><i>ω</i>²</span> · <span class=\"eqi\"><i>F</i><sub>cp</sub> = <i>m</i><i>v</i>²/<i>r</i> = <i>m</i><i>r</i><i>ω</i>²</span> · <span class=\"eqi\"><i>F</i><sub>s</sub> ≤ <i>μ</i><i>F</i><sub>ny</sub></span> · <span class=\"eqi\"><i>ω</i> = Δ<i>α</i>/Δ<i>t</i> = 2π/<i>T</i> = 2π<i>f</i></span> · <span class=\"eqi\"><i>g</i> = 10 m/s²</span><i class=\"alj\">Minden kérdés döntés: előbb számold ki a döntéshez szükséges mennyiséget, aztán dönts, és indokolj! A ★ bónusz feladatot jelöl.</i>";
 const W={};let anim=null;
 const S2=id=>+$(id).value;
 const rd=(l,v)=>`<div class="rd"><span>${l}</span><b>${v}</b></div>`;
@@ -398,43 +402,56 @@ const state=TASKS.map((t,i)=>Object.assign({ok:t.parts.map(()=>false),hn:0,stage
 let pont=saved.pont||0;
 function extDone(){try{return !!(JSON.parse(store.getItem(STA.ext))||{}).kesz?.[0]}catch(e){return false}}
 TASKS.forEach((t,i)=>{if(t.external)state[i].done=extDone();});
-function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,kesz:state.slice(5,10).map(s=>s.done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,kesz:KOT().map(i=>state[i].done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
 function naplo(i){const s=state[i],L=TASKS[i].level;const ered=s.full&&!s.ok.every(Boolean)?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+TASKS[i].id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p;}
 function checkDone(i){const s=state[i];if(!s.done&&(s.ok.every(Boolean)||s.full)){s.done=true;naplo(i);}save();tabs();}
 let cur=0;
-function gyakGomb(){const k=state.slice(5,10).filter(s=>s.done).length,g=$('gyak');if(!g)return;g.hidden=k<5;g.innerHTML=`<a class="btn main" href="gyakorlo-fiz11.html#fiz11-4-k2">Gyakorlás: a témakör eddigi leckéi →</a><a class="btn" href="gyakorlo-fiz11.html#mind-fiz11-4-k2">Gyakorlás: minden eddigi témakör →</a>`;}
-function tabs(){gyakGomb();$('tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab${state[i].done?' kesz':''}" role="tab" aria-selected="${i===cur}" data-i="${i}" title="${t.id}. ${t.title} · ${t.grp==='Órán'?'Órán · ismétlés':t.grp==='Otthon'?'Otthon · kötelező':t.grp}" aria-label="${t.id}. ${t.title}, ${t.grp==='Órán'?'órán, ismétlés':t.grp==='Otthon'?'otthon, kötelező':t.grp}${state[i].done?', kész':''}"><span class="tsz">${t.id}</span></button>`).join('');
- $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
- const o=state.slice(0,5).filter(s=>s.done).length,k=state.slice(5,10).filter(s=>s.done).length,b=state.slice(10).filter(s=>s.done).length;$('prog').textContent=`kötelező (otthoni) ${k}/5 kész · órai ismétlés ${o}/5 · bónusz ${b}/5 · ${pont} pont`;}
+function gyakGomb(){const k=KOT().filter(i=>state[i].done).length,g=$('gyak');if(!g)return;g.hidden=k<KOT().length;g.innerHTML=`<a class="btn main" href="gyakorlo-fiz11.html#fiz11-4-k2">Gyakorlás: a témakör eddigi leckéi →</a><a class="btn" href="gyakorlo-fiz11.html#mind-fiz11-4-k2">Gyakorlás: minden eddigi témakör →</a>`;}
+const KOT=()=>TASKS.map((t,i)=>i).filter(i=>TASKS[i].grp!=='Bónusz');
+function tabs(){gyakGomb();TASKS.forEach((t,i)=>{const a=$('fl'+i);if(a)a.classList.toggle('kesz',!!state[i].done);});
+ const k=KOT().filter(i=>state[i].done).length,bo=TASKS.filter(t=>t.grp==='Bónusz'),b=TASKS.filter((t,i)=>t.grp==='Bónusz'&&state[i].done).length;
+ $('prog').textContent=`kötelező ${k}/${KOT().length} kész`+(bo.length?` · bónusz ${b}/${bo.length}`:'')+` · ${pont} pont`;}
+let MCel=null;const MC=()=>MCel||$('main');
+function leall(){if(typeof anim!=='undefined'&&anim){cancelAnimationFrame(anim);anim=null;}if(typeof aktSzim!=='undefined'&&aktSzim){try{aktSzim.stop()}catch(e){}aktSzim=null;}}
+function zar(){if(!MCel)return;leall();const a=MCel.closest('.fl');MCel.innerHTML='';MCel.hidden=true;a.querySelector('.flstat').hidden=false;a.classList.remove('nyitva');MCel=null;}
+function nyit(i){if(i<0||i>=TASKS.length)return;zar();const a=$('fl'+i);MCel=a.querySelector('.flmunka');a.querySelector('.flstat').hidden=true;MCel.hidden=false;a.classList.add('nyitva');
+ show(i);const z=document.createElement('button');z.className='btn quiet flzar noprint';z.type='button';z.textContent='Bezár (vissza a feladatlaphoz)';z.onclick=()=>{const j=i;zar();$('fl'+j).scrollIntoView({block:'start'});};MCel.prepend(z);
+ try{history.replaceState(null,'','#f'+TASKS[i].id)}catch(e){}
+ setTimeout(()=>a.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+function lap(){let h=`<div class="osszef">${OSSZEF}</div>`;
+ TASKS.forEach((t,i)=>{const L=LAP[t.id]||{};const kep=LAPKEP[t.id];const bon=t.grp==='Bónusz';
+  let fej=L.fej||`<b>${t.id}. ${t.title}.</b> ${t.text}`;if(bon)fej=fej.replace(/<\/b>/,' ★</b>');
+  h+=`<article class="fl${bon?' bon':''}" id="fl${i}"><div class="flstat" tabindex="0" role="button" aria-label="${t.id}. feladat: ${t.title} – megnyitás">${kep?`<img class="flkep" src="${kep}" alt="">`:''}<p class="flfej">${fej}</p>${(L.reszek||[]).map(r=>`<p class="flr">${r}</p>`).join('')}<p class="flny noprint"><span class="pipa">kész · </span>Megoldom →</p></div><div class="flmunka" hidden></div></article>`;});
+ $('lap').innerHTML=h;$('lap').querySelectorAll('.flstat').forEach((e,i)=>{e.onclick=()=>nyit(i);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();nyit(i);}}});tabs();}
 function show(i){szimKi();cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}if(aktSzim){aktSzim.stop();aktSzim=null;}const t=TASKS[i],st=state[i];
- if(t.external){st.done=extDone();$('main').innerHTML=`<section class="task1"><div class="txt"><p class="tcim"><span class="fsz">${t.id}.</span><span>${t.title} <span class="fszint">· ${t.level}. szint · ${t.grp==='Órán'?'órán, ismétlés':t.grp==='Otthon'?'otthon, kötelező':t.grp}</span></span></p><div class="tszoveg">${t.text}</div><div class="ctl"><a class="btn main" href="${t.external}">Megnyitás: érettségi feladat pontozással →</a></div>${st.done?'<p class="small">Ezt a feladatot már megoldottad.</p>':''}</div><div></div></section><div class="navb noprint"><button class="btn" id="bP">← ${TASKS[i-1].id}. feladat</button><button class="btn" id="bN">${TASKS[i+1].id}. feladat →</button></div>`;tabs();$('bP').onclick=()=>show(i-1);$('bN').onclick=()=>show(i+1);return;}
+ if(t.external){st.done=extDone();MC().innerHTML=`<section class="task1"><div class="txt"><p class="tcim"><span class="fsz">${t.id}.</span><span>${t.title} <span class="fszint">· ${t.level}. szint · ${t.grp==='Bónusz'?'★ bónusz':'kötelező'}</span></span></p><div class="tszoveg">${t.text}</div><div class="ctl"><a class="btn main" href="${t.external}">Megnyitás: érettségi feladat pontozással →</a></div>${st.done?'<p class="small">Ezt a feladatot már megoldottad.</p>':''}</div><div></div></section><div class="navb noprint"><button class="btn" id="bP">← ${TASKS[i-1].id}. feladat</button><button class="btn" id="bN">${TASKS[i+1].id}. feladat →</button></div>`;tabs();$('bP').onclick=()=>nyit(i-1);$('bN').onclick=()=>nyit(i+1);return;}
  const ans=st.stage>=1;
- let h=`<section class="task1"><div class="txt"><p class="tcim"><span class="fsz">${t.id}.</span><span>${t.title} <span class="fszint">· ${t.level}. szint · ${t.grp==='Órán'?'órán, ismétlés':t.grp==='Otthon'?'otthon, kötelező':t.grp}</span></span></p><div class="tszoveg">${t.text}</div><div class="parts">`;
+ let h=`<section class="task1"><div class="txt"><p class="tcim"><span class="fsz">${t.id}.</span><span>${t.title} <span class="fszint">· ${t.level}. szint · ${t.grp==='Bónusz'?'★ bónusz':'kötelező'}</span></span></p><div class="tszoveg">${t.text}</div><div class="parts">`;
  t.parts.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q"><b class="l">${L})</b> ${p.q}</p><div class="ans" ${ans?'':'hidden'}>`;
   if(p.choice)h+=`<div class="ch">${p.choice.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}"><b class="bj">${'ABCDEFG'[k]})</b> ${c}</button>`).join('')}</div>`;
-  else h+=`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.unit}</span></div>`;
+  else if(p.info)h+='';else h+=`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.unit}</span></div>`;
   h+=`<div class="fb" id="fb${j}" role="status"></div><div class="sol" id="so${j}">${p.sol}</div></div></div>`;});
  h+=`</div><div class="ctl noprint"><button class="btn" id="bH"></button><button class="btn main" id="bM" ${ans?'hidden':''}>Megoldás</button><button class="btn main" id="bC" ${ans?'':'hidden'}>Ellenőrzés</button><button class="btn quiet" id="bS" ${ans?'':'hidden'}>Teljes megoldás mutatása</button><button class="btn main" id="bT" hidden>Tovább: kísérletezz! →</button></div><div class="hints" id="hs"></div></div>
   <div class="oldal">${t.fig?`<figure style="margin:0 0 14px"><div class="plate">${FIG[t.fig]()}</div><figcaption class="cap">${t.figcap||''}</figcaption></figure>`:''}${abraKell(t)?`<div id="sfig" hidden>${ABRA.html(ABRA_MAP['k2-'+t.id])}</div>`:''}</div></section>`;
  h+=`<section class="stage lab2" id="s2" ${st.stage>=2?'':'hidden'}><h3>Kísérletezz, és válaszolj!</h3><div class="labg"><div class="wid" id="wid"></div><div id="quiz"></div></div></section>`;
  h+=`<div class="navb noprint"><button class="btn" id="bP" ${i?'':'disabled'}>← ${i?TASKS[i-1].id+'. feladat':''}</button><button class="btn" id="bN" ${i<TASKS.length-1?'':'disabled'}>${i<TASKS.length-1?TASKS[i+1].id+'. feladat':''} →</button></div>`;
- $('main').innerHTML=h;tabs();
- for(let k=0;k<st.hn;k++)addHint(t,k);updH();
+ MC().innerHTML=h;tabs();
+ for(let k=0;k<st.hn;k++)addHint(t,k);updH();if(!t.widget)$('bT').classList.add('nincs');if(t.parts.every(p=>p.info)){$('bH').classList.add('nincs');$('bM').hidden=true;$('bC').hidden=true;$('bS').hidden=false;$('bS').textContent='Részletes megoldás mutatása';MC().querySelectorAll('.ans').forEach(x=>x.hidden=false);}
  st.ok.forEach((o,j)=>{if(o||st.full)$('so'+j).classList.add('on');if(o)markUI(j,true,'Helyes!');});
  if(st.ok.some(Boolean)||st.full)$('bT').hidden=st.stage>=2;
  if(st.ok.some(Boolean)||st.full)abraMutat();
- $('main').querySelectorAll('.sol').forEach(x=>szin(x,t));
+ MC().querySelectorAll('.sol').forEach(x=>szin(x,t));
  if(st.stage>=2)openLab(i);
  $('bH').onclick=()=>{if(st.hn<t.hints.length){addHint(t,st.hn);st.hn++;updH();save();}};
- $('bM').onclick=()=>{st.stage=1;save();$('main').querySelectorAll('.ans').forEach(x=>x.hidden=false);$('bM').hidden=true;$('bC').hidden=false;$('bS').hidden=false;const f=$('main').querySelector('.in');if(f)f.focus({preventScroll:true});};
+ $('bM').onclick=()=>{st.stage=1;save();MC().querySelectorAll('.ans').forEach(x=>x.hidden=false);$('bM').hidden=true;$('bC').hidden=false;$('bS').hidden=false;const f=MC().querySelector('.in');if(f)f.focus({preventScroll:true});};
  $('bC').onclick=()=>check(i);
  $('bS').onclick=()=>{st.full=true;abraMutat();t.parts.forEach((_,j)=>$('so'+j).classList.add('on'));if(st.stage<2)$('bT').hidden=false;checkDone(i);};
  $('bT').onclick=()=>{st.stage=2;save();$('bT').hidden=true;$('s2').hidden=false;openLab(i);$('s2').scrollIntoView({behavior:'smooth',block:'start'});};
- $('bP').onclick=()=>i&&show(i-1);$('bN').onclick=()=>i<TASKS.length-1&&show(i+1);
- $('main').querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check(i);}));
- $('main').querySelectorAll('.part .opt').forEach(b=>b.onclick=()=>choose(i,+b.dataset.j,+b.dataset.k,b));}
-function openLab(i){const t=TASKS[i];W[t.widget]($('wid'),t.cfg||{});renderQuiz(i);}
+ $('bP').onclick=()=>i&&nyit(i-1);$('bN').onclick=()=>i<TASKS.length-1&&nyit(i+1);
+ MC().querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check(i);}));
+ MC().querySelectorAll('.part .opt').forEach(b=>b.onclick=()=>choose(i,+b.dataset.j,+b.dataset.k,b));}
+function openLab(i){const t=TASKS[i];if(!t.widget)return;W[t.widget]($('wid'),t.cfg||{});renderQuiz(i);}
 function renderQuiz(i){const t=TASKS[i],st=state[i];setTimeout(()=>document.querySelectorAll('#quiz .exp').forEach(x=>szin(x,t)),0);
  $('quiz').innerHTML=t.quiz.map((q,n)=>`<div class="card"><h4>${n+1}. ${q.check?'Feladat a szimulációval':'Kérdés'}</h4><p>${q.q}</p>`+
   (q.opts?`<div class="ch">${q.opts.map((o,k)=>`<button class="opt" data-n="${n}" data-k="${k}"><b class="bj">${'ABCDEFG'[k]})</b> ${o}</button>`).join('')}</div>`:`<button class="btn main" data-c="${n}">Ellenőrzés</button>`)+
@@ -454,7 +471,7 @@ function abraMutat(){const f=$('sfig');if(f)f.hidden=false;}
 function addHint(t,k){const[hh,tx]=t.hints[k];const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${hh}</h4><p>${tx}</p>`;$('hs').appendChild(d);szin(d,t);}
 function markUI(j,ok,msg){const f=$('fb'+j);f.className='fb on '+(ok?'ok':'bad');f.innerHTML=icon(ok)+'<span>'+msg+'</span>';}
 function mark(i,j,ok,msg){markUI(j,ok,msg);const st=state[i];if(ok){st.ok[j]=true;$('so'+j).classList.add('on');abraMutat();if(st.stage<2)$('bT').hidden=false;}else st.err++;checkDone(i);}
-function check(i){const t=TASKS[i];t.parts.forEach((p,j)=>{if(p.choice)return;const raw=$('in'+j).value.trim();if(!raw)return;const v=parse(raw);
+function check(i){const t=TASKS[i];t.parts.forEach((p,j)=>{if(p.choice||p.info)return;const raw=$('in'+j).value.trim();if(!raw)return;const v=parse(raw);
  if(isNaN(v))return markUI(j,false,'Ezt nem tudom számként értelmezni. Példa: 1023 vagy 2,72e-3.');
  const ok=p.tol===0?v===p.ans:Math.abs(v-p.ans)<=Math.abs(p.ans)*p.tol;
  if(ok)return mark(i,j,true,'Helyes!');
@@ -464,10 +481,10 @@ function choose(i,j,k,b){const p=TASKS[i].parts[j];b.parentNode.querySelectorAll
 function szimMod(){const m=/#szim-(\d+)/.exec(location.hash);if(!m)return false;const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i<0||!TASKS[i].widget)return false;
  cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i];
  $('main').innerHTML=`<section class="stage lab2"><p class="tcim">Szimuláció · ${t.id}. feladat</p><h3>${t.title}</h3><div class="labg"><div class="wid" id="wid"></div><div id="quiz"></div></div><div class="ctl noprint" style="margin-top:14px"><button class="btn main" id="bF">A ${t.id}. feladat megnyitása</button><a class="btn" href="index.html#szimulaciok">← Minden szimuláció</a></div></section>`;
- tabs();openLab(i);$('bF').onclick=()=>show(i);setTimeout(()=>{const m=$('main');if(m)m.scrollIntoView({block:'start'})},60);return true;}
+ $('main').hidden=false;$('lap').hidden=true;tabs();openLab(i);$('bF').onclick=()=>{$('main').hidden=true;$('lap').hidden=false;nyit(i);};setTimeout(()=>{const m=$('main');if(m)m.scrollIntoView({block:'start'})},60);return true;}
 const szimKi=()=>{if(/^#szim-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
-if(!szimMod())show(0);
-window.addEventListener('hashchange',()=>{szimMod()});
+lap();if(!szimMod()){const m=/^#f(\d+)$/.exec(location.hash);if(m){const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i>=0)nyit(i);}}
+window.addEventListener('hashchange',()=>{if(szimMod())return;const m=/^#f(\d+)$/.exec(location.hash);if(m){$('main').hidden=true;$('lap').hidden=false;const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i>=0&&!(MCel&&MCel.closest('#fl'+i)))nyit(i);}});
 
 }
 </script>
@@ -517,6 +534,35 @@ tr.cur td{background:#E2E1DD!important}
 .run a:hover,.mt button:hover,.mt button:focus-visible{background:#E2E1DD!important}
 .tszov [data-d].on{background:#E2E1DD!important}
 .run{border-bottom-color:#D6D5D1}
+</style>
+<style>/* 2026.12.10.: a lecke = a nyomtatott feladatlap */
+.lap{margin-top:12px}
+.osszef{border:1px solid var(--ink);padding:8px 14px;margin:6px 0 10px;font-size:18px;line-height:1.6}
+.osszef i.alj{display:block;font-size:16px;color:var(--ink2)}
+.fl{border-top:1px solid var(--hair);padding:10px 0;scroll-margin-top:8px}
+.flstat{cursor:pointer;display:flow-root;padding:6px 10px;margin:0 -10px;border-radius:0}
+.flstat:hover,.flstat:focus-visible{background:color-mix(in srgb,var(--field) 75%,transparent);outline:none}
+.flfej{font-size:clamp(18px,.7vw + 11px,20px);line-height:1.45;margin:0 0 .25em}
+.flr{margin:.12em 0 .12em 1.5em;font-size:clamp(17px,.6vw + 11px,19px);line-height:1.4}
+.flkep{float:right;max-width:min(34%,290px);max-height:230px;margin:2px 0 8px 18px;object-fit:contain}
+.flny{margin:.35em 0 0;font:14px Arimo,Arial,sans-serif;color:var(--ink2)}
+.flstat:hover .flny{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.flny .pipa{display:none;color:var(--ok);font-weight:700}.fl.kesz .flny .pipa{display:inline}
+.fl.kesz .flfej b:first-child{box-shadow:inset 0 -2px 0 var(--ok)}
+.fl.nyitva{border-top:1.5px solid var(--ink)}
+.flzar{margin:0 0 4px;padding:6px 0;border:0;background:transparent;color:var(--ink2);font:14px Arimo,Arial,sans-serif;cursor:pointer;min-height:36px}
+.flzar:hover{color:var(--ink);text-decoration:underline}
+.flmunka .task1{margin-top:4px}
+.labg{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:900px){.labg{grid-template-columns:minmax(0,1fr)}}
+.wid{position:static}
+.nincs{display:none!important}
+.task1:has(img.mkep){grid-template-columns:minmax(0,1fr)}.task1:has(img.mkep) .part .q b.l{display:none}
+
+.sol img.mkep{display:block;max-width:100%;height:auto;margin:4px 0;background:#fff}
+.wid .szimdoboz{font-size:17px}
+.sl{grid-template-columns:9em minmax(0,1fr) 6em;font-size:16px;color:var(--ink)}
+@media print{.flny,.flzar{display:none}.flmunka{display:none}}
 </style>
 </body>
 </html>

@@ -12,12 +12,12 @@
 /* VOICE: nyugodt tankönyvi hang, tegező, lépésenként érvelő.
    IDEA: az SH atlasz Fizika lapja – ábratábla és szöveg egymás mellett; öt házi feladat egy füzetlapon.
    PICTURE: feladatonként egy működő ábra (fogaskerekek, óriáskerekek, földgömb-metszet, centrifugálási grafikon).
-   COLOUR and TYPE: Könyv arculat – #F4F3F0 papír, fekete tinta, citromsárga teendő; Tinos, Arimo, STIX Two Text.
+   COLOUR and TYPE: Könyv arculat – #ECEDE8 papír, fekete tinta, citromsárga teendő; Tinos, Arimo, STIX Two Text.
    LAYOUT: fent a feladatválasztó, alatta a feladat két hasábban (szöveg + ábra), majd a megoldás. */
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#F4F3F0;--ink:#1C1C1C;--ink2:#585A55;--field:#FFFFFF;--hair:#D6D5D1;--hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ECEDE8;--ink:#1C1C1C;--ink2:#585A55;--field:#F5F5F2;--hair:#C6C7C1;--hl:#EDE168;--ok:#2C6B37;--bad:#B3302A;--okf:#9DCB8C;--badf:#EC8F86}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Tinos,"Times New Roman",serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.32;background:radial-gradient(120% 90% at 50% 40%,transparent 65%,rgba(60,60,58,.05)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .34  0 0 0 .5 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(60,62,56,.10)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .36  0 0 0 0 .34  0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.28'/></svg>")}
 .m{font-family:"STIX Two Text","Cambria Math",serif}
 p .m,li .m{white-space:nowrap}
 .k{font-family:Arimo,Arial,sans-serif}
@@ -38,7 +38,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .small{font-size:14px;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body::before{display:none}.noprint{display:none!important}}
-.abra{margin:0 0 12px;max-width:480px}.abra-lap{border:1.25px solid #1C1C1C;background:var(--bg)}.abra-lap svg{display:block;width:100%;height:auto}.abra figcaption{font:700 14px/1.3 Tinos,'Times New Roman',serif;margin:.35em 0 0}
+.abra{margin:0 0 12px;max-width:480px}.abra-lap{border:1.25px solid #1C1C1C;background:#ECEDE8}.abra-lap svg{display:block;width:100%;height:auto}.abra figcaption{font:700 14px/1.3 Tinos,'Times New Roman',serif;margin:.35em 0 0}
 .tcim{font:700 14px/1.3 Arimo,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
 .tszoveg{font-size:20px;line-height:1.55}.tszoveg p{margin:0 0 .6em}
 .parts{margin-top:6px}.parts .part{border-top:0;padding:4px 0 6px}.parts .part .q{font-size:19px;margin:0}.parts .part .q b.l{display:inline-block;width:1.6em}
@@ -46,7 +46,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .opt .bj{font-family:Arimo,Arial,sans-serif;font-size:14px;margin-right:.35em}
 .oldal:empty{display:none}
 @media(max-width:600px){.eqi{white-space:normal}.sol{overflow-x:auto}}
-
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -70,11 +70,10 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap
 <div class="wrap">
 <header class="head">
  <div class="run"><span><a class="back" href="index.html#tema-fiz11-4">← IV. Körmozgás és bolygómozgás</a> · KG1 · Egyenletes körmozgás</span><span class="k" id="prog"></span></div>
- <h1>Körmozgás otthon: öt feladat</h1>
- <details class="hogyan" id="hogyan"><summary>5 feladat · füzetben dolgozz · <span class="m">g = 10 m/s²</span> <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Ha elakadsz, kérj segítséget. A <b>Megoldás</b> gombbal ellenőrizheted az eredményeidet, utána jön a szimuláció és néhány kérdés.</p></details>
- <script>try{const k='rf-hogyan-fiz11-4-k1',d=document.getElementById('hogyan');if(!localStorage.getItem(k))d.open=true;localStorage.setItem(k,'1')}catch(e){}</script>
+ <h1>Egyenletes körmozgás</h1>
+ <details class="hogyan" id="hogyan"><summary>Ugyanaz a feladatsor, mint a nyomtatott lapon · kattints egy feladatra a megoldáshoz · ★ = bónusz · <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Kattints a feladatra: a részkérdések alatt beírhatod az eredményeidet, ha elakadsz, kérj segítséget. Ha megvan a megoldás, jön a szimuláció és néhány kérdés. Órán annyit oldunk meg, amennyi belefér, a többit otthon fejezd be. Kötelező minden feladat, ami nem bónusz (★): 1–10. Az 1–5. és a bónusz feladatoknál a részletes megoldás a nyomtatott megoldókulcsból jelenik meg.</p></details>
  <div class="ctl noprint" id="gyak" hidden></div>
- <nav class="tabs" id="tabs" role="tablist" aria-label="Feladatok"></nav>
+ 
 </header>
 
 <style>
@@ -130,7 +129,8 @@ h3{font-size:22px;margin:0 0 4px}
 .exp{display:none;margin-top:8px;padding:8px 12px;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--field) 60%,transparent)}.exp.on{display:block}
 .navb{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--hair);padding-top:14px}
 </style>
-<main id="main"></main>
+<section id="lap" class="lap"></section>
+<main id="main" hidden></main>
 </div>
 
 <script src="assets/abra-fiz.js"></script>
@@ -138,7 +138,7 @@ h3{font-size:22px;margin:0 0 4px}
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
-const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',o:'#94480C',of:'#F2B15E',p:'#773B70',pf:'#C998C6',w:'#1A6990',wf:'#AAD8EC',ink:'#1C1C1C',ink2:'#585A55',path:'#E2E1DD',hair:'#D6D5D1'};
+const C={v:'#1F4E8C',vf:'#8FC3E3',a:'#B3302A',af:'#EC8F86',g:'#2C6B37',gf:'#9DCB8C',o:'#94480C',of:'#F2B15E',p:'#773B70',pf:'#C998C6',w:'#1A6990',wf:'#AAD8EC',ink:'#1C1C1C',ink2:'#585A55',path:'#D6D7D1',hair:'#C6C7C1'};
 const fmt=(x,d=0)=>{const s=x.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.join(',');};
 const sig=(x,n=3)=>{if(!isFinite(x))return'–';if(x===0)return'0';const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x))));return fmt(x,d);};
 const parse=t=>{t=(t||'').trim().replace(/\s| /g,'').replace(/,/g,'.').replace(/[·*x×]10\^?\(?(-?\d+)\)?/i,'e$1');if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t))return NaN;return parseFloat(t);};
@@ -151,7 +151,12 @@ const disc=(cx,cy,r,f)=>shape({fill:`<circle cx="${cx}" cy="${cy}" r="${r}" fill
 
 /* ================= FELADATOK ================= */
 const TASKS=[
-{id:6,title:'A Hold pályája',level:5,
+{id:1,grp:'Órán',title:"Golyós forgató",level:5,text:"<p>A forgatógépet egyenletesen hajtva a regulátor golyói 10 s alatt 45 fordulatot tesznek meg.</p><p><i>a)</i> Mekkora a periódusidő és a fordulatszám (1/s-ban és fordulat/percben)?</p><p><i>b)</i> Mekkora a szögsebesség?</p><p><i>c)</i> Mekkora szöggel fordul el a kar 0,1 s alatt (radiánban és fokban)?</p><p><i>d) Dönts!</i> A gyártó szerint legfeljebb 300 fordulat/perc biztonságos. Belefértünk?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m1.png" alt="A 1. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:2,grp:'Órán',title:"Kerékpár-computer",level:5,text:"<p>A mágnes a küllőn, a tengelytől 12 cm-re van; a kerék átmérője (gumival) 70 cm, a sebesség 18 km/h.</p><p><i>a)</i> Mekkora a kerék szögsebessége?</p><p><i>b)</i> Mekkora sebességgel kering a tengely körül a mágnes, és mekkorával a gumi külső pontja?</p><p><i>c) Számít?</i> Számít-e, hová szereljük a mágnest a küllőn? Milyen adatot kell a computerben beállítani?</p><p><i>d) Dönts!</i> Egy elektromos kerékpár legfeljebb 25 km/h-ig adhat rásegítést. A gazdája a computerbe 2075 mm kerületet állított be, a kijelző 24 km/h-t mutat. Szabályos ez?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m2.png" alt="A 2. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:3,grp:'Órán',title:"Derékszögű kanyar",level:5,text:"<p>Egy autó állandó, 54 km/h nagyságú sebességgel megy végig az R = 50 m sugarú, 90°-os kanyaron (A → B).</p><p><i>a)</i> Szerkeszd meg a sebességváltozás vektorát! Mekkora?</p><p><i>b)</i> Mennyi ideig tart a kanyar? Mekkora az átlagos gyorsulás?</p><p><i>c)</i> Számold ki ugyanezt a kanyar első felére (45°) is!</p><p><i>d)</i> Mihez közelít az átlagos gyorsulás, ha egyre rövidebb ívet nézünk? Számítsd ki!</p><p><i>e) Dönts!</i> Nedves úton legfeljebb 4 m/s² centripetális gyorsulás biztonságos. Bevehető-e így a kanyar 54 km/h-val? Legfeljebb mekkora sebességgel (km/h)?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m3.png" alt="A 3. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:4,grp:'Órán',title:"Vadászgép",level:5,text:"<p>Egy vadászgép 900 km/h sebességgel 800 m sugarú félkörön fordul vissza.</p><p><i>a)</i> Mennyi ideig tart a forduló?</p><p><i>b)</i> Mekkora a szögsebesség?</p><p><i>c)</i> Mekkora a centripetális gyorsulás? Hányszorosa ez g-nek?</p><p><i>d) Dönts!</i> Egy kiképzett pilóta nyomóruhában rövid ideig 9 g-t visel el. Belefér a manőver?</p><p><i>e)</i> Legalább mekkora sugarú fordulót tervezzenek ugyanekkora sebességnél?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m4.png" alt="A 4. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:5,grp:'Órán',title:"Vödör víz",level:5,text:"<p>Egy vödör vizet függőleges síkú, 0,8 m sugarú körpályán forgatunk.</p><p><i>a)</i> Legalább mekkora centripetális gyorsulás kell a pálya tetején, hogy a víz ne ömöljön ki?</p><p><i>b)</i> Legfeljebb mekkora lehet a periódusidő?</p><p><i>c)</i> Mi történik, ha egy kör 2 s-ig tart?</p><p><i>d)</i> Legalább hány fordulat/perc kell?</p><p><i>e) Számít?</i> Számít-e, mennyi víz van a vödörben? És az, hogy milyen hosszú a karunk?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m5.png" alt="A 5. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:6,grp:'Otthon',title:'A Hold pályája',level:5,
  text:`<p>A Hold 384 000 km sugarú, közel kör alakú pályán 27,3 nap alatt kerüli meg a Földet. A Föld sugara 6370 km.</p>`,
  parts:[
   {q:'Mekkora a Hold sebessége?',unit:'m/s',ans:1023,tol:.02,wrong:[[1020000,1030000,'Ez km/s helyett… nem: a sugarat m-ben, az időt s-ban számold! 384 000 km = 3,84·10⁸ m, 27,3 nap = 2,36·10⁶ s.'],[40,45,'Ezt km/h-ban vagy órával számoltad? Az időt másodpercben kell: 27,3 · 86 400 s.'],[160,165,'Elfelejtetted a 2π-t? A kerület 2rπ.']],
@@ -170,7 +175,7 @@ const TASKS=[
   ['4. Az e) részhez','A Hold a pálya egy pontjában úgy „esik”, mint egy szabadon eső test, csak <i>g</i> helyett <span class="m"><i>a</i><sub>cp</sub></span> gyorsulással: <span class="m"><i>s</i> = <i>a</i>·<i>t</i>²/2</span>.']],
  widget:'moon',quiz:[{q:'Ha kétszer annyi ideig figyeljük a Holdat (pl. 12 óra helyett 24 óráig), hányszorosára nő az „esés”? Próbáld ki!',opts:['kétszeresére','négyszeresére','ugyanannyi marad'],ok:1,exp:'Az esés <span class="m"><i>s</i> = <i>a</i>·<i>t</i>²/2</span>: az idő <b>négyzetével</b> nő. 12 óra alatt kb. 2540 km, 24 óra alatt kb. 10 200 km. (Hosszabb időnél a rajzon mért esés már eltér a képlettől, mert a gyorsulás iránya közben elfordul.)',bad:{0:'Nézd meg a kijelzőn: 12 és 24 óránál mekkora az „esés”?'}},
  {q:'Miért nem csapódik a Hold a Földbe?',opts:['Mert ilyen messze már nem hat rá a Föld vonzása','Mert folyamatosan esik, de közben annyit halad oldalra, hogy mindig ugyanolyan messze marad','Mert a centrifugális erő éppen kiegyenlíti a vonzást'],ok:1,exp:'A Hold <b>folyamatosan esik</b> a Föld felé – ez a centripetális gyorsulás –, de közben 1 km/s-mal oldalra is halad, így a pályája görbül, és a távolsága nem változik. Newton ugyanígy gondolkodott: az alma esése és a Hold keringése ugyanaz a jelenség.',bad:{0:'Ha nem hatna rá erő, egyenesen haladna tovább (a szaggatott vonalon). Gyorsulása van, tehát erő hat rá.',2:'A földről (inerciarendszerből) nézve nincs centrifugális erő. Ha az erők kiegyenlítenék egymást, a Hold egyenesen repülne tovább.'}}]},
-{id:7,title:'Váltó',level:4,
+{id:7,grp:'Otthon',title:'Váltó',level:4,
  text:`<p>Egy kerékpáros percenként 60-at hajt a pedállal. Az első lánckerék 48, a hátsó 16 fogú, a kerék átmérője 70 cm.</p>`,
  parts:[
   {q:'Mekkora a hátsó kerék fordulatszáma?',unit:'1/s',ans:3,tol:.01,wrong:[[180,180,'Ez fordulat/percben jó! A kérdés 1/s-ban kéri.'],[0.33,0.34,'Fordítva osztottál: a kis hátsó lánckerék többször fordul, mint a nagy első.']],
@@ -186,7 +191,7 @@ const TASKS=[
   ['3. Összefüggés','<span class="m"><i>v</i> = <i>d</i>π·<i>f</i></span>, és 1 m/s = 3,6 km/h.']],
  widget:'gear',quiz:[{q:'Ha a hátsó lánckerék fogszámát a felére csökkented (a pedálozás ugyanaz), a sebesség…',opts:['a felére csökken','nem változik','kétszeresére nő','négyszeresére nő'],ok:2,exp:'A hátsó lánckerék és a kerék fordulatszáma <span class="m"><i>f</i> = <i>f</i><sub>pedál</sub>·<i>n</i><sub>első</sub>/<i>n</i><sub>hátsó</sub></span>: fordítottan arányos a hátsó fogszámmal. Fele annyi fog → kétszeres fordulatszám → kétszeres sebesség.',bad:{0:'A kisebb hátsó lánckerék lassabban vagy gyorsabban forog? Próbáld ki!'}},
  {q:'Állítsd be a lánckerekeket úgy, hogy <b>60/perc</b> pedálozással legalább 30 km/h, de 31 km/h-nál kevesebb legyen a sebesség!',check:()=>{const A=+$('gA').value,B=+$('gB').value,P=+$('gP').value,v=0.7*Math.PI*P/60*A/B*3.6;return P!==60?'A pedálozás legyen 60/perc!':v<30?`Most ${fmt(v,1)} km/h – ez még kevés. Nagyobb áttétel kell (nagyobb első vagy kisebb hátsó).`:v>=31?`Most ${fmt(v,1)} km/h – ez már több a kelleténél.`:true},exp:'Az áttételnek legalább <span class="m">30/23,8 · 3 ≈ 3,79</span>-nek kell lennie: pl. 42/11, 46/12, 50/13 – mindegyik kb. 30–30,5 km/h-t ad.'}]},
-{id:8,title:'Óriáskerekek',level:3,
+{id:8,grp:'Otthon',title:'Óriáskerekek',level:3,
  text:`<p>Egy budapesti óriáskerék átmérője 60 m, egy kör 3 perc. A londoni London Eye átmérője 135 m, kabinjai 0,26 m/s sebességgel haladnak.</p>`,
  parts:[
   {q:'Mekkora a budapesti kabinok sebessége?',unit:'m/s',ans:1.047,tol:.02,wrong:[[0.52,0.53,'A kerület dπ (átmérővel) vagy 2rπ (sugárral) – a 60 m átmérő!'],[62,63,'Az időt másodpercben számold: 3 perc = 180 s.']],
@@ -204,7 +209,7 @@ const TASKS=[
   ['3. Figyelj!','Az átmérőből a sugár a fele: 135 m → 67,5 m.']],
  widget:'wheels',quiz:[{q:'Melyik kabin centripetális gyorsulása nagyobb?',opts:['a budapestié','a London Eye-é','egyforma'],ok:0,exp:'<span class="m"><i>a</i> = <i>v</i>²/<i>r</i></span>: Budapest 1,05²/30 ≈ 0,037 m/s², London 0,26²/67,5 ≈ 0,001 m/s² – a budapesti kabin gyorsulása kb. 37-szer nagyobb.',bad:{1:'A nagyobb kerék kabinja nagyobb körön megy – de sokkal lassabban. Számold ki: a = v²/r!'}},
  {q:'Legalább mekkora periódusidővel kellene a budapesti keréknek forognia, hogy menet közben (0,3 m/s alatt) be lehessen szállni?',opts:['kb. 3 perc','kb. 6 perc','kb. 10,5 perc','kb. 27 perc'],ok:2,exp:'<span class="m"><i>T</i> ≥ <i>d</i>π/<i>v</i> = 60 m · π / 0,3 m/s ≈ 628 s ≈ 10,5 perc</span>. Egy kör tehát 3 perc helyett legalább 10,5 percig tartana.'}]},
-{id:9,title:'Budapest a forgó Földön',level:5,
+{id:9,grp:'Otthon',title:'Budapest a forgó Földön',level:5,
  text:`<p>Budapest az északi szélesség 47,5°-án fekszik. A Föld sugara 6370 km, egy fordulata (a csillagokhoz képest) 23 óra 56 perc.</p>`,
  parts:[
   {q:'Mekkora sugarú körön kering Budapest? (r = R·cos 47,5°)',unit:'km',ans:4304,tol:.01,wrong:[[4690,4700,'Ez R·sin 47,5°. A szélességi kör sugara R·cos φ.']],
@@ -223,7 +228,7 @@ const TASKS=[
   ['4. Ellenőrzés','Az egyenlítői sebesség kb. 465 m/s; Budapesten ennek kb. a 0,68-szorosa.']],
  widget:'earth',quiz:[{q:'Hol a legnagyobb a Föld forgásából adódó centripetális gyorsulás?',opts:['a sarkokon','Budapesten','az Egyenlítőn'],ok:2,exp:'<span class="m"><i>a</i> = <i>r</i>ω²</span>: a szögsebesség mindenütt ugyanaz, a tengelytől mért távolság az Egyenlítőn a legnagyobb (0,034 m/s²), a sarkokon nulla.'},
  {q:'Keresd meg a csúszkával azt a földrajzi szélességet, ahol a sebesség pontosan a fele az egyenlítőinek!',check:()=>{const L=+$('eL').value;return Math.abs(L-60)<=0.5?true:`Most φ = ${fmt(L,1)}°, a sebesség az egyenlítőinek ${fmt(Math.cos(L*D)*100,0)}%-a.`},exp:'<span class="m"><i>v</i> ∼ <i>r</i> = <i>R</i>·cos φ</span>, tehát cos φ = 1/2 → <b>φ = 60°</b> (pl. Oslo, Helsinki, Szentpétervár szélessége).'}]},
-{id:10,title:'Centrifugálás',level:6,
+{id:10,grp:'Otthon',title:'Centrifugálás',level:6,
  text:`<p>A mosógép dobjának átmérője 48 cm. A grafikon a centrifugálási programot mutatja: a dob fordulatszámát az idő függvényében.</p>`,
  parts:[
   {q:'Meddig tart az 1200-as szakasz?',unit:'s',ans:60,tol:.01,
@@ -245,7 +250,12 @@ const TASKS=[
   ['3. Összefüggések','<span class="m"><i>v</i> = <i>d</i>π·<i>f</i></span>,  <span class="m"><i>a</i> = <i>v</i>²/<i>r</i> = <i>r</i>(2π<i>f</i>)²</span>.'],
   ['4. Kulcsgondolat a d)–e) részhez','<span class="m"><i>a</i> ∼ <i>f</i>²</span>: harmad akkora fordulatszámnál kilenced akkora a gyorsulás. A határból visszafelé: <span class="m">ω = √(<i>a</i>/<i>r</i>)</span>.']],
  widget:'spin',fig:'spin',figcap:'A centrifugálási program',quiz:[{q:'Ha a dob fordulatszáma kétszeresére nő, a ruhára ható gyorsulás…',opts:['kétszeresére','négyszeresére','nyolcszorosára'],ok:1,exp:'<span class="m"><i>a</i> = <i>r</i>ω² = <i>r</i>(2π<i>f</i>)²</span> – a fordulatszám négyzetével arányos: 400 → 800/perc között 42 g → 168 g.'},
- {q:'Húzd az időt arra a pillanatra, amikor a gyorsulás <b>először lépi át a 100 g-t</b>! (Kapcsold be a határvonalat is.)',check:()=>{const t=+$('sT').value;return t>=84&&t<=87?true:t<84?'Ez még korábban van: a gyorsulás itt kisebb 100 g-nél.':'Ez már később van – keresd az első átlépést a 400 → 800 felfutáson!'},exp:'A határ 616/perc. A 400 → 800-as felfutás 80 s-tól 90 s-ig tart, így <span class="m"><i>t</i> ≈ 80 + 10 · 216/400 ≈ 85 s</span>. Addig kell kivenni a pulóvert.'}]}];
+ {q:'Húzd az időt arra a pillanatra, amikor a gyorsulás <b>először lépi át a 100 g-t</b>! (Kapcsold be a határvonalat is.)',check:()=>{const t=+$('sT').value;return t>=84&&t<=87?true:t<84?'Ez még korábban van: a gyorsulás itt kisebb 100 g-nél.':'Ez már később van – keresd az első átlépést a 400 → 800 felfutáson!'},exp:'A határ 616/perc. A 400 → 800-as felfutás 80 s-tól 90 s-ig tart, így <span class="m"><i>t</i> ≈ 80 + 10 · 216/400 ≈ 85 s</span>. Addig kell kivenni a pulóvert.'}]},
+{id:11,grp:'Bónusz',title:"Tócsa",level:6,text:"<p>Egy kerékpár áthajt egy tócsán, a vizes gumi szabályos nyomokat hagy az aszfalton. Az ábra méretarányos, a hosszakat a számegyenesekről olvashatod le. A kerékpár-computer 15,8 km/h-t mutatott.</p><p><i>a)</i> Olvasd le a nyomok távolságát és egy nyom hosszát! Mekkora a kerék átmérője?</p><p><i>b)</i> Hány fokos íven lett vizes a gumi?</p><p><i>c)</i> Mennyi idő telik el két nyom keletkezése között? Mekkora a kerék fordulatszáma és szögsebessége?</p><p><i>d)</i> Mennyi idő alatt ér a kerékpár a tócsától a lámpáig?</p><p><i>e) Számít?</i> Ha gyorsabban ment volna, más lenne a nyomkép? Kiolvasható-e a sebesség pusztán a nyomokból?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m11.png" alt="A 11. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:12,grp:'Bónusz',title:"A kecske és a pózna",level:6,text:"<p>Egy kecskét 5 m-es kötéllel egy 8 cm sugarú póznához kötöttek. A kecske feszes kötéllel, mindig ugyanarra, egyenletesen 0,25 m/s-mal jár körbe, így a kötél feltekeredik a póznára. (Egy körön belül a sugár állandónak vehető; minden körrel a kötél a pózna kerületével rövidül.)</p><p><i>a)</i> Hány kört tesz meg a kecske, amíg a póznához ér?</p><p><i>b)</i> Mekkora az első kör periódusideje, a kecske szögsebessége és centripetális gyorsulása?</p><p><i>c)</i> Mennyi ugyanez, amikor már csak 50 cm kötél szabad? Hogyan változik a kecske „pörgése”?</p><p><i>d)</i> Mekkora utat tesz meg összesen? (Mekkora a körök átlagos sugara?)</p><p><i>e)</i> Mikor ér a póznához, azaz mikor „legeli le az összes füvet”?</p><p><i>f) Számít?</i> Hamarabb vagy később ér oda, ha kétszer olyan vastag a pózna?</p><p><i>g) Dönts!</i> A gazda 10 perc múlva jön vissza. Addigra a póznánál lesz a kecske?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m12.png" alt="A 12. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:13,grp:'Bónusz',title:"Redőny",level:6,text:"<p>Az elektromos redőny hevedere egyenletesen forgó tengelyre tekeredik fel, így minden fordulattal nő a feltekert rész sugara. A grafikon a redőny alsó élének sebességét mutatja (egyszerűsített modell: egy fordulaton belül a sugár állandó).</p><p><i>a)</i> Mennyi a tengely periódusideje és fordulatszáma?</p><p><i>b)</i> Mennyivel nő a sebesség fordulatonként?</p><p><i>c)</i> Milyen vastag a heveder?</p><p><i>d)</i> Milyen magasra húzta fel a motor a redőnyt?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m13.png" alt="A 13. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:14,grp:'Bónusz',title:"Merre fröccsen a sár?",level:6,text:"<p>Egy kerékpár 18 km/h-val halad, a kerék nem csúszik: pontjai a tengely körül forognak, a tengely halad.</p><p><i>a)</i> Mekkora a talajhoz képest a kerék legalsó pontjának sebessége?</p><p><i>b)</i> És a legfelső pontjáé?</p><p><i>c)</i> Mekkora és milyen irányú a tengellyel egy magasságban lévő elülső és hátulsó pont sebessége? Rajzolj vektorábrát!</p><p><i>d)</i> Miért a kerékpáros hátára fröccsen a sár, ha nincs sárvédő?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m14.png" alt="A 14. feladat részletes megoldása">'}],hints:[],quiz:[]},
+{id:15,grp:'Bónusz',title:"Csillagívek",level:6,text:"<p>A Sarkcsillag felé fordított, hosszú expozíciós fotón a csillagok koncentrikus köríveket rajzolnak.</p><p><i>a)</i> Mekkora a Föld szögsebessége 1/s-ban és fok/órában?</p><p><i>b)</i> Egy fotón az ívek 40°-osak. Meddig tartott az expozíció?</p><p><i>c)</i> Egy fotón 30°-os, egy másikon 10°-os ívek látszanak. Hogyan aránylanak az expozíciós idők?</p><p><i>d) Számít?</i> A Sarkcsillagtól távolabbi csillagok íve hosszabb. A szöge is nagyobb?</p>",parts:[{q:'Részletes megoldás (a megoldókulcsból)',info:true,sol:'<img class="mkep" src="assets/kep/kg1/m15.png" alt="A 15. feladat részletes megoldása">'}],hints:[],quiz:[]}];
 
 /* ================= ÁBRÁK / SZIMULÁCIÓK ================= */
 const SP_T=[0,20,80,90,150,165,225,255],SP_N=[0,400,400,800,800,1200,1200,0];
@@ -269,6 +279,9 @@ function spinGraph(t,limit){const x0=46,y0=190,xw=290,yh=160,X=t=>x0+t/260*xw,Y=
 function spinN(t){for(let i=1;i<SP_T.length;i++)if(t<=SP_T[i])return SP_N[i-1]+(SP_N[i]-SP_N[i-1])*(t-SP_T[i-1])/(SP_T[i]-SP_T[i-1]);return 0;}
 const FIG={spin:()=>spinGraph(null,false)};
 const W={};let anim=null;
+const LAP={"1": {"fej": "<b>1. Golyós forgató.</b> A forgatógépet egyenletesen hajtva a regulátor golyói 10 s alatt 45 fordulatot tesznek meg.", "reszek": ["<i>a)</i> Mekkora a periódusidő és a fordulatszám (1/s-ban és fordulat/percben)?", "<i>b)</i> Mekkora a szögsebesség?", "<i>c)</i> Mekkora szöggel fordul el a kar 0,1 s alatt (radiánban és fokban)?", "<i>d) Dönts!</i> A gyártó szerint legfeljebb 300 fordulat/perc biztonságos. Belefértünk?"]}, "2": {"fej": "<b>2. Kerékpár-computer.</b> A mágnes a küllőn, a tengelytől 12 cm-re van; a kerék átmérője (gumival) 70 cm, a sebesség 18 km/h.", "reszek": ["<i>a)</i> Mekkora a kerék szögsebessége?", "<i>b)</i> Mekkora sebességgel kering a tengely körül a mágnes, és mekkorával a gumi külső pontja?", "<i>c) Számít?</i> Számít-e, hová szereljük a mágnest a küllőn? Milyen adatot kell a computerben beállítani?", "<i>d) Dönts!</i> Egy elektromos kerékpár legfeljebb 25 km/h-ig adhat rásegítést. A gazdája a computerbe 2075 mm kerületet állított be, a kijelző 24 km/h-t mutat. Szabályos ez?"]}, "3": {"fej": "<b>3. Derékszögű kanyar.</b> Egy autó állandó, 54 km/h nagyságú sebességgel megy végig az R = 50 m sugarú, 90°-os kanyaron (A → B).", "reszek": ["<i>a)</i> Szerkeszd meg a sebességváltozás vektorát! Mekkora?", "<i>b)</i> Mennyi ideig tart a kanyar? Mekkora az átlagos gyorsulás?", "<i>c)</i> Számold ki ugyanezt a kanyar első felére (45°) is!", "<i>d)</i> Mihez közelít az átlagos gyorsulás, ha egyre rövidebb ívet nézünk? Számítsd ki!", "<i>e) Dönts!</i> Nedves úton legfeljebb 4 m/s² centripetális gyorsulás biztonságos. Bevehető-e így a kanyar 54 km/h-val? Legfeljebb mekkora sebességgel (km/h)?"]}, "4": {"fej": "<b>4. Vadászgép.</b> Egy vadászgép 900 km/h sebességgel 800 m sugarú félkörön fordul vissza.", "reszek": ["<i>a)</i> Mennyi ideig tart a forduló?", "<i>b)</i> Mekkora a szögsebesség?", "<i>c)</i> Mekkora a centripetális gyorsulás? Hányszorosa ez g-nek?", "<i>d) Dönts!</i> Egy kiképzett pilóta nyomóruhában rövid ideig 9 g-t visel el. Belefér a manőver?", "<i>e)</i> Legalább mekkora sugarú fordulót tervezzenek ugyanekkora sebességnél?"]}, "5": {"fej": "<b>5. Vödör víz.</b> Egy vödör vizet függőleges síkú, 0,8 m sugarú körpályán forgatunk.", "reszek": ["<i>a)</i> Legalább mekkora centripetális gyorsulás kell a pálya tetején, hogy a víz ne ömöljön ki?", "<i>b)</i> Legfeljebb mekkora lehet a periódusidő?", "<i>c)</i> Mi történik, ha egy kör 2 s-ig tart?", "<i>d)</i> Legalább hány fordulat/perc kell?", "<i>e) Számít?</i> Számít-e, mennyi víz van a vödörben? És az, hogy milyen hosszú a karunk?"]}, "6": {"fej": "<b>6. A Hold pályája.</b> A Hold 384 000 km sugarú, közel kör alakú pályán 27,3 nap alatt kerüli meg a Földet. A Föld sugara 6370 km.", "reszek": ["<i>a)</i> Mekkora a Hold sebessége?", "<i>b)</i> Mekkora a centripetális gyorsulása?", "<i>c)</i> Hányszor kisebb ez g-nél?", "<i>d)</i> Hányszorosa a pálya sugara a Föld sugarának? Vesd össze a c) eredményével (emeld négyzetre)!", "<i>e)</i> Mennyit „esik” a Hold 1 s alatt a Föld felé ahhoz képest, mintha egyenesen haladna (<span class=\"eqi\"><i>s</i> = <i>a</i>/2 · <i>t</i>²</span>)?"]}, "7": {"fej": "<b>7. Váltó.</b> Egy kerékpáros percenként 60-at hajt a pedállal. Az első lánckerék 48, a hátsó 16 fogú, a kerék átmérője 70 cm.", "reszek": ["<i>a)</i> Mekkora a hátsó kerék fordulatszáma?", "<i>b)</i> Mekkora a kerékpár sebessége (km/h)?", "<i>c) Dönts!</i> Ugyanilyen pedálozással 30 km/h-val szeretne haladni. Elég ez az áttétel?", "<i>d)</i> Legfeljebb hány fogú hátsó lánckereket válasszon?"]}, "8": {"fej": "<b>8. Óriáskerekek.</b> Egy budapesti óriáskerék átmérője 60 m, egy kör 3 perc. A London Eye átmérője 135 m, kabinjai 0,26 m/s-mal haladnak.", "reszek": ["<i>a)</i> Mekkora a budapesti kabinok sebessége és szögsebessége?", "<i>b)</i> Mekkora a London Eye periódusideje (percben) és szögsebessége?", "<i>c) Dönts!</i> Menet közben akkor lehet beszállni, ha a kabin 0,3 m/s-nál lassabb. Melyik keréknél lehetséges?"]}, "9": {"fej": "<b>9. Budapest a forgó Földön.</b> Budapest az é. sz. 47,5°-án fekszik; a Föld sugara 6370 km, egy fordulata 23 h 56 min.", "reszek": ["<i>a)</i> Mekkora sugarú körön kering Budapest (<span class=\"eqi\"><i>r</i> = <i>R</i> · cos 47,5°</span>)?", "<i>b)</i> Mekkora a sebessége m/s-ban és km/h-ban?", "<i>c)</i> Mekkora a centripetális gyorsulása? Hány százaléka ez g-nek?", "<i>d)</i> Mekkora egy egyenlítői pont sebessége?"]}, "10": {"fej": "<b>10. Centrifugálás.</b> A mosógép dobjának átmérője 48 cm, a grafikon a centrifugálási programot mutatja.", "reszek": ["<i>a)</i> Meddig tart az 1200-as szakasz, és hány fordulatot tesz meg ezalatt a dob?", "<i>b)</i> Mekkora a ruha sebessége a dob falán 1200 fordulat/percnél?", "<i>c)</i> Mekkora a centripetális gyorsulás? Hányszorosa g-nek?", "<i>d)</i> Mennyi a 400-as és a 800-as szakaszon?", "<i>e) Dönts!</i> A gyapjúpulóver legfeljebb 100 g-t bír ki. Melyik szakasz után kell kivenni? Legfeljebb mekkora fordulatszámot állíthatunk be?"]}, "11": {"fej": "<b>11. Tócsa.</b> Egy kerékpár áthajt egy tócsán, a vizes gumi szabályos nyomokat hagy az aszfalton. Az ábra méretarányos, a hosszakat a számegyenesekről olvashatod le. A kerékpár-computer 15,8 km/h-t mutatott.", "reszek": ["<i>a)</i> Olvasd le a nyomok távolságát és egy nyom hosszát! Mekkora a kerék átmérője?", "<i>b)</i> Hány fokos íven lett vizes a gumi?", "<i>c)</i> Mennyi idő telik el két nyom keletkezése között? Mekkora a kerék fordulatszáma és szögsebessége?", "<i>d)</i> Mennyi idő alatt ér a kerékpár a tócsától a lámpáig?", "<i>e) Számít?</i> Ha gyorsabban ment volna, más lenne a nyomkép? Kiolvasható-e a sebesség pusztán a nyomokból?"]}, "12": {"fej": "<b>12. A kecske és a pózna.</b> Egy kecskét 5 m-es kötéllel egy 8 cm sugarú póznához kötöttek. A kecske feszes kötéllel, mindig ugyanarra, egyenletesen 0,25 m/s-mal jár körbe, így a kötél feltekeredik a póznára. (Egy körön belül a sugár állandónak vehető; minden körrel a kötél a pózna kerületével rövidül.)", "reszek": ["<i>a)</i> Hány kört tesz meg a kecske, amíg a póznához ér?", "<i>b)</i> Mekkora az első kör periódusideje, a kecske szögsebessége és centripetális gyorsulása?", "<i>c)</i> Mennyi ugyanez, amikor már csak 50 cm kötél szabad? Hogyan változik a kecske „pörgése”?", "<i>d)</i> Mekkora utat tesz meg összesen? (Mekkora a körök átlagos sugara?)", "<i>e)</i> Mikor ér a póznához, azaz mikor „legeli le az összes füvet”?", "<i>f) Számít?</i> Hamarabb vagy később ér oda, ha kétszer olyan vastag a pózna?", "<i>g) Dönts!</i> A gazda 10 perc múlva jön vissza. Addigra a póznánál lesz a kecske?"]}, "13": {"fej": "<b>13. Redőny.</b> Az elektromos redőny hevedere egyenletesen forgó tengelyre tekeredik fel, így minden fordulattal nő a feltekert rész sugara. A grafikon a redőny alsó élének sebességét mutatja (egyszerűsített modell: egy fordulaton belül a sugár állandó).", "reszek": ["<i>a)</i> Mennyi a tengely periódusideje és fordulatszáma?", "<i>b)</i> Mennyivel nő a sebesség fordulatonként?", "<i>c)</i> Milyen vastag a heveder?", "<i>d)</i> Milyen magasra húzta fel a motor a redőnyt?"]}, "14": {"fej": "<b>14. Merre fröccsen a sár?</b> Egy kerékpár 18 km/h-val halad, a kerék nem csúszik: pontjai a tengely körül forognak, a tengely halad.", "reszek": ["<i>a)</i> Mekkora a talajhoz képest a kerék legalsó pontjának sebessége?", "<i>b)</i> És a legfelső pontjáé?", "<i>c)</i> Mekkora és milyen irányú a tengellyel egy magasságban lévő elülső és hátulsó pont sebessége? Rajzolj vektorábrát!", "<i>d)</i> Miért a kerékpáros hátára fröccsen a sár, ha nincs sárvédő?"]}, "15": {"fej": "<b>15. Csillagívek.</b> A Sarkcsillag felé fordított, hosszú expozíciós fotón a csillagok koncentrikus köríveket rajzolnak.", "reszek": ["<i>a)</i> Mekkora a Föld szögsebessége 1/s-ban és fok/órában?", "<i>b)</i> Egy fotón az ívek 40°-osak. Meddig tartott az expozíció?", "<i>c)</i> Egy fotón 30°-os, egy másikon 10°-os ívek látszanak. Hogyan aránylanak az expozíciós idők?", "<i>d) Számít?</i> A Sarkcsillagtól távolabbi csillagok íve hosszabb. A szöge is nagyobb?"]}};
+const LAPKEP={"3": "assets/kep/kg1/f3.png", "10": "assets/kep/kg1/f10.png", "11": "assets/kep/kg1/f11.png", "12": "assets/kep/kg1/f12.png", "13": "assets/kep/kg1/f13.png"};
+const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>T</i> = Δ<i>t</i>/<i>N</i></span> · <span class=\"eqi\"><i>f</i> = <i>N</i>/Δ<i>t</i> = 1/<i>T</i></span> · <span class=\"eqi\"><i>α</i> = Δ<i>i</i>/<i>r</i></span> · <span class=\"eqi\">360° = 2π</span> · <span class=\"eqi\"><i>ω</i> = Δ<i>α</i>/Δ<i>t</i> = 2π/<i>T</i> = 2π<i>f</i></span> · <span class=\"eqi\"><i>v</i> = Δ<i>i</i>/Δ<i>t</i> = <i>r</i><i>ω</i> = 2<i>r</i>π/<i>T</i></span> · <span class=\"eqi\"><i>a</i><sub>cp</sub> = <i>v</i>²/<i>r</i> = <i>r</i><i>ω</i>²</span> · <span class=\"eqi\"><i>g</i> = 10 m/s²</span><i class=\"alj\">Minden kérdés döntés: előbb számold ki a döntéshez szükséges mennyiséget, aztán dönts, és indokolj! A ★ bónusz feladatot jelöl.</i>";
 W.moon=(el)=>{ // Föld, Hold, pálya, előrehaladás és „esés”
  el.innerHTML=`<div class="plate" id="mf"></div><p class="cap">A Hold a Föld körül: előrehaladás és „esés”</p><div class="sl"><label for="mT">eltelt idő</label><input type="range" id="mT" min="1" max="96" step="1" value="72"><output id="mTo"></output></div><div class="read" id="mR"></div><p class="small">A pálya és az elfordulás méretarányos; a Föld és a Hold rajza a láthatóság kedvéért nagyobb a valódinál (méretarányosan a Föld csak 1,7 képpontos pötty lenne).</p>`;
  const draw=()=>{const h=+$('mT').value,t=h*3600,ang=2*Math.PI/2.36e6*t,r=3.84e8,drop=0.5*2.72e-3*t*t,geo=r*(1/Math.cos(ang)-1);
@@ -282,7 +295,7 @@ W.moon=(el)=>{ // Föld, Hold, pálya, előrehaladás és „esés”
   s+=`<circle cx="${ex}" cy="${ey}" r="6" fill="none" stroke="${C.ink2}" stroke-dasharray="2 2"/>`+T(ex+10,ey-8,'gravitáció nélkül itt lenne',{s:10.5,c:C.ink2,a:ex>200?'end':'start'});
   s+=arrow(mx,my,mx+tx*44,my+ty*44,C.v)+T(mx+tx*30-10,my+ty*30-8,'v',{f:'STIX Two Text,serif',i:1,s:15,c:C.v});
   s+=arrow(nx,ny,nx+(cx-nx)*.24,ny+(cy-ny)*.24,C.a,2.4)+T(nx+(cx-nx)*.24+12,ny+(cy-ny)*.24+4,'a',{f:'STIX Two Text,serif',i:1,s:14,c:C.a,a:'start'});
-  s+=disc(mx,my,7,'#F4F3F0')+disc(nx,ny,8,'#E2E1DD')+T(mx-12,my+4,'indulás',{s:11,a:'end'})+T(nx+12,ny+18,'Hold',{s:11,a:'start'});
+  s+=disc(mx,my,7,'#ECEDE8')+disc(nx,ny,8,'#D6D7D1')+T(mx-12,my+4,'indulás',{s:11,a:'end'})+T(nx+12,ny+18,'Hold',{s:11,a:'start'});
   el.querySelector('#mf').innerHTML=s+'</svg>';
   $('mTo').textContent=h+' óra';
   const km=x=>x<1000?sig(x,3)+' m':sig(x/1000,3)+' km';
@@ -353,44 +366,58 @@ const STA={id:'fiz11-4-k1',tarolo:'rf-allomas-fiz11-4-k1'};
 const store=(()=>{try{return localStorage}catch(e){return null}})();
 const load=()=>{try{return JSON.parse(store.getItem(STA.tarolo))||{}}catch(e){return{}}};
 const saved=load();
+if(saved.st&&saved.st.length===5&&!saved.v2){saved.st=[{},{},{},{},{}].concat(saved.st);}/* 2026.12.10.: a teljes feladatsor (1–15.) */
 const state=TASKS.map((t,i)=>Object.assign({ok:t.parts.map(()=>false),hn:0,stage:0,full:false,err:0,q:t.quiz.map(()=>false),done:false},(saved.st||[])[i]||{}));
 let pont=saved.pont||0;
-function save(){try{store.setItem(STA.tarolo,JSON.stringify({kesz:state.map(s=>s.done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,kesz:KOT().map(i=>state[i].done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
 function naplo(i){const s=state[i],L=TASKS[i].level;const ered=s.full&&!s.ok.every(Boolean)?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+TASKS[i].id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p;}
 function checkDone(i){const s=state[i];if(!s.done&&(s.ok.every(Boolean)||s.full)){s.done=true;naplo(i);}save();tabs();}
 let cur=0;
-function gyakGomb(){const k=state.slice(0,5).filter(s=>s.done).length,g=$('gyak');if(!g)return;g.hidden=k<5;g.innerHTML=`<a class="btn main" href="gyakorlo-fiz11.html#fiz11-4-k1">Gyakorlás: a témakör eddigi leckéi →</a><a class="btn" href="gyakorlo-fiz11.html#mind-fiz11-4-k1">Gyakorlás: minden eddigi témakör →</a>`;}
-function tabs(){gyakGomb();$('tabs').innerHTML=TASKS.map((t,i)=>`<button class="tab${state[i].done?' kesz':''}" role="tab" aria-selected="${i===cur}" data-i="${i}" aria-label="${t.id}. ${t.title}${state[i].done?', kész':''}"><span class="tsz">${t.id}</span><span class="tnev">${t.title}</span></button>`).join('');
- $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.i));
- const k=state.filter(s=>s.done).length;$('prog').textContent=`${k}/${TASKS.length} kész · ${pont} pont`;}
+function gyakGomb(){const k=KOT().filter(i=>state[i].done).length,g=$('gyak');if(!g)return;g.hidden=k<KOT().length;g.innerHTML=`<a class="btn main" href="gyakorlo-fiz11.html#fiz11-4-k1">Gyakorlás: a témakör eddigi leckéi →</a><a class="btn" href="gyakorlo-fiz11.html#mind-fiz11-4-k1">Gyakorlás: minden eddigi témakör →</a>`;}
+const KOT=()=>TASKS.map((t,i)=>i).filter(i=>TASKS[i].grp!=='Bónusz');
+function tabs(){gyakGomb();TASKS.forEach((t,i)=>{const a=$('fl'+i);if(a)a.classList.toggle('kesz',!!state[i].done);});
+ const k=KOT().filter(i=>state[i].done).length,bo=TASKS.filter(t=>t.grp==='Bónusz'),b=TASKS.filter((t,i)=>t.grp==='Bónusz'&&state[i].done).length;
+ $('prog').textContent=`kötelező ${k}/${KOT().length} kész`+(bo.length?` · bónusz ${b}/${bo.length}`:'')+` · ${pont} pont`;}
+let MCel=null;const MC=()=>MCel||$('main');
+function leall(){if(typeof anim!=='undefined'&&anim){cancelAnimationFrame(anim);anim=null;}if(typeof aktSzim!=='undefined'&&aktSzim){try{aktSzim.stop()}catch(e){}aktSzim=null;}}
+function zar(){if(!MCel)return;leall();const a=MCel.closest('.fl');MCel.innerHTML='';MCel.hidden=true;a.querySelector('.flstat').hidden=false;a.classList.remove('nyitva');MCel=null;}
+function nyit(i){if(i<0||i>=TASKS.length)return;zar();const a=$('fl'+i);MCel=a.querySelector('.flmunka');a.querySelector('.flstat').hidden=true;MCel.hidden=false;a.classList.add('nyitva');
+ show(i);const z=document.createElement('button');z.className='btn quiet flzar noprint';z.type='button';z.textContent='Bezár (vissza a feladatlaphoz)';z.onclick=()=>{const j=i;zar();$('fl'+j).scrollIntoView({block:'start'});};MCel.prepend(z);
+ try{history.replaceState(null,'','#f'+TASKS[i].id)}catch(e){}
+ setTimeout(()=>a.scrollIntoView({behavior:'smooth',block:'start'}),30);}
+function lap(){let h=`<div class="osszef">${OSSZEF}</div>`;
+ TASKS.forEach((t,i)=>{const L=LAP[t.id]||{};const kep=LAPKEP[t.id];const bon=t.grp==='Bónusz';
+  let fej=L.fej||`<b>${t.id}. ${t.title}.</b> ${t.text}`;if(bon)fej=fej.replace(/<\/b>/,' ★</b>');
+  h+=`<article class="fl${bon?' bon':''}" id="fl${i}"><div class="flstat" tabindex="0" role="button" aria-label="${t.id}. feladat: ${t.title} – megnyitás">${kep?`<img class="flkep" src="${kep}" alt="">`:''}<p class="flfej">${fej}</p>${(L.reszek||[]).map(r=>`<p class="flr">${r}</p>`).join('')}<p class="flny noprint"><span class="pipa">kész · </span>Megoldom →</p></div><div class="flmunka" hidden></div></article>`;});
+ $('lap').innerHTML=h;$('lap').querySelectorAll('.flstat').forEach((e,i)=>{e.onclick=()=>nyit(i);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();nyit(i);}}});tabs();}
 function show(i){szimKi();cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i],st=state[i];
  const ans=st.stage>=1;
- let h=`<section class="task1"><div class="txt"><p class="tcim"><span class="fsz">${t.id}.</span><span>${t.title} <span class="fszint">· ${t.level}. szint</span></span></p><div class="tszoveg">${t.text}</div><div class="parts">`;
+ let h=`<section class="task1"><div class="txt"><p class="tcim"><span class="fsz">${t.id}.</span><span>${t.title} <span class="fszint">· ${t.grp==='Bónusz'?'★ bónusz':'kötelező'}</span></span></p><div class="tszoveg">${t.text}</div><div class="parts">`;
  t.parts.forEach((p,j)=>{const L='abcdefg'[j];h+=`<div class="part"><p class="q"><b class="l">${L})</b> ${p.q}</p><div class="ans" ${ans?'':'hidden'}>`;
   if(p.choice)h+=`<div class="ch">${p.choice.map((c,k)=>`<button class="opt" data-j="${j}" data-k="${k}"><b class="bj">${'ABCDEFG'[k]})</b> ${c}</button>`).join('')}</div>`;
-  else h+=`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.unit}</span></div>`;
+  else if(p.info)h+='';else h+=`<div class="row"><input class="in" id="in${j}" inputmode="decimal" autocomplete="off" aria-label="${L}) válasz"><span class="unit">${p.unit}</span></div>`;
   h+=`<div class="fb" id="fb${j}" role="status"></div><div class="sol" id="so${j}">${p.sol}</div></div></div>`;});
  h+=`</div><div class="ctl noprint"><button class="btn" id="bH"></button><button class="btn main" id="bM" ${ans?'hidden':''}>Megoldás</button><button class="btn main" id="bC" ${ans?'':'hidden'}>Ellenőrzés</button><button class="btn quiet" id="bS" ${ans?'':'hidden'}>Teljes megoldás mutatása</button><button class="btn main" id="bT" hidden>Tovább: kísérletezz! →</button></div><div class="hints" id="hs"></div></div>
   <div class="oldal">${t.fig?`<figure style="margin:0 0 14px"><div class="plate">${FIG[t.fig]()}</div><figcaption class="cap">${t.figcap||''}</figcaption></figure>`:''}${abraKell(t)?`<div id="sfig" hidden>${ABRA.html(ABRA_MAP['k1-'+t.id])}</div>`:''}</div></section>`;
  h+=`<section class="stage lab2" id="s2" ${st.stage>=2?'':'hidden'}><h3>Kísérletezz, és válaszolj!</h3><div class="labg"><div class="wid" id="wid"></div><div id="quiz"></div></div></section>`;
  h+=`<div class="navb noprint"><button class="btn" id="bP" ${i?'':'disabled'}>← ${i?TASKS[i-1].id+'. feladat':''}</button><button class="btn" id="bN" ${i<TASKS.length-1?'':'disabled'}>${i<TASKS.length-1?TASKS[i+1].id+'. feladat':''} →</button></div>`;
- $('main').innerHTML=h;tabs();
- for(let k=0;k<st.hn;k++)addHint(t,k);updH();
+ MC().innerHTML=h;tabs();
+ for(let k=0;k<st.hn;k++)addHint(t,k);updH();if(!t.widget)$('bT').classList.add('nincs');if(t.parts.every(p=>p.info)){$('bH').classList.add('nincs');$('bM').hidden=true;$('bC').hidden=true;$('bS').hidden=false;$('bS').textContent='Részletes megoldás mutatása';MC().querySelectorAll('.ans').forEach(x=>x.hidden=false);}
  st.ok.forEach((o,j)=>{if(o||st.full)$('so'+j).classList.add('on');if(o)markUI(j,true,'Helyes!');});
  if(st.ok.some(Boolean)||st.full)$('bT').hidden=st.stage>=2;
  if(st.ok.some(Boolean)||st.full)abraMutat();
- $('main').querySelectorAll('.sol').forEach(x=>szin(x,t));
+ MC().querySelectorAll('.sol').forEach(x=>szin(x,t));
  if(st.stage>=2)openLab(i);
  $('bH').onclick=()=>{if(st.hn<t.hints.length){addHint(t,st.hn);st.hn++;updH();save();}};
- $('bM').onclick=()=>{st.stage=1;save();$('main').querySelectorAll('.ans').forEach(x=>x.hidden=false);$('bM').hidden=true;$('bC').hidden=false;$('bS').hidden=false;const f=$('main').querySelector('.in');if(f)f.focus({preventScroll:true});};
+ $('bM').onclick=()=>{st.stage=1;save();MC().querySelectorAll('.ans').forEach(x=>x.hidden=false);$('bM').hidden=true;$('bC').hidden=false;$('bS').hidden=false;const f=MC().querySelector('.in');if(f)f.focus({preventScroll:true});};
  $('bC').onclick=()=>check(i);
  $('bS').onclick=()=>{st.full=true;abraMutat();t.parts.forEach((_,j)=>$('so'+j).classList.add('on'));if(st.stage<2)$('bT').hidden=false;checkDone(i);};
  $('bT').onclick=()=>{st.stage=2;save();$('bT').hidden=true;$('s2').hidden=false;openLab(i);$('s2').scrollIntoView({behavior:'smooth',block:'start'});};
- $('bP').onclick=()=>i&&show(i-1);$('bN').onclick=()=>i<TASKS.length-1&&show(i+1);
- $('main').querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check(i);}));
- $('main').querySelectorAll('.part .opt').forEach(b=>b.onclick=()=>choose(i,+b.dataset.j,+b.dataset.k,b));}
-function openLab(i){const t=TASKS[i];W[t.widget]($('wid'));renderQuiz(i);}
+ $('bP').onclick=()=>i&&nyit(i-1);$('bN').onclick=()=>i<TASKS.length-1&&nyit(i+1);
+ MC().querySelectorAll('.in').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')check(i);}));
+ MC().querySelectorAll('.part .opt').forEach(b=>b.onclick=()=>choose(i,+b.dataset.j,+b.dataset.k,b));}
+function openLab(i){const t=TASKS[i];if(!t.widget)return;W[t.widget]($('wid'));renderQuiz(i);}
 function renderQuiz(i){const t=TASKS[i],st=state[i];setTimeout(()=>document.querySelectorAll('#quiz .exp').forEach(x=>szin(x,t)),0);
  $('quiz').innerHTML=t.quiz.map((q,n)=>`<div class="card"><h4>${n+1}. ${q.check?'Feladat a szimulációval':'Kérdés'}</h4><p>${q.q}</p>`+
   (q.opts?`<div class="ch">${q.opts.map((o,k)=>`<button class="opt" data-n="${n}" data-k="${k}"><b class="bj">${'ABCDEFG'[k]})</b> ${o}</button>`).join('')}</div>`:`<button class="btn main" data-c="${n}">Ellenőrzés</button>`)+
@@ -410,7 +437,7 @@ function abraMutat(){const f=$('sfig');if(f)f.hidden=false;}
 function addHint(t,k){const[hh,tx]=t.hints[k];const d=document.createElement('div');d.className='hint';d.innerHTML=`<h4>${hh}</h4><p>${tx}</p>`;$('hs').appendChild(d);szin(d,t);}
 function markUI(j,ok,msg){const f=$('fb'+j);f.className='fb on '+(ok?'ok':'bad');f.innerHTML=icon(ok)+'<span>'+msg+'</span>';}
 function mark(i,j,ok,msg){markUI(j,ok,msg);const st=state[i];if(ok){st.ok[j]=true;$('so'+j).classList.add('on');abraMutat();if(st.stage<2)$('bT').hidden=false;}else st.err++;checkDone(i);}
-function check(i){const t=TASKS[i];t.parts.forEach((p,j)=>{if(p.choice)return;const raw=$('in'+j).value.trim();if(!raw)return;const v=parse(raw);
+function check(i){const t=TASKS[i];t.parts.forEach((p,j)=>{if(p.choice||p.info)return;const raw=$('in'+j).value.trim();if(!raw)return;const v=parse(raw);
  if(isNaN(v))return markUI(j,false,'Ezt nem tudom számként értelmezni. Példa: 1023 vagy 2,72e-3.');
  const ok=p.tol===0?v===p.ans:Math.abs(v-p.ans)<=Math.abs(p.ans)*p.tol;
  if(ok)return mark(i,j,true,'Helyes!');
@@ -420,46 +447,43 @@ function choose(i,j,k,b){const p=TASKS[i].parts[j];b.parentNode.querySelectorAll
 function szimMod(){const m=/#szim-(\d+)/.exec(location.hash);if(!m)return false;const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i<0||!TASKS[i].widget)return false;
  cur=i;if(anim){cancelAnimationFrame(anim);anim=null;}const t=TASKS[i];
  $('main').innerHTML=`<section class="stage lab2"><p class="tcim">Szimuláció · ${t.id}. feladat</p><h3>${t.title}</h3><div class="labg"><div class="wid" id="wid"></div><div id="quiz"></div></div><div class="ctl noprint" style="margin-top:14px"><button class="btn main" id="bF">A ${t.id}. feladat megnyitása</button><a class="btn" href="index.html#szimulaciok">← Minden szimuláció</a></div></section>`;
- tabs();openLab(i);$('bF').onclick=()=>show(i);setTimeout(()=>{const m=$('main');if(m)m.scrollIntoView({block:'start'})},60);return true;}
+ $('main').hidden=false;$('lap').hidden=true;tabs();openLab(i);$('bF').onclick=()=>{$('main').hidden=true;$('lap').hidden=false;nyit(i);};setTimeout(()=>{const m=$('main');if(m)m.scrollIntoView({block:'start'})},60);return true;}
 const szimKi=()=>{if(/^#szim-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
-if(!szimMod())show(0);
-window.addEventListener('hashchange',()=>{szimMod()});
+lap();if(!szimMod()){const m=/^#f(\d+)$/.exec(location.hash);if(m){const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i>=0)nyit(i);}}
+window.addEventListener('hashchange',()=>{if(szimMod())return;const m=/^#f(\d+)$/.exec(location.hash);if(m){$('main').hidden=true;$('lap').hidden=false;const i=TASKS.findIndex(t=>String(t.id)===m[1]);if(i>=0&&!(MCel&&MCel.closest('#fl'+i)))nyit(i);}});
 
 }
 </script>
-<style>
-/* ===== Csendes UI (2026. dec. 9.): a feladat a főszereplő, képernyőnként egy sárga ===== */
-.run{border-bottom:1px solid var(--hair);font:500 14px/1.4 Arimo,Arial,sans-serif;color:var(--ink2)}
-.run .back{color:var(--ink2)}
-h1{font-size:clamp(28px,3.4vw,38px);margin:18px 0 4px}
-.hogyan{margin:2px 0 0;font:14px/1.5 Arimo,Arial,sans-serif;color:var(--ink2)}
-.hogyan summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;list-style:none}
-.hogyan summary::-webkit-details-marker{display:none}
-.hogyan .hm{text-decoration:underline;text-underline-offset:3px}.hogyan[open] .hm{display:none}
-.hogyan .lead{font:16px/1.55 Tinos,serif;color:var(--ink);margin:4px 0 0}
-.tabs{gap:0 4px;margin:14px 0 0;border-bottom:1px solid var(--hair)}
-.tab,.tab[aria-selected=true]{flex-direction:row;align-items:baseline;gap:6px;min-height:44px;padding:8px 10px 6px;border:0;background:transparent;box-shadow:none;font:15px/1.2 Arimo,Arial,sans-serif;color:var(--ink2)}
-.tab .tsz{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;border:1px solid var(--ink2);font-weight:700;font-size:13px}
-.tab.kesz .tsz{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.tab[aria-selected=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2.5px 0 var(--ink)}
-.tab[aria-selected=true] .tsz{border-color:var(--ink)}
-.tab:hover{color:var(--ink)}
-.task1{border-top:0;margin-top:18px;padding-top:6px}
-.tcim{display:flex;align-items:baseline;gap:12px;font:600 14px/1.3 Arimo,Arial,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--ink2);margin:0 0 10px}
-.tcim .fsz{font:700 30px/1 Tinos,serif;color:var(--ink)}.fszint{font-weight:400}
-.txt{position:relative}
-@media(min-width:1300px){.task1 .tcim .fsz{position:absolute;left:-58px;width:44px;text-align:right}}
-.tszoveg{font-size:clamp(19px,1.1vw + 9px,22px)}
-.qlist li,.parts .part .q{font-size:clamp(18px,.9vw + 9px,20px)}
-.btn{border-color:var(--hair)}
-#bH,.navb .btn{border-color:transparent;background:transparent;color:var(--ink2);font-size:15px}
-#bH:hover,.navb .btn:not(:disabled):hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.lv{background:transparent}
-#quiz .btn.main{background:transparent;box-shadow:none;font-weight:600}
-.in{border-color:var(--ink2)}
-.opt{background:transparent;border-color:var(--hair)}
-@media(max-width:700px){.tab .tnev{display:none}.tab{padding:8px 6px 6px}.tabs{flex-wrap:nowrap}}
-@media(max-width:700px){.ctl{position:sticky;bottom:0;z-index:5;background:var(--bg);margin:14px calc(-1*max(4vw,14px)) 0;padding:8px max(4vw,14px) calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}}
+<style>/* 2026.12.10.: a lecke = a nyomtatott feladatlap */
+.hogyan{margin:2px 0 0;font:14px/1.5 Arimo,Arial,sans-serif;color:var(--ink2)}.hogyan summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;list-style:none}.hogyan summary::-webkit-details-marker{display:none}.hogyan .hm{text-decoration:underline;text-underline-offset:3px}.hogyan[open] .hm{display:none}.hogyan .lead{font:16px/1.55 Tinos,serif;color:var(--ink);margin:4px 0 0}
+.lap{margin-top:12px}
+.osszef{border:1px solid var(--ink);padding:8px 14px;margin:6px 0 10px;font-size:18px;line-height:1.6}
+.osszef i.alj{display:block;font-size:16px;color:var(--ink2)}
+.fl{border-top:1px solid var(--hair);padding:10px 0;scroll-margin-top:8px}
+.flstat{cursor:pointer;display:flow-root;padding:6px 10px;margin:0 -10px;border-radius:0}
+.flstat:hover,.flstat:focus-visible{background:color-mix(in srgb,var(--field) 75%,transparent);outline:none}
+.flfej{font-size:clamp(18px,.7vw + 11px,20px);line-height:1.45;margin:0 0 .25em}
+.flr{margin:.12em 0 .12em 1.5em;font-size:clamp(17px,.6vw + 11px,19px);line-height:1.4}
+.flkep{float:right;max-width:min(34%,290px);max-height:230px;margin:2px 0 8px 18px;object-fit:contain}
+.flny{margin:.35em 0 0;font:14px Arimo,Arial,sans-serif;color:var(--ink2)}
+.flstat:hover .flny{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.flny .pipa{display:none;color:var(--ok);font-weight:700}.fl.kesz .flny .pipa{display:inline}
+.fl.kesz .flfej b:first-child{box-shadow:inset 0 -2px 0 var(--ok)}
+.fl.nyitva{border-top:1.5px solid var(--ink)}
+.flzar{margin:0 0 4px;padding:6px 0;border:0;background:transparent;color:var(--ink2);font:14px Arimo,Arial,sans-serif;cursor:pointer;min-height:36px}
+.flzar:hover{color:var(--ink);text-decoration:underline}
+.flmunka .task1{margin-top:4px}
+.labg{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:900px){.labg{grid-template-columns:minmax(0,1fr)}}
+.wid{position:static}
+.nincs{display:none!important}
+.task1:has(img.mkep){grid-template-columns:minmax(0,1fr)}.task1:has(img.mkep) .part .q b.l{display:none}
+.tcim{display:flex;align-items:baseline;gap:12px;font:600 14px/1.3 Arimo,Arial,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--ink2);margin:0 0 10px}.tcim .fsz{font:700 30px/1 Tinos,serif;color:var(--ink)}.fszint{font-weight:400}
+
+.sol img.mkep{display:block;max-width:100%;height:auto;margin:4px 0;background:#fff}
+.wid .szimdoboz{font-size:17px}
+.sl{grid-template-columns:9em minmax(0,1fr) 6em;font-size:16px;color:var(--ink)}
+@media print{.flny,.flzar{display:none}.flmunka{display:none}}
 </style>
 </body>
 </html>
