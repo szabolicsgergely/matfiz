@@ -71,7 +71,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap
 <header class="head">
  <div class="run"><span><a class="back" href="index.html#tema-fiz11-4">← IV. Körmozgás és bolygómozgás</a> · KG2 · A centripetális erő</span><span class="k" id="prog"></span></div>
  <h1>A centripetális erő: döntések a kanyarban</h1>
- <details class="hogyan" id="hogyan"><summary>Kötelező: 6–10. · ismétlés: 1–5. · bónusz: 11–15. · füzetben dolgozz · <span class="m">g = 10 m/s²</span> <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Ha elakadsz, kérj segítséget. A <b>Megoldás</b> gombbal ellenőrizheted az eredményeidet, utána jön a szimuláció és néhány kérdés. Minden kérdés döntés: előbb számolj, aztán dönts! Kötelező az otthoni 6–10. feladat. Az órai 1–5. feladatot ismétlésként bármikor újra megnézheted, a 11–15. bónusz.</p></details>
+ <details class="hogyan" id="hogyan"><summary>Kötelező: 6–10. · ismétlés: 1–5. · bónusz: 11–16. · füzetben dolgozz · <span class="m">g = 10 m/s²</span> <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Ha elakadsz, kérj segítséget. A <b>Megoldás</b> gombbal ellenőrizheted az eredményeidet, utána jön a szimuláció és néhány kérdés. Minden kérdés döntés: előbb számolj, aztán dönts! Kötelező az otthoni 6–10. feladat. Az órai 1–5. feladatot ismétlésként bármikor újra megnézheted, a 11–15. bónusz.</p></details>
  <script>try{const k='rf-hogyan-fiz11-4-k2',d=document.getElementById('hogyan');if(!localStorage.getItem(k))d.open=true;localStorage.setItem(k,'1')}catch(e){}</script>
  <div class="ctl noprint" id="gyak" hidden></div>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Feladatok"></nav>
@@ -184,7 +184,20 @@ const TASKS=[
  widget:'rotor',cfg:{n:40,mu:.2,r:2.5},
  quiz:[{q:'Állítsd be a legkisebb (egész) fordulatszámot, amelynél μ = 0,2 mellett az utasok fennmaradnak!',check:()=>{const n=S2('rn'),mu=S2('rm');return S2('rdm')!==5?'Az átmérő legyen 5 m!':Math.abs(mu-.2)>.001?'Az együttható legyen 0,2!':n<43?`${n}/percnél még lecsúsznak.`:n>44?`${n}/percnél fennmaradnak, de ennél kisebb is elég.`:true},exp:'43 fordulat/perc: ekkor a súrlódás éppen eléri a súlyt.'},
   {q:'Ha a henger sugara kétszeres lenne (ugyanakkora μ), a szükséges fordulatszám…',opts:['a felére csökken','1/√2-szeresére csökken','kétszeresére nő'],ok:1,exp:M(String.raw`[[ω ∼ 1/\s{r}]]: kétszeres sugárnál [[1/\s{2} ≈ 0,71]]-szeres fordulatszám is elég.`)}]},
-{id:3,grp:'Órán',title:'Kúpinga a patak fölött',level:7,
+{id:3,grp:'Órán',title:'Kanyarodó repülőgép',level:7,external:'allomas-fiz11-4-k2-repulo.html',
+ text:`<p>Egy leszálláshoz készülődő, utasokkal együtt 200 tonnás repülőgép 300 km/h sebességgel, 30°-os dőléssel vízszintes síkú kanyart ír le. A felhajtóerő a szárnyak síkjára merőleges (itt g = 9,8 m/s²).</p><ol class="qlist"><li><b>a)</b> <b>Dönts!</b> A gépnek legfeljebb 1,5 km sugarú íven kell a leszállópálya tengelyébe fordulnia. Elég ehhez a 30°-os dőlés?</li><li><b>b)</b> Mekkora a gépre ható felhajtóerő?</li><li><b>c)</b> <b>Dönts!</b> Az utasok legfeljebb 1,2-szeres terhelést (A/G ≤ 1,2) érezhetnek. Belefér a forduló?</li></ol><p class="small">A 2015. októberi emelt szintű érettségi feladata alapján. Az eredeti érettségi feladat (pontozással, szimulátorral) külön oldalon nyílik meg.</p>`,
+ parts:[],hints:[],quiz:[]},
+{id:4,grp:'Órán',title:'Döntött versenypálya',level:7,
+ text:`<p>Egy versenypálya íve 200 m sugarú, az út 30°-kal dől a kör középpontja felé. Jeges úton (súrlódás nélkül) egy autó 100 km/h-val halad.</p>`,
+ parts:[
+  {q:'<b>Dönts!</b> Megtartja az autó a pályát?',choice:['Igen','Nem, kifelé csúszik','Nem, befelé (lefelé) csúszik'],ok:2,sol:M(String.raw`<p>Súrlódás nélkül két erő hat: nehézségi erő és a pálya merőleges nyomóereje; az eredőjük vízszintes, ha [[tg α = \f{v^2}{gr}]] – ugyanaz a modell, mint a repülőnél. Ehhez [[v = \s{gr tg α} = \s{10 · 200 · 0,577} m/s ≈ 34 m/s ≈ 122 km/h]] kell. 100 km/h ennél lassabb: a két erő eredője nagyobb a szükséges centripetális erőnél, így az autó <b>befelé, lefelé csúszik</b> (súrlódásnak felfelé kellene hatnia).</p>`)},
+  {q:'Mekkora sebességnél nincs szükség súrlódásra?',unit:'km/h',ans:122.3,tol:.015,wrong:[[33.5,34.5,'Ez m/s-ban jó – km/h-ban kérdezzük.'],[85,86,'Ez sin 30°-kal jön ki. A hányadosban tg α szerepel.']],sol:M(String.raw`<p>[[v = \s{gr tg α} ≈ 34 m/s ≈ 122 km/h]]</p>`)},
+  {q:'<b>Számít?</b> Számít az autó tömege?',choice:YN,ok:1,sol:'<p>Nem: a tömeg kiesik. A 3., 4. és 5. feladat közös modellje: két erő (nehézségi erő + egy ferde erő), az eredő vízszintes: tg φ = v²/(gr).</p>'}],
+ hints:[['1. Kulcsgondolat','Súrlódás nélkül csak két erő hat. Ismerős? A repülőnél is így volt!'],['2. Ábra','A pálya nyomóereje merőleges az útra, így α szöget zár be a függőlegessel.'],['3. Összefüggés','[[tg α = v^2/(gr)]]'],['4. Döntés','Ha az autó lassabb az ideálisnál, a két erő eredője „túl nagy” – merre viszi ez az autót?']].map(([a,b])=>[a,M(b)]),
+ widget:'bank',cfg:{r:200,alpha:30,v:100,mu:0,vmax:200},
+ quiz:[{q:'Állítsd be azt a sebességet, amelynél jeges úton (μ = 0) is a pályán marad!',check:()=>{const v=S2('bv'),mu=S2('bm');return S2('br')!==200?'A sugár legyen 200 m!':Math.abs(S2('ba')-30)>.05?'A dőlés legyen 30°!':mu>0?'A súrlódás legyen 0!':Math.abs(v-122)<=4?true:`Most ${v} km/h – ${v<122?'gyorsabban':'lassabban'}!`},exp:'122 km/h: ekkor a nehézségi erő és a nyomóerő eredője éppen a szükséges centripetális erő.'},
+  {q:'Ha a pálya dőlése 30°-ról 45°-ra nő, az ideális sebesség…',opts:['nő','csökken','nem változik'],ok:0,exp:'tg α nő, így v = √(gr·tg α) is nő (122 → 161 km/h).'}]},
+{id:5,grp:'Órán',title:'Kúpinga a patak fölött',level:7,
  text:`<p>Egy fa vízszintes ágához 8 m-es kötelet rögzítettek egy kötélhinta-karabínerrel, amely legfeljebb 1,2 kN-t bír. Egy 70 kg-os diák úgy „repül át” a 12 m széles patak fölött, hogy kúpingaként vízszintes körön kering, amelynek átmérője éppen a patak szélessége.</p>`,
  parts:[
   {q:'<b>Dönts!</b> Bírja a karabíner?',choice:['Igen, bírja','Nem, elszakad'],ok:0,sol:M(String.raw`<p>Két erő hat: nehézségi erő és kötélerő; az eredőjük vízszintes (centripetális). Függőlegesen: [[K cos φ = mg]], [[sin φ = r/L = 6/8]] → [[φ = 48,6°]], [[K = \f{mg}{cos φ} = \f{700 N}{0,661} = 1058 N]]. 1058 N &lt; 1200 N: <b>bírja</b> (kb. 12% tartalékkal).</p>`)},
@@ -196,19 +209,6 @@ const TASKS=[
  widget:'cone',cfg:{L:8,m:70,w:12,Kmax:1200},
  quiz:[{q:'Milyen széles patak fölött lendülhet még át a 70 kg-os diák úgy, hogy a karabíner (1200 N) bírja? Állítsd be a legszélesebbet!',check:()=>{const w=S2('kw');return S2('km')!==70||S2('kk')!==1200?'A feladat adatai: 70 kg és 1200 N-os karabíner!':w>12.99?'Ennél a karabíner már elszakad!':w<12.7?'Ennél szélesebb patak is belefér.':true},exp:'cos φ = 700/1200 → φ ≈ 54,3° → a kör átmérője 2·8·sin 54,3° ≈ 13,0 m.'},
   {q:'Egy 90 kg-os barát is átrepülne ugyanígy. Bírja a karabíner?',opts:YN,ok:1,exp:'K = 900 N / 0,661 ≈ 1360 N &gt; 1200 N – nem bírja. (A tömeggel arányos a kötélerő.)'}]},
-{id:4,grp:'Órán',title:'Kanyarodó repülőgép',level:7,external:'allomas-fiz11-4-k2-repulo.html',
- text:`<p>Egy leszálláshoz készülődő, utasokkal együtt 200 tonnás repülőgép 300 km/h sebességgel, 30°-os dőléssel vízszintes síkú kanyart ír le. A felhajtóerő a szárnyak síkjára merőleges (itt g = 9,8 m/s²).</p><ol class="qlist"><li><b>a)</b> <b>Dönts!</b> A gépnek legfeljebb 1,5 km sugarú íven kell a leszállópálya tengelyébe fordulnia. Elég ehhez a 30°-os dőlés?</li><li><b>b)</b> Mekkora a gépre ható felhajtóerő?</li><li><b>c)</b> <b>Dönts!</b> Az utasok legfeljebb 1,2-szeres terhelést (A/G ≤ 1,2) érezhetnek. Belefér a forduló?</li></ol><p class="small">A 2015. októberi emelt szintű érettségi feladata alapján. Az eredeti érettségi feladat (pontozással, szimulátorral) külön oldalon nyílik meg.</p>`,
- parts:[],hints:[],quiz:[]},
-{id:5,grp:'Órán',title:'Döntött versenypálya',level:7,
- text:`<p>Egy versenypálya íve 200 m sugarú, az út 30°-kal dől a kör középpontja felé. Jeges úton (súrlódás nélkül) egy autó 100 km/h-val halad.</p>`,
- parts:[
-  {q:'<b>Dönts!</b> Megtartja az autó a pályát?',choice:['Igen','Nem, kifelé csúszik','Nem, befelé (lefelé) csúszik'],ok:2,sol:M(String.raw`<p>Súrlódás nélkül két erő hat: nehézségi erő és a pálya merőleges nyomóereje; az eredőjük vízszintes, ha [[tg α = \f{v^2}{gr}]] – ugyanaz a modell, mint a repülőnél. Ehhez [[v = \s{gr tg α} = \s{10 · 200 · 0,577} m/s ≈ 34 m/s ≈ 122 km/h]] kell. 100 km/h ennél lassabb: a két erő eredője nagyobb a szükséges centripetális erőnél, így az autó <b>befelé, lefelé csúszik</b> (súrlódásnak felfelé kellene hatnia).</p>`)},
-  {q:'Mekkora sebességnél nincs szükség súrlódásra?',unit:'km/h',ans:122.3,tol:.015,wrong:[[33.5,34.5,'Ez m/s-ban jó – km/h-ban kérdezzük.'],[85,86,'Ez sin 30°-kal jön ki. A hányadosban tg α szerepel.']],sol:M(String.raw`<p>[[v = \s{gr tg α} ≈ 34 m/s ≈ 122 km/h]]</p>`)},
-  {q:'<b>Számít?</b> Számít az autó tömege?',choice:YN,ok:1,sol:'<p>Nem: a tömeg kiesik. A 3., 4. és 5. feladat közös modellje: két erő (nehézségi erő + egy ferde erő), az eredő vízszintes: tg φ = v²/(gr).</p>'}],
- hints:[['1. Kulcsgondolat','Súrlódás nélkül csak két erő hat. Ismerős? A repülőnél is így volt!'],['2. Ábra','A pálya nyomóereje merőleges az útra, így α szöget zár be a függőlegessel.'],['3. Összefüggés','[[tg α = v^2/(gr)]]'],['4. Döntés','Ha az autó lassabb az ideálisnál, a két erő eredője „túl nagy” – merre viszi ez az autót?']].map(([a,b])=>[a,M(b)]),
- widget:'bank',cfg:{r:200,alpha:30,v:100,mu:0,vmax:200},
- quiz:[{q:'Állítsd be azt a sebességet, amelynél jeges úton (μ = 0) is a pályán marad!',check:()=>{const v=S2('bv'),mu=S2('bm');return S2('br')!==200?'A sugár legyen 200 m!':Math.abs(S2('ba')-30)>.05?'A dőlés legyen 30°!':mu>0?'A súrlódás legyen 0!':Math.abs(v-122)<=4?true:`Most ${v} km/h – ${v<122?'gyorsabban':'lassabban'}!`},exp:'122 km/h: ekkor a nehézségi erő és a nyomóerő eredője éppen a szükséges centripetális erő.'},
-  {q:'Ha a pálya dőlése 30°-ról 45°-ra nő, az ideális sebesség…',opts:['nő','csökken','nem változik'],ok:0,exp:'tg α nő, így v = √(gr·tg α) is nő (122 → 161 km/h).'}]},
 /* ---------- II. OTTHON ---------- */
 {id:6,grp:'Otthon',title:'Vödör függőleges körben',level:7,
  text:`<p>Egy vödörben 2 kg víz van, 0,8 m sugarú függőleges körön forgatjuk. Egy kör 2 s-ig tart.</p>`,
@@ -393,11 +393,12 @@ const STA={id:'fiz11-4-k2',tarolo:'rf-allomas-fiz11-4-k2',ext:'rf-allomas-fiz11-
 const store=(()=>{try{return localStorage}catch(e){return null}})();
 const load=()=>{try{return JSON.parse(store.getItem(STA.tarolo))||{}}catch(e){return{}}};
 const saved=load();
+if(saved.st&&saved.st.length>4&&!saved.v2){const o=saved.st;saved.st=[o[0],o[1],o[3],o[4],o[2]].concat(o.slice(5));}/* 2026.12.10.: új sorrend: 3. repülő, 4. döntött pálya, 5. kúpinga */
 const state=TASKS.map((t,i)=>Object.assign({ok:t.parts.map(()=>false),hn:0,stage:0,full:false,err:0,q:t.quiz.map(()=>false),done:false},(saved.st||[])[i]||{}));
 let pont=saved.pont||0;
 function extDone(){try{return !!(JSON.parse(store.getItem(STA.ext))||{}).kesz?.[0]}catch(e){return false}}
 TASKS.forEach((t,i)=>{if(t.external)state[i].done=extDone();});
-function save(){try{store.setItem(STA.tarolo,JSON.stringify({kesz:state.slice(5,10).map(s=>s.done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,kesz:state.slice(5,10).map(s=>s.done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
 function naplo(i){const s=state[i],L=TASKS[i].level;const ered=s.full&&!s.ok.every(Boolean)?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+TASKS[i].id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p;}
 function checkDone(i){const s=state[i];if(!s.done&&(s.ok.every(Boolean)||s.full)){s.done=true;naplo(i);}save();tabs();}

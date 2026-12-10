@@ -130,8 +130,8 @@ window.ABRA_MAP = {
 /* ---- állomások: KG2 ---- */
 'k2-1': { tip: 'kanyar', F: 's', cap: 'A centripetális erőt a tapadási súrlódás adja' },
 'k2-2': { tip: 'rotor', cap: 'Rotor: a fal nyomóereje a centripetális erő, a súrlódás tartja a súlyt' },
-'k2-3': { tip: 'kupinga', phi: 48.6, cap: 'Kúpinga a patak fölött: sin φ = r/L' },
-'k2-5': { tip: 'dontott', al: 30, cap: 'Döntött pálya súrlódás nélkül: tg α = v²/(gr)' },
+'k2-5': { tip: 'kupinga', phi: 48.6, cap: 'Kúpinga a patak fölött: sin φ = r/L' },
+'k2-4': { tip: 'dontott', al: 30, cap: 'Döntött pálya súrlódás nélkül: tg α = v²/(gr)' },
 'k2-6': { tip: 'fuggkor', mod: 'vodor', cap: 'A vödör a pálya tetején és alján' },
 'k2-7': { tip: 'fuggkor', mod: 'palya', pts: ['fent'], cap: 'A hurok tetején: mg + F_ny = mv²/r' },
 'k2-8': { tip: 'dontott', al: 12, cap: 'Autópálya-kanyar 12°-os dőléssel' },
