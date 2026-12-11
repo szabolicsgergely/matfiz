@@ -87,7 +87,7 @@ window.RF = {
       { id: 'fiz11-3-gy', cim: 'Gyakorlás: Lendület, munka, energia', alcim: 'Véletlen sorrendű, döntéses feladatok a témakörből (SZZS-feladatok átiratai és saját feladatok). 10 megoldott feladat után kész.', forma: 'lap', fajl: 'gyakorlo-fiz11.html#fiz11-3', tarolo: 'rf-gyak-fiz11-3', kotelezo: 10, allapot: 'aktiv' }
     ], elmelet: [], szim: [] },
     {
-      id: 'fiz11-4', targy: 'fiz', evf: 11, szam: 'IV.', cim: 'Körmozgás és bolygómozgás',
+      id: 'fiz11-4', targy: 'fiz', evf: 11, szam: 'IV.', cim: 'Körmozgás és gravitáció',
       leiras: 'Egyenletes körmozgás, centripetális erő, gravitáció, Kepler-törvények, műholdak. Minden feladat: előbb önállóan, mint egy dolgozatban; utána ellenőrzés, részletes megoldás, végül szimuláció és kérdések.',
       allapot: 'aktiv',
       allomasok: [
@@ -97,9 +97,9 @@ window.RF = {
         { id: 'fiz11-4-k2', cim: 'KG2 · A centripetális erő', forma: 'lap',
           alcim: 'A teljes feladatsor egy lapon, mint a nyomtatott változat (16 feladat, kötelező az 1–10., ★ bónusz 11–16.): esős kanyar, Rotor, kanyarodó repülőgép (2015. okt. emelt érettségi), döntött pálya, kúpinga, vödör, hullámvasút…',
           fajl: 'allomas-fiz11-4-k2.html', tarolo: 'rf-allomas-fiz11-4-k2', kotelezo: 10, allapot: 'aktiv', elofeltetel: [] },
-        { id: 'fiz11-4-k3', cim: 'KG3 · Gravitációs erő és mező', alcim: 'Tervezés alatt.', allapot: 'terv' },
-        { id: 'fiz11-4-k4', cim: 'KG4 · Kepler-törvények, műholdak', alcim: 'Tervezés alatt (benne: 2012. májusi emelt érettségi – műhold).', allapot: 'terv' },
-        { id: 'fiz11-4-k5', cim: 'KG5 · Súly, súlytalanság, kozmikus sebességek', alcim: 'Tervezés alatt.', allapot: 'terv' },
+        { id: 'fiz11-4-k3', cim: 'KG3 · A gravitációs erő', alcim: 'Newton gravitációs törvénye, Cavendish torziós ingája, a Föld „lemérése”, műholdak körpályán (a lecke hamarosan).', allapot: 'terv' },
+        { id: 'fiz11-4-k4', cim: 'KG4 · Műholdak, súly és súlytalanság, kozmikus sebességek', alcim: 'Tervezés alatt (benne: 2012. májusi emelt érettségi – műhold).', allapot: 'terv' },
+        { id: 'fiz11-4-k5', cim: 'KG5 · Kepler-törvények', alcim: 'Tervezés alatt.', allapot: 'terv' },
         { id: 'fiz11-4-k6', cim: 'KG6 · Összefoglalás, gyakorlás', alcim: 'A témazáró előtt: vegyes, érettségi szintű feladatok.', allapot: 'terv' }
       ],
       elmelet: [], szim: []
