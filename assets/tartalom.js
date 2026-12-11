@@ -228,3 +228,31 @@ window.RF = {
     { id: 'tankonyvkatalogus', tipus: 'tankonyv', cim: 'Tankönyvkatalógus', leiras: 'Az OH-MAT09TA és a többi hivatalos tankönyv adatai.', url: 'https://www.tankonyvkatalogus.hu', temak: [] }
   ]
 };
+
+/* ================================================================
+   SPIRÁLIS TÉMAKÖRTÉRKÉP (2026. dec. 11.)
+   A tananyagtérkép N gráfja spirál: belülről kifelé egy kör = egy évfolyam,
+   a körcikkek az újra és újra visszatérő területek (az óramutató járása
+   szerint, felülről). hely: témakör-azonosító -> terület sorszáma, vagy
+   [i, j] = az i. és a j. (szomszédos) terület határvonalán.
+   Új témakörnél ide is fel kell venni; ha hiányzik, az első területre kerül.
+   ================================================================ */
+window.RF.spiral = {
+  mat: {
+    teruletek: ['Kombinatorika, logika, gráfok', 'Statisztika, valószínűség', 'Algebra, számelmélet', 'Függvények, sorozatok', 'Geometria'],
+    hely: {
+      'm9-1': 0, 'm9-2': [2, 3], 'alg3': 2, 'geo4': 4, 'm9-5': 3, 'm9-6': 4, 'pascal': 0,
+      'm10-1': 0, 'm10-2': 2, 'm10-3': 3, 'm10-4': [2, 3], 'm10-5': 1, 'm10-6': 4,
+      'm11-1': [3, 4], 'm11-2': 0, 'm11-3': [2, 3], 'm11-4': 4, 'm11-5': 1, 'm11-6': 2, 'm11-e1': 2, 'm11-e2': 3,
+      'm12-1': 4, 'm12-2': 3, 'm12-3': 1, 'm12-e1': 3, 'm12-e2': 0
+    }
+  },
+  fiz: {
+    teruletek: ['Kinematika', 'Dinamika', 'Hőtan', 'Elektromágnesség', 'Optika', 'Modern fizika'],
+    hely: {
+      'kin1': 0,
+      'fiz11-1': 0, 'fiz11-2': 1, 'fiz11-3': 1, 'fiz11-4': [0, 1], 'fiz11-5': 1, 'fiz11-6': 4, 'fiz11-7': 1, 'fiz11-8': 2, 'fiz11-9': [1, 2], 'fiz11-10': 4,
+      'fiz12-1': 3, 'fiz12-2': 3, 'fiz12-3': 3, 'fiz12-4': 3, 'fiz12-5': [3, 4], 'fiz12-6': 4, 'fiz12-7': 5, 'fiz12-8': 5, 'fiz12-9': [5, 0]
+    }
+  }
+};
