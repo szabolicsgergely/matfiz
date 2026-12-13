@@ -164,7 +164,7 @@ A.push({ id: 'sierpinski', nap: 1, cim: 'Sierpiński-háromszög',
     ['s4', 'Hány háromszöget vágtunk ki összesen az első 4 lépésben?', 'db', 40],
     ['s5', 'Mennyi a teli háromszögek kerületének összege az n = 3 lépés után?', 'egység', 81 / 8],
     ['s6', 'A teli terület nő vagy csökken? Hány lépés után lesz először kisebb, mint 1/100?', 'lépés', 17],
-    ['s7', 'És a kerületek összege nő vagy csökken? Hány lépés után lesz először nagyobb, mint 50?', 'lépés', 7]] });
+    ['s7', 'És a kerületek összege nő vagy csökken? Hány lépés után lesz először nagyobb, mint 200?', 'lépés', 11]] });
 
 /* ---------- 2. Fraktálfa ---------- */
 const ARANY = [fr(1, 3), fr(1, 2), fr(2, 3), fr(3, 4)];
@@ -233,7 +233,7 @@ A.push({ id: 'koch', nap: 1, cim: 'Koch-hópehely',
     ['k5', 'Mekkora a 3. lépésben ragasztott kis háromszögek egyikének területe?', 'területegység', 1 / 729],
     ['k6', 'Mekkora az n = 2 szintű hópehely területe?', 'területegység', 40 / 27],
     ['k7', 'A kerület nő vagy csökken? Hány lépés után lesz először nagyobb, mint 100?', 'lépés', 13],
-    ['k8', 'És a terület nő vagy csökken? Hány lépés után lesz először nagyobb, mint 1,599?', 'lépés', 8]] });
+    ['k8', 'És a terület nő vagy csökken? Hány lépés után lesz először nagyobb, mint 1,55?', 'lépés', 4]] });
 
 /* ---------- 4. Heighway-sárkány ---------- */
 function sarkany(n) { let P = [[0, 0], [1, 0]]; for (let s = 0; s < n; s++) { const Q = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const [ax, ay] = P[i], [bx, by] = P[i + 1], mx = (ax + bx) / 2, my = (ay + by) / 2, hx = (bx - ax) / 2, hy = (by - ay) / 2, g = i % 2 ? 1 : -1; Q.push([mx - g * hy, my + g * hx], [bx, by]) } P = Q } return P }
@@ -284,11 +284,11 @@ A.push({ id: 'menger', nap: 2, cim: 'Menger-szivacs',
   },
   fel: [
     ['m1', 'Hány kis kocka marad a 3. lépés után?', 'db', 8000],
-    ['m2', 'Milyen hosszú ekkor egy kis kocka éle?', 'egység', 1 / 27],
+    ['m2', 'Hány kis kockát veszünk ki összesen az első két lépésben?', 'db', 147],
     ['m3', 'Mekkora a szivacs térfogata a 2. lépés után?', 'térfogategység', 400 / 729],
     ['m4', 'Mekkora a szivacs felszíne az 1. lépés után? (A kocka felszíne kezdetben 6.) Számoljátok meg a kis négyzeteket a forgatható ábrán!', 'területegység', 8],
-    ['m5', 'A térfogat nő vagy csökken? Hány lépés után lesz először kisebb, mint 1/2?', 'lépés', 3],
-    ['m6', 'Hány lépés után lesz először egymilliónál több kis kocka?', 'lépés', 5]] });
+    ['m5', 'A térfogat nő vagy csökken? Hány lépés után lesz először kisebb, mint 1/4?', 'lépés', 5],
+    ['m6', 'Hány lépés után lesz először egymilliárdnál több kis kocka?', 'lépés', 7]] });
 
 /* ---------- 6. Pitagorasz-fa ---------- */
 A.push({ id: 'pitagorasz', nap: 2, cim: 'Pitagorasz-fa',
@@ -312,11 +312,11 @@ A.push({ id: 'pitagorasz', nap: 2, cim: 'Pitagorasz-fa',
   fel: [
     ['p1', 'Hány új négyzet kerül a fára az 5. szinten?', 'db', 32],
     ['p2', 'Hány négyzetből áll a fa a 0–5. szinten együtt?', 'db', 63],
-    ['p3', 'Mekkora a 0–5. szint összes négyzetének területe együtt? Próbáld ki több szögre is!', 'területegység', 6],
+    ['p3', 'Mekkora a 0–22. szint összes négyzetének területe együtt? Próbáld ki több szögre is!', 'területegység', 23],
     ['p4', '30°-os szögnél mekkora az 1. szint nagyobbik négyzetének területe?', 'területegység', 3 / 4],
-    ['p5', '30°-nál kövessük mindig a nagyobbik négyzetet! Mekkora ennek az ágnak a négyzete a 4. szinten?', 'területegység', 81 / 256],
+    ['p5', '30°-nál kövessük mindig a nagyobbik négyzetet! Mekkora ennek az ágnak a négyzete az 5. szinten?', 'területegység', 243 / 1024],
     ['p6', '45°-nál a 0–n. szint összterülete minden határon túl nő, vagy egy számhoz közelít? Legalább mekkora n kell, hogy elérje a 20-at?', '', 19],
-    ['p7', '45°-nál hányadik szinten lesz a négyzetek oldala először rövidebb, mint 0,1?', 'szint', 7]] });
+    ['p7', '45°-nál hányadik szinten lesz a négyzetek oldala először rövidebb, mint 0,02?', 'szint', 12]] });
 
 /* ---------- ★ Bónusz ---------- */
 function tetra(n) {
