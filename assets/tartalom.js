@@ -72,7 +72,13 @@ window.RF = {
     { id: 'm11-e2', targy: 'mat', evf: 11, szam: 'IIE', cim: 'Differenciálszámítás', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     /* ---- 12. évfolyam (emelt szintű témákkal) ---- */
     { id: 'm12-1', targy: 'mat', evf: 12, szam: 'I.', cim: 'Térgeometria', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
-    { id: 'm12-2', targy: 'mat', evf: 12, szam: 'II.', cim: 'Sorozatok', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'm12-2', targy: 'mat', evf: 12, szam: 'II.', cim: 'Sorozatok', allapot: 'aktiv', leiras: 'Fraktálok és mértani sorozatok: csúszkás fraktál-szimulációk önellenőrzéssel, órán csoportban, otthon folytatva.',
+      allomasok: [
+        { id: 'm12-2-k1', cim: 'Fraktál-expedíció 1: fák, hópehely', forma: 'lap',
+          alcim: 'Két állomás (ágas fa és Pitagorasz-fa, Koch-hópehely) 13 kötelező feladattal, ★ bónusz: a hópehely és az anti-hópehely területének határa.',
+          fajl: 'fraktal-expedicio.html', tarolo: 'rf-allomas-m12-2-k1', kotelezo: 2, allapot: 'aktiv', elofeltetel: [] },
+        { id: 'm12-2-k2', cim: 'Fraktál-expedíció 2: sárkány, Sierpiński', alcim: 'Tervezés alatt: Heighway- és Lévy-sárkány, Sierpiński-háromszög és -szőnyeg, bónuszfraktálok, káoszjáték.', allapot: 'terv' }
+      ], elmelet: [], szim: ['fraktalfa', 'kochpehely'] },
     { id: 'm12-3', targy: 'mat', evf: 12, szam: 'III.', cim: 'Statisztika, valószínűségszámítás', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e1', targy: 'mat', evf: 12, szam: 'IE', cim: 'Integrálszámítás', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e2', targy: 'mat', evf: 12, szam: 'IIE', cim: 'Bizonyítási módszerek', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
@@ -190,6 +196,8 @@ window.RF = {
 
   /* Szimulációk – a megjelenítést az index.html SZIM objektuma adja. */
   szim: {
+    fraktalfa: { cim: 'Fraktálfa és Pitagorasz-fa', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#fa', lecke: 'm12-2-k1', leiras: 'Életkor, ágszám, arány és szög csúszkával: ágak száma, hossza és összhossza mértani sorozatként.' },
+    kochpehely: { cim: 'Koch-hópehely', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#koch', lecke: 'm12-2-k1', leiras: 'Lépésenként épülő hópehely: oldalhossz, oldalszám, kerület és terület; végtelen kerület, véges terület.' },
     teruletlabor: { cim: 'Területlabor: (a + b)²', tema: 'alg3', targy: 'mat',
       leiras: 'Csúszkával állítsd az a és b hosszát: a négyzet négy részre esik, és a képlet minden tagja élőben számolódik.' },
     mozgas: { cim: 'Két autó: egyenletes mozgás', tema: 'kin1', targy: 'fiz',
