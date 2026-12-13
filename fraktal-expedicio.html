@@ -12,29 +12,28 @@
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
 body{margin:0;background:var(--ko);color:var(--tinta);font-family:var(--betu);font-size:18px;line-height:1.45}
 a{color:var(--tinta)}
 .fej{position:sticky;top:0;z-index:5;background:var(--ko);border-bottom:1px solid var(--vonal2);transition:transform .25s}
 .fej.el{transform:translateY(-100%)}
-.fej .in{max-width:1180px;margin:0 auto;padding:.45em 1em;display:flex;align-items:center;gap:.8em;flex-wrap:wrap}
+.fej .in{max-width:1180px;margin:0 auto;padding:.35em 1em;display:flex;align-items:center;gap:.2em .8em;flex-wrap:wrap}
 .fej h1{font:700 1.05em var(--betu);margin:0;flex:1 1 auto}
-.halk{font:400 14px var(--mono);color:var(--tinta2)}
 .vissza{font:400 14px var(--mono);color:var(--tinta2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:.3em}
-.szamsor{display:flex;gap:.15em}
-.szamsor a{font:600 15px var(--mono);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--tinta2);padding:0 .4em}
+.szamsor{display:flex;align-items:center;flex-wrap:wrap}
+.szamsor a{font:600 15px var(--mono);min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--tinta2);padding:0 .3em}
 .szamsor a.akt{color:var(--tinta);box-shadow:inset 0 -2px 0 var(--tinta)}
-.szamsor a.kesz::after{content:"";width:.55em;height:.55em;background:var(--tinta);margin-left:.3em;display:inline-block}
-.szamsor a.zar{opacity:.45}
+.szamsor a.kesz::after{content:"";width:.5em;height:.5em;background:var(--tinta);margin-left:.25em;display:inline-block}
+.szamsor a.zar{opacity:.4}
+.szamsor .nap{font:400 12px var(--mono);color:var(--tinta2);margin:0 .2em 0 .6em}
+.pont{font:400 14px var(--mono);color:var(--tinta2)}
 main{max-width:1180px;margin:0 auto;padding:1em}
 .allomas{display:none}.allomas.on{display:block}
 .allomas>h2{font:700 1.35em var(--betu);margin:.2em 0 .1em}
-.bev{max-width:68ch;margin:.2em 0 .8em;font-size:1.05em}
+.bev{max-width:68ch;margin:.2em 0 .6em;font-size:1.05em}
 .racs{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.4em;align-items:start}
 @media (max-width:820px){.racs{grid-template-columns:minmax(0,1fr)}body{font-size:17px}}
-html,body{overflow-x:hidden}
 .szimdoboz{font-size:15px}
-.plate{position:relative}
-.plate svg{touch-action:pan-y}
 .gombsor{display:flex;flex-wrap:wrap;gap:.2em .4em;margin:.35em 0}
 .szimdoboz .btn{min-height:44px}
 table.tab{border-collapse:collapse;width:100%;margin-top:.6em;font:400 14px var(--mono)}
@@ -43,7 +42,6 @@ table.tab td{text-align:right;padding:.25em .4em;border-bottom:1px solid var(--v
 table.tab td.q{color:var(--tinta2)}
 table.tab th:first-child,table.tab td:first-child{text-align:left}
 .tabwrap{overflow-x:auto}
-.feladatok{counter-reset:f}
 .fel{display:grid;grid-template-columns:2.1em 1fr;gap:.1em .4em;margin:0 0 1em}
 .fel .sz{font:700 1.15em var(--betu);text-align:right}
 .fel .sz small{display:block;font:400 12px var(--mono);color:var(--tinta2)}
@@ -56,14 +54,13 @@ table.tab th:first-child,table.tab td:first-child{text-align:left}
 .fogomb{font:600 16px var(--mono);background:var(--kiemelo);color:var(--tinta);border:1.5px solid var(--tinta);box-shadow:2px 2px 0 var(--tinta);padding:.55em 1.2em;min-height:44px;cursor:pointer;border-radius:0}
 .fogomb:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--tinta)}
 .masgomb{font:400 15px var(--mono);background:transparent;color:var(--tinta);border:1px solid var(--vonal2);padding:.5em 1em;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.vissz{font:400 16px var(--mono);padding-left:.8em;border-left:3px solid transparent;min-height:1.6em;display:flex;align-items:center;gap:.4em}
+.vissz{font:400 16px var(--mono);padding-left:.8em;border-left:3px solid transparent;min-height:1.6em;display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
 .vissz.jo{border-color:var(--helyes);color:var(--helyes)}
 .vissz.rossz{border-color:var(--hibas);color:var(--hibas)}
 .vissz svg{width:1em;height:1em;flex:none}
-.tipp{font:400 14px var(--mono);color:var(--tinta2);margin:.2em 0 .8em;max-width:68ch}
-details.hogyan{font:400 14px var(--mono);color:var(--tinta2);margin:.2em 0 .8em}
+details.hogyan{font:400 14px var(--mono);color:var(--tinta2);margin:.2em 0 .8em;max-width:68ch}
 details.hogyan summary{cursor:pointer;min-height:32px}
-.pont{font:400 14px var(--mono);color:var(--tinta2)}
+.bonuszdoboz{margin-bottom:2em}
 @media (max-width:820px){.ell.ragad{position:sticky;bottom:0;background:var(--ko);padding:.5em 0;border-top:1px solid var(--vonal2);margin-bottom:0;z-index:3}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -72,324 +69,313 @@ details.hogyan summary{cursor:pointer;min-height:32px}
 <header class="fej" id="fej"><div class="in">
   <a class="vissza" href="index.html#tema-m12-2" aria-label="Vissza a témakörhöz"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>Sorozatok</a>
   <h1>Fraktál-expedíció</h1>
-  <nav class="szamsor" id="szamsor" aria-label="Állomások">
-    <a href="#fa" data-i="0">1</a><a href="#koch" data-i="1">2</a><a href="#bonusz" data-i="2" title="Bónusz">★</a>
-  </nav>
+  <nav class="szamsor" id="szamsor" aria-label="Állomások"></nav>
   <span class="pont" id="pont"></span>
 </div></header>
-
-<main>
-<!-- ======================= 1. ÁLLOMÁS ======================= -->
-<section class="allomas" id="a-fa">
-  <h2>1. Fraktálfák</h2>
-  <p class="bev">Az első évben csak a törzs nő ki (1 m). Utána minden évben minden legfrissebb ág végén új ágak nőnek; az új ágak hossza az előző évi ágak hosszának adott része. A régi ágak nem nőnek tovább.</p>
-  <details class="hogyan"><summary>Hogyan működik?</summary>Húzd a csúszkákat, és figyeld a fát! A táblázat csak az első néhány évet mutatja meg – a nagyobb évekhez a képlet a tiétek. Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
-  <div class="racs">
-    <div class="szimdoboz">
-      <div class="gombsor" role="group" aria-label="Fafajta"><button class="btn on" id="mFa">Ágas fa</button><button class="btn" id="mPit">Pitagorasz-fa</button></div>
-      <div class="plate" id="faPlate"></div>
-      <p class="cap" id="faCap">Ágas fraktálfa</p>
-      <div id="faSl"></div>
-      <div class="tabwrap"><table class="tab" id="faTab"></table></div>
-    </div>
-    <div>
-      <div class="feladatok" id="faFel"></div>
-      <div class="ell ragad"><button class="fogomb" id="faEll">Ellenőrzés</button><div class="vissz" id="faV" aria-live="polite"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 2. ÁLLOMÁS ======================= -->
-<section class="allomas" id="a-koch">
-  <h2>2. Koch-hópehely</h2>
-  <p class="bev">Az n = 0 szint egy egységnyi oldalú szabályos háromszög; a területét tekintsük egységnyinek. Minden lépésben az aktuális sokszög minden oldalának középső harmadára egy harmadakkora oldalú szabályos háromszöget ragasztunk.</p>
-  <details class="hogyan"><summary>Hogyan működik?</summary>A szint csúszkával lépésenként építheted a hópelyhet; az utoljára ragasztott háromszögek kiemelve látszanak. A „Hány kicsi fér bele?” gomb megmutatja, hány harmadakkora oldalú háromszöggel fedhető le az eredeti. A táblázat csak az első lépéseket mutatja.</details>
-  <div class="racs">
-    <div class="szimdoboz">
-      <div class="gombsor"><button class="btn" id="kKicsi" aria-pressed="false">Hány kicsi fér bele?</button></div>
-      <div class="plate" id="kPlate"></div>
-      <p class="cap" id="kCap">Koch-hópehely</p>
-      <div id="kSl"></div>
-      <div class="tabwrap"><table class="tab" id="kTab"></table></div>
-    </div>
-    <div>
-      <div class="feladatok" id="kFel"></div>
-      <div class="ell ragad"><button class="fogomb" id="kEll">Ellenőrzés</button><div class="vissz" id="kV" aria-live="polite"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= BÓNUSZ ======================= -->
-<section class="allomas" id="a-bonusz">
-  <h2>★ Bónusz: a hópehely határa</h2>
-  <p class="bev">Itt a terület-mérő minden szinten mutatja a hópehely területét. Mi történik, ha a háromszögeket nem kifelé, hanem befelé ragasztjuk (vagyis kivágjuk)?</p>
-  <div class="racs">
-    <div class="szimdoboz">
-      <div class="gombsor" role="group" aria-label="Irány"><button class="btn on" id="bKi">Kifelé</button><button class="btn" id="bBe">Befelé</button></div>
-      <div class="plate" id="bPlate"></div>
-      <p class="cap" id="bCap">Terület-mérő</p>
-      <div id="bSl"></div>
-      <div class="read" id="bRead"></div>
-    </div>
-    <div>
-      <div class="feladatok" id="bFel"></div>
-      <div class="ell"><button class="fogomb" id="bEll">Ellenőrzés</button><div class="vissz" id="bV" aria-live="polite"></div></div>
-      <p class="tipp">Otthon folytatható: a ★ feladatok mellé próbáljátok ki a Bónusz feladatsor 5. feladatát (saját Koch-variáció)!</p>
-    </div>
-  </div>
-</section>
-</main>
+<main id="main"></main>
 
 <script src="assets/szim/kozos.js"></script>
 <script>
 'use strict';
-/* ---------------- tárolás, napló ---------------- */
+/* ================= tárolás, napló ================= */
 const tar = (() => { try { const t = window.localStorage; t.setItem('_p', '1'); t.removeItem('_p'); return t } catch (e) { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = String(v) }, removeItem: k => { delete m[k] } } } })();
 const olvas = (k, d) => { try { const v = JSON.parse(tar.getItem(k)); return v ?? d } catch (e) { return d } };
 const ir = (k, v) => { try { tar.setItem(k, JSON.stringify(v)) } catch (e) {} };
-const KULCS = 'rf-allomas-m12-2-k1', AID = 'm12-2-k1', SZINT = 5;
-const S = Object.assign({ kesz: [false, false], bonusz: false, pont: 0, gyakDb: 0, val: {}, hiba: {}, jo: {} }, olvas(KULCS, {}));
-const ment = () => ir(KULCS, S);
+const KULCS = 'rf-fraktal-expedicio', K1 = 'rf-allomas-m12-2-k1', K2 = 'rf-allomas-m12-2-k2', SZINT = 5;
+const S = Object.assign({ kesz: [], bonusz: false, pont: 0, val: {}, hiba: {}, jo: {} }, olvas(KULCS, {}));
+function ment() {
+  ir(KULCS, S);
+  /* a tananyagtérkép két leckéje ('lap' forma): kesz = az adott nap állomásai */
+  ir(K1, { kesz: [0, 1, 2].map(i => !!S.kesz[i]), pont: S.pont1 || 0, gyakDb: 0 });
+  ir(K2, { kesz: [3, 4, 5].map(i => !!S.kesz[i]), pont: S.pont2 || 0, gyakDb: 0 });
+}
 function naplo(id) {
   const h = S.hiba[id] || 0, ered = h === 0 ? 'elso' : h >= 2 ? 'tobb' : 'tipp', p = ered === 'elso' ? SZINT : Math.ceil(SZINT / 2);
-  try { const N = JSON.parse(tar.getItem('rf-naplo') || '[]'); N.push({ t: Date.now(), a: AID, tip: 'kot', ered, p, lv: SZINT }); tar.setItem('rf-naplo', JSON.stringify(N.slice(-5000))) } catch (e) {}
-  S.pont += p;
+  const aid = /^[dmp]/.test(id) ? 'm12-2-k2' : 'm12-2-k1';
+  try { const N = JSON.parse(tar.getItem('rf-naplo') || '[]'); N.push({ t: Date.now(), a: aid, tip: 'kot', ered, p, lv: SZINT }); tar.setItem('rf-naplo', JSON.stringify(N.slice(-5000))) } catch (e) {}
+  S.pont += p; if (aid === 'm12-2-k2') S.pont2 = (S.pont2 || 0) + p; else S.pont1 = (S.pont1 || 0) + p;
 }
 const $ = id => document.getElementById(id);
 const C = SZ.C;
 const PAL = [[C.v, C.vf], [C.a, C.af], [C.g, C.gf], [C.o, C.of], [C.p, C.pf], [C.w, C.wf], [C.ros, C.rosf], ['#6E6010', '#EDE168'], [C.tu, C.tuf], [C.br, C.brf]];
 
-/* ---------------- törtek ---------------- */
+/* ================= törtek, válasz-elemző ================= */
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1 };
 const fr = (n, d = 1) => { const g = gcd(n, d); return { n: n / g, d: d / g } };
 const fm = (a, b) => fr(a.n * b.n, a.d * b.d);
 const fa_ = (a, b) => fr(a.n * b.d + b.n * a.d, a.d * b.d);
-const fpow = (a, e) => { let r = fr(1); for (let i = 0; i < e; i++) r = fm(r, a); return r };
-const fstr = a => a.d === 1 ? SZ.fmt(a.n) : `${SZ.fmt(a.n)}/${SZ.fmt(a.d)}`;
-
-/* ---------------- válasz-elemző: szám, tört, tizedesvessző, hatvány ---------------- */
+const fp = (a, e) => { let r = fr(1); for (let i = 0; i < e; i++) r = fm(r, a); return r };
+const fs = a => a.d === 1 ? SZ.fmt(a.n) : `${SZ.fmt(a.n)}/${SZ.fmt(a.d)}`;
 function ertek(s) {
-  s = String(s || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/:/g, '/');
+  s = String(s || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/:/g, '/')
+    .replace(/(\d|\))√/g, '$1*√').replace(/√(\d+(\.\d+)?)/g, '($1**0.5)').replace(/\)\(/g, ')*(').replace(/(\d)\(/g, '$1*(');
   if (!s || !/^[0-9+\-*/^().]+$/.test(s)) return NaN;
   try { const v = Function('"use strict";return (' + s.replace(/\^/g, '**') + ')')(); return typeof v === 'number' && isFinite(v) ? v : NaN } catch (e) { return NaN }
 }
 const egyezik = (v, h) => isFinite(v) && Math.abs(v - h) <= 2e-3 * Math.abs(h) + 1e-12;
 
-/* ---------------- feladatlisták ---------------- */
-const FEL = {
-  fa: [
-    ['f1', 'Milyen hosszúak egy 7 éves (ágas, feleződő) fa legfrissebb ágai?', 'm', 1 / 64],
+/* ================= közös felület-elemek ================= */
+const sl = (pre, list) => list.map(([id, lab, mn, mx, st, v]) => `<div class="sl"><label for="${pre}-${id}">${lab}</label><input type="range" id="${pre}-${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output id="${pre}-${id}o"></output></div>`).join('');
+const val = (pre, id) => +$(pre + '-' + id).value;
+const out = (pre, id, t) => { $(pre + '-' + id + 'o').textContent = t };
+function tabla(el, fej, sorok, max) {
+  $(el).innerHTML = `<tr>${fej.map(h => `<th>${h}</th>`).join('')}</tr>` + sorok.map((r, i) => i <= max ? `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>` : `<tr><td>${r[0]}</td>${'<td class="q">?</td>'.repeat(fej.length - 1)}</tr>`).join('');
+}
+const IK = { jo: '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', rossz: '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' };
+const plate = (id, svg) => { $(id).innerHTML = svg };
+
+/* ================= 3D: lapok vetítése, festő-algoritmus ================= */
+function rajz3d(lapok, yaw, pitch, W, H, meret) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const T = ([x, y, z]) => { const x1 = x * cy - y * sy, y1 = x * sy + y * cy; return [x1, y1 * sp + z * cp, -y1 * cp + z * sp] };
+  const L = [-.35, -.55, .76];
+  const P = lapok.map(f => { const q = f.p.map(T); const [a, b, c] = q, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], nl = Math.hypot(...n) || 1;
+    return { q, d: q.reduce((s, r) => s + r[1], 0) / q.length, fen: Math.abs((n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / nl) } });
+  P.sort((a, b) => b.d - a.d);
+  const sh = ['#6FA9CF', '#8FC3E3', '#B9DAEE'];
+  return P.map(f => `<path d="M${f.q.map(r => (W / 2 + r[0] * meret).toFixed(1) + ' ' + (H / 2 - r[2] * meret).toFixed(1)).join('L')}Z" fill="${sh[f.fen > .66 ? 2 : f.fen > .33 ? 1 : 0]}" stroke="#1C1C1C" stroke-width="${lapok.length > 900 ? .4 : .9}" stroke-linejoin="round"/>`).join('');
+}
+
+/* ================= ÁLLOMÁSOK ================= */
+const A = [];
+/* ---------- 1. Sierpiński-háromszög ---------- */
+A.push({ id: 'sierpinski', nap: 1, cim: 'Sierpiński-háromszög',
+  bev: 'Az n = 0 lépésben egy egységnyi oldalú, egységnyi területű, teli szabályos háromszögünk van. Minden lépésben minden teli háromszögből kivágjuk az oldalfelező pontok által meghatározott középső háromszöget.',
+  hogyan: 'A szint csúszkával lépésenként vághatsz; pirossal látszanak az utoljára kivágott háromszögek. A táblázat csak az első lépéseket mutatja, a nagyobb n-ekhez a képlet a tiétek.',
+  sim: () => `<div id="sp-p" class="plate"></div><p class="cap" id="sp-c"></p>${sl('sp', [['n', 'Szint (n)', 0, 7, 1, 2]])}<div class="tabwrap"><table class="tab" id="sp-t"></table></div>`,
+  init() { $('sp-n').addEventListener('input', this.rajz); this.rajz() },
+  rajz() {
+    const n = val('sp', 'n'); out('sp', 'n', n);
+    const h = Math.sqrt(3) / 2, W = 600, H = 540, sc = 520, ox = 40, oy = 500;
+    let T = [[[0, 0], [1, 0], [.5, h]]], ki = [];
+    for (let s = 0; s < n; s++) { const U = []; ki = []; T.forEach(([a, b, c]) => { const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], ab = m(a, b), bc = m(b, c), ca = m(c, a); U.push([a, ab, ca], [ab, b, bc], [ca, bc, c]); ki.push([ab, bc, ca]) }); T = U }
+    const d = t => 'M' + t.map(p => (ox + p[0] * sc).toFixed(1) + ' ' + (oy - p[1] * sc).toFixed(1)).join('L') + 'Z';
+    let s = SZ.DEFS + `<path d="${T.map(d).join('')}" fill="${C.vf}" stroke="#1C1C1C" stroke-width="${n > 5 ? .5 : 1.2}"/>`;
+    if (n) s += `<path d="${ki.map(d).join('')}" fill="none" stroke="${C.a}" stroke-width="${n > 5 ? .8 : 1.8}"/>`;
+    plate('sp-p', SZ.svg(W, H, s)); $('sp-c').textContent = `Sierpiński-háromszög · n = ${n}` + (n ? ' · pirossal az utoljára kivágott háromszögek' : '');
+    const sor = []; for (let k = 0; k <= n; k++) { const db = Math.pow(3, k), o = fr(1, Math.pow(2, k)); sor.push([k, SZ.fmt(db), fs(o), fs(fp(fr(3, 4), k)), k ? SZ.fmt(Math.pow(3, k - 1)) : '–', fs(fm(fr(3 * db), o))]) }
+    tabla('sp-t', ['n', 'teli háromszögek', 'egy oldal', 'teli terület', 'most kivágott', 'kerületek összege'], sor, 1);
+  },
+  fel: [
+    ['s1', 'Hány teli háromszög van az n = 5 lépés után?', 'db', 243],
+    ['s2', 'Milyen hosszú ekkor egy teli háromszög oldala?', 'egység', 1 / 32],
+    ['s3', 'Mekkora a teli terület az n = 4 lépés után?', 'területegység', 81 / 256],
+    ['s4', 'Hány háromszöget vágtunk ki összesen az első 4 lépésben?', 'db', 40],
+    ['s5', 'Mennyi a teli háromszögek kerületének összege az n = 3 lépés után?', 'egység', 81 / 8]] });
+
+/* ---------- 2. Fraktálfa ---------- */
+const ARANY = [fr(1, 3), fr(1, 2), fr(2, 3), fr(3, 4)];
+A.push({ id: 'fa', nap: 1, cim: 'Fraktálfák',
+  bev: 'Az első évben csak a törzs nő ki (1 m). Utána minden évben minden legfrissebb ág végén új ágak nőnek; az új ágak hossza az előző évi ágak hosszának adott része. A régi ágak nem nőnek tovább.',
+  hogyan: 'Húzd a csúszkákat, és figyeld a fát! A táblázat csak az első három évet mutatja meg.',
+  sim: () => `<div id="fa-p" class="plate"></div><p class="cap" id="fa-c"></p>${sl('fa', [['ev', 'Életkor (év)', 1, 10, 1, 5], ['ag', 'Új ágak', 2, 3, 1, 2], ['ar', 'Arány', 0, 3, 1, 1], ['sz', 'Szög', 10, 80, 5, 35]])}<div class="tabwrap"><table class="tab" id="fa-t"></table></div>`,
+  init() { ['ev', 'ag', 'ar', 'sz'].forEach(i => $('fa-' + i).addEventListener('input', this.rajz)); this.rajz() },
+  rajz() {
+    let n = val('fa', 'ev'); const ag = val('fa', 'ag'), q = ARANY[val('fa', 'ar')], sz = val('fa', 'sz') * SZ.D;
+    if (ag === 3 && n > 9) { n = 9; $('fa-ev').value = 9 }
+    out('fa', 'ev', n); out('fa', 'ag', ag); out('fa', 'ar', fs(q)); out('fa', 'sz', val('fa', 'sz') + '°');
+    const W = 600, H = 470, qv = q.n / q.d, oH = Array.from({ length: n }, (_, k) => Math.pow(qv, k)).reduce((a, b) => a + b, 0);
+    const L = Math.min(400 / Math.max(1.6, oH * 1.08), 190), sz2 = ag === 2 ? [-sz, sz] : [-sz, 0, sz], V = [];
+    (function rek(x, y, ir_, h, ev) { const x2 = x + Math.sin(ir_) * h, y2 = y - Math.cos(ir_) * h; (V[ev - 1] = V[ev - 1] || []).push(`M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`); if (ev < n) sz2.forEach(s => rek(x2, y2, ir_ + s, h * qv, ev + 1)) })(W / 2, H - 20, 0, L, 1);
+    plate('fa-p', SZ.svg(W, H, SZ.DEFS + `<g filter="url(#ink)">${V.map((d, i) => `<path d="${d.join('')}" stroke="${PAL[i % 10][0]}" stroke-width="${Math.max(1, 7 * Math.pow(.72, i)).toFixed(2)}" stroke-linecap="round" fill="none"/>`).join('')}</g>`));
+    $('fa-c').textContent = `${n} éves fa · évente ${ag} új ág, arány ${fs(q)}`;
+    const sor = []; let db = fr(1), h = fr(1), od = fr(0), oh = fr(0);
+    for (let k = 1; k <= n; k++) { if (k > 1) { db = fm(db, fr(ag)); h = fm(h, q) } const e = fm(db, h); od = fa_(od, db); oh = fa_(oh, e); sor.push([k + '.', fs(db), fs(h), fs(e), fs(od), fs(oh)]) }
+    tabla('fa-t', ['év', 'új ágak', 'egy új ág (m)', 'az évi új ágak (m)', 'összes ág', 'összhossz (m)'], sor, 2);
+  },
+  fel: [
+    ['f1', 'Évente 2 új, feleakkora ág nő. Milyen hosszúak egy 7 éves fa legfrissebb ágai?', 'm', 1 / 64],
     ['f2', 'Hány új ágat növeszt ez a fa a 8. évben?', 'db', 128],
     ['f3', 'Hány ága van összesen egy 9 éves fának? (A törzs is ág.)', 'db', 511],
     ['f4', 'Ha egy 9 éves fa összes ágát egymás után fektetnénk, milyen hosszú lenne a szakasz?', 'm', 9],
-    ['f5', 'Egy másik fajtán évente 3 új ág nő, és az új ágak az előző évi ágak harmadakkorák. Milyen hosszú egy 6 éves ilyen fa összes ága együtt?', 'm', 6],
-    ['f6', 'Pitagorasz-fa: a 0. szint egy négyzet, minden szinten minden négyzetre két kisebb négyzet kerül. Hány négyzetből áll a fa a 6. szintig (a 0. szintet is beleértve)?', 'db', 127],
-    ['f7', 'Az alapnégyzet területe 1. Mekkora a 0–6. szint összes négyzetének területe együtt? (Próbáld ki több szögre is!)', 'területegység', 7]
-  ],
-  koch: [
+    ['f5', 'Egy másik fajtán évente 3 új ág nő, és az új ágak az előző évi ágak harmadakkorák. Milyen hosszú egy 6 éves ilyen fa összes ága együtt?', 'm', 6]] });
+
+/* ---------- 3. Koch-hópehely ---------- */
+function kochPont(n, be) {
+  const h = Math.sqrt(3) / 2; let P = [[0, 0], [.5, h], [1, 0]], uj = [];
+  for (let s = 0; s < n; s++) { const Q = []; uj = [];
+    for (let i = 0; i < P.length; i++) { const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % P.length], dx = (x2 - x1) / 3, dy = (y2 - y1) / 3, a = [x1 + dx, y1 + dy], b = [x1 + 2 * dx, y1 + 2 * dy], g = be ? -1 : 1, t = [a[0] + dx * .5 - g * dy * h, a[1] + dy * .5 + g * dx * h]; Q.push([x1, y1], a, t, b); uj.push([a, t, b]) }
+    P = Q }
+  return { P, uj };
+}
+function kochSvg(n, be, kicsi, W = 600, H = 560) {
+  const { P, uj } = kochPont(n, be), sc = 390, ox = (W - sc) / 2, oy = H * .5 + sc * .29, tr = q => (ox + q[0] * sc).toFixed(1) + ' ' + (oy - q[1] * sc).toFixed(1);
+  let s = SZ.DEFS + SZ.fx(`<path d="M${P.map(tr).join('L')}Z"/>`, C.vf, n > 4 ? 1 : 1.6);
+  if (n > 0 && n <= 5) s += `<path d="${uj.map(t => 'M' + t.map(tr).join('L') + 'Z').join('')}" fill="${be ? C.paper : C.af}" stroke="#1C1C1C" stroke-width="${n > 3 ? .6 : 1.2}"/>`;
+  if (kicsi) { const h = Math.sqrt(3) / 2, L = []; for (let k = 1; k < 3; k++) L.push([[k / 3, 0], [k / 6, k * h / 3]], [[k / 3, 0], [.5 + k / 6, (3 - k) * h / 3]], [[k / 6, k * h / 3], [1 - k / 6, k * h / 3]]);
+    s += L.map(([a, b]) => `<path d="M${tr(a)}L${tr(b)}" stroke="#1C1C1C" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>`).join('') + SZ.T(W / 2, H - 14, 'szaggatott vonal: az n = 0 háromszög harmadakkora oldalú háromszögekre bontva', { s: 15, c: C.ink2, halo: 1 }) }
+  return SZ.svg(W, H, s);
+}
+let kKicsi = false;
+A.push({ id: 'koch', nap: 1, cim: 'Koch-hópehely',
+  bev: 'Az n = 0 szint egy egységnyi oldalú szabályos háromszög; a területét tekintsük egységnyinek. Minden lépésben az aktuális sokszög minden oldalának középső harmadára egy harmadakkora oldalú szabályos háromszöget ragasztunk.',
+  hogyan: 'Pirossal látszanak az utoljára ragasztott háromszögek. A „Hány kicsi fér bele?” gomb megmutatja, hány harmadakkora oldalú háromszöggel fedhető le az eredeti.',
+  sim: () => `<div class="gombsor"><button class="btn" id="kKicsi" aria-pressed="false">Hány kicsi fér bele?</button></div><div id="k-p" class="plate"></div><p class="cap" id="k-c"></p>${sl('k', [['n', 'Szint (n)', 0, 6, 1, 1]])}<div class="tabwrap"><table class="tab" id="k-t"></table></div>`,
+  init() { $('k-n').addEventListener('input', this.rajz); $('kKicsi').onclick = () => { kKicsi = !kKicsi; $('kKicsi').classList.toggle('on', kKicsi); $('kKicsi').setAttribute('aria-pressed', String(kKicsi)); this.rajz() }; this.rajz() },
+  rajz() {
+    const n = val('k', 'n'); out('k', 'n', n); plate('k-p', kochSvg(n, false, kKicsi));
+    $('k-c').textContent = `Koch-hópehely · n = ${n}` + (n ? ' · pirossal az utoljára ragasztott háromszögek' : '');
+    const sor = []; let t = fr(1);
+    for (let k = 0; k <= n; k++) { const o = fr(1, Math.pow(3, k)), db = 3 * Math.pow(4, k), u = k ? 3 * Math.pow(4, k - 1) : 0, e = fr(1, Math.pow(9, k)); if (k) t = fa_(t, fm(fr(u), e)); sor.push([k, fs(o), SZ.fmt(db), fs(fm(fr(db), o)), k ? SZ.fmt(u) : '–', k ? fs(e) : '–', fs(t)]) }
+    tabla('k-t', ['n', 'egy oldal', 'oldalak száma', 'kerület', 'új háromszögek', 'egy új háromszög területe', 'terület'], sor, 1);
+  },
+  fel: [
     ['k1', 'Milyen hosszú egy oldala az n = 3 szintű hópehelynek?', 'egység', 1 / 27],
     ['k2', 'Hány oldala van az n = 3 szintű hópehelynek?', 'db', 192],
     ['k3', 'Mekkora az n = 3 szintű hópehely kerülete?', 'egység', 64 / 9],
     ['k4', 'Hány kis háromszöget ragasztunk a hópehelyhez a 3. lépésben?', 'db', 48],
     ['k5', 'Mekkora a 3. lépésben ragasztott kis háromszögek egyikének területe?', 'területegység', 1 / 729],
-    ['k6', 'Mekkora az n = 2 szintű hópehely területe?', 'területegység', 40 / 27]
-  ],
-  bonusz: [
+    ['k6', 'Mekkora az n = 2 szintű hópehely területe?', 'területegység', 40 / 27]] });
+
+/* ---------- 4. Heighway-sárkány ---------- */
+function sarkany(n) { let P = [[0, 0], [1, 0]]; for (let s = 0; s < n; s++) { const Q = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const [ax, ay] = P[i], [bx, by] = P[i + 1], mx = (ax + bx) / 2, my = (ay + by) / 2, hx = (bx - ax) / 2, hy = (by - ay) / 2, g = i % 2 ? 1 : -1; Q.push([mx - g * hy, my + g * hx], [bx, by]) } P = Q } return P }
+let negy = false;
+A.push({ id: 'sarkany', nap: 2, cim: 'Heighway-sárkány',
+  bev: 'A sárkány születésekor (0 évesen) egy 1 egység hosszú szakasz. Minden év végére minden szakasza helyére a rá mint átfogóra emelt egyenlő szárú derékszögű háromszög két befogója kerül – felváltva jobbra és balra. Papírcsíkkal ez egyszerű félbehajtás!',
+  hogyan: 'Az életkor csúszkával nő a sárkány. A „4 sárkány” gomb négy elforgatott példányt rajzol egy pont köré: a sárkányok hézag nélkül töltik ki a síkot.',
+  sim: () => `<div class="gombsor"><button class="btn" id="d4" aria-pressed="false">4 sárkány</button></div><div id="d-p" class="plate"></div><p class="cap" id="d-c"></p>${sl('d', [['n', 'Életkor (év)', 0, 14, 1, 4]])}<div class="tabwrap"><table class="tab" id="d-t"></table></div>`,
+  init() { $('d-n').addEventListener('input', this.rajz); $('d4').onclick = () => { negy = !negy; $('d4').classList.toggle('on', negy); $('d4').setAttribute('aria-pressed', String(negy)); this.rajz() }; this.rajz() },
+  rajz() {
+    const n = val('d', 'n'); out('d', 'n', n);
+    const P = sarkany(n), W = 600, H = 470, rot = [[1, 0], [0, 1], [-1, 0], [0, -1]].slice(0, negy ? 4 : 1);
+    const pts = rot.flatMap(([c, s]) => P.map(([x, y]) => [x * c - y * s, x * s + y * c]));
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const sc = Math.min((W - 40) / (x1 - x0 || 1), (H - 40) / (y1 - y0 || 1)), tx = x => (20 + (x - x0) * sc + ((W - 40) - (x1 - x0) * sc) / 2).toFixed(1), ty = y => (H - 20 - (y - y0) * sc - ((H - 40) - (y1 - y0) * sc) / 2).toFixed(1);
+    const g = rot.map(([c, s], i) => `<path d="M${P.map(([x, y]) => tx(x * c - y * s) + ' ' + ty(x * s + y * c)).join('L')}" fill="none" stroke="${PAL[i][0]}" stroke-width="${n > 10 ? 1 : n > 6 ? 1.6 : 2.4}" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+    plate('d-p', SZ.svg(W, H, SZ.DEFS + g)); $('d-c').textContent = `Heighway-sárkány · ${n} éves` + (negy ? ' · négy példány egy pont körül' : '');
+    const sor = []; for (let k = 0; k <= n; k++) { const L = Math.pow(2, -k / 2), T = Math.pow(2, k / 2); sor.push([k, SZ.fmt(Math.pow(2, k)), k % 2 ? SZ.sig(L, 4) : fs(fr(1, Math.pow(2, k / 2))), k % 2 ? SZ.sig(T, 4) : SZ.fmt(T)]) }
+    tabla('d-t', ['életkor', 'szakaszok', 'egy szakasz', 'teljes hossz'], sor, 2);
+  },
+  fel: [
+    ['d1', 'Hány szakaszból áll egy 6 éves sárkány?', 'db', 64],
+    ['d2', 'Milyen hosszú egy 6 éves sárkány egy szakasza?', 'egység', 1 / 8],
+    ['d3', 'Milyen hosszú lenne kiegyenesítve egy 8 éves sárkány?', 'egység', 16],
+    ['d4', 'És egy 5 éves? (Írhatsz gyököt is, pl. 3√2.)', 'egység', 4 * Math.SQRT2],
+    ['d5', 'Egy sárkány születésekor 1 cm hosszú. Hány évesen haladja meg először a teljes hossza az 1 km-t?', 'év', 34]] });
+
+/* ---------- 5. Menger-szivacs ---------- */
+function menger(n) { let S = [[0, 0, 0]]; for (let s = 0; s < n; s++) { const N = []; S.forEach(([x, y, z]) => { for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) if ((i === 1) + (j === 1) + (k === 1) < 2) N.push([3 * x + i, 3 * y + j, 3 * z + k]) }); S = N } return S }
+function kockaLapok(S, m) {
+  const H = new Set(S.map(p => p.join())), L = [], e = 1 / m, o = -.5;
+  const F = [[[1, 0, 0], [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]], [[-1, 0, 0], [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]]], [[0, 1, 0], [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]]], [[0, -1, 0], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]]], [[0, 0, 1], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]], [[0, 0, -1], [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]]]];
+  S.forEach(([x, y, z]) => F.forEach(([d, c]) => { if (!H.has([x + d[0], y + d[1], z + d[2]].join())) L.push({ p: c.map(([a, b, cc]) => [o + (x + a) * e, o + (y + b) * e, o + (z + cc) * e]) }) }));
+  return L;
+}
+A.push({ id: 'menger', nap: 2, cim: 'Menger-szivacs',
+  bev: 'A 0. szint egy egységnyi élű kocka. Minden lépésben minden kockát 27 egyforma kis kockára vágunk, és kivesszük közülük a hat lapközépit és a legbelsőt. Így minden kockából 20 marad.',
+  hogyan: 'A szint csúszkával faraghatod a szivacsot, a forgatás csúszkával körbenézheted. A táblázat csak a kiinduló kockát mutatja.',
+  sim: () => `<div id="m-p" class="plate"></div><p class="cap" id="m-c"></p>${sl('m', [['n', 'Szint (n)', 0, 2, 1, 1], ['f', 'Forgatás', 0, 90, 1, 30], ['d', 'Dőlés', 5, 60, 1, 28]])}<div class="tabwrap"><table class="tab" id="m-t"></table></div>`,
+  init() { ['n', 'f', 'd'].forEach(i => $('m-' + i).addEventListener('input', this.rajz)); this.rajz() },
+  rajz() {
+    const n = val('m', 'n'); out('m', 'n', n); out('m', 'f', val('m', 'f') + '°'); out('m', 'd', val('m', 'd') + '°');
+    plate('m-p', SZ.svg(600, 470, rajz3d(kockaLapok(menger(n), Math.pow(3, n)), val('m', 'f') * SZ.D, val('m', 'd') * SZ.D, 600, 470, 230)));
+    $('m-c').textContent = `Menger-szivacs · n = ${n}`;
+    const sor = []; for (let k = 0; k <= 3; k++) sor.push([k, SZ.fmt(Math.pow(20, k)), fs(fr(1, Math.pow(3, k))), fs(fp(fr(20, 27), k)), k ? '?' : 6]);
+    tabla('m-t', ['n', 'kis kockák', 'egy él', 'térfogat', 'felszín'], sor, 0);
+  },
+  fel: [
+    ['m1', 'Hány kis kocka marad a 3. lépés után?', 'db', 8000],
+    ['m2', 'Milyen hosszú ekkor egy kis kocka éle?', 'egység', 1 / 27],
+    ['m3', 'Mekkora a szivacs térfogata a 2. lépés után?', 'térfogategység', 400 / 729],
+    ['m4', 'Mekkora a szivacs felszíne az 1. lépés után? (A kocka felszíne kezdetben 6.) Számoljátok meg a kis négyzeteket a forgatható ábrán!', 'területegység', 8]] });
+
+/* ---------- 6. Pitagorasz-fa ---------- */
+A.push({ id: 'pitagorasz', nap: 2, cim: 'Pitagorasz-fa',
+  bev: 'A 0. szint egy egységnyi oldalú négyzet. Minden négyzet tetejére egy derékszögű háromszöget állítunk (a szög a bal alsó hegyesszöge), és a háromszög két befogójára egy-egy új négyzetet építünk.',
+  hogyan: 'A szög csúszkával ferdítheted a fát. Figyeld a táblázatban, mennyi egy-egy szint négyzeteinek összterülete különböző szögeknél!',
+  sim: () => `<div id="p-p" class="plate"></div><p class="cap" id="p-c"></p>${sl('p', [['n', 'Szint (n)', 0, 10, 1, 4], ['sz', 'Szög', 15, 75, 1, 45]])}<div class="tabwrap"><table class="tab" id="p-t"></table></div>`,
+  init() { ['n', 'sz'].forEach(i => $('p-' + i).addEventListener('input', this.rajz)); this.rajz() },
+  rajz() {
+    const n = val('p', 'n'), szf = val('p', 'sz'), a = szf * SZ.D, ca = Math.cos(a), sa = Math.sin(a), W = 600, H = 470, s0 = 82, Sz = [];
+    out('p', 'n', n); out('p', 'sz', szf + '°');
+    (function rek(x, y, ux, uy, s, k) {
+      const nx = uy, ny = -ux, p = [[x, y], [x + ux * s, y + uy * s], [x + ux * s + nx * s, y + uy * s + ny * s], [x + nx * s, y + ny * s]];
+      (Sz[k] = Sz[k] || []).push('M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z');
+      if (k < n) { const lx = ux * ca + nx * sa, ly = uy * ca + ny * sa, cx = p[3][0] + lx * s * ca, cy = p[3][1] + ly * s * ca; rek(p[3][0], p[3][1], lx, ly, s * ca, k + 1); rek(cx, cy, (p[2][0] - cx) / (s * sa), (p[2][1] - cy) / (s * sa), s * sa, k + 1) }
+    })(W / 2 - s0 / 2 - (45 - szf) * 1.6, H - 15, 1, 0, s0, 0);
+    plate('p-p', SZ.svg(W, H, Sz.map((d, i) => `<path d="${d.join('')}" fill="${PAL[i % 10][1]}" stroke="#1C1C1C" stroke-width="${i > 7 ? .5 : 1.1}" stroke-linejoin="round"/>`).join('')));
+    $('p-c').textContent = `Pitagorasz-fa · ${n}. szintig · szög ${szf}°`;
+    const sor = []; let o = 0; for (let k = 0; k <= n; k++) { o += Math.pow(2, k); sor.push([k + '.', SZ.fmt(Math.pow(2, k)), SZ.fmt(o), SZ.sig(Math.pow(ca * ca, k), 3), SZ.fmt(Math.pow(ca * ca + sa * sa, k), 3)]) }
+    tabla('p-t', ['szint', 'új négyzetek', 'összes négyzet', 'a bal ág négyzetének területe', 'a szint négyzeteinek összterülete'], sor, 1);
+  },
+  fel: [
+    ['p1', 'Hány új négyzet kerül a fára az 5. szinten?', 'db', 32],
+    ['p2', 'Hány négyzetből áll a fa a 0–5. szinten együtt?', 'db', 63],
+    ['p3', 'Mekkora a 0–5. szint összes négyzetének területe együtt? Próbáld ki több szögre is!', 'területegység', 6],
+    ['p4', '30°-os szögnél mekkora az 1. szint nagyobbik négyzetének területe?', 'területegység', 3 / 4],
+    ['p5', '30°-nál kövessük mindig a nagyobbik négyzetet! Mekkora ennek az ágnak a négyzete a 4. szinten?', 'területegység', 81 / 256]] });
+
+/* ---------- ★ Bónusz ---------- */
+function tetra(n) {
+  const r = Math.sqrt(8 / 9), V = [[0, 0, 1], [r, 0, -1 / 3], [-r / 2, Math.sqrt(2 / 3), -1 / 3], [-r / 2, -Math.sqrt(2 / 3), -1 / 3]];
+  let T = [V]; for (let s = 0; s < n; s++) { const U = []; T.forEach(t => t.forEach(v => U.push(t.map(w => w.map((c, i) => (c + v[i]) / 2))))); T = U }
+  const L = []; T.forEach(t => [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]].forEach(f => L.push({ p: f.map(i => t[i].map(c => c * .62)) }))); return L;
+}
+let bBe = false;
+A.push({ id: 'bonusz', nap: 0, cim: '★ Bónusz', bonusz: true,
+  bev: 'Szép kérdések azoknak, akik végeztek – otthon is folytatható. A Bónusz feladatsorban további 3D fraktálok várnak (Koch-tetraéder, fordított Menger-szivacs, saját Koch-variáció).',
+  hogyan: 'A terület-mérő minden szinten mutatja a hópehely területét. A tetraédert a forgatás csúszkával nézheted körbe.',
+  sim: () => `<div class="bonuszdoboz"><div class="gombsor" role="group"><button class="btn on" id="bKi">Kifelé</button><button class="btn" id="bBe">Befelé</button></div><div id="b-p" class="plate"></div><p class="cap" id="b-c"></p>${sl('b', [['n', 'Szint (n)', 0, 7, 1, 2]])}<div class="read" id="b-r"></div></div>
+    <div><div id="t-p" class="plate"></div><p class="cap" id="t-c"></p>${sl('t', [['n', 'Szint (n)', 0, 4, 1, 2], ['f', 'Forgatás', 0, 120, 1, 20], ['d', 'Dőlés', 5, 60, 1, 20]])}<div class="tabwrap"><table class="tab" id="t-t"></table></div></div>`,
+  init() {
+    $('b-n').addEventListener('input', this.rajz); ['n', 'f', 'd'].forEach(i => $('t-' + i).addEventListener('input', this.rajz));
+    $('bKi').onclick = () => { bBe = false; $('bKi').classList.add('on'); $('bBe').classList.remove('on'); this.rajz() };
+    $('bBe').onclick = () => { bBe = true; $('bBe').classList.add('on'); $('bKi').classList.remove('on'); this.rajz() }; this.rajz() },
+  rajz() {
+    const n = val('b', 'n'); out('b', 'n', n); plate('b-p', kochSvg(n, bBe, false)); $('b-c').textContent = (bBe ? 'Anti-hópehely' : 'Koch-hópehely') + ` · n = ${n}`;
+    let t = 1; for (let k = 1; k <= n; k++) t += (bBe ? -1 : 1) * 3 * Math.pow(4, k - 1) / Math.pow(9, k);
+    $('b-r').innerHTML = SZ.rd('terület (területegység)', SZ.fmt(t, 5)) + SZ.rd('oldalak száma', SZ.fmt(3 * Math.pow(4, n)));
+    const m = val('t', 'n'); out('t', 'n', m); out('t', 'f', val('t', 'f') + '°'); out('t', 'd', val('t', 'd') + '°');
+    plate('t-p', SZ.svg(600, 470, rajz3d(tetra(m), val('t', 'f') * SZ.D, val('t', 'd') * SZ.D, 600, 470, 250))); $('t-c').textContent = `Sierpiński-tetraéder · n = ${m}`;
+    const sor = []; for (let k = 0; k <= m; k++) sor.push([k, SZ.fmt(Math.pow(4, k)), fs(fr(1, Math.pow(2, k))), k === 0 ? 1 : '?', k === 0 ? 1 : '?']);
+    tabla('t-t', ['n', 'kis tetraéderek', 'egy él', 'térfogat', 'felszín'], sor, 4);
+  },
+  fel: [
     ['b1', 'Melyik számhoz közelít a (kifelé épített) hópehely területe, ha n minden határon túl nő? Tippeljetek a mérő alapján, majd indokoljátok papíron a mértani sorozat összegképletével!', 'területegység', 8 / 5],
     ['b2', 'Befelé ragasztva: mekkora az n = 2 szintű „anti-hópehely” területe?', 'területegység', 14 / 27],
-    ['b3', 'Melyik számhoz közelít az anti-hópehely területe?', 'területegység', 2 / 5]
-  ]
-};
-const ALL = { fa: 0, koch: 1, bonusz: 2 };
-function felRajz(k, el) {
-  $(el).innerHTML = FEL[k].map(([id, sz, e], i) => `<div class="fel"><div class="sz">${k === 'bonusz' ? '★' : ''}${i + 1}.<small>${k === 'bonusz' ? '' : SZINT + '. sz.'}</small></div><div><p>${sz}</p><div class="mezo"><input id="i-${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Válasz ${i + 1}" value="${(S.val[id] || '').replace(/"/g, '&quot;')}"><span class="egys">${e}</span></div></div></div>`).join('');
-  FEL[k].forEach(([id]) => $('i-' + id).addEventListener('input', e => { S.val[id] = e.target.value; ment() }));
-}
-const IK = { jo: '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', rossz: '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' };
-function ellenoriz(k, vEl) {
-  let jo = 0, ures = 0;
-  FEL[k].forEach(([id, , , h]) => {
-    const s = $('i-' + id).value.trim(); if (!s) { ures++; return }
-    const ok = egyezik(ertek(s), h);
-    if (ok) { jo++; if (!S.jo[id]) { S.jo[id] = 1; naplo(id) } } else S.hiba[id] = (S.hiba[id] || 0) + 1;
-  });
-  const n = FEL[k].length, kesz = jo === n;
-  if (k === 'bonusz') S.bonusz = kesz; else S.kesz[ALL[k]] = S.kesz[ALL[k]] || kesz;
-  ment(); fejFrissit();
-  const v = $(vEl); v.className = 'vissz ' + (kesz ? 'jo' : 'rossz');
-  v.innerHTML = (kesz ? IK.jo : IK.rossz) + `<span>${jo} / ${n} helyes${ures ? ` · ${ures} üres` : ''}${kesz ? (k === 'fa' ? ' – jöhet a 2. állomás!' : k === 'koch' ? ' – megnyílt a ★ bónusz.' : ' – szép munka!') : ''}</span>`;
-  if (kesz && k !== 'bonusz') { const a = document.createElement('a'); a.className = 'masgomb'; a.href = k === 'fa' ? '#koch' : '#bonusz'; a.textContent = 'Tovább'; v.appendChild(a) }
-}
+    ['b3', 'Melyik számhoz közelít az anti-hópehely területe?', 'területegység', 2 / 5],
+    ['b4', 'Sierpiński-tetraéder: minden lépésben minden tetraéder helyére a csúcsainál ülő 4 feleakkora élű tetraéder kerül. A kiinduló térfogat 1. Mekkora a térfogat a 3. lépés után?', 'térfogategység', 1 / 8],
+    ['b5', 'A kiinduló felszín legyen 1. Mekkora a felszín az 5. lépés után?', 'területegység', 1]] });
 
-/* ---------------- 1. FRAKTÁLFA ---------------- */
-const ARANY = [fr(1, 3), fr(1, 2), fr(2, 3), fr(3, 4)];
-let faMod = 'fa';
-function faSl() {
-  const sl = faMod === 'fa'
-    ? [['ev', 'Életkor (év)', 1, 10, 1, 5], ['ag', 'Új ágak', 2, 3, 1, 2], ['ar', 'Arány', 0, 3, 1, 1], ['sz', 'Szög', 10, 80, 5, 35]]
-    : [['ev', 'Szint', 0, 10, 1, 4], ['sz', 'Szög', 15, 75, 1, 45]];
-  $('faSl').innerHTML = sl.map(([id, lab, mn, mx, st, v]) => `<div class="sl"><label for="fs-${id}">${lab}</label><input type="range" id="fs-${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output id="fs-${id}o"></output></div>`).join('');
-  sl.forEach(([id]) => $('fs-' + id).addEventListener('input', faRajz));
-  faRajz();
-}
-const fv = id => $('fs-' + id) ? +$('fs-' + id).value : null;
-function faRajz() {
-  const W = 600, H = 470;
-  let g = '';
-  if (faMod === 'fa') {
-    let n = fv('ev'); const ag = fv('ag'), q = ARANY[fv('ar')], sz = fv('sz') * SZ.D;
-    if (ag === 3 && n > 9) { n = 9; $('fs-ev').value = 9 }
-    $('fs-evo').textContent = n; $('fs-ago').textContent = ag; $('fs-aro').textContent = fstr(q); $('fs-szo').textContent = fv('sz') + '°';
-    const qv = q.n / q.d, osszH = Array.from({ length: n }, (_, k) => Math.pow(qv, k)).reduce((a, b) => a + b, 0);
-    const L = Math.min(400 / Math.max(1.6, osszH * 1.08), 190);
-    const szegek = ag === 2 ? [-sz, sz] : [-sz, 0, sz];
-    const vonalak = [[]];
-    (function rek(x, y, irany, h, ev) {
-      const x2 = x + Math.sin(irany) * h, y2 = y - Math.cos(irany) * h;
-      (vonalak[ev - 1] = vonalak[ev - 1] || []).push(`M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`);
-      if (ev < n) szegek.forEach(s => rek(x2, y2, irany + s, h * qv, ev + 1));
-    })(W / 2, H - 20, 0, L, 1);
-    g = vonalak.map((d, i) => `<path d="${d.join('')}" stroke="${PAL[i % 10][0]}" stroke-width="${Math.max(1, 7 * Math.pow(.72, i)).toFixed(2)}" stroke-linecap="round" fill="none"/>`).join('');
-    $('faCap').textContent = `${n} éves fa · évente ${ag} új ág, arány ${fstr(q)}`;
-    /* táblázat: az első 3 év */
-    const MAX = 3;
-    let sor = '', db = fr(1), hossz = fr(1), ossDb = fr(0), ossH = fr(0);
-    for (let k = 1; k <= n; k++) {
-      if (k > 1) { db = fm(db, fr(ag)); hossz = fm(hossz, q) }
-      const evi = fm(db, hossz); ossDb = fa_(ossDb, db); ossH = fa_(ossH, evi);
-      sor += k <= MAX ? `<tr><td>${k}.</td><td>${fstr(db)}</td><td>${fstr(hossz)}</td><td>${fstr(evi)}</td><td>${fstr(ossDb)}</td><td>${fstr(ossH)}</td></tr>`
-        : `<tr><td>${k}.</td>${'<td class="q">?</td>'.repeat(5)}</tr>`;
-      if (k >= MAX + 2 && k < n) { sor += `<tr><td>…</td>${'<td class="q"></td>'.repeat(5)}</tr>`; k = n - 1 }
-    }
-    $('faTab').innerHTML = `<tr><th>év</th><th>új ágak</th><th>egy új ág (m)</th><th>az évi új ágak (m)</th><th>összes ág</th><th>összhossz (m)</th></tr>` + sor;
-  } else {
-    const n = fv('ev'), szf = fv('sz'), a = szf * SZ.D;
-    $('fs-evo').textContent = n; $('fs-szo').textContent = szf + '°';
-    const ca = Math.cos(a), sa = Math.sin(a);
-    const s0 = 78, szintek = [];
-    (function rek(x, y, ux, uy, s, k) {
-      // négyzet: alap (x,y) -> (x+ux*s, y+uy*s), felfelé a normális (uy,-ux)
-      const nx = uy, ny = -ux;
-      const p = [[x, y], [x + ux * s, y + uy * s], [x + ux * s + nx * s, y + uy * s + ny * s], [x + nx * s, y + ny * s]];
-      (szintek[k] = szintek[k] || []).push('M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z');
-      if (k < n) {
-        const tx = p[3][0], ty = p[3][1];
-        // bal négyzet: alapja p3-ból indul, az irány a szöggel felfelé elforgatva
-        const lx = ux * ca + nx * sa, ly = uy * ca + ny * sa;
-        rek(tx, ty, lx, ly, s * ca, k + 1);
-        const csx = tx + lx * s * ca, csy = ty + ly * s * ca;
-        const rx = (p[2][0] - csx) / (s * sa || 1), ry = (p[2][1] - csy) / (s * sa || 1);
-        rek(csx, csy, rx, ry, s * sa, k + 1);
-      }
-    })(W / 2 - s0 / 2, H - 15, 1, 0, s0, 0);
-    g = szintek.map((d, i) => `<path d="${d.join('')}" fill="${PAL[i % 10][1]}" stroke="#1C1C1C" stroke-width="${i > 7 ? .5 : 1.1}" stroke-linejoin="round"/>`).join('');
-    $('faCap').textContent = `Pitagorasz-fa · ${n}. szintig · szög ${szf}°`;
-    const MAX = 2;
-    let sor = '', ossz = 0;
-    for (let k = 0; k <= n; k++) {
-      ossz += Math.pow(2, k);
-      const egy = szf === 45 ? fstr(fr(1, Math.pow(2, k))) : '–';
-      sor += k <= MAX ? `<tr><td>${k}.</td><td>${SZ.fmt(Math.pow(2, k))}</td><td>${fstr(fr(ossz))}</td><td>${egy}</td><td>${SZ.fmt(Math.pow(ca * ca + sa * sa, k), 3)}</td></tr>`
-        : `<tr><td>${k}.</td>${'<td class="q">?</td>'.repeat(4)}</tr>`;
-      if (k >= MAX + 2 && k < n - 1) { sor += `<tr><td>…</td>${'<td class="q"></td>'.repeat(4)}</tr>`; k = n - 1 }
-    }
-    $('faTab').innerHTML = `<tr><th>szint</th><th>új négyzetek</th><th>összes négyzet</th><th>egy új négyzet területe (45°)</th><th>az új négyzetek területe együtt</th></tr>` + sor;
-  }
-  $('faPlate').innerHTML = SZ.svg(W, H, SZ.DEFS + `<g filter="url(#ink)">${g}</g>`);
-}
-$('mFa').onclick = () => { faMod = 'fa'; $('mFa').classList.add('on'); $('mPit').classList.remove('on'); faSl() };
-$('mPit').onclick = () => { faMod = 'pit'; $('mPit').classList.add('on'); $('mFa').classList.remove('on'); faSl() };
-
-/* ---------------- 2. KOCH ---------------- */
-function kochPont(n, be) {
-  const h = Math.sqrt(3) / 2;
-  let P = [[0, 0], [.5, h], [1, 0]]; let uj = [];
-  for (let s = 0; s < n; s++) {
-    const Q = []; uj = [];
-    for (let i = 0; i < P.length; i++) {
-      const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % P.length], dx = (x2 - x1) / 3, dy = (y2 - y1) / 3;
-      const a = [x1 + dx, y1 + dy], b = [x1 + 2 * dx, y1 + 2 * dy], sg = be ? -1 : 1;
-      const t = [a[0] + dx * .5 - sg * dy * h, a[1] + dy * .5 + sg * dx * h];
-      Q.push([x1, y1], a, t, b); uj.push([a, t, b]);
-    }
-    P = Q;
-  }
-  return { P, uj };
-}
-function kochSvg(n, be, kicsi, W = 600, H = 560) {
-  const { P, uj } = kochPont(n, be), sc = 390, ox = (W - sc) / 2, oy = H * .5 + sc * .29;
-  const tr = q => (ox + q[0] * sc).toFixed(1) + ' ' + (oy - q[1] * sc).toFixed(1);
-  const d = 'M' + P.map(tr).join('L') + 'Z';
-  const ujd = n > 0 ? uj.map(t => 'M' + t.map(tr).join('L') + 'Z').join('') : '';
-  let s = SZ.DEFS + SZ.fx(`<path d="${d}"/>`, be ? C.vf : C.vf, n > 4 ? 1 : 1.6);
-  if (n > 0 && n <= 5) s += `<path d="${ujd}" fill="${be ? C.paper : C.af}" stroke="#1C1C1C" stroke-width="${n > 3 ? .6 : 1.2}"/>`;
-  if (kicsi) {
-    const h = Math.sqrt(3) / 2, L = [];
-    for (let k = 1; k < 3; k++) {
-      L.push([[k / 3, 0], [k / 6, k * h / 3]], [[k / 3, 0], [.5 + k / 6, (3 - k) * h / 3]], [[k / 6, k * h / 3], [1 - k / 6, k * h / 3]]);
-    }
-    s += L.map(([a, b]) => `<path d="M${tr(a)}L${tr(b)}" stroke="#1C1C1C" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>`).join('');
-    s += SZ.T(W / 2, H - 14, 'szaggatott vonal: az n = 0 háromszög harmadakkora oldalú háromszögekre bontva', { s: 15, c: C.ink2, halo: 1 });
-  }
-  return SZ.svg(W, H, s);
-}
-let kKicsi = false;
-function kRajz() {
-  const n = +$('ks-n').value; $('ks-no').textContent = n;
-  $('kPlate').innerHTML = kochSvg(n, false, kKicsi);
-  $('kCap').textContent = `Koch-hópehely · n = ${n}` + (n ? ' · pirossal az utoljára ragasztott háromszögek' : '');
-  const MAX = 1; let sor = '';
-  let ter = fr(1);
-  for (let k = 0; k <= n; k++) {
-    const old = fr(1, Math.pow(3, k)), db = 3 * Math.pow(4, k), ker = fm(fr(db), old), ujdb = k ? 3 * Math.pow(4, k - 1) : 0, egy = fr(1, Math.pow(9, k));
-    if (k) ter = fa_(ter, fm(fr(ujdb), egy));
-    sor += k <= MAX ? `<tr><td>${k}</td><td>${fstr(old)}</td><td>${SZ.fmt(db)}</td><td>${fstr(ker)}</td><td>${k ? SZ.fmt(ujdb) : '–'}</td><td>${k ? fstr(egy) : '–'}</td><td>${fstr(ter)}</td></tr>`
-      : `<tr><td>${k}</td>${'<td class="q">?</td>'.repeat(6)}</tr>`;
-  }
-  $('kTab').innerHTML = `<tr><th>n</th><th>egy oldal</th><th>oldalak száma</th><th>kerület</th><th>új háromszögek</th><th>egy új háromszög területe</th><th>terület</th></tr>` + sor;
-}
-$('kSl').innerHTML = `<div class="sl"><label for="ks-n">Szint (n)</label><input type="range" id="ks-n" min="0" max="6" step="1" value="1"><output id="ks-no"></output></div>`;
-$('ks-n').addEventListener('input', kRajz);
-$('kKicsi').onclick = () => { kKicsi = !kKicsi; $('kKicsi').classList.toggle('on', kKicsi); $('kKicsi').setAttribute('aria-pressed', String(kKicsi)); kRajz() };
-
-/* ---------------- BÓNUSZ ---------------- */
-let bBe = false;
-function bRajz() {
-  const n = +$('bs-n').value; $('bs-no').textContent = n;
-  $('bPlate').innerHTML = kochSvg(n, bBe, false);
-  $('bCap').textContent = (bBe ? 'Anti-hópehely' : 'Koch-hópehely') + ` · n = ${n}`;
-  let t = 1; for (let k = 1; k <= n; k++) t += (bBe ? -1 : 1) * 3 * Math.pow(4, k - 1) / Math.pow(9, k);
-  $('bRead').innerHTML = SZ.rd('terület (területegység)', SZ.fmt(t, 5)) + SZ.rd('oldalak száma', SZ.fmt(3 * Math.pow(4, n)));
-}
-$('bSl').innerHTML = `<div class="sl"><label for="bs-n">Szint (n)</label><input type="range" id="bs-n" min="0" max="7" step="1" value="2"><output id="bs-no"></output></div>`;
-$('bs-n').addEventListener('input', bRajz);
-$('bKi').onclick = () => { bBe = false; $('bKi').classList.add('on'); $('bBe').classList.remove('on'); bRajz() };
-$('bBe').onclick = () => { bBe = true; $('bBe').classList.add('on'); $('bKi').classList.remove('on'); bRajz() };
-
-/* ---------------- navigáció ---------------- */
+/* ================= felépítés, ellenőrzés, navigáció ================= */
+$('main').innerHTML = A.map((a, i) => `<section class="allomas" id="a-${a.id}"><h2>${a.bonusz ? a.cim : (i + 1) + '. ' + a.cim}</h2><p class="bev">${a.bev}</p><details class="hogyan"><summary>Hogyan működik?</summary>${a.hogyan} Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
+  <div class="racs"><div class="szimdoboz">${a.sim()}</div><div><div id="fel-${a.id}">${a.fel.map(([id, sz, e], j) => `<div class="fel"><div class="sz">${a.bonusz ? '★' : ''}${j + 1}.<small>${a.bonusz ? '' : SZINT + '. sz.'}</small></div><div><p>${sz}</p><div class="mezo"><input id="i-${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Válasz ${j + 1}" value="${String(S.val[id] || '').replace(/"/g, '&quot;')}"><span class="egys">${e}</span></div></div></div>`).join('')}</div>
+  <div class="ell ragad"><button class="fogomb" id="ell-${a.id}">Ellenőrzés</button><div class="vissz" id="v-${a.id}" aria-live="polite"></div></div></div></div></section>`).join('');
+const nav = []; let nap = 0;
+A.forEach((a, i) => { if (a.nap && a.nap !== nap) { nap = a.nap; nav.push(`<span class="nap">${nap}. nap</span>`) } nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ' title="Bónusz"' : ''}>${a.bonusz ? '★' : i + 1}</a>`) });
+$('szamsor').innerHTML = nav.join('');
+A.forEach((a, i) => {
+  a.rajz = a.rajz.bind(a);
+  a.fel.forEach(([id]) => $('i-' + id).addEventListener('input', e => { S.val[id] = e.target.value; ment() }));
+  $('ell-' + a.id).onclick = () => {
+    let jo = 0, ures = 0;
+    a.fel.forEach(([id, , , h]) => { const s = $('i-' + id).value.trim(); if (!s) { ures++; return } if (egyezik(ertek(s), h)) { jo++; if (!S.jo[id]) { S.jo[id] = 1; naplo(id) } } else S.hiba[id] = (S.hiba[id] || 0) + 1 });
+    const n = a.fel.length, kesz = jo === n; if (a.bonusz) S.bonusz = kesz; else S.kesz[i] = S.kesz[i] || kesz;
+    ment(); fejFrissit();
+    const v = $('v-' + a.id), kov = A[i + 1];
+    v.className = 'vissz ' + (kesz ? 'jo' : 'rossz');
+    v.innerHTML = (kesz ? IK.jo : IK.rossz) + `<span>${jo} / ${n} helyes${ures ? ` · ${ures} üres` : ''}${kesz ? ' – szép munka!' : ''}</span>` + (kesz && kov ? `<a class="masgomb" href="#${kov.id}">Tovább</a>` : '');
+  };
+});
+const bonuszNyitva = () => !!S.kesz[2];
 function fejFrissit() {
-  document.querySelectorAll('#szamsor a').forEach(a => {
-    const i = +a.dataset.i; a.classList.toggle('kesz', i < 2 ? !!S.kesz[i] : !!S.bonusz);
-    a.classList.toggle('zar', i === 2 && !S.kesz[1]);
-  });
+  document.querySelectorAll('#szamsor a').forEach(el => { const i = +el.dataset.i, a = A[i]; el.classList.toggle('kesz', a.bonusz ? !!S.bonusz : !!S.kesz[i]); el.classList.toggle('zar', !!a.bonusz && !bonuszNyitva()) });
   $('pont').textContent = S.pont + ' pont';
 }
+const inditva = new Set();
 function utvonal() {
-  let h = (location.hash || '#fa').slice(1); if (!ALL.hasOwnProperty(h)) h = 'fa';
-  if (h === 'bonusz' && !S.kesz[1]) { h = 'koch'; history.replaceState(null, '', '#koch') }
+  let h = (location.hash || '#' + A[0].id).slice(1); if (!A.some(a => a.id === h)) h = A[0].id;
+  if (h === 'bonusz' && !bonuszNyitva()) { h = 'koch'; history.replaceState(null, '', '#koch') }
   document.querySelectorAll('.allomas').forEach(s => s.classList.toggle('on', s.id === 'a-' + h));
-  document.querySelectorAll('#szamsor a').forEach(a => a.classList.toggle('akt', a.getAttribute('href') === '#' + h));
+  document.querySelectorAll('#szamsor a').forEach(el => el.classList.toggle('akt', el.getAttribute('href') === '#' + h));
+  const a = A.find(x => x.id === h); if (!inditva.has(h)) { inditva.add(h); a.init() }
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', utvonal);
 let utY = 0; window.addEventListener('scroll', () => { const y = window.scrollY; $('fej').classList.toggle('el', y > utY && y > 80); utY = y }, { passive: true });
 try { if (olvas('rf-sotet', false)) document.documentElement.dataset.theme = 'dark' } catch (e) {}
-
-felRajz('fa', 'faFel'); felRajz('koch', 'kFel'); felRajz('bonusz', 'bFel');
-$('faEll').onclick = () => ellenoriz('fa', 'faV');
-$('kEll').onclick = () => ellenoriz('koch', 'kV');
-$('bEll').onclick = () => ellenoriz('bonusz', 'bV');
-faSl(); kRajz(); bRajz(); fejFrissit(); utvonal();
+fejFrissit(); utvonal();
 </script>
 </body>
 </html>

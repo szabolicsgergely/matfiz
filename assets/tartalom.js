@@ -74,11 +74,13 @@ window.RF = {
     { id: 'm12-1', targy: 'mat', evf: 12, szam: 'I.', cim: 'Térgeometria', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-2', targy: 'mat', evf: 12, szam: 'II.', cim: 'Sorozatok', allapot: 'aktiv', leiras: 'Fraktálok és mértani sorozatok: csúszkás fraktál-szimulációk önellenőrzéssel, órán csoportban, otthon folytatva.',
       allomasok: [
-        { id: 'm12-2-k1', cim: 'Fraktál-expedíció 1: fák, hópehely', forma: 'lap',
-          alcim: 'Két állomás (ágas fa és Pitagorasz-fa, Koch-hópehely) 13 kötelező feladattal, ★ bónusz: a hópehely és az anti-hópehely területének határa.',
-          fajl: 'fraktal-expedicio.html', tarolo: 'rf-allomas-m12-2-k1', kotelezo: 2, allapot: 'aktiv', elofeltetel: [] },
-        { id: 'm12-2-k2', cim: 'Fraktál-expedíció 2: sárkány, Sierpiński', alcim: 'Tervezés alatt: Heighway- és Lévy-sárkány, Sierpiński-háromszög és -szőnyeg, bónuszfraktálok, káoszjáték.', allapot: 'terv' }
-      ], elmelet: [], szim: ['fraktalfa', 'kochpehely'] },
+        { id: 'm12-2-k1', cim: 'Fraktál-expedíció 1: Sierpiński, fák, hópehely', forma: 'lap',
+          alcim: 'Három állomás csúszkás szimulációval (Sierpiński-háromszög, fraktálfák, Koch-hópehely), 16 kötelező feladat; ★ bónusz: a hópehely határa, Sierpiński-tetraéder.',
+          fajl: 'fraktal-expedicio.html', tarolo: 'rf-allomas-m12-2-k1', kotelezo: 3, allapot: 'aktiv', elofeltetel: [] },
+        { id: 'm12-2-k2', cim: 'Fraktál-expedíció 2: sárkány, Menger, Pitagorasz', forma: 'lap',
+          alcim: 'Három állomás: Heighway-sárkány, Menger-szivacs (forgatható 3D), Pitagorasz-fa; 14 kötelező feladat.',
+          fajl: 'fraktal-expedicio.html#sarkany', tarolo: 'rf-allomas-m12-2-k2', kotelezo: 3, allapot: 'aktiv' }
+      ], elmelet: [], szim: ['sierpinski', 'fraktalfa', 'kochpehely', 'sarkany', 'menger', 'pitagoraszfa', 'sierpinskitetra'] },
     { id: 'm12-3', targy: 'mat', evf: 12, szam: 'III.', cim: 'Statisztika, valószínűségszámítás', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e1', targy: 'mat', evf: 12, szam: 'IE', cim: 'Integrálszámítás', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm12-e2', targy: 'mat', evf: 12, szam: 'IIE', cim: 'Bizonyítási módszerek', emelt: true, allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
@@ -196,8 +198,13 @@ window.RF = {
 
   /* Szimulációk – a megjelenítést az index.html SZIM objektuma adja. */
   szim: {
-    fraktalfa: { cim: 'Fraktálfa és Pitagorasz-fa', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#fa', lecke: 'm12-2-k1', leiras: 'Életkor, ágszám, arány és szög csúszkával: ágak száma, hossza és összhossza mértani sorozatként.' },
+    sierpinski: { cim: 'Sierpiński-háromszög', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#sierpinski', lecke: 'm12-2-k1', leiras: 'Lépésenként kivágott háromszögek: darabszám, oldal, terület és kerületösszeg mértani sorozatként.' },
+    fraktalfa: { cim: 'Fraktálfák', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#fa', lecke: 'm12-2-k1', leiras: 'Életkor, ágszám, arány és szög csúszkával: ágak száma, hossza és összhossza mértani sorozatként.' },
     kochpehely: { cim: 'Koch-hópehely', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#koch', lecke: 'm12-2-k1', leiras: 'Lépésenként épülő hópehely: oldalhossz, oldalszám, kerület és terület; végtelen kerület, véges terület.' },
+    sarkany: { cim: 'Heighway-sárkány', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#sarkany', lecke: 'm12-2-k2', leiras: 'Papírhajtogatásból születő görbe: szakaszok száma, hossza és a teljes hossz; négy sárkány kitölti a síkot.' },
+    menger: { cim: 'Menger-szivacs (3D)', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#menger', lecke: 'm12-2-k2', leiras: 'Forgatható szivacs: kis kockák száma, éle, térfogata és felszíne.' },
+    pitagoraszfa: { cim: 'Pitagorasz-fa', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#pitagorasz', lecke: 'm12-2-k2', leiras: 'Négyzetekből épülő fa állítható szöggel: szintenként mindig ugyanakkora összterület.' },
+    sierpinskitetra: { cim: 'Sierpiński-tetraéder (3D)', tema: 'm12-2', targy: 'mat', fajl: 'fraktal-expedicio.html#bonusz', lecke: 'm12-2-k1', leiras: 'Forgatható tetraéder-fraktál: a térfogat feleződik, a felszín változatlan.' },
     teruletlabor: { cim: 'Területlabor: (a + b)²', tema: 'alg3', targy: 'mat',
       leiras: 'Csúszkával állítsd az a és b hosszát: a négyzet négy részre esik, és a képlet minden tagja élőben számolódik.' },
     mozgas: { cim: 'Két autó: egyenletes mozgás', tema: 'kin1', targy: 'fiz',
