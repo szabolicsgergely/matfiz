@@ -326,7 +326,7 @@ function tetra(n) {
 }
 let bBe = false;
 A.push({ id: 'bonusz', nap: 0, cim: '★ Bónusz', bonusz: true,
-  bev: 'Szép kérdések azoknak, akik végeztek – otthon is folytatható. A Menger-szivacs után a második csillagnál további térbeli fraktálok várnak.',
+  bev: 'Szép kérdések azoknak, akik végeztek – otthon is folytatható. A Menger-szivacs után további csillagos feladatok várnak: térbeli fraktálok.',
   hogyan: 'A terület-mérő minden szinten mutatja a hópehely területét. A tetraédert a forgatás csúszkával nézheted körbe.',
   sim: () => `<div class="bonuszdoboz"><div class="gombsor" role="group"><button class="btn on" id="bKi">Kifelé</button><button class="btn" id="bBe">Befelé</button></div><div id="b-p" class="plate"></div><p class="cap" id="b-c"></p>${sl('b', [['n', 'Szint (n)', 0, 7, 1, 2]])}<div class="read" id="b-r"></div></div>
     <div><div id="t-p" class="plate"></div><p class="cap" id="t-c"></p>${sl('t', [['n', 'Szint (n)', 0, 4, 1, 2], ['f', 'Forgatás', 0, 120, 1, 20], ['d', 'Dőlés', 5, 60, 1, 20]])}<div class="tabwrap"><table class="tab" id="t-t"></table></div></div>`,
@@ -373,36 +373,35 @@ function kochKocka(n) {
       for (let a2 = 0; a2 < 3; a2++) for (const s2 of [0, 1]) { if (a2 === ax && s2 !== sg) continue; const c2 = q.slice(); if (s2) c2[a2] = q[a2] + t; U.push([c2, t, a2, s2]) } } }); F = U }
   return F.map(([c, r, ax, sg]) => { const ot = [0, 1, 2].filter(a => a !== ax), P = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => { const q = c.slice(); q[ot[0]] += u * r; q[ot[1]] += v * r; return q }); const nn = [0, 0, 0]; nn[ax] = sg ? 1 : -1; const cc = [0, 1, 2].map(i => (P[0][i] + P[2][i]) / 2 - nn[i] * r / 2); return { n: nn, c: cc, p: P } });
 }
-let terMod = 0;
-const TER = [['Koch-tetraéder', 4], ['Kereszt-fraktál', 2], ['Koch-kocka', 3]];
-A.push({ id: 'ter', nap: 0, cim: '★ Térbeli fraktálok', bonusz: true, ter: true,
-  bev: 'Koch-tetraéder: egy szabályos tetraéder minden lapján a felezőpontok háromszögére egy kis szabályos tetraédert emelünk, és ezt ismételjük minden új lapon. Kereszt-fraktál: a kockát 27 egyforma kis kockára vágjuk, és kivesszük a 8 sarokkockát; ezt ismételjük minden megmaradt kockán. Koch-kocka: a kocka minden lapjának középső kilencedére egy harmad élű kis kockát ragasztunk, és ezt ismételjük minden szabad lapon. Otthon: építs egy 2. szintű példányt papírból!',
-  hogyan: 'A gombokkal válthatsz a három test között, a szint csúszkával építheted, a forgatás és a dőlés csúszkával körbenézheted.',
-  sim: () => `<div class="gombsor" role="group">${TER.map((t, i) => `<button class="btn${i ? '' : ' on'}" id="ter${i}">${t[0]}</button>`).join('')}</div><div id="r-p" class="plate"></div><p class="cap" id="r-c"></p>${sl('r', [['n', 'Szint (n)', 0, 4, 1, 1], ['f', 'Forgatás', 0, 120, 1, 30], ['d', 'Dőlés', 5, 60, 1, 25]])}`,
-  init() { ['n', 'f', 'd'].forEach(i => $('r-' + i).addEventListener('input', this.rajz));
-    TER.forEach((t, i) => { $('ter' + i).onclick = () => { terMod = i; TER.forEach((u, j) => $('ter' + j).classList.toggle('on', j === i)); const sl_ = $('r-n'); sl_.max = t[1]; if (+sl_.value > t[1]) sl_.value = t[1]; this.rajz() } }); this.rajz() },
-  rajz() { const n = val('r', 'n'); out('r', 'n', n); out('r', 'f', val('r', 'f') + '°'); out('r', 'd', val('r', 'd') + '°');
-    const L = terMod === 0 ? kochTetra(n) : terMod === 1 ? kockaLapok(kereszt(n), Math.pow(3, n)) : kochKocka(n);
-    plate('r-p', SZ.svg(600, 470, rajz3d(L, val('r', 'f') * SZ.D, val('r', 'd') * SZ.D, 600, 470, terMod === 1 ? 230 : 250))); $('r-c').textContent = `${TER[terMod][0]} · n = ${n}`;
-  },
-  fel: [
-    ['t1', 'Koch-tetraéder: hány új tetraédert emelünk a 3. lépésben?', 'db', 144],
-    ['t2', 'A kiinduló térfogat 1. Mekkora a Koch-tetraéder térfogata a 2. lépés után?', 'térfogategység', 15 / 8],
-    ['t3', 'Milyen testhez közelít a Koch-tetraéder? Mekkora ennek a térfogata?', 'térfogategység', 3],
-    ['t4', 'Kereszt-fraktál: hány kis kocka marad a 2. lépés után?', 'db', 361],
-    ['t5', 'A kiinduló térfogat 1. Mekkora a kereszt-fraktál térfogata a 3. lépés után?', 'térfogategység', 6859 / 19683],
-    ['t6', 'A kiinduló felszín 6. Mekkora a kereszt-fraktál felszíne az 1. lépés után?', 'területegység', 6],
-    ['t7', 'Koch-kocka: hány kis kockát ragasztunk a 2. lépésben?', 'db', 78],
-    ['t8', 'A kiinduló térfogat 1. Mekkora a Koch-kocka térfogata az 1. lépés után?', 'térfogategység', 11 / 9],
-    ['t9', 'Melyik számhoz közelít a Koch-kocka térfogata?', 'térfogategység', 10 / 7],
-    ['t10', 'A kiinduló felszín 6. Mekkora a Koch-kocka felszíne az 1. lépés után?', 'területegység', 26 / 3]] });
+function terFeladat(id, cim, bev, max, n0, lapok, meret, fel) {
+  A.push({ id, nap: 0, cim: '★ ' + cim, bonusz: true, ter: true, bev,
+    hogyan: 'A szint csúszkával építheted a testet, a forgatás és a dőlés csúszkával körbenézheted.',
+    sim: () => `<div id="${id}-p" class="plate"></div><p class="cap" id="${id}-c"></p>${sl(id, [['n', 'Szint (n)', 0, max, 1, n0], ['f', 'Forgatás', 0, 120, 1, 30], ['d', 'Dőlés', 5, 60, 1, 25]])}`,
+    init() { ['n', 'f', 'd'].forEach(i => $(id + '-' + i).addEventListener('input', this.rajz)); this.rajz() },
+    rajz() { const n = val(id, 'n'); out(id, 'n', n); out(id, 'f', val(id, 'f') + '°'); out(id, 'd', val(id, 'd') + '°');
+      plate(id + '-p', SZ.svg(600, 470, rajz3d(lapok(n), val(id, 'f') * SZ.D, val(id, 'd') * SZ.D, 600, 470, meret))); $(id + '-c').textContent = `${cim} · n = ${n}` },
+    fel });
+}
+terFeladat('ktetra', 'Koch-tetraéder', 'Egy szabályos tetraéder minden lapján a felezőpontok háromszögére egy kis szabályos tetraédert emelünk, és ezt ismételjük minden új lapon. A kiinduló térfogat 1. Otthon: építs egy 2. szintű példányt papírból!', 4, 1, kochTetra, 250, [
+  ['t1', 'Hány új tetraédert emelünk a 3. lépésben?', 'db', 144],
+  ['t2', 'Mekkora a térfogat a 2. lépés után?', 'térfogategység', 15 / 8],
+  ['t3', 'Milyen testhez közelít az alakzat? Mekkora ennek a térfogata?', 'térfogategység', 3]]);
+terFeladat('kereszt', 'Kereszt-fraktál', 'Egy egységnyi élű kockát 27 egyforma kis kockára vágunk, és kivesszük a 8 sarokkockát; ezt ismételjük minden megmaradt kockán. Otthon: építs egy 2. szintű példányt papírból!', 2, 1, n => kockaLapok(kereszt(n), Math.pow(3, n)), 230, [
+  ['t4', 'Hány kis kocka marad a 2. lépés után?', 'db', 361],
+  ['t5', 'Mekkora a térfogat a 3. lépés után?', 'térfogategység', 6859 / 19683],
+  ['t6', 'A kiinduló felszín 6. Mekkora a felszín az 1. lépés után?', 'területegység', 6]]);
+terFeladat('kkocka', 'Koch-kocka', 'Egy egységnyi élű kocka minden lapjának középső kilencedére egy harmad élű kis kockát ragasztunk, és ezt ismételjük minden szabad lapon. Otthon: építs egy 2. szintű példányt papírból!', 3, 1, kochKocka, 250, [
+  ['t7', 'Hány kis kockát ragasztunk a 2. lépésben?', 'db', 78],
+  ['t8', 'Mekkora a térfogat az 1. lépés után?', 'térfogategység', 11 / 9],
+  ['t9', 'Melyik számhoz közelít a térfogat?', 'térfogategység', 10 / 7],
+  ['t10', 'A kiinduló felszín 6. Mekkora a felszín az 1. lépés után?', 'területegység', 26 / 3]]);
 
 /* ================= felépítés, ellenőrzés, navigáció ================= */
 $('main').innerHTML = A.map((a, i) => `<section class="allomas" id="a-${a.id}"><p class="bev"><b>${a.bonusz ? a.cim : (i + 1) + '. ' + a.cim}.</b> ${a.bev}</p><details class="hogyan"><summary>Hogyan működik?</summary>${a.hogyan} Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
   <div class="racs"><div class="szimdoboz">${a.sim()}</div><div><div id="fel-${a.id}">${a.fel.map(([id, sz, e], j) => `<div class="fel"><div class="sz">${'abcdefghij'[j]})</div><div><p>${sz}</p><div class="mezo"><input id="i-${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Válasz ${j + 1}" value="${String(S.val[id] || '').replace(/"/g, '&quot;')}"><span class="egys">${e}</span></div></div></div>`).join('')}</div>
   <div class="ell ragad"><button class="fogomb" id="ell-${a.id}">Ellenőrzés</button><div class="vissz" id="v-${a.id}" aria-live="polite"></div></div></div></div></section>`).join('');
 const nav = [];
-A.forEach((a, i) => { nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ' title="Bónusz"' : ''}>${a.bonusz ? '★' : i + 1}</a>`) });
+let terI = 0; A.forEach((a, i) => { nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ` title="${a.cim.slice(2)}"` : ''}>${a.ter ? '★' + (++terI) : a.bonusz ? '★' : i + 1}</a>`) });
 $('szamsor').innerHTML = nav.join('');
 A.forEach((a, i) => {
   a.rajz = a.rajz.bind(a);
@@ -410,7 +409,7 @@ A.forEach((a, i) => {
   $('ell-' + a.id).onclick = () => {
     let jo = 0, ures = 0;
     a.fel.forEach(([id, , , h]) => { const s = $('i-' + id).value.trim(); if (!s) { ures++; return } if (egyezik(ertek(s), h)) { jo++; if (!S.jo[id]) { S.jo[id] = 1; naplo(id) } } else S.hiba[id] = (S.hiba[id] || 0) + 1 });
-    const n = a.fel.length, kesz = jo === n; if (a.ter) S.ter = kesz; else if (a.bonusz) S.bonusz = kesz; else S.kesz[i] = S.kesz[i] || kesz;
+    const n = a.fel.length, kesz = jo === n; if (a.ter) (S.terk = S.terk || {})[a.id] = kesz; else if (a.bonusz) S.bonusz = kesz; else S.kesz[i] = S.kesz[i] || kesz;
     ment(); fejFrissit();
     const v = $('v-' + a.id), kov = A[i + 1];
     v.className = 'vissz ' + (kesz ? 'jo' : 'rossz');
@@ -420,14 +419,14 @@ A.forEach((a, i) => {
 const bonuszNyitva = () => !!S.kesz[2];
 const terNyitva = () => !!S.kesz[4];
 function fejFrissit() {
-  document.querySelectorAll('#szamsor a').forEach(el => { const i = +el.dataset.i, a = A[i]; el.classList.toggle('kesz', a.ter ? !!S.ter : a.bonusz ? !!S.bonusz : !!S.kesz[i]); el.classList.toggle('zar', a.ter ? !terNyitva() : !!a.bonusz && !bonuszNyitva()) });
+  document.querySelectorAll('#szamsor a').forEach(el => { const i = +el.dataset.i, a = A[i]; el.classList.toggle('kesz', a.ter ? !!(S.terk || {})[a.id] : a.bonusz ? !!S.bonusz : !!S.kesz[i]); el.classList.toggle('zar', a.ter ? !terNyitva() : !!a.bonusz && !bonuszNyitva()) });
   $('pont').textContent = S.pont + ' pont';
 }
 const inditva = new Set();
 function utvonal() {
   let h = (location.hash || '#' + A[0].id).slice(1); if (!A.some(a => a.id === h)) h = A[0].id;
   if (h === 'bonusz' && !bonuszNyitva()) { h = 'koch'; history.replaceState(null, '', '#koch') }
-  if (h === 'ter' && !terNyitva()) { h = 'menger'; history.replaceState(null, '', '#menger') }
+  if (A.find(x => x.id === h).ter && !terNyitva()) { h = 'menger'; history.replaceState(null, '', '#menger') }
   document.querySelectorAll('.allomas').forEach(s => s.classList.toggle('on', s.id === 'a-' + h));
   document.querySelectorAll('#szamsor a').forEach(el => el.classList.toggle('akt', el.getAttribute('href') === '#' + h));
   const a = A.find(x => x.id === h); if (!inditva.has(h)) { inditva.add(h); a.init() }
