@@ -339,11 +339,11 @@ A.push({ id: 'bonusz', nap: 0, cim: '★ Bónusz', bonusz: true,
     ['b5', 'A kiinduló felszín legyen 1. Mekkora a felszín az 5. lépés után?', 'területegység', 1]] });
 
 /* ================= felépítés, ellenőrzés, navigáció ================= */
-$('main').innerHTML = A.map((a, i) => `<section class="allomas" id="a-${a.id}"><h2>${a.bonusz ? a.cim : (i + 1) + '. ' + a.cim}</h2><p class="bev">${a.bev}</p><details class="hogyan"><summary>Hogyan működik?</summary>${a.hogyan} Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
-  <div class="racs"><div class="szimdoboz">${a.sim()}</div><div><div id="fel-${a.id}">${a.fel.map(([id, sz, e], j) => `<div class="fel"><div class="sz">${a.bonusz ? '★' : ''}${j + 1}.<small>${a.bonusz ? '' : SZINT + '. sz.'}</small></div><div><p>${sz}</p><div class="mezo"><input id="i-${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Válasz ${j + 1}" value="${String(S.val[id] || '').replace(/"/g, '&quot;')}"><span class="egys">${e}</span></div></div></div>`).join('')}</div>
+$('main').innerHTML = A.map((a, i) => `<section class="allomas" id="a-${a.id}"><p class="bev"><b>${a.bonusz ? a.cim : (i + 1) + '. ' + a.cim}.</b> ${a.bev}</p><details class="hogyan"><summary>Hogyan működik?</summary>${a.hogyan} Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
+  <div class="racs"><div class="szimdoboz">${a.sim()}</div><div><div id="fel-${a.id}">${a.fel.map(([id, sz, e], j) => `<div class="fel"><div class="sz">${'abcdef'[j]})</div><div><p>${sz}</p><div class="mezo"><input id="i-${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Válasz ${j + 1}" value="${String(S.val[id] || '').replace(/"/g, '&quot;')}"><span class="egys">${e}</span></div></div></div>`).join('')}</div>
   <div class="ell ragad"><button class="fogomb" id="ell-${a.id}">Ellenőrzés</button><div class="vissz" id="v-${a.id}" aria-live="polite"></div></div></div></div></section>`).join('');
-const nav = []; let nap = 0;
-A.forEach((a, i) => { if (a.nap && a.nap !== nap) { nap = a.nap; nav.push(`<span class="nap">${nap}. nap</span>`) } nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ' title="Bónusz"' : ''}>${a.bonusz ? '★' : i + 1}</a>`) });
+const nav = [];
+A.forEach((a, i) => { nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ' title="Bónusz"' : ''}>${a.bonusz ? '★' : i + 1}</a>`) });
 $('szamsor').innerHTML = nav.join('');
 A.forEach((a, i) => {
   a.rajz = a.rajz.bind(a);
