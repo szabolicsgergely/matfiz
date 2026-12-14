@@ -100,13 +100,13 @@ SZ.reg('holdalma2',{cim:'A Hold-probléma',mount(el,c={},opt={}){const pre=opt.p
 /* ---------- Cavendish torziós ingája térben ---------- */
 SZ.reg('cav3d',{cim:'Cavendish torziós ingája (3D)',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
  const m=c.m||0.73,L=c.L||1.8,Tp=(c.T||7)*60,I=2*m*(L/2)**2,D=4*Math.PI**2*I/Tp**2,w0=2*Math.PI/Tp,TAV=6;
- el.innerHTML=`<div class="szk">${gomb(pre,'cgo','Indítás / szünet')}${gomb(pre,'csw','Gömbök átfordítása')}${gomb(pre,'cre','Alaphelyzet')}<span class="szk-sep"></span>${csuszkak(pre,[['cM','nagy gömb',0,200,1,c.M??158],['cd','távolság',15,40,0.5,c.d??23]])}${rejtett(pre,c.yaw??-0.5,c.pitch??0.42)}</div><div class="plate" id="${pre}wf" style="background:${FEHER}"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
+ el.innerHTML=`<div class="szk">${gomb(pre,'cgo','Indítás / szünet')}${gomb(pre,'csw','Átfordítás')}${gomb(pre,'cre','Alaphelyzet')}${gomb(pre,'ctop','Felülnézet')}<span class="szk-sep"></span>${csuszkak(pre,[['cM','nagy gömb',0,200,1,c.M??158],['cd','távolság',15,40,0.5,c.d??23]])}${rejtett(pre,c.yaw??-0.5,c.pitch??0.42)}</div><div class="plate" id="${pre}wf" style="background:${FEHER}"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
  if(el.closest('.slide'))$('wr').style.display='none';
  const W=900,H=420,GX=620,GY=60,GW=250,GH=280,TW=40;
  let ph=0,om=0,t=0,sg=1,on=false,hist=[[0,0]];
  const F_=()=>G*m*S2('cM')/(S2('cd')/100)**2,pe_=()=>sg*F_()*L/D,folt=p=>2*p*TAV*100;
  const lp=SZ.loop(dt=>{const h=dt*60/20;for(let k=0;k<20;k++){om+=(-w0*w0*(ph-pe_())-0.3*w0*om)*h;ph+=om*h;t+=h;}const tm=t/60;if(tm-hist[hist.length-1][0]>=0.05)hist.push([tm,folt(ph)]);if(hist.length>3000)hist.shift();draw();});
- function draw(){const M=S2('cM'),d=S2('cd')/100,F=F_(),pe=pe_();let s=SZ.DEFS;const cam=kamera(S2('yw'),S2('pt'),300,H/2+30,150,7);
+ function draw(){const M=S2('cM'),d=S2('cd')/100,F=F_(),pe=pe_();let s=SZ.DEFS;const top=S2('pt')>1.5,cam=top?kamera(S2('yw'),S2('pt'),250,H/2+10,118,7):kamera(S2('yw'),S2('pt'),300,H/2+30,150,7);$('ctop').classList.toggle('on',top);
   const th=Math.max(-0.5,Math.min(0.5,ph*60)); // az elfordulás erősen nagyítva
   const hl=1.0,dz=0.5*d/0.23,Rb=0.17,rb=0.06,el_=[];
   const P=(x,y,z)=>cam(x,y,z);
@@ -139,8 +139,10 @@ SZ.reg('cav3d',{cim:'Cavendish torziós ingája (3D)',mount(el,c={},opt={}){cons
   const lp_=P(...lamp);el_.push([lp_[2],`<rect x="${lp_[0]-12}" y="${lp_[1]-9}" width="24" height="18" fill="${C.hl}" stroke="${C.ink}" stroke-width="1.2"/>`]);
   el_.sort((a,b)=>b[0]-a[0]).forEach(e=>s+=e[1]);
   // feliratok (vékony mutatóvonallal)
-  const fel=(pt,dx,dy,t)=>{const x=pt[0]+dx,y=pt[1]+dy;return ln(pt[0].toFixed(1),pt[1].toFixed(1),x.toFixed(1),(y-5).toFixed(1),C.ink2,0.8)+T(x+(dx<0?-3:3),y,t,{s:14,a:dx<0?'end':'start',halo:1});};
-  s+=fel(P(0,0.75,0),-70,-10,'torziós szál')+fel(P(0.09,0.2,0.02),60,-46,'tükör')+fel(lp_,20,44,'lézer fényforrás')+fel(P(1.35,0.24,sk),40,40,'ernyő (skála)')+fel(P(ax,0,az),30,40,'kis golyó')+fel(P(g1[0],Rb,g1[2]),40,-24,'nagy gömb');
+  /* feliratok vezetővonal nélkül, közvetlenül az elem mellett (2026.12.14.: „már így is elég összetett az ábra”) */
+  const fel=(pt,dx,dy,t,a)=>T(pt[0]+dx,pt[1]+dy,t,{s:14,a:a||(dx<0?'end':'start'),halo:1,c:C.ink2});
+  if(!top)s+=fel(P(0,0.8,0),8,0,'torziós szál')+fel(P(0.09,0.2,0.02),14,-18,'tükör')+fel(lp_,0,30,'lézer','middle')+fel(P(0.6,0.16,sk),0,30,'ernyő (skála)','middle')+fel(P(ax,0,az),14,-24,'kis golyó')+fel(P(g1[0],0,g1[2]),44,40,'nagy gömb','start');
+  else s+=fel(P(0.05,0.2,0.05),10,-14,'tükör')+fel(lp_,0,-16,'lézer','middle')+fel(P(0.6,0.16,sk),0,-22,'ernyő (skála)','middle')+fel(P(ax,0,az),-16,-12,'kis golyó','end')+fel(P(g1[0],0,g1[2]),34,6,'nagy gömb','start');
   s+=T(14,H-12,'húzd az ábrát a forgatáshoz · az elfordulás erősen nagyítva · 1 s = 1 perc',{s:12,a:'start',c:C.ink2});
   // grafikon
   const t0=Math.max(0,t/60-TW),gx=tm=>GX+(tm-t0)/TW*GW,gy=v=>GY+GH/2-v/5.5*(GH/2);
@@ -154,5 +156,8 @@ SZ.reg('cav3d',{cim:'Cavendish torziós ingája (3D)',mount(el,c={},opt={}){cons
   $('wr').innerHTML=rd('vonzóerő <i>F</i>',sciS(F,3)+' N')+rd('egyensúlyi elfordulás',fmt(Math.abs(pe)*180/Math.PI,3)+'°')+rd('eltelt idő',fmt(t/60,1)+' perc');
   $('wv').innerHTML=`<i>F</i> = ${sciS(F,3)} N · a rúd elfordulása ${fmt(Math.abs(pe)*180/Math.PI,3)}° · a fényfolt kitérése 6 m-en ${fmt(Math.abs(folt(pe)),2)} cm`;}
  $('cgo').onclick=()=>{on=!on;on?lp.start():lp.stop();};$('csw').onclick=()=>{sg=-sg;if(!on){on=true;lp.start();}draw();};$('cre').onclick=()=>{ph=0;om=0;t=0;sg=1;hist=[[0,0]];draw();};
+ /* felülnézet: a kamera felülről néz le, úgy elforgatva, hogy a tükörről visszavert sugár jobbra, a grafikon felé menjen */
+ const allit=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));};
+ $('ctop').onclick=()=>{if(S2('pt')>1.5){allit('yw',c.yaw??-0.5);allit('pt',c.pitch??0.42);}else{allit('yw',Math.atan2(2.6,0.6));allit('pt',Math.PI/2);}};
  ['cM','cd','yw','pt'].forEach(i=>$(i).addEventListener('input',draw));forgathato($('wf'),$,S2,-0.2,1.3);draw();return {stop(){lp.stop();}};}});
 })();

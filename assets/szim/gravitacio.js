@@ -55,17 +55,35 @@ SZ.reg('torzio',{cim:'Cavendish torziós ingája',mount(el,c,opt={}){const pre=o
  bind(['tM','td'],draw);return {stop(){lp.stop();}};}});
 
 /* ---------- 3. Megmérjük a Földet ---------- */
-SZ.reg('fold',{cim:'A Föld „lemérése”',mount(el,c,opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
- SZ.UI(el,'A Föld tömege és átlagsűrűsége a felszíni g-ből, a sugárból és γ-ból',[['fg','felszíni g (m/s²)',9.0,10.5,0.01,c.g||9.81],['fR','a Föld sugara (km)',5500,7000,10,c.R||6370]],pre);
- function draw(){const g=S2('fg'),R=S2('fR')*1000,M=g*R*R/G,rho=M/(4/3*Math.PI*R**3);let s=SZ.DEFS;const cx=190,cy=180,r=150;
-  s+=kor(cx,cy,r,'#D6B866')+kor(cx,cy,r*0.55,'#F2B15E')+kor(cx,cy,r*0.19,'#EC8F86');
-  s+=T(cx,cy-r*0.78,'kéreg és köpeny',{s:12})+T(cx,cy-r*0.33,'külső mag',{s:12})+T(cx,cy+4,'belső mag',{s:11});
-  s+=T(500,28,'sűrűség (kg/m³)',{s:13,c:C.ink2})+bars(420,50,46,260,[[2700,C.brf,'kőzet'],[rho,C.vf,'Föld (átlag)'],[7870,C.af,'vas']],9000);
-  s+=T(443,50+260-260*2700/9000-6,'2700',{s:12})+T(507,50+260-260*Math.min(1,rho/9000)-6,fmt(rho,0),{s:12,c:C.v})+T(571,50+260-260*7870/9000-6,'7870',{s:12});
-  $('wf').innerHTML=svg(660,360,s);$('fgo').textContent=fmt(g,2)+' m/s²';$('fRo').textContent=fmt(R/1000,0)+' km';
-  $('wr').innerHTML=rd('a Föld tömege',sci(M,3)+' kg')+rd('térfogata',sci(4/3*Math.PI*R**3,3)+' m³')+rd('átlagsűrűsége',fmt(rho,0)+' kg/m³');
-  $('wv').innerHTML=vd('A belseje a kőzetekkel azonos anyagú',rho<3000,'lehet','nem lehet – sűrűbb mag kell');}
- bind(['fg','fR'],draw);return {stop(){}};}});
+SZ.reg('fold',{cim:'A Föld lemérése és a forgás',mount(el,c,opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
+ /* 2026.12.14. (Szabolics): a Föld belső szerkezete helyett a forgás: γmM/R² = mg + m·r·ω² (r = R·cos φ, a tengelytől mért távolság).
+    A gravitációs erő adja a nehézségi erőt ÉS a forgáshoz szükséges centripetális erőt. A centripetális rész nyila erősen nagyítva. */
+ SZ.UI(el,'A gravitációs erő a forgó Föld felszínén: nehézségi erő + centripetális erő',[['fphi','földrajzi szélesség (°)',0,90,1,c.phi??0],['fT','egy nap hossza (óra)',1.4,24,0.1,c.T||24]],pre);
+ function draw(){const g0=9.81,R=RF,M=g0*R*R/G,rho=M/(4/3*Math.PI*R**3),phi=S2('fphi')*Math.PI/180,Tn=S2('fT')*3600,w=2*Math.PI/Tn;
+  const gg=G*M/R**2,acp=R*Math.cos(phi)*w*w; // gravitációs térerősség és a centripetális gyorsulás nagysága
+  const gx=-gg*Math.cos(phi)+acp,gy=-gg*Math.sin(phi),gm=Math.hypot(gx,gy); // mért g = g_grav − a_cp (vektorosan; x: a tengelytől kifelé)
+  let s=SZ.DEFS;const cx=250,cy=205,r=150;
+  s+=SZ.fx(`<circle cx="${cx}" cy="${cy}" r="${r}"/>`,C.wf,1.6)+ln(cx,cy-r-34,cx,cy+r+24,C.ink2,1.4,'8 5')+ln(cx-r,cy,cx+r,cy,C.hair,1,'4 4')+T(cx-r-6,cy+4,'Egyenlítő',{s:12,a:'end',c:C.ink2});
+  s+=`<path d="M${cx-22} ${cy-r-20} A22 7 0 1 0 ${cx+22} ${cy-r-20}" fill="none" stroke="${C.p}" stroke-width="2"/>`+arrow(cx+18,cy-r-16,cx+24,cy-r-21,C.p,2)+Qi(cx+30,cy-r-24,'ω',C.p,{s:20});
+  const px=cx+r*Math.cos(phi),py=cy-r*Math.sin(phi);
+  if(phi>0.15)s+=ln(px,py,cx,py,C.ink2,1,'3 3')+Qi((px+cx)/2-4,py-6,'r',C.ink2,{s:16});
+  /* vektorháromszög: F_grav = mg + F_cp (a centripetális rész 25-szörösen nagyítva); az mg és az F_cp egy párhuzamos sávban, hogy ne takarják az F_grav-ot */
+  const L=150,k=L/gg,NAG=25,ux=-Math.cos(phi),uy=Math.sin(phi),nx=-uy,ny=ux,ox=-nx*20,oy=-ny*20;
+  const fx=px+ux*L,fy=py+uy*L,cp=acp*k*NAG,mx=fx+cp,my=fy;
+  s+=arrow(px,py,fx,fy,C.a,3.6)+T((px+fx)/2+nx*16,(py+fy)/2+ny*16-2,'<tspan font-family="STIX Two Text,serif" font-style="italic" font-size="20">F</tspan><tspan font-size="12" dy="5">grav</tspan>',{s:16,c:C.a,halo:1});
+  s+=arrow(px+ox,py+oy,mx+ox,my+oy,C.g,3.2)+T((px+mx)/2+ox*2.1,(py+my)/2+oy*2.1+6,'<tspan font-family="STIX Two Text,serif" font-style="italic">mg</tspan>',{s:19,c:C.g,halo:1});
+  if(cp>4)s+=arrow(mx+ox,my+oy,fx+ox,fy+oy,C.o,3)+T(fx+ox-cp/2+ox*1.2,fy+oy+oy*1.2+5,'m·r·ω²',{s:14,c:C.o,f:'STIX Two Text,serif',halo:1});
+  s+=`<circle cx="${px}" cy="${py}" r="6" fill="#D6D5D1" stroke="${C.ink}" stroke-width="1.4"/>`;
+  s+=T(12,20,'a centripetális rész nyila 25-szörösen nagyítva',{s:12,a:'start',c:C.ink2});
+  // jobb oldal: számok
+  const X0=470;s+=Qi(X0,52,'γ',C.ink,{s:22})+T(X0+16,52,'mM/R² = mg + m·r·ω²',{s:20,a:'start',f:'STIX Two Text,serif'})+T(X0,78,'(r = R·cos φ: a forgástengelytől mért távolság)',{s:12,a:'start',c:C.ink2});
+  const sor=(y,l,v,c)=>T(X0,y,l,{s:15,a:'start',c:C.ink2})+T(X0+400,y,v,{s:20,a:'end',c:c||C.ink,f:'STIX Two Text,serif'});
+  s+=sor(122,'a gravitáció gyorsítása γM/R²',fmt(gg,3)+' m/s²',C.a)+sor(156,'centripetális gyorsulás r·ω²',fmt(acp,acp<0.1?4:2)+' m/s²',C.o)+sor(190,'mért nehézségi gyorsulás g',fmt(gm,3)+' m/s²',C.g)+sor(224,'eltérés',fmt((gg-gm)/gg*100,2)+' %');
+  s+=ln(X0,244,X0+400,244,C.hair,1)+sor(276,'a Föld tömege M = gR²/γ',sciS(M,3)+' kg')+sor(308,'átlagsűrűség',fmt(rho,0)+' kg/m³')+T(X0,336,'a felszíni kőzetek: kb. 2700 kg/m³ → a belseje sűrűbb (vasmag)',{s:13,a:'start',c:C.ink2});
+  $('wf').innerHTML=svg(900,400,s);$('fphio').textContent=fmt(S2('fphi'),0)+'°';$('fTo').textContent=fmt(S2('fT'),1)+' óra';
+  $('wr').innerHTML=rd('γM/R²',fmt(gg,3)+' m/s²')+rd('r·ω²',fmt(acp,4)+' m/s²')+rd('mért g',fmt(gm,3)+' m/s²')+rd('M',sci(M,3)+' kg')+rd('ρ',fmt(rho,0)+' kg/m³');
+  $('wv').innerHTML=gm<0.05*gg?'A forgás „elvinné” a teljes gravitációs erőt: az Egyenlítőn <b>súlytalanok</b> lennénk (13.★).':vd('A forgás miatti eltérés',(gg-gm)/gg<0.01,'1%-nál kisebb: elhanyagolható','1%-nál nagyobb: nem hanyagolható el');}
+ bind(['fphi','fT'],draw);return {stop(){}};}});
 
 /* ---------- 4. Műhold körpályán ---------- */
 SZ.reg('muhold',{cim:'Műhold körpályán',mount(el,c,opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
@@ -90,26 +108,28 @@ SZ.reg('muhold',{cim:'Műhold körpályán',mount(el,c,opt={}){const pre=opt.pre
 
 /* ---------- 5. Föld–Hold semleges pont ---------- */
 SZ.reg('semleges',{cim:'Föld–Hold semleges pont (Apollo)',mount(el,c,opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
- /* 2026.12.14.: térerősség helyett az Apollóra (kb. 44 t) ható erő newtonban; a függőleges tengely az eredő erő (fel: a Hold felé, le: a Föld felé) */
- const mA=c.m||44000;
- SZ.UI(el,'Az Apollo-11 (kb. 44 t) a Föld–Hold egyenesen: a rá ható két gravitációs erő és az eredőjük',[['sx','távolság a Föld középpontjától (ezer km)',10,380,1,c.x||192]],pre);
- function draw(){const x=S2('sx')*1e6,FF=G*MF*mA/x**2,FH=G*MH*mA/(DFH-x)**2,e=FH-FF,xs=DFH/(1+Math.sqrt(MH/MF));
-  const X=v=>90+v/DFH*720,yl=92;let s=SZ.DEFS;s+=kor(X(0),yl,30,C.wf)+T(X(0),yl+50,'Föld',{s:14})+kor(X(DFH),yl,11,'#D6D5D1',1.3)+T(X(DFH),yl+34,'Hold',{s:14});
-  s+=ln(X(0),yl,X(DFH),yl,C.hair,1)+`<circle cx="${X(xs)}" cy="${yl}" r="3.5" fill="${C.ink}"/>`+T(X(xs),yl-14,'S',{s:15});
-  const px=X(x),Lf=Math.min(170,26*Math.log10(1+FF)),Lh=Math.min(170,26*Math.log10(1+FH));
+ /* 2026.12.14. (2.): a gravitációs térerősség (N/kg) a Föld–Hold egyenesen; a függőleges tengely az eredő térerősség (fel: a Hold felé, le: a Föld felé).
+    A csúszka a semleges pont közelében pontosan a semleges pontra ugrik. */
+ const mA=c.m||44000,xs=DFH/(1+Math.sqrt(MH/MF));
+ SZ.UI(el,'Az Apollo-11 a Föld–Hold egyenesen: a két test gravitációs térerőssége és az eredőjük',[['sx','távolság a Föld középpontjától (ezer km)',10,380,1,c.x||192]],pre);
+ function draw(){const xv=S2('sx'),x=Math.abs(xv*1e6-xs)<0.8e6?xs:xv*1e6,gF=G*MF/x**2,gH=G*MH/(DFH-x)**2,e=gH-gF,S0=Math.abs(e)<1e-9;
+  const X=v=>90+v/DFH*720,yl=78;let s=SZ.DEFS;s+=kor(X(0),yl,30,C.wf)+T(X(0)-40,yl+5,'Föld',{s:14,a:'end'})+kor(X(DFH),yl,11,'#D6D5D1',1.3)+T(X(DFH),yl+34,'Hold',{s:14});
+  s+=ln(X(0),yl,X(DFH),yl,C.hair,1)+`<circle cx="${X(xs)}" cy="${yl}" r="3.5" fill="${C.ink}"/>`+T(X(xs),yl-50,'S',{s:15,halo:1})+ln(X(xs),yl-44,X(xs),yl-4,C.ink2,1,'2 3');
+  const px=X(x),lg=v=>Math.min(170,34*Math.log10(1+v*1e4));
   s+=`<polygon points="${px-10},${yl-8} ${px+10},${yl} ${px-10},${yl+8}" fill="${C.of}" stroke="${C.ink}" stroke-width="1.2"/>`+T(px-16,yl+5,'Apollo',{s:14,a:'end',halo:1});
-  s+=arrow(px,yl+18,px-Lf,yl+18,C.v,3.2)+T(px-Lf,yl+40,'a Föld vonzása '+sciS(FF)+' N',{s:13,c:C.v,a:Lf>120?'start':'middle',halo:1})+arrow(px,yl-22,px+Lh,yl-22,C.ros,3.2)+T(px+Lh,yl-30,'a Hold vonzása '+sciS(FH)+' N',{s:13,c:C.ros,a:'end',halo:1});
-  // grafikon: az eredő erő (N), előjelesen, logaritmikus skálán
-  const y0=290,HG=95,sc=v=>Math.sign(v)*HG*Math.min(1,Math.log10(1+Math.abs(v))/5.4);
-  s+=ln(X(0),y0,X(DFH),y0,C.ink,1.2)+ln(X(0),y0-HG-8,X(0),y0+HG+8,C.ink,1.2);
-  s+=T(X(0)-8,y0+4,'0',{s:12,a:'end'});[100,1e4].forEach(v=>{[1,-1].forEach(z=>{const y=y0-sc(z*v);s+=ln(X(0)-5,y,X(0),y,C.ink,1)+T(X(0)-8,y+4,(z<0?'−':'')+sciS(v),{s:12,a:'end'})+ln(X(0),y,X(DFH),y,C.hair,1);});});
-  s+=T(X(0)-8,y0+4,'0',{s:12,a:'end'});
-  let p='';for(let k=1;k<=300;k++){const xx=k/301*DFH,ee=G*MH*mA/(DFH-xx)**2-G*MF*mA/xx**2;p+=(k>1?'L':'M')+X(xx).toFixed(1)+' '+(y0-sc(ee)).toFixed(1);}
+  const Lf=lg(gF),Lh=lg(gH);
+  s+=arrow(px,yl+18,px-Lf,yl+18,C.v,3.2)+T(px-Lf,yl+40,'a Föld tere '+sciS(gF,3)+' N/kg',{s:13,c:C.v,a:Lf>120?'start':'middle',halo:1})+arrow(px,yl-22,px+Lh,yl-22,C.ros,3.2)+T(px+Lh,yl-30,'a Hold tere '+sciS(gH,3)+' N/kg',{s:13,c:C.ros,a:'end',halo:1});
+  // grafikon: az eredő térerősség (N/kg), előjelesen, logaritmikus skálán
+  const y0=232,HG=80,sc=v=>Math.sign(v)*HG*Math.min(1,Math.log10(1+Math.abs(v)*1e4)/5.1);
+  s+=ln(X(0),y0,X(DFH),y0,C.ink,1.2)+ln(X(0),y0-HG-8,X(0),y0+HG+8,C.ink,1.2)+T(X(0)-8,y0+4,'0',{s:12,a:'end'});
+  [0.01,1].forEach(v=>{[1,-1].forEach(z=>{const y=y0-sc(z*v);s+=ln(X(0)-5,y,X(0),y,C.ink,1)+T(X(0)-8,y+4,(z<0?'−':'')+fmt(v,v<1?2:0),{s:12,a:'end'})+ln(X(0),y,X(DFH),y,C.hair,1);});});
+  let p='';for(let k=1;k<=300;k++){const xx=k/301*DFH,ee=G*MH/(DFH-xx)**2-G*MF/xx**2;p+=(k>1?'L':'M')+X(xx).toFixed(1)+' '+(y0-sc(ee)).toFixed(1);}
   s+=`<path d="${p}" fill="none" stroke="${C.p}" stroke-width="2.6"/>`+`<circle cx="${px}" cy="${y0-sc(e)}" r="6" fill="${C.p}" stroke="${C.ink}"/>`+ln(X(xs),y0-HG-8,X(xs),y0+HG+8,C.ink2,1,'4 4');
-  s+=T(X(0)+8,y0-HG-14,'az Apollóra ható eredő erő (N) · fel: a Hold felé, le: a Föld felé · logaritmikus skála',{s:12,a:'start',c:C.ink2})+T(X(DFH),y0+HG+24,'távolság a Föld középpontjától',{s:12,a:'end',c:C.ink2});
-  $('wf').innerHTML=svg(900,400,s);$('sxo').textContent=fmt(x/1e6,0)+' ezer km';
-  $('wr').innerHTML=rd('a Föld vonzása',sci(FF,3)+' N')+rd('a Hold vonzása',sci(FH,3)+' N')+rd('a semleges pont',fmt(xs/1e6,0)+' ezer km')+rd('az út hányad része',fmt(x/DFH*100,0)+'%');
-  $('wv').innerHTML=vd('Az eredő erő',e>0,'a Hold felé mutat','a Föld felé mutat')+` · ${fmt(x/DFH*100,0)}%-nál`;}
+  s+=T(X(0)+8,y0-HG-14,'eredő gravitációs térerősség (N/kg) · fel: a Hold felé, le: a Föld felé · logaritmikus skála',{s:12,a:'start',c:C.ink2})+T(X(DFH),y0+HG+20,'távolság a Föld középpontjától',{s:12,a:'end',c:C.ink2});
+  s+=T(56,26,S0?`Semleges pont: a két térerősség egyenlő, az eredő 0 (${fmt(x/1e6,1)} ezer km, az út ${fmt(x/DFH*100,0)}%-ánál)`:`Az eredő térerősség ${e>0?'a Hold':'a Föld'} felé mutat (az út ${fmt(x/DFH*100,0)}%-ánál)`,{s:15,a:'start',c:S0?C.ink:C.ink2});
+  $('wf').innerHTML=svg(900,334,s);$('sxo').textContent=S0?fmt(x/1e6,1)+' ezer km':fmt(x/1e6,0)+' ezer km';
+  $('wr').innerHTML=rd('a Föld tere',sci(gF,3)+' N/kg')+rd('a Hold tere',sci(gH,3)+' N/kg')+rd('erő az Apollóra (44 t)',S0?'0 N':sci(Math.abs(e)*mA,3)+' N')+rd('az út hányad része',fmt(x/DFH*100,0)+'%');
+  $('wv').innerHTML='';}
  bind(['sx'],draw);return {stop(){}};}});
 
 /* ---------- 6. Newton ágyúja ---------- */
