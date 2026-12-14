@@ -36,14 +36,24 @@ BEMUTATO({
  /* 6 */ {fej:'3. feladat',tipus:'feladat',kicker:'3. feladat',cim:'Megmérjük a Földet',szim:'fold',cfg:{g:9.81,R:6370},
   szoveg:'<p>A felszínen g = 9,81 m/s², a Föld sugara 6370 km, γ = 6,67·10⁻¹¹ N·m²/kg². A felszíni kőzetek sűrűsége kb. 2700 kg/m³.</p>',kerdes:'Mekkora a Föld tömege és átlagsűrűsége? Lehet a belseje is kőzet?',
   jegyzet:`<p><b>36–46′.</b> <i>mg</i> = γ<i>mM</i>/<i>R</i>² ⇒ <i>M</i> = <i>gR</i>²/γ = <b>5,97·10²⁴ kg</b>; <i>V</i> = 1,08·10²¹ m³ ⇒ <i>ρ</i> ≈ <b>5510 kg/m³</b> ≈ a kőzetek kétszerese → <b>NEM, sűrűbb (vas) mag kell.</b> Cavendish: „a Föld lemérése”.</p>`},
- /* 7 */ {fej:'4. feladat',tipus:'feladat',kicker:'4. feladat',cim:'A Nemzetközi Űrállomás',szim:'muhold',cfg:{h:420},
-  szoveg:'<p>Az ISS 420 km magasan, körpályán kering a Föld körül.</p>',kerdes:'Mekkora a sebessége és a keringési ideje? Elhaladhat kétszer felettünk egy 3 órás este alatt?',
-  jegyzet:`<p><b>46–62′ (ha belefér).</b> A centripetális erőt a gravitáció adja: <i>mv</i>²/<i>r</i> = γ<i>mM</i>/<i>r</i>² ⇒ <i>v</i> = √(γ<i>M</i>/<i>r</i>) = <b>7,66 km/s</b> (<i>r</i> = 6790 km; a műhold tömege kiesik!). <i>T</i> = 2π<i>r</i>/<i>v</i> ≈ <b>92,9 perc</b>, naponta 15,5 kör; 3 óra alatt 1,9 kör → <b>IGEN.</b></p><p>Szimuláció: GPS és geostacionárius gomb – a geostacionárius műhold együtt fordul Budapesttel (KG4 előkészítése).</p>`},
- /* 8 */ {fej:'5. feladat',tipus:'feladat',kicker:'5. feladat · ha belefér',cim:'A Föld–Hold semleges pont',szim:'semleges',cfg:{x:192},
+ /* 8 */ {fej:'5. feladat',tipus:'feladat',kicker:'5. feladat',cim:'A Föld–Hold semleges pont',szim:'semleges',cfg:{x:192},
   szoveg:'<p>Egy űrhajó a Föld és a Hold középpontját összekötő egyenesen halad (a Föld–Hold távolság 384 000 km, a Hold tömege 7,35·10²² kg).</p>',kerdes:'Hol egyenlő a két vonzás? Az út felénél már a Hold felé gyorsult az Apollo?',
-  jegyzet:`<p><b>62–74′ (ha belefér).</b> γ<i>M</i><sub>F</sub>/<i>x</i>² = γ<i>M</i><sub>H</sub>/(<i>D</i>−<i>x</i>)² ⇒ (<i>D</i>−<i>x</i>)/<i>x</i> = √(<i>M</i><sub>H</sub>/<i>M</i><sub>F</sub>) = 1/9,01 ⇒ <i>x</i> ≈ <b>346 000 km</b>, az út 90%-a → <b>NEM</b>, a felénél a Föld vonzása még 81-szeres.</p><p>A szimuláció görbéje a térerősség előjeles eredője (logaritmikus skálán).</p>`},
- /* 9 */ {fej:'Kitekintés',tipus:'szim',szim:'newton',cfg:{v:6},lista:'Newton ágyúja',
-  jegyzet:`<p><b>74–78′ (ha belefér).</b> „Mi történik, ha egyre gyorsabban lövünk vízszintesen?” 6 km/s → becsapódik; 7,73 km/s (300 km magasan) → körpálya; nagyobb → ellipszis; √2-szeres → elhagyja a Földet. A műhold „körbeesik” a Föld körül. (Kozmikus sebességek: KG5.)</p><p><b>78–80′ Házi:</b> a feladatlap hátralévő feladatai (1–10. kötelező, 11–15. ★ bónusz), a weboldalon a KG3 lecke.</p>`}
+  jegyzet:`<p><b>46–58′.</b> γ<i>M</i><sub>F</sub>/<i>x</i>² = γ<i>M</i><sub>H</sub>/(<i>D</i>−<i>x</i>)² ⇒ (<i>D</i>−<i>x</i>)/<i>x</i> = √(<i>M</i><sub>H</sub>/<i>M</i><sub>F</sub>) = 1/9,01 ⇒ <i>x</i> ≈ <b>346 000 km</b>, az út 90%-a → <b>NEM</b>, a felénél a Föld vonzása még 81-szeres.</p><p>A szimuláció görbéje a térerősség előjeles eredője (logaritmikus skálán).</p>`},
+ /* 9 */ {fej:'6. feladat',lista:'Két ember',html:`<div class="cols half" style="align-items:center">
+ <div><p class="kicker">6. feladat</p><h2>Két ember</h2>
+  <div class="big"><p>Két diák (70 kg és 60 kg) 1 m-re ül egymástól. Az ember kb. 1 mN-os erőt még érzékel a bőrén.</p></div>
+  <p class="q">Mekkora erővel vonzzák egymást? Érezhető ez a vonzás?</p>
+  <div class="big frag"><p>${m('F=γ\\f{m_1·m_2}{r^2}')} = 2,8·10⁻⁷ N ≪ 1 mN → <b>nem érezhető</b></p></div></div>
+ <div class="abr" data-rajz="ketgolyo"></div></div>`,
+  jegyzet:`<p><b>58–66′.</b> <i>F</i> = 6,67·10⁻¹¹·70·60/1² = <b>2,8·10⁻⁷ N</b>, kb. 3500-szor kisebb az érzékelési küszöbnél → <b>NEM érezhető.</b> Összevetés: a Föld a 70 kg-os diákot 687 N-nal vonzza – a különbség a Föld óriási tömege. „Mindenki vonz mindenkit, de γ nagyon kicsi.”</p>`},
+ /* 10 */ {fej:'Összefoglalás',lista:'F_cp, g és a gravitáció',html:`<p class="kicker">Összefoglaló ábra</p><h2>A centripetális erő, a <i>g</i> és a gravitációs erő</h2>
+ <div class="eq">${m('F_{grav}=γ\\f{m·M}{r^2}')}</div>
+ <div class="cols half">
+  <div class="big frag"><p><b>A felszínen</b> a gravitációs erő a nehézségi erő:</p><div class="eq">${m('mg=γ\\f{m·M}{R^2}')} ⇒ ${m('g=γ\\f{M}{R^2}')}</div><p>A test tömege kiesik: minden test ugyanúgy esik. Ebből „mértük le” a Földet (3. feladat).</p></div>
+  <div class="big frag"><p><b>Körpályán</b> a gravitáció adja a centripetális erőt:</p><div class="eq">${m('m\\f{v^2}{r}=γ\\f{m·M}{r^2}')} ⇒ ${m('a_{cp}=γ\\f{M}{r^2}')}</div><p>A Hold gyorsulása: ${m('g·(R/r)^2')} = 2,72·10⁻³ m/s² – az 1. feladat!</p></div></div>
+ <div class="big frag"><p><b>A kapcsolat:</b> ${m('g(r)=γ\\f{M}{r^2}=g·(R/r)^2')} – a felszínen ez a <i>g</i>, a pályán a centripetális gyorsulás. Csütörtökön: ${m('v=\\sq{γM/r}')} – műholdak, ISS.</p></div>`,
+  jegyzet:`<p><b>66–76′. Az óra lényege.</b> A táblán egy ábrába gyűjtjük: középen <i>F</i> = γ<i>mM</i>/<i>r</i>²; balra a felszín (<i>mg</i> = γ<i>mM</i>/<i>R</i>² ⇒ <i>g</i> = γ<i>M</i>/<i>R</i>²), jobbra a körpálya (<i>F</i><sub>cp</sub> = <i>F</i><sub>grav</sub> ⇒ <i>a</i><sub>cp</sub> = γ<i>M</i>/<i>r</i>²), lent a kapocs: <i>g</i>(<i>r</i>) = <i>g</i>·(<i>R</i>/<i>r</i>)² – ezt igazolta a Hold (1. feladat). Kérdés a diákokhoz: „Mekkora a <i>g</i> a Hold pályáján, és mekkora a Hold gyorsulása?” (ugyanannyi).</p>
+  <p><b>76–80′ Házi:</b> a weboldalon a KG3 lecke (1–10. kötelező, 11–15. ★ bónusz). Az ISS (4. feladat) és Newton ágyúja csütörtökön.</p>`}
  ],
  rajz:{
   ketgolyo(el){let h='';const y=240,x1=210,x2=700;
