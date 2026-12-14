@@ -66,34 +66,36 @@ SZ.reg('negyzetes',{cim:'Miért 1/r²?',mount(el,c={},opt={}){const pre=opt.pre|
  ['nr','yw','pt'].forEach(i=>$(i).addEventListener('input',draw));forgathato($('wf'),$,S2,-1.3,1.3);draw();return {stop(){}};}});
 
 /* ---------- Newton almája és a Hold, tömegekkel ---------- */
-SZ.reg('holdalma2',{cim:'Newton almája és a Hold',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
- const ma=c.ma||0.2,mh=c.mh||7.35e22,Tn=c.T||27.3;
- el.innerHTML=`<div class="szk">${csuszkak(pre,[['hr','a Hold pályasugara',20,80,0.1,c.rR||60.3]])}</div><div class="plate" id="${pre}wf" style="background:${FEHER}"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
+SZ.reg('holdalma2',{cim:'A Hold-probléma',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
+ /* A Hold-probléma (2026.12.14.): ha a Holdra is mg hatna, mg = m·a<tspan baseline-shift=\"sub\" font-size=\"70%\">cp</tspan> teljesülne? Nem: 3600-szor túl nagy.
+    A „feltevés” gombokkal: állandó g – 1/r-rel gyengül – 1/r²-tel gyengül. Csak az 1/r² egyezik. */
+ const mh=c.mh||7.35e22,Tn=c.T||27.3,rR=c.rR||60.3,r=rR*RF,a=4*Math.PI**2*r/(Tn*86400)**2,G0=9.81;
+ el.innerHTML=`<div class="szk">${gomb(pre,'hf0','Feltevés: a Holdra is mg hat')}${gomb(pre,'hf1','g ~ 1/r')}${gomb(pre,'hf2','g ~ 1/r²')}<input type="range" id="${pre}hf" min="0" max="2" step="1" value="${c.f||0}" hidden></div><div class="plate" id="${pre}wf" style="background:${FEHER}"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
  if(el.closest('.slide'))$('wr').style.display='none';
- const W=900,H=400;let fi=0,ya=0;const lp=SZ.loop(dt=>{fi+=dt*0.5;ya=(ya+dt*40)%46;draw();});
- function draw(){const rR=S2('hr'),r=rR*RF,a=4*Math.PI**2*r/(Tn*86400)**2,gr=9.81/rR**2,ok=Math.abs(a/gr-1)<0.04;let s=SZ.DEFS;
-  // bal: Föld, alma, Hold (nem méretarányos)
-  const ex=150,ey=210,re=46,ro=re+rR*1.9;s+=`<circle cx="${ex}" cy="${ey}" r="${ro}" fill="none" stroke="${C.hair}" stroke-width="1.5" stroke-dasharray="5 5"/>`;
-  s+=SZ.fx(`<circle cx="${ex}" cy="${ey}" r="${re}"/>`,C.wf)+T(ex,ey+5,'Föld',{s:13});
-  const hx=ex+ro*Math.cos(fi),hy=ey-ro*Math.sin(fi);
-  const ux=(ex-hx)/ro,uy=(ey-hy)/ro;s+=arrow(hx+ux*14,hy+uy*14,hx+ux*48,hy+uy*48,C.a,3)+SZ.fx(`<circle cx="${hx}" cy="${hy}" r="13"/>`,'#D6D5D1',1.3)+T(hx,hy-20,'Hold',{s:13,halo:1});
-  const ax=ex,ay0=ey-re-62,ay=ay0+Math.min(ya,40);s+=ln(ax-24,ey-re+2,ax-24,ey-re-40,C.br,4)+`<circle cx="${ax-24}" cy="${ey-re-50}" r="18" fill="${C.gf}" stroke="${C.g}" stroke-width="1.3"/>`;
-  s+=`<circle cx="${ax}" cy="${ay}" r="7" fill="${C.af}" stroke="${C.a}" stroke-width="1.3"/>`+arrow(ax+12,ay,ax+12,ay+26,C.a,2.6);
-  s+=T(14,H-12,'nem méretarányos',{s:12,a:'start',c:C.ink2});
-  // jobb: két táblázatszerű oszloppár – erő (nagyon különböző) és gyorsulás (F/m)
-  const X0=400;s+=T(X0,40,'',{});
-  const sor=(y,cim,alma,hold,u,kiem)=>T(X0,y,cim,{s:15,a:'start',c:C.ink2})+T(X0+250,y,alma,{s:19,a:'end',c:kiem?C.a:C.ink,f:'STIX Two Text,serif'})+T(X0+460,y,hold,{s:19,a:'end',c:kiem?C.a:C.ink,f:'STIX Two Text,serif'})+T(X0+470,y,u,{s:14,a:'start',c:C.ink2});
-  s+=T(X0+250,60,'alma',{s:16,a:'end',w:700})+T(X0+460,60,'Hold',{s:16,a:'end',w:700})+ln(X0,70,X0+500,70,C.ink,1.2);
-  s+=sor(100,'tömeg',fmt(ma,1).replace(/,0$/,''),sciS(mh,3),'kg');
-  s+=sor(136,'távolság a Föld középpontjától','1 R',fmt(rR,1)+' R','');
-  s+=sor(172,'a Föld vonzóereje F = m·a',sciS(ma*9.81,3),sciS(mh*a,2),'N');
-  s+=ln(X0,188,X0+500,188,C.hair,1)+sor(222,'gyorsulás a = F / m',sig(9.81,3),sciS(a,3),'m/s²',true);
-  s+=T(X0,262,'Az erők nem egyenlők – a Hold tömege sokkal nagyobb.',{s:15,a:'start'})+T(X0,286,'A gyorsulás (az egységnyi tömegre jutó erő) csak a távolságtól függ:',{s:15,a:'start'});
-  s+=Qi(X0+20,334,'g',C.a,{s:26})+Qi(X0+46,334,': a =',C.ink,{s:26,i:0})+T(X0+120,334,fmt(9.81/a,0),{s:26,a:'start',f:'STIX Two Text,serif',c:C.a})+Qi(X0+200,334,'≈',C.ink,{s:26,i:0})+T(X0+232,334,'('+fmt(rR,1)+')² = '+fmt(rR*rR,0),{s:26,a:'start',f:'STIX Two Text,serif',c:ok?C.g:C.ink});
-  $('wf').innerHTML=kesz(W,H,s);$('hro').textContent=fmt(rR,1)+' R';
-  $('wr').innerHTML=rd('a Hold gyorsulása',sciS(a,3)+' m/s²')+rd('g / a',fmt(9.81/a,0))+rd('(r/R)²',fmt(rR*rR,0));
-  $('wv').innerHTML=vd('A gyorsulás a távolság négyzetével csökken',ok,'igen – egyezik a Hold mozgásával','nem egyezik');}
- $('hr').addEventListener('input',draw);lp.start();draw();return {stop(){lp.stop();}};}});
+ const W=900,H=410;let fi=0;const lp=SZ.loop(dt=>{fi+=dt*0.35;draw();});
+ function draw(){const f=S2('hf'),gH=f===0?G0:f===1?G0/rR:G0/rR**2,Fk=mh*gH,Fcp=mh*a,ar=Fk/Fcp,ok=Math.abs(ar-1)<0.05;let s=SZ.DEFS;
+  ['hf0','hf1','hf2'].forEach((id,k)=>$(id).classList.toggle('on',k===f));
+  // bal: Föld, alma, Hold
+  const ex=185,ey=210,re=46,ro=165;s+=`<circle cx="${ex}" cy="${ey}" r="${ro}" fill="none" stroke="${C.hair}" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+  s+=SZ.fx(`<circle cx="${ex}" cy="${ey}" r="${re}"/>`,C.wf)+T(ex,ey+5,'Föld',{s:14});
+  s+=ln(ex-22,ey-re+2,ex-22,ey-re-36,C.br,4)+`<circle cx="${ex-22}" cy="${ey-re-46}" r="16" fill="${C.gf}" stroke="${C.g}" stroke-width="1.3"/><circle cx="${ex+4}" cy="${ey-re-40}" r="7" fill="${C.af}" stroke="${C.a}" stroke-width="1.3"/>`+arrow(ex+16,ey-re-44,ex+16,ey-re-14,C.a,3)+Qi(ex+24,ey-re-24,'g',C.a,{s:18});
+  const hx=ex+ro*Math.cos(fi+.6),hy=ey-ro*Math.sin(fi+.6),ux=(ex-hx)/ro,uy=(ey-hy)/ro;
+  s+=arrow(hx+ux*16,hy+uy*16,hx+ux*46,hy+uy*46,C.a,3.4)+SZ.fx(`<circle cx="${hx}" cy="${hy}" r="14"/>`,"#D6D5D1",1.3)+T(hx,hy-22,"Hold",{s:14,halo:1});
+  s+=T(14,H-12,'nem méretarányos · r = '+fmt(rR,1)+' R',{s:12,a:'start',c:C.ink2});
+  // jobb: két oszlop: a feltevés szerinti erő és a keringéshez szükséges erő (lineáris skála!)
+  const X0=360,BW=500,mx=Math.max(Fk,Fcp),bar=(y,v,col,cim,ert)=>{const w=Math.max(2,BW*v/mx);return T(X0,y-10,cim,{s:16,a:'start'})+`<rect x="${X0}" y="${y}" width="${w.toFixed(1)}" height="34" fill="${col}" stroke="${C.ink}" stroke-width="1.2"/>`+T(Math.min(X0+w+10,X0+BW-120),y+24,ert,{s:19,a:'start',f:'STIX Two Text,serif'});};
+  const fel=['a Holdra is mg hat:  F = m·g','a vonzás 1/r-rel gyengül:  F = m·g·R/r','a vonzás 1/r²-tel gyengül:  F = m·g·(R/r)²'][f];
+  s+=T(X0,40,'Feltevés',{s:14,a:'start',c:C.ink2})+bar(78,Fk,C.af,fel,sciS(Fk,2)+' N');
+  s+=T(X0,150,'A keringéshez szükséges',{s:14,a:'start',c:C.ink2})+bar(188,Fcp,C.vf,'F = m·a<tspan baseline-shift=\"sub\" font-size=\"70%\">cp</tspan> = m·4π²r/T²',sciS(Fcp,2)+' N');
+  const big=(y,t,col)=>T(X0,y,t,{s:30,a:'start',f:'STIX Two Text,serif',c:col});
+  if(ok)s+=big(290,'F = m·a<tspan baseline-shift=\"sub\" font-size=\"70%\">cp</tspan>  ✓',C.g)+T(X0,326,'g : a<tspan baseline-shift=\"sub\" font-size=\"70%\">cp</tspan> = '+fmt(G0/a,0)+' ≈ '+fmt(rR,1)+'² = '+fmt(rR*rR,0),{s:19,a:'start',f:'STIX Two Text,serif'})+T(X0,356,'A Föld vonzása a távolság négyzetével gyengül.',{s:16,a:'start'});
+  else s+=big(290,(f===0?'mg':'F')+' ≠ m·a<tspan baseline-shift=\"sub\" font-size=\"70%\">cp</tspan>',C.a)+T(X0,326,'A feltevés '+fmt(ar,0)+'-szor nagyobb erőt ad, mint ami kell.',{s:19,a:'start'})+T(X0,356,f===0?'A gravitáció másképp működik: gyengül a távolsággal.':'Ez sem elég: gyorsabban kell gyengülnie.',{s:16,a:'start'});
+  $('wf').innerHTML=kesz(W,H,s);
+  $('wr').innerHTML=rd('a Hold gyorsulása',sciS(a,3)+' m/s²')+rd('g / a<sub>cp</sub>',fmt(G0/a,0))+rd('(r/R)²',fmt(rR*rR,0));
+  $('wv').innerHTML=vd('A feltevés egyezik a Hold keringésével',ok,'igen','nem');}
+ const set=v=>{const e=$('hf');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));};
+ $('hf0').onclick=()=>set(0);$('hf1').onclick=()=>set(1);$('hf2').onclick=()=>set(2);
+ $('hf').addEventListener('input',draw);lp.start();draw();return {stop(){lp.stop();}};}});
 
 /* ---------- Cavendish torziós ingája térben ---------- */
 SZ.reg('cav3d',{cim:'Cavendish torziós ingája (3D)',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
@@ -122,7 +124,10 @@ SZ.reg('cav3d',{cim:'Cavendish torziós ingája (3D)',mount(el,c={},opt={}){cons
   const [ax,az]=rot(hl,0),[bx,bz]=rot(-hl,0);szakasz([bx,0,bz],[ax,0,az],C.ink,4);
   const p1=gomb3(ax,0,az,rb,'#C9C8C3','m'),p2=gomb3(bx,0,bz,rb,'#C9C8C3','');
   // erőnyilak a kis golyókon a nagy gömbök felé (jelzésszerű)
-  if(M>0){const f1=P(ax,0,az+sg*0.32),f2=P(bx,0,bz-sg*0.32);el_.push([p1[2]-0.02,arrow(p1[0],p1[1],f1[0],f1[1],C.a,3)]);el_.push([p2[2]-0.02,arrow(p2[0],p2[1],f2[0],f2[1],C.a,3)]);}
+  // kölcsönhatás: a kis golyóra a nagy gömb felé, a nagy gömbre a kis golyó felé ugyanakkora erő hat (Newton III.)
+  if(M>0){const f1=P(ax,0,az+sg*0.17),f2=P(bx,0,bz-sg*0.17);el_.push([p1[2]-0.02,arrow(p1[0],p1[1],f1[0],f1[1],C.a,3)]);el_.push([p2[2]-0.02,arrow(p2[0],p2[1],f2[0],f2[1],C.a,3)]);
+   const n1a=P(g1[0],0,g1[2]-sg*(Rb-0.02)),n1b=P(g1[0],0,g1[2]-sg*(Rb+0.11)),n2a=P(g2[0],0,g2[2]+sg*(Rb-0.02)),n2b=P(g2[0],0,g2[2]+sg*(Rb+0.11));
+   el_.push([n1a[2]-0.3,arrow(n1a[0],n1a[1],n1b[0],n1b[1],C.a,3)]);el_.push([n2a[2]-0.3,arrow(n2a[0],n2a[1],n2b[0],n2b[1],C.a,3)]);}
   // tükör a szálon
   const [mx1,mz1]=rot(0,0.001);const tk=[[-.09,.1],[.09,.1],[.09,.22],[-.09,.22]].map(([u,y])=>{const [x,z]=rot(u,0.02);return P(x,y,z);});el_.push([P(0,.16,0)[2]-0.05,poly(tk,'#D9E6EE',C.ink,1.2)]);
   // lámpa, fénysugár és skála (a ingától „messze”, itt rövidítve)
@@ -133,6 +138,9 @@ SZ.reg('cav3d',{cim:'Cavendish torziós ingája (3D)',mount(el,c={},opt={}){cons
   const sp=P(0.6+spot,0.2,sk);el_.push([sp[2]-0.1,`<circle cx="${sp[0]}" cy="${sp[1]}" r="7" fill="${C.a}"/>`]);
   const lp_=P(...lamp);el_.push([lp_[2],`<rect x="${lp_[0]-12}" y="${lp_[1]-9}" width="24" height="18" fill="${C.hl}" stroke="${C.ink}" stroke-width="1.2"/>`]);
   el_.sort((a,b)=>b[0]-a[0]).forEach(e=>s+=e[1]);
+  // feliratok (vékony mutatóvonallal)
+  const fel=(pt,dx,dy,t)=>{const x=pt[0]+dx,y=pt[1]+dy;return ln(pt[0].toFixed(1),pt[1].toFixed(1),x.toFixed(1),(y-5).toFixed(1),C.ink2,0.8)+T(x+(dx<0?-3:3),y,t,{s:14,a:dx<0?'end':'start',halo:1});};
+  s+=fel(P(0,0.75,0),-70,-10,'torziós szál')+fel(P(0.09,0.2,0.02),60,-46,'tükör')+fel(lp_,20,44,'lézer fényforrás')+fel(P(1.35,0.24,sk),40,40,'ernyő (skála)')+fel(P(ax,0,az),30,40,'kis golyó')+fel(P(g1[0],Rb,g1[2]),40,-24,'nagy gömb');
   s+=T(14,H-12,'húzd az ábrát a forgatáshoz · az elfordulás erősen nagyítva · 1 s = 1 perc',{s:12,a:'start',c:C.ink2});
   // grafikon
   const t0=Math.max(0,t/60-TW),gx=tm=>GX+(tm-t0)/TW*GW,gy=v=>GY+GH/2-v/5.5*(GH/2);

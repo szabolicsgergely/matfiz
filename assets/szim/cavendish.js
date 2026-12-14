@@ -64,7 +64,7 @@ SZ.reg('cavendish',{cim:'Cavendish torziós ingája',mount(el,c={},opt={}){const
 
 /* ---------- Két test vonzása – kimutatható / érezhető? ---------- */
 SZ.reg('vonzas',{cim:'Két test vonzóereje',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
- const konyv=c.mod==='konyv',ember=c.mod==='ember'||konyv,K=c.kuszob||(ember?1e-3:9.81e-7),KN=c.kuszobNev||(ember?'érzékelési küszöb (1 mN)':'0,1 mg súlya (a mérleg pontossága)');
+ const konyv=c.mod==='konyv',ember=c.mod==='ember'||konyv,K=c.kuszob||(ember?1e-3:9.81e-7),KN=c.kuszobNev||(ember?'a bőrön még érezhető legkisebb erő (1 mN)':'0,1 mg súlya (a mérleg pontossága)');
  const L=konyv?[['v1','ember',30,120,1,c.m1??70],['v2','könyv',0.2,3,0.1,c.m2??1.2],['vr','távolság',0.1,1,0.01,c.r??0.15]]:ember?[['v1','1. tömeg',20,120,1,c.m1??70],['v2','2. tömeg',20,120,1,c.m2??60],['vr','távolság',0.3,3,0.05,c.r??1]]:[['v1','kis golyó',0.1,2,0.01,c.m1??0.73],['v2','nagy gömb',10,300,1,c.m2??158],['vr','távolság',0.1,0.6,0.005,c.r??0.23]];
  el.innerHTML=`<div class="szk">${csuszkak(pre,L)}</div><div class="plate" id="${pre}wf" style="background:${FEHER}"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
  if(el.closest('.slide'))$('wr').style.display='none';
@@ -76,8 +76,9 @@ SZ.reg('vonzas',{cim:'Két test vonzóereje',mount(el,c={},opt={}){const pre=opt
   const yb=230,x1=110,x2=x1+Math.min(330,60+r/(konyv?1:ember?3:0.6)*270),u=ember?' kg':' kg';
   s+=ln(30,yb,470,yb,C.hair,1.2);
   s+=test(x1,yb,m1,fmt(m1,ember?0:2)+u)+test(x2,yb,m2,fmt(m2,konyv?1:0)+u,true);
-  const rr=(m,k2)=>konyv&&k2?20:ember?26*Math.cbrt(m/70):Math.max(7,48*Math.cbrt(m/300))+6,o1=rr(m1),o2=rr(m2,true),ya=ember?yb-60:yb-Math.max(7,48*Math.cbrt(m2/300)),La=Math.max(16,Math.min(70,(x2-o2-x1-o1)/2-14));
-  s+=arrow(x1+o1,ya,x1+o1+La,ya,C.a,3.2)+arrow(x2-o2,ya,x2-o2-La,ya,C.a,3.2)+Qi(x1+o1+4,ya-12,'F',C.a,{s:20})+Qi(x2-o2-18,ya-12,'F',C.a,{s:20});
+  const rr=(m,k2)=>konyv&&k2?20:ember?26*Math.cbrt(m/70):Math.max(7,48*Math.cbrt(m/300))+6,o1=rr(m1),o2=rr(m2,true),ya=ember?yb-60:yb-Math.max(7,48*Math.cbrt(m2/300)),Fmn=G*L[0][2]*L[1][2]/L[2][3]**2,Fmx=G*L[0][3]*L[1][3]/L[2][2]**2,La=30+120*Math.max(0,Math.min(1,Math.log(F/Fmn)/Math.log(Fmx/Fmn)));
+  /* 2026.12.14.: a nyíl hossza az erővel nő (logaritmikusan, jelzésszerűen) – közelebb hosszabb nyíl; a két nyíl kicsit eltolva, hogy átfedéskor is látsszanak */
+  s+=arrow(x1+o1-4,ya-9,x1+o1-4+La,ya-9,C.a,3.4)+arrow(x2-o2+4,ya+9,x2-o2+4-La,ya+9,C.a,3.4)+Qi(x1+o1+4,ya-20,'F',C.a,{s:20})+Qi(x2-o2-18,ya+34,'F',C.a,{s:20});
   s+=ln(x1,yb+40,x2,yb+40,C.ink2,1.2)+ln(x1,yb+33,x1,yb+47,C.ink2,1.2)+ln(x2,yb+33,x2,yb+47,C.ink2,1.2)+Qi((x1+x2)/2,yb+66,'r = '+fmt(r,ember?2:3).replace(/,?0+$/,'')+' m',C.ink2,{s:18,a:'middle',i:0});
   s+=keplet(40,56);
   // logaritmikus összevetés
