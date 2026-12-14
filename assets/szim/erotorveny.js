@@ -29,13 +29,13 @@ function kamera(yaw,pitch,cx,cy,sc,dist){const a=Math.cos(yaw),b=Math.sin(yaw),c
 
 SZ.reg('erotorveny',{cim:'A gravitációs erőtörvény',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
  const csk=[['er','távolság',1.5,10,0.1,c.r||3],['em','2. test (Hold-tömeg)',1,81,1,c.m||1],['ep','próbatest',1,100,1,c.mp||10],['ez','nagyítás',0,3.5,0.01,c.z||0]].map(([id,lab,mn,mx,st,v])=>`<div class="sl"><label for="${pre}${id}">${lab}</label><input type="range" id="${pre}${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output id="${pre}${id}o"></output></div>`).join('');
- const rejt=`<input type="range" id="${pre}zt" min="0" max="1" step="1" value="0" hidden><input type="range" id="${pre}d3" min="0" max="1" step="1" value="0" hidden><input type="range" id="${pre}yw" min="-20" max="20" step="any" value="-0.6" hidden><input type="range" id="${pre}pt" min="-2" max="2" step="any" value="0.35" hidden><input type="range" id="${pre}px" min="-20" max="20" step="any" value="${c.px!==undefined?c.px:0}" hidden><input type="range" id="${pre}py" min="-20" max="20" step="any" value="${c.py!==undefined?c.py:3}" hidden>`;
- el.innerHTML=`<div class="szk">${gomb(pre,'mk','Két test')}${gomb(pre,'mt','Erőtér')}<span class="szk-sep"></span>${gomb(pre,'msz','Szintvonalak')}${gomb(pre,'mhz','Ráközelítés a felszínre')}${gomb(pre,'m3d','3D: miért 1/r²?')}${csk}${rejt}</div><div class="plate" id="${pre}wf" style="background:${FEHER};touch-action:none"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
+ const rejt=`<input type="range" id="${pre}sz" min="0" max="1" step="1" value="${c.sz===0||c.sz===false?0:1}" hidden><input type="range" id="${pre}md" min="0" max="2" step="1" value="${c.md||0}" hidden><input type="range" id="${pre}zt" min="0" max="1" step="1" value="0" hidden><input type="range" id="${pre}d3" min="0" max="1" step="1" value="0" hidden><input type="range" id="${pre}yw" min="-20" max="20" step="any" value="-0.6" hidden><input type="range" id="${pre}pt" min="-2" max="2" step="any" value="0.35" hidden><input type="range" id="${pre}px" min="-20" max="20" step="any" value="${c.px!==undefined?c.px:0}" hidden><input type="range" id="${pre}py" min="-20" max="20" step="any" value="${c.py!==undefined?c.py:3}" hidden>`;
+ el.innerHTML=`<div class="szk">${gomb(pre,'mk','Két test')}${gomb(pre,'mt','Erőtér')}<span class="szk-sep"></span>${gomb(pre,'m0','Erő')}${gomb(pre,'m1','Térerősség')}${gomb(pre,'m2','Helyzeti energia')}<span class="szk-sep" id="${pre}msep"></span>${gomb(pre,'msz','Energiaszintek')}${gomb(pre,'mhz','Ráközelítés a felszínre')}${gomb(pre,'m3d','3D: miért 1/r²?')}${csk}${rejt}</div><div class="plate" id="${pre}wf" style="background:${FEHER};touch-action:none"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
  if(el.closest('.slide'))$('wr').style.display='none'; // vetítéskor a kiolvasósor helyett nagyobb ábra
- const P={mod:c.mod||'ket',sz:c.sz!==undefined?!!c.sz:true};
+ const P={mod:c.mod||'ket'};const SZV=()=>S2('sz')===1,MD=()=>S2('md');
  const sor=id=>$(id).closest('.sl');
- function gomb_(){$('mk').classList.toggle('on',P.mod==='ket');$('mt').classList.toggle('on',P.mod==='ter');$('msz').classList.toggle('on',P.sz);
-  const ter=P.mod==='ter';sor('er').style.display=ter?'none':'';sor('em').style.display=ter?'none':'';sor('ez').style.display=ter?'':'none';sor('ep').style.display=ter?'':'none';
+ function gomb_(){$('mk').classList.toggle('on',P.mod==='ket');$('mt').classList.toggle('on',P.mod==='ter');$('msz').classList.toggle('on',SZV());
+  const ter=P.mod==='ter';[0,1,2].forEach(k=>{$('m'+k).classList.toggle('on',MD()===k);$('m'+k).style.display=ter&&!D3()?'':'none';});$('msep').style.display=ter&&!D3()?'':'none';sor('er').style.display=ter?'none':'';sor('em').style.display=ter?'none':'';sor('ez').style.display=ter?'':'none';sor('ep').style.display=ter?'':'none';
   const d3=D3();$('msz').style.display=ter&&!d3?'':'none';$('mhz').style.display=ter&&!d3?'':'none';$('m3d').style.display=ter?'':'none';$('m3d').classList.toggle('on',d3);
   $('mhz').textContent=S2('zt')===1?'Vissza: az egész Föld':'Ráközelítés a felszínre';$('mhz').classList.toggle('on',S2('zt')===1);if(ter&&d3){sor('ez').style.display='none';sor('ep').style.display='none';}}
  const D3=()=>P.mod==='ter'&&S2('d3')===1;
@@ -43,19 +43,19 @@ SZ.reg('erotorveny',{cim:'A gravitációs erőtörvény',mount(el,c={},opt={}){c
 
  /* ---- grafikon: F(r) newtonban ---- */
  const gx=r=>GX+(r-1)/(RMAX-1)*GW;
- function grafikon(F1,kepl,ter,mark){let s='';const lp=lepes(F1),ymax=Math.max(F1,lp*Math.ceil(F1/lp-1e-9)),gy=F=>GY+GH-F/ymax*GH;
-  s+=ln(GX,GY+GH,GX+GW+8,GY+GH,C.ink,1.4)+ln(GX,GY+GH,GX,GY-8,C.ink,1.4);
+ function grafikon(F1,kepl,ter,mark,md=0){let s='';const neg=md===2,lp=lepes(F1),ymax=Math.max(F1,lp*Math.ceil(F1/lp-1e-9)),gy=neg?(F=>GY-F/ymax*GH):(F=>GY+GH-F/ymax*GH);
+  s+=ln(GX,GY+GH,GX+GW+8,GY+GH,neg?C.hair:C.ink,1.4)+ln(GX,GY+GH,GX,GY-8,C.ink,1.4)+(neg?ln(GX,GY,GX+GW+8,GY,C.ink,1.4):'');
   for(let r=1;r<=RMAX;r++){s+=ln(gx(r),GY+GH,gx(r),GY+GH+5,C.ink,1)+T(gx(r),GY+GH+19,String(r),{s:13});}
-  for(let F=0;F<=ymax*1.0001;F+=lp){const y=gy(F);s+=ln(GX-5,y,GX,y,C.ink,1)+T(GX-8,y+4,sciS(F,2),{s:13,a:'end'});if(F)s+=ln(GX,y,GX+GW,y,C.hair,1);}
-  s+=T(GX+GW+6,GY+GH+38,'r (Föld-sugár)',{s:12,a:'end',c:C.ink2});s+=T(GX-8,GY-16,'F (N)',{s:13,a:'end',f:'STIX Two Text,serif',c:C.ink2});
+  for(let F=0;F<=ymax*1.0001;F+=lp){const v=neg?-F:F,y=gy(v);s+=ln(GX-5,y,GX,y,C.ink,1)+T(GX-8,y+4,(neg&&F?'−':'')+sciS(F,2),{s:13,a:'end'});if(F)s+=ln(GX,y,GX+GW,y,C.hair,1);}
+  s+=T(GX+GW+6,GY+GH+38,'r (Föld-sugár)',{s:12,a:'end',c:C.ink2});s+=T(GX-8,GY-16,['F (N)','g (N/kg)','E (J)'][md],{s:13,a:'end',f:'STIX Two Text,serif',c:C.ink2});
   if(ter)s+=ter;
-  let d='';for(let k=0;k<=200;k++){const r=1+(RMAX-1)*k/200;d+=(k?'L':'M')+gx(r).toFixed(1)+' '+gy(F1/r/r).toFixed(1);}
-  s+=`<path d="${d}" fill="none" stroke="${C.a}" stroke-width="2.8"/>`;
+  let d='';for(let k=0;k<=200;k++){const r=1+(RMAX-1)*k/200;d+=(k?'L':'M')+gx(r).toFixed(1)+' '+gy(neg?-F1/r:F1/r/r).toFixed(1);}
+  s+=`<path d="${d}" fill="none" stroke="${neg?C.g:C.a}" stroke-width="2.8"/>`;
   s+=kepl;
   if(mark)s+=mark(gy);
   return s;}
  // az erőtörvény képlete a grafikon fölött, nagyban
- const kepletF=(x,y)=>{const f=24;return Qi(x,y,'F',C.a,{s:f})+Qi(x+20,y,'=',C.ink,{s:f,i:0})+Qi(x+44,y,'γ',C.ink,{s:f})+Qi(x+92,y-13,'M·m',C.ink,{s:f,a:'middle'})+ln(x+64,y-6,x+120,y-6,C.ink,1.5)+Qi(x+92,y+19,'r²',C.ink,{s:f,a:'middle'});};
+ const kepletF=(x,y,md=0)=>{const f=24,c=md===2?C.g:C.a,neg=md===2?'−':'';return Qi(x,y,['F','g','E'][md],c,{s:f})+Qi(x+20,y,'= '+neg,C.ink,{s:f,i:0})+Qi(x+44+(neg?14:0),y,'γ',C.ink,{s:f})+Qi(x+92+(neg?14:0),y-13,md===1?'M':'M·m',C.ink,{s:f,a:'middle'})+ln(x+64+(neg?14:0),y-6,x+120+(neg?14:0),y-6,C.ink,1.5)+Qi(x+92+(neg?14:0),y+19,md===2?'r':'r²',C.ink,{s:f,a:'middle'});};
  const pont=(gy,r,F,c,lab,o={})=>{const x=gx(r),y=gy(F);return ln(x,y,x,GY+GH,c,1.2,'4 4')+ln(GX,y,x,y,c,1.2,'4 4')+`<circle cx="${x}" cy="${y}" r="${o.R||5.5}" fill="${c}" stroke="${C.ink}" stroke-width="1"/>`+(lab?T(x+10,y-10,lab,{s:o.s||14,a:'start',c,halo:1,f:o.f}):'');};
 
  /* ---- 1. Két test ---- */
@@ -89,34 +89,36 @@ SZ.reg('erotorveny',{cim:'A gravitációs erőtörvény',mount(el,c={},opt={}){c
   for(let x=PX+sp/2;x<PX+PW;x+=sp)for(let y=PY+sp/2;y<PY+PH;y+=sp){const [X,Y]=S2W(x,y),r=Math.hypot(X,Y);if(r<1)continue;rmin=Math.min(rmin,r);rmax=Math.max(rmax,r);const a=Math.atan2(Y,X);amin=Math.min(amin,a);amax=Math.max(amax,a);}
   const rk=Math.max(...[[PX,PY],[PX+PW,PY],[PX,PY+PH],[PX+PW,PY+PH]].map(([x,y])=>{const [X,Y]=S2W(x,y);return Math.hypot(X,Y);}));
   // szintvonalak: egyenlő energialépcsők (U = −γMm/r)
-  if(P.sz){const lo=Math.max(1,fy-PH/2/sc),hi=fy+PH/2/sc,dU=(1/lo-1/hi)/8;
+  const md=MD();if(SZV()){const lo=Math.max(1,fy-PH/2/sc),hi=fy+PH/2/sc,dU=(1/lo-1/hi)/8;
    for(let k=0;k<60;k++){const u=1-k*dU;if(u<=0)break;const r=1/u;if(r>rk)break;if(r*sc<0.5)continue;
     s+=kor(ox,oy,r*sc,false,`fill="none" stroke="${C.g}" stroke-width="1.4" stroke-dasharray="7 5" opacity=".85"`);}}
   s+=kor(ox,oy,sc,true,`fill="${C.wf}" stroke="${C.ink}" stroke-width="1.6"`); // óriási sugárnál csak a látható ív (a nagyítás így akadásmentes)
   // erőnyilak: mindenhol jól láthatók, befelé mutatnak, kifelé kissé rövidülnek (nem pontosan arányosak)
   /* 2026.12.14.: sűrűbb rács, a Földhöz közelebb hosszabb nyilak (jelzésszerűen ∼1/r²) */
   const sp2=36;for(let x=PX+sp2/2;x<PX+PW;x+=sp2)for(let y=PY+sp2/2;y<PY+PH;y+=sp2){const [X,Y]=S2W(x,y),r=Math.hypot(X,Y);const L=Math.min(33,11+30/(r*r));if(r-L/sc<1)continue;const ux=-X/r,uy=Y/r;
-   s+=arrow(x-ux*L/2,y-uy*L/2,x+ux*L/2,y+uy*L/2,C.af,2.4);}
+   s+=(md===2?'<g opacity=".22">':'')+arrow(x-ux*L/2,y-uy*L/2,x+ux*L/2,y+uy*L/2,C.af,2.4)+(md===2?'</g>':'');}
   // próbatest és a rá ható erő
   const pr=Math.hypot(pX,pY),Fp=mp*G0/(pr*pr),[qx,qy]=W2S(pX,pY),Lp=30+50/(pr*pr),ux=-pX/pr,uy=pY/pr;
-  s+=arrow(qx,qy,qx+ux*Lp,qy+uy*Lp,C.a,4.2);
+  const gp=G0/(pr*pr),Ep=-mp*G0*RF/pr,dE=mp*G0*RF*(1-1/pr);if(md!==2)s+=arrow(qx,qy,qx+ux*Lp,qy+uy*Lp,C.a,4.2);
   s+=`<circle cx="${qx}" cy="${qy}" r="11" fill="#D6D5D1" stroke="${C.ink}" stroke-width="1.6"/>`+Qi(qx,qy+5,'m',C.ink,{s:15,a:'middle'});
   const fent=uy>=0,yF=fent?qy-22:qy+34,yH=fent?qy+30:qy-20; /* 2026.12.14.: a felirat egyben, középre igazítva – nem ugrik át a próbatest másik oldalára */
-  s+=T(qx,yH,'h = '+((pr-1)*RF/1000>=100?fmt((pr-1)*RF/1000,0):fmt((pr-1)*RF/1000,1))+' km',{s:14,c:C.ink2,halo:1})+T(qx,yF,'<tspan font-family="STIX Two Text,serif" font-style="italic" font-size="22">F</tspan> = '+sciS(Fp,3)+' N',{s:18,a:'middle',c:C.a,halo:1});
+  s+=T(qx,yH,'h = '+((pr-1)*RF/1000>=100?fmt((pr-1)*RF/1000,0):fmt((pr-1)*RF/1000,1))+' km',{s:14,c:C.ink2,halo:1})+T(qx,yF,'<tspan font-family="STIX Two Text,serif" font-style="italic" font-size="22">'+['F','g','E'][md]+'</tspan> = '+[sciS(Fp,3)+' N',sciS(gp,3)+' N/kg','−'+sciS(-Ep,3)+' J'][md],{s:18,a:'middle',c:md===2?C.g:C.a,halo:1});
   s+='</g>'+`<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="none" stroke="${C.ink}" stroke-width="1.25"/>`;
   if(Z<4)s+=T(ox,oy+5,'Föld',{s:13});else s+=T(PX+PW-10,PY+PH-12,'a Föld felszíne',{s:13,a:'end',halo:1});
+  if(SZV())s+=T(PX+10,PY+PH-12,'zöld szaggatott: energiaszintek (egyenlő ΔE lépcsők)',{s:12,a:'start',c:C.g,halo:1});
   const meret=PH/sc*RF/1000;
   s+=T(PX+10,PY+20,'látómező: '+(meret>=10?fmt(meret,0):fmt(meret,1))+' km',{s:12,a:'start',c:C.ink2,halo:1});
   // grafikon: a próbatestre ható erő és a látott tartomány sávja
   const r1=Math.max(1,rmin),r2=Math.min(RMAX,rmax);let band='';
   if(rmax>=1){const x1=gx(r1),x2=Math.max(gx(r2),x1+2);band=`<rect x="${x1}" y="${GY}" width="${x2-x1}" height="${GH}" fill="${C.hl}" opacity=".45"/>`+(x2-x1>70?T((x1+x2)/2,GY+16,'amit látunk',{s:12,c:C.ink2}):T(x2+6,GY+16,'← amit látunk',{s:12,c:C.ink2,a:'start'}));}
-  s+=kepletF(GX+150,GY-26+8);
-  s+=gTengely(mp);
-  s+=grafikon(mp*G0,'',band,gy=>pr<=RMAX?pont(gy,pr,Fp,C.a,'F = '+sciS(Fp,3)+' N',{R:7,s:17}):T(GX+GW,GY+GH-30,'a próbatest 10 R-nél messzebb van →',{s:12,a:'end',c:C.ink2}));
+  s+=md===2?kepletF(GX+120,GY+GH-70,2):kepletF(GX+150,GY-26+8,md);
+  if(md===0)s+=gTengely(mp);
+  const V1=[mp*G0,G0,mp*G0*RF][md],Vp=[Fp,gp,Ep][md],lab=[F=>'F = '+sciS(F,3)+' N',g=>'g = '+sciS(g,3)+' N/kg',E=>'E = −'+sciS(-E,3)+' J'][md];
+  s+=grafikon(V1,'',band,gy=>pr<=RMAX?pont(gy,pr,Vp,md===2?C.g:C.a,lab(Vp),{R:7,s:17}):T(GX+GW,GY+GH-30,'a próbatest 10 R-nél messzebb van →',{s:12,a:'end',c:C.ink2}),md);
   const dg=rmax>=1?(1/(r1*r1)-1/(rmax*rmax))*(r1*r1):0,da=amax-amin,inh=Math.max(dg,da);
   $('wf').innerHTML=kesz(s);$('ezo').textContent='×'+(Z<10?fmt(Z,1):fmt(Z,0));$('epo').textContent=fmt(mp,0)+' kg';
   $('wr').innerHTML=rd('a próbatest távolsága',fmt(pr,2)+' R = '+fmt(pr*RF/1000,0)+' km')+rd('erő a próbatestre',sci(Fp,3)+' N')+rd('térerősség itt',sig(G0/(pr*pr),3)+' N/kg')+rd('a térerősség változása a látómezőben',(inh<0.001?'< 0,1':fmt(inh*100,inh<0.1?1:0))+' %');
-  $('wv').innerHTML=`<span>Térerősség a próbatest helyén: <i>g</i> = <i>F</i>/<i>m</i> = <span style="font-weight:700">${sig(G0/(pr*pr),3)} N/kg</span> · </span>`+vd('a látott tartományban az erőtér',inh<0.02,'homogén (párhuzamos, egyforma nyilak)','centrális');}
+  if(md===2)$('wv').innerHTML=`<span>Helyzeti energia (nulla a végtelenben): <i>E</i> = −γ<i>Mm</i>/<i>r</i> = <span style="font-weight:700">−${sci(-Ep,3)} J</span> · a felszínhez képest Δ<i>E</i> = ${sci(dE,3)} J`+(pr<1.01?` ≈ <i>mgh</i> = ${sci(mp*G0*(pr-1)*RF,3)} J</span>`:'</span>');else $('wv').innerHTML=`<span>Térerősség a próbatest helyén: <i>g</i> = <i>F</i>/<i>m</i> = <span style="font-weight:700">${sig(G0/(pr*pr),3)} N/kg</span> · </span>`+vd('a látott tartományban az erőtér',inh<0.02,'homogén (párhuzamos, egyforma nyilak)','centrális');}
 
 
  /* jobb oldali tengely: a gravitációs térerősség (N/kg) – ugyanaz a görbe, F/m-mel átskálázva (m-től független) */
@@ -150,12 +152,12 @@ SZ.reg('erotorveny',{cim:'A gravitációs erőtörvény',mount(el,c={},opt={}){c
   $('wf').innerHTML=kesz(s);
   $('wv').innerHTML='<span>A Földből kiinduló erővonalak száma állandó. Kétszer akkora sugarú gömb felülete négyszeres (4π<i>r</i>²), ezért egységnyi felületre negyedannyi vonal, negyedakkora erő jut: <i>F</i> ∼ 1/<i>r</i>².</span>';}
  function draw(){gomb_();P.mod==='ter'?(D3()?ter3d():ter()):ket();}
- ['er','em','ep','px','py','d3','yw','pt'].forEach(i=>$(i).addEventListener('input',draw));
+ ['er','em','ep','px','py','d3','yw','pt','sz','md'].forEach(i=>$(i).addEventListener('input',draw));
  /* ráközelítés: a 'zt' rejtett csúszka a cél (0/1); mindkét ablak maga animálja a nagyítást (folyamatos zoom, ugyanaz a grafikon) */
  let anim=null;$('zt').addEventListener('input',()=>{const e=$('ez'),a=+e.value,b=S2('zt')===1?3.5:0,t0=performance.now(),dur=1800;if(anim)cancelAnimationFrame(anim);
   const lep=now=>{const u=Math.min(1,(now-t0)/dur),k=u<.5?2*u*u:1-2*(1-u)*(1-u);e.value=a+(b-a)*k;probaHelyre();draw();if(u<1)anim=requestAnimationFrame(lep);else anim=null;};anim=requestAnimationFrame(lep);});
  $('ez').addEventListener('input',()=>{probaHelyre();draw();});
- $('mk').onclick=()=>{P.mod='ket';draw();};$('mt').onclick=()=>{P.mod='ter';draw();};$('msz').onclick=()=>{P.sz=!P.sz;draw();};
+ $('mk').onclick=()=>{P.mod='ket';draw();};$('mt').onclick=()=>{P.mod='ter';draw();};$('msz').onclick=()=>kapcs('sz');[0,1,2].forEach(k=>{$('m'+k).onclick=()=>allit('md',k);});
  const lp=null;const kapcs=id=>{const e=$(id);e.value=S2(id)===1?0:1;e.dispatchEvent(new Event('input',{bubbles:true}));};
  $('mhz').onclick=()=>kapcs('zt');$('m3d').onclick=()=>kapcs('d3');
  /* a próbatest húzása: a rejtett csúszkák értékét állítjuk, 'input' eseménnyel (így a másik ablak is követi) */
