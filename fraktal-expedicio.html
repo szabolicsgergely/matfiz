@@ -325,7 +325,7 @@ function tetra(n) {
   const L = []; T.forEach(t => [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]].forEach(f => L.push({ p: f.map(i => t[i].map(c => c * .62)) }))); return L;
 }
 let bBe = false;
-A.push({ id: 'bonusz', nap: 0, cim: '★ Bónusz', bonusz: true,
+A.push({ id: 'bonusz', nap: 0, cim: '★ Hópehely határa, Sierpiński-tetraéder', bonusz: true,
   bev: 'Szép kérdések azoknak, akik végeztek – otthon is folytatható. A Menger-szivacs után további csillagos feladatok várnak: térbeli fraktálok.',
   hogyan: 'A terület-mérő minden szinten mutatja a hópehely területét. A tetraédert a forgatás csúszkával nézheted körbe.',
   sim: () => `<div class="bonuszdoboz"><div class="gombsor" role="group"><button class="btn on" id="bKi">Kifelé</button><button class="btn" id="bBe">Befelé</button></div><div id="b-p" class="plate"></div><p class="cap" id="b-c"></p>${sl('b', [['n', 'Szint (n)', 0, 7, 1, 2]])}<div class="read" id="b-r"></div></div>
@@ -397,11 +397,11 @@ terFeladat('kkocka', 'Koch-kocka', 'Egy egységnyi élű kocka minden lapjának 
   ['t10', 'A kiinduló felszín 6. Mekkora a felszín az 1. lépés után?', 'területegység', 26 / 3]]);
 
 /* ================= felépítés, ellenőrzés, navigáció ================= */
-$('main').innerHTML = A.map((a, i) => `<section class="allomas" id="a-${a.id}"><p class="bev"><b>${a.bonusz ? a.cim : (i + 1) + '. ' + a.cim}.</b> ${a.bev}</p><details class="hogyan"><summary>Hogyan működik?</summary>${a.hogyan} Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
+$('main').innerHTML = A.map((a, i) => `<section class="allomas" id="a-${a.id}"><p class="bev"><b>${(i + 1) + '. ' + a.cim.replace('★ ', '')}.</b> ${a.bev}</p><details class="hogyan"><summary>Hogyan működik?</summary>${a.hogyan} Dolgozzatok papíron, a végén írjátok be az eredményeket: az Ellenőrzés megmondja, hány válasz jó, de azt nem, melyik.</details>
   <div class="racs"><div class="szimdoboz">${a.sim()}</div><div><div id="fel-${a.id}">${a.fel.map(([id, sz, e], j) => `<div class="fel"><div class="sz">${'abcdefghij'[j]})</div><div><p>${sz}</p><div class="mezo"><input id="i-${id}" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Válasz ${j + 1}" value="${String(S.val[id] || '').replace(/"/g, '&quot;')}"><span class="egys">${e}</span></div></div></div>`).join('')}</div>
   <div class="ell ragad"><button class="fogomb" id="ell-${a.id}">Ellenőrzés</button><div class="vissz" id="v-${a.id}" aria-live="polite"></div></div></div></div></section>`).join('');
 const nav = [];
-let terI = 0; A.forEach((a, i) => { nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ` title="${a.cim.slice(2)}"` : ''}>${a.ter ? '★' + (++terI) : a.bonusz ? '★' : i + 1}</a>`) });
+let terI = 0; A.forEach((a, i) => { nav.push(`<a href="#${a.id}" data-i="${i}"${a.bonusz ? ` title="${a.cim.slice(2)}"` : ''}>${a.bonusz ? '★' : ''}${i + 1}</a>`) });
 $('szamsor').innerHTML = nav.join('');
 A.forEach((a, i) => {
   a.rajz = a.rajz.bind(a);
