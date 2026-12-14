@@ -64,31 +64,32 @@ SZ.reg('cavendish',{cim:'Cavendish torziós ingája',mount(el,c={},opt={}){const
 
 /* ---------- Két test vonzása – kimutatható / érezhető? ---------- */
 SZ.reg('vonzas',{cim:'Két test vonzóereje',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2}=SZ.ui$(pre);
- const ember=c.mod==='ember',K=c.kuszob||(ember?1e-3:9.81e-7),KN=c.kuszobNev||(ember?'érzékelési küszöb (1 mN)':'0,1 mg súlya (a mérleg pontossága)');
- const L=ember?[['v1','1. tömeg',20,120,1,c.m1??70],['v2','2. tömeg',20,120,1,c.m2??60],['vr','távolság',0.3,3,0.05,c.r??1]]:[['v1','kis golyó',0.1,2,0.01,c.m1??0.73],['v2','nagy gömb',10,300,1,c.m2??158],['vr','távolság',0.1,0.6,0.005,c.r??0.23]];
+ const konyv=c.mod==='konyv',ember=c.mod==='ember'||konyv,K=c.kuszob||(ember?1e-3:9.81e-7),KN=c.kuszobNev||(ember?'érzékelési küszöb (1 mN)':'0,1 mg súlya (a mérleg pontossága)');
+ const L=konyv?[['v1','ember',30,120,1,c.m1??70],['v2','könyv',0.2,3,0.1,c.m2??1.2],['vr','távolság',0.1,1,0.01,c.r??0.15]]:ember?[['v1','1. tömeg',20,120,1,c.m1??70],['v2','2. tömeg',20,120,1,c.m2??60],['vr','távolság',0.3,3,0.05,c.r??1]]:[['v1','kis golyó',0.1,2,0.01,c.m1??0.73],['v2','nagy gömb',10,300,1,c.m2??158],['vr','távolság',0.1,0.6,0.005,c.r??0.23]];
  el.innerHTML=`<div class="szk">${csuszkak(pre,L)}</div><div class="plate" id="${pre}wf" style="background:${FEHER}"></div><div class="verdict" id="${pre}wv"></div><div class="read" id="${pre}wr"></div>`;
  if(el.closest('.slide'))$('wr').style.display='none';
  const W=900,H=330,BX=520,BW=340,LO=-10,HI=3; // logaritmikus erőskála: 10⁻¹⁰ … 10³ N
- function test(x,y,m,lab){if(ember){const k=Math.cbrt(m/70),h=110*k;return SZ.fx(`<circle cx="${x}" cy="${y-h*0.78}" r="${15*k}"/>`,'#E8C9A6',1.4)+SZ.fx(`<rect x="${x-22*k}" y="${y-h*0.62}" width="${44*k}" height="${h*0.62}" rx="${14*k}"/>`,C.vf,1.4)+T(x,y+22,lab,{s:14});}
+ function test(x,y,m,lab,k2){if(konyv&&k2){const w=34*Math.cbrt(m/1.2),h=46*Math.cbrt(m/1.2);return SZ.fx(`<rect x="${x-w/2}" y="${y-60-h/2}" width="${w}" height="${h}"/>`,C.rosf,1.4)+T(x,y-60+5,'FIZ',{s:11,w:700})+T(x,y+22,lab,{s:14});}
+  if(ember){const k=Math.cbrt(m/70),h=110*k;return SZ.fx(`<circle cx="${x}" cy="${y-h*0.78}" r="${15*k}"/>`,'#E8C9A6',1.4)+SZ.fx(`<rect x="${x-22*k}" y="${y-h*0.62}" width="${44*k}" height="${h*0.62}" rx="${14*k}"/>`,C.vf,1.4)+T(x,y+22,lab,{s:14});}
   const r=Math.max(7,48*Math.cbrt(m/300));return kor(x,y-r,r,'#8A8985')+T(x,y+22,lab,{s:14});}
  function draw(){const m1=S2('v1'),m2=S2('v2'),r=S2('vr'),F=G*m1*m2/(r*r),ok=F>=K;let s=SZ.DEFS;
-  const yb=230,x1=110,x2=x1+Math.min(330,60+r/(ember?3:0.6)*270),u=ember?' kg':' kg';
+  const yb=230,x1=110,x2=x1+Math.min(330,60+r/(konyv?1:ember?3:0.6)*270),u=ember?' kg':' kg';
   s+=ln(30,yb,470,yb,C.hair,1.2);
-  s+=test(x1,yb,m1,fmt(m1,ember?0:2)+u)+test(x2,yb,m2,fmt(m2,0)+u);
-  const rr=m=>ember?26*Math.cbrt(m/70):Math.max(7,48*Math.cbrt(m/300))+6,o1=rr(m1),o2=rr(m2),ya=ember?yb-60:yb-Math.max(7,48*Math.cbrt(m2/300)),La=Math.max(16,Math.min(70,(x2-o2-x1-o1)/2-14));
+  s+=test(x1,yb,m1,fmt(m1,ember?0:2)+u)+test(x2,yb,m2,fmt(m2,konyv?1:0)+u,true);
+  const rr=(m,k2)=>konyv&&k2?20:ember?26*Math.cbrt(m/70):Math.max(7,48*Math.cbrt(m/300))+6,o1=rr(m1),o2=rr(m2,true),ya=ember?yb-60:yb-Math.max(7,48*Math.cbrt(m2/300)),La=Math.max(16,Math.min(70,(x2-o2-x1-o1)/2-14));
   s+=arrow(x1+o1,ya,x1+o1+La,ya,C.a,3.2)+arrow(x2-o2,ya,x2-o2-La,ya,C.a,3.2)+Qi(x1+o1+4,ya-12,'F',C.a,{s:20})+Qi(x2-o2-18,ya-12,'F',C.a,{s:20});
   s+=ln(x1,yb+40,x2,yb+40,C.ink2,1.2)+ln(x1,yb+33,x1,yb+47,C.ink2,1.2)+ln(x2,yb+33,x2,yb+47,C.ink2,1.2)+Qi((x1+x2)/2,yb+66,'r = '+fmt(r,ember?2:3).replace(/,?0+$/,'')+' m',C.ink2,{s:18,a:'middle',i:0});
   s+=keplet(40,56);
   // logaritmikus összevetés
   const bx=v=>BX+(Math.log10(Math.max(v,1e-12))-LO)/(HI-LO)*BW,y0=80,bh=34,gap=62;
   s+=T(BX,y0-38,'erők összevetése (N, logaritmikus skála)',{s:13,a:'start',c:C.ink2});
-  const sorok=[[F,C.a,'a két test vonzóereje'],[K,'#8A8985',KN]];if(ember)sorok.push([m1*g0,C.g,'a Föld vonzása az 1. testre']);
+  const sorok=[[F,C.a,'a két test vonzóereje'],[K,'#8A8985',KN]];if(konyv)sorok.push([m2*g0,C.g,'a könyv súlya (a Föld vonzása)']);else if(ember)sorok.push([m1*g0,C.g,'a Föld vonzása az 1. testre']);
   sorok.forEach(([v,col,nev],k)=>{const y=y0+k*gap;s+=SZ.fx(`<rect x="${BX}" y="${y}" width="${Math.max(2,bx(v)-BX)}" height="${bh}"/>`,k===0?C.af:k===1?'#D6D5D1':C.gf,1.2)+T(BX+6,y-6,nev,{s:13,a:'start'})+(bx(v)>BX+BW-90?T(bx(v)-8,y+bh/2+6,sciS(v,2)+' N',{s:16,a:'end',c:C.ink,halo:1}):T(Math.max(BX+8,bx(v))+8,y+bh/2+6,sciS(v,2)+' N',{s:16,a:'start',c:k===0?C.a:C.ink,halo:1}));});
   const ya2=y0+sorok.length*gap;s+=ln(BX,ya2,BX+BW,ya2,C.ink,1.2);
   for(let e=LO;e<=HI;e+=2){const x=bx(Math.pow(10,e));s+=ln(x,ya2,x,ya2+5,C.ink,1)+T(x,ya2+20,'10'+supU(e<0?'−'+(-e):e),{s:13});}
   s+=ln(bx(K),y0-10,bx(K),ya2,C.ink,1.2,'5 4');
   const hany=K/F;
-  $('wf').innerHTML=kesz(W,H,s);$('v1o').textContent=fmt(m1,ember?0:2)+' kg';$('v2o').textContent=fmt(m2,0)+' kg';$('vro').textContent=fmt(r*(ember?1:100),ember?2:1)+(ember?' m':' cm');
+  $('wf').innerHTML=kesz(W,H,s);$('v1o').textContent=fmt(m1,ember?0:2)+' kg';$('v2o').textContent=fmt(m2,konyv?1:0)+' kg';$('vro').textContent=konyv?fmt(r*100,0)+' cm':fmt(r*(ember?1:100),ember?2:1)+(ember?' m':' cm');
   $('wr').innerHTML=rd('vonzóerő <i>F</i>',sciS(F,3)+' N')+rd('küszöb',sciS(K,2)+' N')+rd(ok?'a küszöb hányszorosa':'ennyiszer kisebb a küszöbnél',ok?fmt(F/K,1):sig(hany,2));
   $('wv').innerHTML=vd(ember?'Érezhető a vonzás':'Kimutatható a mérleggel',ok,'igen','nem')+` · <i>F</i> = ${sciS(F,3)} N`+(ok?'':`, kb. ${sig(hany,2)}-szer kisebb a küszöbnél`);}
  ['v1','v2','vr'].forEach(i=>$(i).addEventListener('input',draw));draw();return {stop(){}};}});
