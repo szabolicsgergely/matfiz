@@ -130,11 +130,15 @@ SZ.reg('erotorveny',{cim:'A gravitációs erőtörvény',mount(el,c={},opt={}){c
     r, 2r, 3r távolságban 1, 4, 9 egységnyi felület; húzással a gúla forog, a Föld áll ---- */
  const poly=(pts,fill,stroke,w=1.2,op=1)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" fill-opacity="${op}"/>`;
  const vonal=(a,b,c,w=1.2)=>ln(a[0].toFixed(1),a[1].toFixed(1),b[0].toFixed(1),b[1].toFixed(1),c,w);
- function ter3d(){let s=SZ.DEFS;const r=S2('dr'),RF3=0.45,sc=74,cx=PX+112,cy=PCY-6;
+ function ter3d(){let s=SZ.DEFS;const r=S2('dr'),RF3=0.45,sc=66,cx=PX+190,cy=PCY-4;
   const cam=kamera(S2('yw'),S2('pt'),cx,cy,sc,8),pt=(x,u,v)=>cam(x,u*x,v*x),o=cam(0,0,0),el_=[];
   // erővonalak: a Föld felszínéről indulnak, a gúla belsejében (5×5 irány)
   const n=4;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const u=-.5+i/n,v=-.5+j/n,m=Math.hypot(1,u,v),k=RF3/m;const a=pt(k,u,v),b=pt(3.2,u,v);
    const szel=i===0||i===n||j===0||j===n;el_.push([(a[2]+b[2])/2+5,vonal(a,b,szel?C.ink2:C.af,szel?1.4:1.3)]);}
+  // minden irányban erővonalak (egyenletes eloszlás a gömbön), a gúlán kívül halványabban
+  {const N=70,ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,rr=Math.sqrt(1-y*y),t=ga*i,d=[rr*Math.cos(t),y,rr*Math.sin(t)];
+   if(d[0]>0&&Math.abs(d[1]/d[0])<=.5&&Math.abs(d[2]/d[0])<=.5)continue; // a gúlán belül már van vonal
+   const a=cam(d[0]*RF3,d[1]*RF3,d[2]*RF3),b=cam(d[0]*3.2,d[1]*3.2,d[2]*3.2);el_.push([(a[2]+b[2])/2+5,vonal(a,b,C.af,1.1)]);}}
   const lap=(R,kiem)=>{let q=poly([[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([u,v])=>pt(R,u,v)),kiem?C.hl:'#EEEDE9',C.ink,kiem?1.8:1.1,kiem?.75:.55);
    const N=Math.round(R);if(Math.abs(R-N)<0.02)for(let k=1;k<N;k++)q+=vonal(pt(R,-.5+k/N,-.5),pt(R,-.5+k/N,.5),C.ink,1)+vonal(pt(R,-.5,-.5+k/N),pt(R,.5,-.5+k/N),C.ink,1);return q;};
   [1,2,3].forEach(R=>{if(Math.abs(R-r)>0.02)el_.push([pt(R,0,0)[2],lap(R,false)]);});el_.push([pt(r,0,0)[2]-0.01,lap(r,true)]);
