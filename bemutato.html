@@ -222,7 +222,7 @@ const ELOADO=/[?&]eloado\b/.test(location.search);
 let DEF=null,cur=0,lep=0;
 window.BEMUTATO=d=>{DEF=d;};
 const $id=id=>document.getElementById(id);
-function betolt(src){return new Promise((ok,hiba)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>hiba(new Error(src));document.head.appendChild(s);});}
+function betolt(src){return new Promise((ok,hiba)=>{const s=document.createElement('script');s.src=src+(src.includes('?')?'&':'?')+'v='+Date.now();s.onload=ok;s.onerror=()=>hiba(new Error(src));document.head.appendChild(s);});}
 function toast(t,ms=2200){const e=$id('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms);}
 const tarol={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
