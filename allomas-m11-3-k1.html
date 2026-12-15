@@ -103,23 +103,43 @@ table.adat th{font:600 14px var(--mono);background:var(--papir)}
 .megallo{margin:4px 0 0;padding:12px 14px;border:1px dashed var(--tinta2);font:15px/1.45 var(--mono);color:var(--tinta2)}
 .megallo b{color:var(--tinta)}
 .vege{border-top:1px solid var(--vonal2);padding:26px 0;font-size:19px}
+.resz{display:flex;flex-direction:column;gap:10px;padding:12px 0 4px;border-top:1px dotted var(--vonal2)}
+.resz>p{margin:0;font-size:18.5px;line-height:1.5}
+.resz>p>b:first-child{font-weight:700;margin-right:2px}
+.kor{font:14px/1.3 var(--mono);color:var(--tinta2)}
+.kor b{color:var(--tinta)}
+.puskagomb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--tinta);background:var(--mezo);min-height:32px;padding:0 10px;font:600 13px var(--mono)}
+.fedo{position:fixed;inset:0;background:rgba(28,28,28,.35);display:flex;align-items:flex-start;justify-content:center;padding:16px;z-index:50;overflow:auto}
+.puska{background:#fff;border:1.25px solid var(--tinta);max-width:900px;width:100%;padding:16px 18px 20px;box-shadow:4px 4px 0 var(--tinta)}
+.puska h2{font:700 22px var(--betu);margin:0 0 4px}
+.puska .pfej .gomb{flex:none}.puska .pfej{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ppanel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+@media(max-width:700px){.ppanel{grid-template-columns:1fr}}
+.ppanel figure{margin:0;border:1.25px solid var(--tinta)}
+.ppanel svg{display:block;width:100%;height:auto}
+.ppanel figcaption{border-top:1px solid var(--vonal2);padding:6px 8px;font-size:15px;line-height:1.4}
+.ppanel figcaption b{display:block;font-size:16px}
+.pszab{margin:0;padding-left:20px;font-size:16.5px;line-height:1.55}
+.to{border:1.25px solid var(--tinta);background:#fff}
+.to svg{display:block;width:100%;max-height:260px}
+.to .sav{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid var(--vonal2);padding:8px}
+.to .sav .csuszka{flex:1 1 220px}
 </style>
 </head>
 <body>
 <header class="fej">
-  <div class="run"><a href="index.html#tema-m11-3">← III. Exponenciális folyamatok</a><span id="osszpont"></span></div>
+  <div class="run"><a href="index.html#tema-m11-3">← III. Exponenciális folyamatok</a><span style="display:flex;gap:12px;align-items:center"><button id="bPuska" class="puskagomb" hidden>Puska</button><span id="osszpont"></span></span></div>
   <div class="prog" id="prog" aria-label="Haladás"></div>
 </header>
 <main>
   <h1>Exponenciális folyamatok a valóságban</h1>
-  <p class="bev">12 feladat: kamatok, baktériumok, algák, gyógyszer, hűlés. Egy feladat akkor nyílik meg, ha az előzőt jól megoldottad. A grafikonon húzd vagy koppintsd a jelölőt, a pontos értékek alatta olvashatók; a + és − gomb a jelölő körül nagyít. Számológép, füzet mehet.</p>
+  <p class="bev">Bevezető és 16 feladat: baktériumok, kamatok, algák, gyógyszer, hűlés. Egy feladat akkor nyílik meg, ha az előzőt jól megoldottad. A grafikonon húzd vagy koppintsd a jelölőt, a pontos értékek alatta olvashatók; a + és − gomb a jelölő körül nagyít. Számológép, füzet mehet.</p>
   <div id="lista"></div>
   <div class="vege" id="vege" hidden></div>
 </main>
 <script>
 'use strict';
 const STA={id:'m11-3-k1',tarolo:'rf-allomas-m11-3-k1'};
-const KOTELEZO=8;
 const $=id=>document.getElementById(id);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const COL={k:'#1F4E8C',p:'#B3302A',z:'#2C6B37',n:'#94480C',kh:'#8FC3E3',tinta:'#1C1C1C',t2:'#585A55',vonal:'#D6D5D1'};
@@ -145,12 +165,13 @@ function graf(host,o){
   gombok.innerHTML='<button class="ib" data-z="bal" aria-label="Jelölő balra">◀</button><button class="ib" data-z="jobb" aria-label="Jelölő jobbra">▶</button><button class="ib" data-z="ki" aria-label="Kicsinyítés">−</button><button class="ib" data-z="be" aria-label="Ránagyítás a jelölőre">+</button><button class="ib" data-z="alap">Alap</button>';
   sav.append(leolv,gombok);
   if(o.alairas){box.append(el('div','abra-al',o.alairas))}
-  const [x0,x1,y0,y1]=o.bb;const W=div.clientWidth||360,H=div.clientHeight||300;const px=x0<0?0:(x1-x0)*46/(W-46),py=y0<0?0:(y1-y0)*30/(H-30);
+  const [x0,x1,y0,y1]=o.bb;const W=div.clientWidth||360,H=div.clientHeight||300;const lw=Math.max(46,Math.max(hu(y1).length,hu(y0).length)*7.5+16);const px=x0<0?0:(x1-x0)*lw/(W-lw),py=y0<0?0:(y1-y0)*30/(H-30);
+  const tk=v=>{v=+(+v).toPrecision(10);return hu(v,tiz(v))};const tx=(t,z,v)=>tk(v!=null?v:t.usrCoords[1]-z.usrCoords[1]),ty=(t,z,v)=>tk(v!=null?v:t.usrCoords[2]-z.usrCoords[2]);
   const alapBB=[x0-px,y1,x1,y0-py];
   const B=JXG.JSXGraph.initBoard(div.id,{boundingbox:alapBB,axis:true,keepAspectRatio:false,showCopyright:false,showNavigation:false,
     pan:{enabled:true,needTwoFingers:true,needShift:true},zoom:{enabled:true,wheel:true,needShift:false,pinch:true,min:.3,max:400},
-    defaultAxes:{x:{position:'sticky',anchor:'right',anchorDist:(3000/H).toFixed(1)+'%',strokeColor:COL.tinta,strokeWidth:1.2,lastArrow:{type:2,size:7},ticks:{strokeColor:COL.vonal,majorHeight:-1,minorTicks:0,insertTicks:true,minTicksDistance:44,label:{fontSize:12,offset:[-4,-12],cssStyle:'font-family:Arimo,Arial,sans-serif;color:#585A55'}},name:o.xlab||'',withLabel:!!o.xlab,label:{position:'rt',offset:[-8,12],fontSize:13,cssStyle:'font-family:Arimo,Arial,sans-serif'}},
-                 y:{position:'sticky',anchor:'left',anchorDist:(4600/W).toFixed(1)+'%',strokeColor:COL.tinta,strokeWidth:1.2,lastArrow:{type:2,size:7},ticks:{strokeColor:COL.vonal,majorHeight:-1,minorTicks:0,insertTicks:true,minTicksDistance:30,label:{fontSize:12,anchorX:'right',offset:[-6,0],cssStyle:'font-family:Arimo,Arial,sans-serif;color:#585A55'}},name:o.ylab||'',withLabel:!!o.ylab,label:{position:'rt',offset:[8,-6],fontSize:13,cssStyle:'font-family:Arimo,Arial,sans-serif'}}}});
+    defaultAxes:{x:{position:'sticky',anchor:'right',anchorDist:(3000/H).toFixed(1)+'%',strokeColor:COL.tinta,strokeWidth:1.2,lastArrow:{type:2,size:7},ticks:{generateLabelText:tx,strokeColor:COL.vonal,majorHeight:-1,minorTicks:0,insertTicks:true,minTicksDistance:44,label:{fontSize:12,offset:[-4,-12],cssStyle:'font-family:Arimo,Arial,sans-serif;color:#585A55'}},name:o.xlab||'',withLabel:!!o.xlab,label:{position:'rt',offset:[-8,12],fontSize:13,cssStyle:'font-family:Arimo,Arial,sans-serif'}},
+                 y:{position:'sticky',anchor:'left',anchorDist:(lw*100/W).toFixed(1)+'%',strokeColor:COL.tinta,strokeWidth:1.2,lastArrow:{type:2,size:7},ticks:{generateLabelText:ty,strokeColor:COL.vonal,majorHeight:-1,minorTicks:0,insertTicks:true,minTicksDistance:30,label:{fontSize:12,anchorX:'right',offset:[-6,0],cssStyle:'font-family:Arimo,Arial,sans-serif;color:#585A55'}},name:o.ylab||'',withLabel:!!o.ylab,label:{position:'rt',offset:[8,-6],fontSize:13,cssStyle:'font-family:Arimo,Arial,sans-serif'}}}});
   const bb=()=>B.getBoundingBox();
   const snap=o.snap||0;
   const P=B.create('glider',[o.x0??(x0+(x1-x0)*.3),0,B.defaultAxes.x],{name:'',size:7,fillColor:COL.tinta,strokeColor:COL.tinta,highlight:false,showInfobox:false});
@@ -166,7 +187,9 @@ function graf(host,o){
       B.create('text',[lx,ly,()=>typeof c.lab==='function'?c.lab():c.lab],{display:'html',anchorX:'left',anchorY:c.lent?'top':'bottom',offset:[6,c.lent?-6:6],fixed:true,highlight:false,cssClass:'jxgcimke',highlightCssClass:'jxgcimke',cssStyle:'color:'+(c.faint?COL.t2:c.col),visible:()=>!c.hidden&&isFinite(c.f(lx()))});
     }
     return g});
-  (o.pts||[]).forEach(p=>B.create('point',p,{name:'',size:4,fixed:true,highlight:false,fillColor:'#fff',strokeColor:COL.tinta,strokeWidth:1.6,showInfobox:false}));
+  const ptOpt={name:'',size:4,fixed:true,highlight:false,fillColor:'#fff',strokeColor:COL.tinta,strokeWidth:1.6,showInfobox:false};
+  (o.pts||[]).forEach(p=>B.create('point',p,{...ptOpt,visible:()=>!o.ptsRejt||!o.ptsRejt()}));
+  function addPont(x,y){B.create('point',[x,y],ptOpt);B.update()}
   let hl=null;
   function vonal(y){if(hl)return;hl=B.create('line',[[0,y],[1,y]],{dash:3,strokeColor:COL.n,strokeWidth:1.5,fixed:true,highlight:false});B.create('text',[()=>bb()[0]+(bb()[2]-bb()[0])*.02,y,'y = '+hu(y,y%1?1:0)],{anchorY:'bottom',offset:[0,4],fixed:true,highlight:false,cssClass:'jxgcimke',highlightCssClass:'jxgcimke',cssStyle:'color:'+COL.n});B.update()}
   function dec(r){return Math.max(0,Math.min(4,Math.ceil(-Math.log10(r/300))))}
@@ -190,7 +213,7 @@ function graf(host,o){
     if(z==='be')nagyit(2.5);else if(z==='ki')nagyit(1/2.5);else if(z==='alap')bbAnim(alapBB);
     else{const st=snap||(b[2]-b[0])/200;P.moveTo([XX()+(z==='bal'?-st:st),0]);B.update()}};
   frissit();
-  return {B,vonal,frissit,upd:()=>B.update(),curves:o.curves}
+  return {B,vonal,frissit,addPont,upd:()=>B.update(),curves:o.curves}
 }
 
 /* ---------- apró építőelemek ---------- */
@@ -206,7 +229,151 @@ function kisAbra(f,xm,ym,asz){const W=160,H=110,p=10;const sx=x=>p+x/xm*(W-2*p),
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${p} ${H-p}H${W-4}M${p} ${H-p}V4" stroke="#1C1C1C" stroke-width="1.2" fill="none"/>${asz!=null?`<path d="M${p} ${sy(asz)}H${W-4}" stroke="#585A55" stroke-dasharray="4 3" fill="none"/>`:''}<path d="${d}" stroke="#1F4E8C" stroke-width="2.6" fill="none"/></svg>`}
 
 /* ---------- a feladatok ---------- */
+function resz(h,betu,html){const d=el('div','resz');d.innerHTML=`<p><b>${betu})</b> ${html}</p>`;h.append(d);return d}
+const tiz2=v=>hu(v,tiz(v));
+/* puska: az y = c + b·a^x szerepei három ábrán */
+function mini(gorbek,asz,cim,szoveg){const W=220,H=170,x0=-3,x1=3,y0=-4,y1=6;const sx=x=>(x-x0)/(x1-x0)*W,sy=y=>H-(y-y0)/(y1-y0)*H;
+  let g=`<path d="M0 ${sy(0)}H${W}M${sx(0)} 0V${H}" stroke="#1C1C1C" stroke-width="1"/>`;
+  for(let k=-3;k<=3;k++)if(k)g+=`<path d="M${sx(k)} ${sy(0)-3}V${sy(0)+3}" stroke="#1C1C1C"/>`;
+  for(let k=-4;k<=6;k+=2)if(k)g+=`<path d="M${sx(0)-3} ${sy(k)}H${sx(0)+3}" stroke="#1C1C1C"/><text x="${sx(0)-6}" y="${sy(k)+4}" font-size="10" text-anchor="end" font-family="Arimo,Arial">${k<0?'−'+(-k):k}</text>`;
+  (asz||[]).forEach(([y,col])=>g+=`<path d="M0 ${sy(y)}H${W}" stroke="${col}" stroke-dasharray="5 4" stroke-width="1.2"/>`);
+  gorbek.forEach(([f,col,lab,lx,lyy])=>{let d='',on=false;for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120,y=f(x);if(y<y0-2||y>y1+2){on=false;continue}d+=(on?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1);on=true}
+    g+=`<path d="${d}" stroke="${col}" stroke-width="2.4" fill="none"/>`;const ly=lyy;g+=`<text x="${sx(lx)}" y="${sy(ly)}" font-size="13" fill="${col}" font-family="'STIX Two Text',serif" font-style="italic">${lab}</text>`});
+  return `<figure><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg><figcaption><b>${cim}</b>${szoveg}</figcaption></figure>`}
+function puskaHTML(){return `<div class="ppanel">${
+  mini([[x=>Math.pow(2,x),COL.k,'y = 2ˣ',.9,5.2],[x=>Math.pow(.5,x),COL.p,'y = 0,5ˣ',-1.9,5.2]],null,'Az a alap','<i>a</i> &gt; 1: a görbe nő (kék). 0 &lt; <i>a</i> &lt; 1: a görbe csökken (piros). Mindkettő átmegy a (0; 1) ponton.')}${
+  mini([[x=>Math.pow(2,x),COL.k,'y = 2ˣ',1.3,1.3],[x=>3*Math.pow(2,x),COL.z,'y = 3·2ˣ',-2.9,3.2],[x=>-Math.pow(2,x),COL.p,'y = −2ˣ',-2.9,-1.6]],null,'A b szorzó','A görbe a (0; <i>b</i>) pontban metszi az y tengelyt (ha <i>c</i> = 0). <i>b</i> &lt; 0: a görbe tükörképe az x tengelyre.')}${
+  mini([[x=>Math.pow(2,x)+2,COL.k,'y = 2ˣ + 2',1.5,2.7],[x=>Math.pow(.5,x)-3,COL.p,'y = 0,5ˣ − 3',.4,-1.5]],[[2,COL.k],[-3,COL.p]],'A c eltolás','A görbe függőlegesen <i>c</i>-vel tolódik el. A szaggatott <i>y</i> = <i>c</i> egyeneshez simul, de sosem éri el.')}</div>
+  <ul class="pszab"><li>${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))}: az y tengelyt a (0; <i>b</i> + <i>c</i>) pontban metszi.</li><li>Ha <i>b</i> &gt; 0, minden érték <i>c</i>-nél nagyobb; ha <i>b</i> &lt; 0, minden érték <i>c</i>-nél kisebb.</li><li>Folyamatban: <i>b</i> a kezdeti eltérés a <i>c</i> határértéktől, <i>a</i> a lépésenkénti szorzó (pl. 4% növekedés: 1,04; 20% csökkenés: 0,8).</li><li>Negatív <i>x</i>: a megfigyelés kezdete előtti időpont.</li></ul>`}
+
 const TASKS=[
+{szam:'0',cim:'Bevezető · Találd el a görbét',
+ szoveg:`Állítsd be az <i>a</i>, <i>b</i> és <i>c</i> csúszkát úgy, hogy az ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))} görbéd pontosan a halvány célgörbére kerüljön! Hét görbe jön egymás után; a végén összefoglaló ábrát kapsz.`,
+ build(h,s){const ESET=[[2,1,0,'Az a alap: a > 1'],[.5,1,0,'Az a alap: 0 < a < 1'],[2,3,0,'A b szorzó: b > 1'],[2,-1,0,'A b szorzó: b < 0'],[2,1,2,'A c eltolás: c > 0'],[.5,1,-3,'A c eltolás: c < 0'],[.5,-2,3,'Minden együtt']];
+   const kor=el('div','kor');h.prepend(kor);let g,a,b,c;
+   const akt=()=>ESET[Math.min(s.kor||0,ESET.length-1)];
+   const kij=()=>{kor.innerHTML=`<b>${(s.kor||0)+1}/7</b> · ${akt()[3]}`};kij();
+   const cel={faint:1,f:x=>{const e=akt();return e[2]+e[1]*Math.pow(e[0],x)},lab:'célgörbe',at:.08};
+   const sajat={col:COL.k,f:x=>a&&b&&c?c.get()+b.get()*Math.pow(a.get(),x):NaN,lab:()=>a&&b&&c?szabaly(c.get(),b.get(),a.get()):'',at:.6};
+   g=graf(h,{bb:[-4,4,-6,8],x0:0,curves:[cel,sajat],alairas:'Célgörbe (halvány) és a te görbéd (kék)'});
+   a=csuszka(h,'<i>a</i>',.25,3,.25,1.5,()=>g&&g.upd());b=csuszka(h,'<i>b</i>',-3,3,1,1,()=>g&&g.upd());c=csuszka(h,'<i>c</i>',-3,3,1,0,()=>g&&g.upd());g.upd();
+   const egyezik=()=>{const e=akt();return kozel(a.get(),e[0],1e-6)&&b.get()===e[1]&&c.get()===e[2]};
+   return {check:()=>{if(!egyezik())return false;if((s.kor||0)<ESET.length-1){s.kor=(s.kor||0)+1;kij();a.set(1.5);b.set(1);c.set(0);g.upd();return 'resz'}return true},
+     solve:()=>{s.kor=ESET.length-1;kij();const e=akt();a.set(e[0]);b.set(e[1]);c.set(e[2]);g.upd()}}},
+ help:[()=>'Hol metszi a célgörbe az y tengelyt? Melyik vízszintes vonalhoz simul? Nő vagy csökken?',
+   ()=>'A görbe az <i>y</i> = <i>c</i> vízszintes egyeneshez simul. Az y tengelyen a (0; <i>b</i> + <i>c</i>) pontban metszi. Ha <i>b</i> &gt; 0 és a görbe balról jobbra nő, akkor <i>a</i> &gt; 1.',
+   ()=>{const E=[[2,1,0],[.5,1,0],[2,3,0],[2,-1,0],[2,1,2],[.5,1,-3],[.5,-2,3]][Math.min(state[0].kor||0,6)];return 'A célgörbe: '+szabaly(E[2],E[1],E[0])+'.'}]},
+
+{cim:'Leolvasás · Baktériumok',
+ szoveg:`Egy tápoldatban 300 baktérium van, a számuk 20 percenként megduplázódik. A baktériumok száma ${K(X)} perc múlva: ${K(Y+' = 300·'+pot(2,X+'/20'))}.`,
+ build(h){const g=graf(h,{bb:[-80,160,0,20000],x0:40,xlab:'perc',ylab:'db',xnev:'idő (perc)',
+     curves:[{col:COL.k,f:x=>300*Math.pow(2,x/20),lab:K(Y+' = 300·'+pot(2,X+'/20')),at:.5,nev:'baktérium (db)'}],alairas:'A baktériumok száma az idő függvényében <span>(negatív idő: a megfigyelés előtt)</span>'});
+   const r1=resz(h,'a','Körülbelül hány perc múlva éri el a számuk a 10 000-et? Olvasd le a grafikonról (egész percre)!');const m1=el('div','mezok');r1.append(m1);const e1=mezo(m1,'Kb. ennyi perc múlva:',{kis:1,utana:'perc'});
+   const r2=resz(h,'b','Mikor volt a tápoldatban 75 baktérium? A megfigyelés kezdete előtti időt negatív számmal add meg!');const m2=el('div','mezok');r2.append(m2);const e2=mezo(m2,'<i>x</i> =',{kis:1,utana:'perc'});
+   return {check:()=>[['a',kozel(e1.get(),101,3)],['b',kozel(e2.get(),-40,1)]],solve:()=>{e1.set('101');e2.set('-40')},help:l=>{if(l>=2)g.vonal(10000)}}},
+ help:['a) Keresd meg, hol éri el a görbe a 10 000-es magasságot. b) Húzd a jelölőt balra, a negatív időkhöz: hol 75 a baktériumok száma?',
+   'Behúztam az y = 10 000 vonalat. Nagyíts rá a + gombbal. b) 300 → 150 → 75: hányszor kell visszafelé feleznünk, és az hány perc?',
+   `a) Kb. <b>101 perc</b> múlva (${K('300·'+pot(2,'101/20')+' ≈ 10 000')}). b) Két felezéssel korábban: <b>${K(X+' = −40')}</b> perc.`]},
+
+{cim:'Képletalkotás · Kamatos kamat',
+ szoveg:'Nagymama 200 000 Ft-ot tesz a bankba évi 4%-os kamatos kamatra.',
+ build(h){let g;const v=()=>g&&g.upd();
+   const r1=resz(h,'a',`Írd fel a betét értékét ${K(X)} év múlva ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} alakban!`);const m1=el('div','mezok');r1.append(m1);
+   const b=mezo(m1,'<i>b</i> =',{valt:v}),a=mezo(m1,'<i>a</i> =',{kis:1,valt:v});
+   const ok=()=>[b.get(),a.get()].every(isFinite);
+   g=graf(h,{bb:[-4,10,0,320000],x0:5,xlab:'év',ylab:'Ft',xnev:'év',curves:[{col:COL.k,f:x=>ok()?b.get()*Math.pow(a.get(),x):NaN,lab:()=>ok()?szabaly(0,b.get(),a.get()):'',at:.45,nev:'érték (Ft)'}],alairas:'A te képleted grafikonja <span>(nagyíts rá, és forintra pontosan olvashatsz)</span>'});
+   const r2=resz(h,'b','Hány forint lesz a számlán 5 év múlva (egész forintra kerekítve)?');const m2=el('div','mezok');r2.append(m2);const e=mezo(m2,'5 év múlva:',{utana:'Ft'});
+   const r3=resz(h,'c',`Mit jelent ebben a feladatban az ${K('<i>a</i> = 1,04')}?`);const o=opciok(r3,['minden évben 1,04 Ft kamatot kapunk','minden évben az előző évi összeg 1,04-szerese lesz a betét','4 év alatt duplázódik a pénz']);
+   const r4=resz(h,'d','Ha a betét már korábban is így kamatozott volna: mennyi lett volna az értéke 2 évvel a befizetés előtt (x = −2)? (Egész forintra.)');const m4=el('div','mezok');r4.append(m4);const e4=mezo(m4,'<i>x</i> = −2 esetén:',{utana:'Ft'});
+   return {check:()=>[['a',b.get()===200000&&kozel(a.get(),1.04,1e-9)],['b',kozel(e.get(),243331,1)],['c',o.get()===1],['d',kozel(e4.get(),184911,1)]],
+     solve:()=>{b.set('200000');a.set('1,04');e.set('243331');o.set(1);e4.set('184911')}}},
+ help:['Évente 4%-kal nő az összeg: hányszorosára változik egy év alatt? A kezdőérték az, ami az elején a számlán van.',
+   `A szorzó 1,04 (100% + 4%), a kezdőérték 200 000. Az 5 év utáni érték: ${K('200 000·'+pot('1,04','5'))}; a 2 évvel korábbi: ${K('200 000·'+pot('1,04','−2'))}.`,
+   `a) ${K(Y+' = 200 000·'+pot('1,04',X))}; b) ≈ <b>243 331 Ft</b>; c) minden évben az előző évi összeg 1,04-szerese; d) ${K('200 000 : '+pot('1,04','2')+' ≈ 184 911')} Ft.`]},
+
+{cim:'Két görbe · Két bank ajánlata',
+ szoveg:`100 000 Ft-ot szeretnél lekötni. Az <b>A bank</b> azonnal 20 000 Ft bónuszt ír jóvá, és évi 6% kamatot ad (a bónusz is kamatozik). A <b>B bank</b> nem ad bónuszt, de évi 9% kamatot ad. (${K(X)}: eltelt évek, ${K(Y)}: a betét értéke forintban.)`,
+ build(h){const r1=resz(h,'a',`Írd fel az A bank ajánlatát ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} alakban!`);const m1=el('div','mezok');r1.append(m1);const bA=mezo(m1,'<i>b</i> =',{}),aA=mezo(m1,'<i>a</i> =',{kis:1});
+   const r2=resz(h,'b','Írd fel a B bank ajánlatát is!');const m2=el('div','mezok');r2.append(m2);const bB=mezo(m2,'<i>b</i> =',{}),aB=mezo(m2,'<i>a</i> =',{kis:1});
+   graf(h,{bb:[0,10,0,250000],snap:1,x0:3,xlab:'év',ylab:'Ft',xnev:'év',
+     curves:[{col:COL.k,f:x=>100000*Math.pow(1.09,x),lab:'1. görbe',at:.72,nev:'1. görbe',lent:1},{col:COL.p,f:x=>120000*Math.pow(1.06,x),lab:'2. görbe',at:.25,nev:'2. görbe'}],
+     alairas:'A két ajánlat grafikonja <span>(a jelölő egész évekre ugrik)</span>'});
+   const r3=resz(h,'c','Melyik görbe melyik bankhoz tartozik?');const w1=el('div','mezo sor');w1.innerHTML='<span style="color:#1F4E8C">1. görbe:</span>';r3.append(w1);const o1=opciok(w1,['A bank','B bank']);
+   const w2=el('div','mezo sor');w2.innerHTML='<span style="color:#B3302A">2. görbe:</span>';r3.append(w2);const o2=opciok(w2,['A bank','B bank']);
+   const r4=resz(h,'d','Melyik bankot éri meg választani, ha <b>5 évre</b> tervezel?');const o5=opciok(r4,['A bank','B bank']);
+   const r5=resz(h,'e','És ha <b>8 évre</b> tervezel?');const o8=opciok(r5,['A bank','B bank']);
+   const r6=resz(h,'f','Hányadik év végén lesz először több pénzed a B bankban?');const m6=el('div','mezok');r6.append(m6);const e=mezo(m6,'Először a',{kis:1,utana:'. év végén'});
+   return {check:()=>[['a',bA.get()===120000&&kozel(aA.get(),1.06,1e-9)],['b',bB.get()===100000&&kozel(aB.get(),1.09,1e-9)],['c',o1.get()===1&&o2.get()===0],['d',o5.get()===0],['e',o8.get()===1],['f',e.get()===7]],
+     solve:()=>{bA.set('120000');aA.set('1,06');bB.set('100000');aB.set('1,09');o1.set(1);o2.set(0);o5.set(0);o8.set(1);e.set('7')}}},
+ help:['Az A bankban a kezdőérték 100 000 + 20 000 Ft. A 6%-os kamat azt jelenti, hogy évente 1,06-szorosára nő az összeg.',
+   'Nézd meg, melyik görbe indul magasabbról (x = 0). Léptesd a jelölőt egész évenként (◀ ▶), és hasonlítsd össze a két értéket az 5. és a 8. évnél.',
+   `a) ${K(Y+' = 120 000·'+pot('1,06',X))}; b) ${K(Y+' = 100 000·'+pot('1,09',X))}; c) 1. görbe: B, 2. görbe: A; d) A (5 év: 160 587 Ft &gt; 153 862 Ft); e) B (8 év: 199 256 Ft &gt; 191 262 Ft); f) a <b>7.</b> év végén (A: 180 436 Ft, B: 182 804 Ft).`]},
+
+{cim:'Párosítás · Szabály, grafikon, jelentés',
+ szoveg:'Négy folyamat, négy grafikon. Minden résznél válaszd ki a hozzá tartozó grafikont, és válaszolj a kérdésre! (A szaggatott vonal a szoba hőmérséklete.)',
+ build(h){const p=el('div','parok');
+   const G=[[x=>20-16*Math.pow(.85,x),20,24,20],[x=>3*Math.pow(1.5,x),8,80,null],[x=>20+60*Math.pow(.85,x),20,90,20],[x=>70*Math.pow(.75,x),12,80,null]];
+   G.forEach((g,i)=>{const d=el('div','kis-abra',kisAbra(...g));d.append(el('b','','ABCD'[i]));p.append(d)});h.append(p);
+   const abc=r=>{const w=el('div','mezo sor');w.innerHTML='<span style="font:14px var(--mono);color:var(--tinta2)">Grafikon:</span>';r.append(w);return opciok(w,['A','B','C','D'])};
+   const r1=resz(h,'a',`Egy tó algával borított területe kezdetben 3 m², és naponta másfélszeresére nő: ${K(Y+' = 3·'+pot('1,5',X))} (${K(X)}: nap, ${K(Y)}: m²). Mekkora a terület 4 nap múlva (tizedre)?`);const g1=abc(r1);const m1=el('div','mezok');r1.append(m1);const e1=mezo(m1,'4 nap múlva:',{kis:1,utana:'m²'});
+   const r2=resz(h,'b',`A vérben 70 mg gyógyszer van, a mennyisége óránként 25%-kal csökken: ${K(Y+' = 70·'+pot('0,75',X))}. Mennyi marad 2 óra múlva (tizedre)?`);const g2=abc(r2);const m2=el('div','mezok');r2.append(m2);const e2=mezo(m2,'2 óra múlva:',{kis:1,utana:'mg'});
+   const r3=resz(h,'c',`A 80 °C-os tea a 20 °C-os szobában hűl: ${K(Y+' = 20 + 60·'+pot('0,85',X))} (${K(X)}: perc). Mit jelent a 60?`);const g3=abc(r3);const o3=opciok(r3,['a tea hőmérséklete 60 perc múlva','kezdetben ennyi fokkal melegebb a tea a szobánál','a szoba hőmérséklete']);
+   const r4=resz(h,'d',`A hűtőből kivett 4 °C-os joghurt a 20 °C-os szobában melegszik: ${K(Y+' = 20 − 16·'+pot('0,85',X))}. Mit jelent a −16 (a <i>b</i> értéke)?`);const g4=abc(r4);const o4=opciok(r4,['kezdetben 16 fokkal hidegebb a joghurt a szobánál','16 perc alatt melegszik fel','a joghurt kezdeti hőmérséklete']);
+   return {check:()=>[['a',g1.get()===1&&kozel(e1.get(),15.2,.05)],['b',g2.get()===3&&kozel(e2.get(),39.4,.05)],['c',g3.get()===2&&o3.get()===1],['d',g4.get()===0&&o4.get()===0]],
+     solve:()=>{g1.set(1);e1.set('15,2');g2.set(3);e2.set('39,4');g3.set(2);o3.set(1);g4.set(0);o4.set(0)}}},
+ help:['Először döntsd el minden folyamatnál: nő vagy csökken? A nullához tart, vagy egy másik értékhez (a szoba hőmérsékletéhez)?',
+   `Ha <i>c</i> ≠ 0, a görbe az ${K(Y+' = <i>c</i>')} vízszintes egyeneshez simul. A számoláshoz: ${K('3·'+pot('1,5','4'))} és ${K('70·'+pot('0,75','2'))}.`,
+   'a) B, 15,2 m²; b) D, 39,4 mg; c) C, kezdetben 60 fokkal melegebb a tea a szobánál; d) A, kezdetben 16 fokkal hidegebb a joghurt a szobánál.']},
+
+{cim:'Mérés és illesztés · Alga a tóban',
+ szoveg:`Egy tó algával borított területe naponta ugyanannyiszorosára nő. A csúszkával lapozhatsz a napok között; a 0. nap a megfigyelés kezdete, a negatív napok előtte vannak. Végezz méréseket, és rögzítsd őket a grafikonon!`,
+ build(h,s){const AL=x=>50*Math.pow(1.5,x);
+   const to=el('div','to');h.append(to);const svg=`<svg viewBox="0 0 400 230" aria-hidden="true"><ellipse cx="200" cy="115" rx="190" ry="105" fill="#AAD8EC" stroke="#1C1C1C" stroke-width="1.4"/><path id="alga${gid}" fill="#9DCB8C" stroke="#2C6B37" stroke-width="1.4"/><text x="388" y="222" text-anchor="end" font-size="12" font-family="Arimo,Arial" fill="#585A55">a tó területe kb. 600 m²</text></svg>`;
+   to.innerHTML=svg;const pth=to.querySelector('path');const sav=el('div','sav');to.append(sav);
+   const kiir=el('span','leolv');const bM=el('button','gomb','Mérés rögzítése');bM.type='button';
+   let g,b,a,nap;const rajz=()=>{if(!nap)return;const A=AL(nap.get()),R=Math.sqrt(A/600)*Math.sqrt(190*105);let d='';for(let i=0;i<=72;i++){const t=i/72*2*Math.PI,r=R*(1+.1*Math.sin(3*t+.5)+.06*Math.cos(5*t));d+=(i?'L':'M')+(200+r*Math.cos(t)*1.25).toFixed(1)+','+(115+r*Math.sin(t)*.8).toFixed(1)}pth.setAttribute('d',d+'Z');kiir.innerHTML=`nap = <b>${hu(nap.get())}</b> · terület = <b>${hu(A,1)} m²</b>`};
+   nap=csuszka(sav,'nap',-4,4,1,0,rajz);sav.append(kiir,bM);rajz();
+   const meresek=new Set();
+   const cel={faint:1,hidden:true,f:x=>AL(x),lab:'célgörbe',at:.85,lent:1};
+   const sajat={col:COL.k,f:x=>b&&a?b.get()*Math.pow(a.get(),x):NaN,lab:()=>b&&a?szabaly(0,b.get(),a.get()):'',at:.55,nev:'te görbéd'};
+   g=graf(h,{bb:[-5,5,0,300],x0:-2,xlab:'nap',ylab:'m²',xnev:'nap',curves:[cel,sajat],alairas:'Mérések (karikák) és a te görbéd (kék)'});
+   bM.onclick=()=>{const x=nap.get();if(meresek.has(x))return;meresek.add(x);g.addPont(x,AL(x))};
+   const r1=resz(h,'a',`Állítsd be a csúszkákkal az ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} görbét úgy, hogy átmenjen a mérési pontokon!`);
+   b=csuszka(r1,'<i>b</i>',10,100,5,20,()=>g&&g.upd());a=csuszka(r1,'<i>a</i>',1.1,2,.05,1.9,()=>g&&g.upd());g.upd();
+   const r2=resz(h,'b','Melyik napon volt a terület kb. 10 m²? (A megfigyelés előtti napok negatívak.)');const m2=el('div','mezok');r2.append(m2);const e2=mezo(m2,'<i>x</i> =',{kis:1,utana:'nap'});
+   const r3=resz(h,'c',`Mit jelent ebben a folyamatban a ${K('<i>b</i> = 50')}?`);const o3=opciok(r3,['a terület a megfigyelés kezdetén (0. nap)','a terület napi növekedése m²-ben','a tó területe','a terület 4 nap múlva']);
+   return {check:()=>[['a',b.get()===50&&kozel(a.get(),1.5,1e-6)],['b',kozel(e2.get(),-4,.3)],['c',o3.get()===0]],
+     solve:()=>{b.set(50);a.set(1.5);e2.set('-4');o3.set(0);[-2,0,2].forEach(x=>{nap.set(x);bM.click()});g.upd()},help:l=>{if(l>=1){cel.hidden=false;g.upd()}}}},
+ help:['Megjelenítettem a halvány célgörbét. Mérj a 0. és az 1. napon is: mennyi a terület, és hányszorosára nőtt egy nap alatt?',
+   'A <i>b</i> a 0. napi terület (50 m²), az <i>a</i> a napi szorzó (75 : 50). b) Visszafelé minden nap 1,5-del osztunk: 50 → 33,3 → 22,2 → …',
+   `a) ${K(Y+' = 50·'+pot('1,5',X))}; b) ${K(X+' ≈ −4')} (${K('50·'+pot('1,5','−4')+' ≈ 9,9')} m²); c) a terület a megfigyelés kezdetén.`]},
+
+{cim:'Szabály és leolvasás · Gyógyszer',
+ szoveg:'Egy beteg 400 mg gyógyszert kap. A szervezete óránként a benne lévő mennyiség 20%-át üríti ki.',
+ build(h){const R=[[x=>400*Math.pow(.2,x),'400·'+pot('0,2',X)],[x=>400*Math.pow(.8,x),'400·'+pot('0,8',X)],[x=>400-20*x,'400 − 20'+X],[x=>400*Math.pow(1.2,x),'400·'+pot('1,2',X)]];
+   let g,sel=null;const cv={col:COL.k,hidden:true,f:x=>sel==null?NaN:R[sel][0](x),lab:()=>sel==null?'':K(Y+' = '+R[sel][1]),at:.45,nev:'mg'};
+   const r1=resz(h,'a','Melyik szabály írja le a szervezetben lévő gyógyszer mennyiségét?');const o=opciok(r1,R.map(r=>K(Y+' = '+r[1])),{valt:i=>{sel=i;cv.hidden=false;g.upd()}});
+   g=graf(h,{bb:[-2,12,0,600],x0:3,xlab:'óra',ylab:'mg',xnev:'idő (óra)',curves:[cv],alairas:'A választott szabály grafikonja'});
+   const r2=resz(h,'b','Körülbelül hány óra múlva csökken 100 mg-ra? (Tizedre kerekítve.)');const m=el('div','mezok');r2.append(m);const e=mezo(m,'Kb. ennyi óra múlva:',{kis:1,utana:'óra'});
+   const r3=resz(h,'c','Egy másik betegnél ugyanez a folyamat zajlik. Az orvos most 400 mg-ot mér nála. Mennyi gyógyszer volt a szervezetében 1 órával korábban?');const m3=el('div','mezok');r3.append(m3);const e3=mezo(m3,'1 órával korábban:',{kis:1,utana:'mg'});
+   return {check:()=>[['a',o.get()===1],['b',kozel(e.get(),6.2,.2)],['c',kozel(e3.get(),500,.5)]],solve:()=>{o.set(1);e.set('6,2');e3.set('500')},help:l=>{if(l>=2)g.vonal(100)}}},
+ help:['Ha 20% távozik, akkor a mennyiség 80%-a marad meg. Mivel szorzódik óránként?',
+   `Behúztam az y = 100 vonalat: keresd meg a metszéspontot. c) Az 1 órával korábbi érték az ${K(X+' = −1')} helyen van: ${K('400·'+pot('0,8','−1'))}.`,
+   `a) ${K(Y+' = 400·'+pot('0,8',X))}; b) kb. <b>6,2 óra</b>; c) 400 : 0,8 = <b>500 mg</b>.`]},
+
+{cim:'Szabály kiválasztása · Hűlő tea',
+ szoveg:'Egy 90 °C-os teát a 20 °C-os szobában hagytunk. A tea és a szoba hőmérsékletének különbsége percenként 10%-kal csökken.',
+ build(h){const R=[[x=>90*Math.pow(.9,x),'90·'+pot('0,9',X)],[x=>20+70*Math.pow(.9,x),'20 + 70·'+pot('0,9',X)],[x=>20+70*Math.pow(1.1,x),'20 + 70·'+pot('1,1',X)],[x=>70+20*Math.pow(.9,x),'70 + 20·'+pot('0,9',X)]];
+   let g,sel=null,pont=false;const cv={col:COL.k,hidden:true,f:x=>sel==null?NaN:R[sel][0](x),lab:()=>sel==null?'':K(Y+' = '+R[sel][1]),at:.4,nev:'°C'};
+   const r1=resz(h,'a','Melyik szabály írja le a tea hőmérsékletét?');const o=opciok(r1,R.map(r=>K(Y+' = '+r[1])),{valt:i=>{sel=i;cv.hidden=false;g.upd()}});
+   g=graf(h,{bb:[0,30,0,100],x0:5,xlab:'perc',ylab:'°C',xnev:'idő (perc)',pts:[[0,90],[5,61.3],[10,44.4],[15,34.4],[20,28.5]],ptsRejt:()=>!pont,curves:[cv],alairas:'A választott szabály grafikonja'});
+   const r2=resz(h,'b','Mit jelent ebben a folyamatban a <i>c</i> = 20?');const o2=opciok(r2,['a tea kezdeti hőmérséklete','a szoba hőmérséklete: ehhez közelít a tea','ennyi fokot hűl a tea percenként','20 perc múlva kihűl a tea']);
+   const r3=resz(h,'c','És mit jelent a <i>b</i> = 70?');const o3=opciok(r3,['kezdetben ennyi fokkal melegebb a tea a szobánál','70 perc múlva hűl ki a tea','a tea hőmérséklete 1 perc múlva']);
+   return {check:()=>[['a',o.get()===1],['b',o2.get()===1],['c',o3.get()===0]],solve:()=>{o.set(1);o2.set(1);o3.set(0)},help:l=>{if(l>=1){pont=true;g.upd()}}}},
+ help:['Megjelenítettem a mérési pontokat (karikák). Próbáld ki a szabályokat: melyik görbe megy át rajtuk? x = 0-nál 90-et kell kapnod.',
+   'A tea nem hűlhet a szoba hőmérséklete alá: a görbe a 20 °C-hoz simul, és csökken (a szorzó 1-nél kisebb). A különbség kezdetben 90 − 20 = 70 fok.',
+   `a) ${K(Y+' = 20 + 70·'+pot('0,9',X))}; b) a szoba hőmérséklete; c) kezdetben 70 fokkal melegebb a tea a szobánál.`]},
+
 {cim:'Igaz vagy hamis? · Tendenciák',
  szoveg:'Döntsd el az állításokról, hogy igazak-e!',
  build(h){const a=allitasok(h,[
@@ -219,116 +386,34 @@ const TASKS=[
    'Próbáld ki számokkal! 100 000 Ft 5%-kal: 105 000, majd 110 250 Ft (az első évben 5000, a másodikban 5250 Ft a növekedés). 0,9-cel szorozva sosem kapsz nullát.',
    'Megoldás: hamis, hamis, igaz, igaz.']},
 
-{cim:'Képletalkotás · Kamatos kamat',
- szoveg:`Nagymama 200 000 Ft-ot tesz a bankba évi 4%-os kamatos kamatra. Írd fel a betét értékét ${K(X)} év múlva ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))} alakban! Hány forint lesz a számlán 5 év múlva (egész forintra kerekítve)?`,
- build(h){const m=el('div','mezok');h.append(m);let g;const v=()=>g&&g.upd();
-   const c=mezo(m,'<i>c</i> =',{kis:1,valt:v}),b=mezo(m,'<i>b</i> =',{valt:v}),a=mezo(m,'<i>a</i> =',{kis:1,valt:v});
-   const ok=()=>[c.get(),b.get(),a.get()].every(isFinite);
-   const cv={col:COL.k,f:x=>ok()?(c.get()+b.get()*Math.pow(a.get(),x))/1000:NaN,lab:()=>szabaly(c.get(),b.get(),a.get()),at:.4,nev:'érték (ezer Ft)'};
-   g=graf(h,{bb:[0,10,0,320],curves:[cv],xlab:'év',ylab:'ezer Ft',xnev:'év',alairas:'A te képleted grafikonja <span>(a függőleges tengelyen ezer Ft)</span>',x0:5});
-   const m2=el('div','mezok');h.append(m2);const e=mezo(m2,'5 év múlva a számlán:',{utana:'Ft'});
-   return {check:()=>c.get()===0&&b.get()===200000&&kozel(a.get(),1.04,1e-9)&&kozel(e.get(),243331,1),
-     solve:()=>{c.set('0');b.set('200000');a.set('1,04');e.set('243331')}}},
- help:['Évente 4%-kal nő az összeg: hányszorosára változik egy év alatt? A kezdőérték az, ami az elején a számlán van.',
-   `A szorzó 1,04 (100% + 4%), a kezdőérték 200 000, eltolás nincs, ezért ${K('<i>c</i> = 0')}. Az 5 év utáni érték: ${K('200 000·'+pot('1,04','5'))}.`,
-   `${K('<i>c</i> = 0')}, ${K('<i>b</i> = 200 000')}, ${K('<i>a</i> = 1,04')}; ${K('200 000·'+pot('1,04','5')+' ≈ 243 331')} Ft.`]},
-
-{cim:'Két görbe · Két bank ajánlata',
- szoveg:'100 000 Ft-ot szeretnél lekötni. Az <b>A bank</b> azonnal 20 000 Ft bónuszt ír jóvá, és évi 6% kamatot ad (a bónusz is kamatozik). A <b>B bank</b> nem ad bónuszt, de évi 9% kamatot ad. a) Melyik görbe melyik bankhoz tartozik? b) Hányadik év végén lesz először több pénzed a B bankban?',
- build(h){const g=graf(h,{bb:[0,10,0,250],snap:1,x0:3,xlab:'év',ylab:'ezer Ft',xnev:'év',
-     curves:[{col:COL.k,f:x=>100*Math.pow(1.09,x),lab:'1. görbe',at:.72,nev:'1. görbe',lent:1},{col:COL.p,f:x=>120*Math.pow(1.06,x),lab:'2. görbe',at:.25,nev:'2. görbe'}],
-     alairas:'A betét értéke ezer forintban <span>(a jelölő egész évekre ugrik)</span>'});
-   const s1=el('div','tortenet');s1.innerHTML='<p>a) Az <b style="color:#1F4E8C">1. görbe</b> a</p>';const o1=opciok(s1,['A bank','B bank']);
-   const s2=el('div','tortenet');s2.innerHTML='<p>Az <b style="color:#B3302A">2. görbe</b> a</p>';const o2=opciok(s2,['A bank','B bank']);
-   const m=el('div','mezok');const e=mezo(m,'b) Először ennyi év végén több a B bankban:',{kis:1,utana:'. év'});h.append(s1,s2,m);
-   return {check:()=>o1.get()===1&&o2.get()===0&&e.get()===7,solve:()=>{o1.set(1);o2.set(0);e.set('7')}}},
- help:['Nézd meg, honnan indulnak a görbék (x = 0). A bónusz miatt az A bank 120 000 Ft-tal indul, a B bank 100 000 Ft-tal.',
-   'Léptesd a jelölőt egész évenként (◀ ▶), és hasonlítsd össze a két leolvasott értéket. Hol cserélődik meg a sorrend?',
-   'Az 1. görbe a B bank, a 2. görbe az A bank. A 6. év végén A: 170 222 Ft, B: 167 710 Ft; a 7. év végén A: 180 436 Ft, B: 182 804 Ft. Tehát a <b>7.</b> év végén.']},
-
-{cim:'Leolvasás · Baktériumok',
- szoveg:'Egy tápoldatban 300 baktérium van, a számuk 20 percenként megduplázódik. Körülbelül hány perc múlva éri el a számuk a 10 000-et? Olvasd le a grafikonról (egész percre)!',
- build(h){const g=graf(h,{bb:[0,160,0,20000],x0:40,xlab:'perc',ylab:'db',xnev:'idő (perc)',
-     curves:[{col:COL.k,f:x=>300*Math.pow(2,x/20),lab:K(Y+' = 300·'+pot(2,X+'/20')),at:.35,nev:'baktérium (db)'}],alairas:'A baktériumok száma az idő függvényében'});
-   const m=el('div','mezok');h.append(m);const e=mezo(m,'Kb. ennyi perc múlva:',{kis:1,utana:'perc'});this.g=g;
-   return {check:()=>kozel(e.get(),101,3),solve:()=>e.set('101'),help:l=>{if(l>=2)g.vonal(10000)}}},
- help:['Keresd meg, hol éri el a görbe a 10 000-es magasságot, és olvasd le ott az időt.',
-   'Behúztam az y = 10 000 vonalat. Vidd a jelölőt oda, ahol a görbe metszi, és nagyíts rá a + gombbal a pontosabb leolvasáshoz.',
-   `Kb. <b>101 perc</b> múlva (1 óra 41 perc). Ellenőrzés: ${K('300·'+pot(2,'101/20')+' ≈ 10 000')}.`]},
-
-{cim:'Párosítás · Melyik görbe melyik történet?',
- szoveg:'Párosítsd a történeteket a grafikonokkal! (A szaggatott vonal a szoba hőmérséklete.)',
- build(h){const p=el('div','parok');
-   const G=[[x=>20-16*Math.pow(.85,x),20,24,20],[x=>3*Math.pow(1.5,x),8,80,null],[x=>20+60*Math.pow(.85,x),20,90,20],[x=>70*Math.pow(.75,x),12,80,null]];
-   G.forEach((g,i)=>{const d=el('div','kis-abra',kisAbra(...g));d.append(el('b','','ABCD'[i]));p.append(d)});h.append(p);
-   const T=['Egy tó algával borított területe naponta másfélszeresére nő.','A vérben lévő gyógyszer mennyisége óránként 25%-kal csökken.','A forró tea a 20 °C-os szobában hűl.','A hűtőből kivett 4 °C-os joghurt a 20 °C-os szobában melegszik.'];
-   const jo=[1,3,2,0];const os=T.map(t=>{const w=el('div','tortenet');w.append(el('p','',t));h.append(w);return opciok(w,['A','B','C','D'])});
-   return {check:()=>os.every((o,i)=>o.get()===jo[i]),solve:()=>os.forEach((o,i)=>o.set(jo[i]))}},
- help:['Először döntsd el minden történetnél: nő vagy csökken a mennyiség?',
-   'Ha a folyamat egy határhoz tart (a szoba hőmérsékletéhez), a görbe egy vízszintes egyeneshez simul: ilyenkor <i>c</i> ≠ 0. Ha a mennyiség a nullához tart, a görbe az x tengelyhez simul.',
-   'Alga: B · gyógyszer: D · tea: C · joghurt: A.']},
-
-{cim:'Csúszkák · Alga a tóban',
- szoveg:`Egy tó algával borított területét (m²) naponta megmérték. Állítsd be a csúszkákkal az ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} görbét úgy, hogy pontosan a halvány célgörbére kerüljön!`,
- build(h){const t=el('div','',`<table class="adat"><tr><th>nap</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>m²</th><td>50</td><td>75</td><td>112,5</td><td>168,75</td><td>253,1</td></tr></table>`);t.style.overflowX='auto';h.append(t);
-   let g,b,a;const cv={col:COL.k,f:x=>b&&a?b.get()*Math.pow(a.get(),x):NaN,lab:()=>b&&a?K(Y+' = '+hu(b.get())+'·'+pot(hu(a.get(),2),X)):'',at:.62,nev:'te görbéd'};
-   g=graf(h,{bb:[0,6,0,700],x0:2,xlab:'nap',ylab:'m²',xnev:'nap',pts:[[0,50],[1,75],[2,112.5],[3,168.75],[4,253.125]],
-     curves:[{faint:1,f:x=>50*Math.pow(1.5,x),lab:'célgörbe',at:.8,lent:1},cv],alairas:'Mért értékek (karikák), célgörbe (halvány) és a te görbéd (kék)'});
-   b=csuszka(h,'<i>b</i>',10,100,5,20,()=>g&&g.upd());a=csuszka(h,'<i>a</i>',1.1,2,.05,1.9,()=>g&&g.upd());g.upd();
-   return {check:()=>b.get()===50&&kozel(a.get(),1.5,1e-6),solve:()=>{b.set(50);a.set(1.5);g.upd()}}},
- help:['A <i>b</i> a kezdőérték: hol metszi a görbe az y tengelyt (0. nap)?',
-   'Az <i>a</i> a napi szorzó: hányszorosára nő a terület egy nap alatt? Számold ki: 75 : 50 = ?',
-   `${K('<i>b</i> = 50')}, ${K('<i>a</i> = 1,5')}, tehát ${K(Y+' = 50·'+pot('1,5',X))}.`]},
-
-{cim:'Szabály és leolvasás · Gyógyszer',
- szoveg:'Egy beteg 400 mg gyógyszert kap. A szervezete óránként a benne lévő mennyiség 20%-át üríti ki. a) Melyik szabály írja le a szervezetben lévő gyógyszer mennyiségét? b) Körülbelül hány óra múlva csökken 100 mg-ra? (Tizedre kerekítve.)',
- build(h){const R=[[x=>400*Math.pow(.2,x),'400·'+pot('0,2',X)],[x=>400*Math.pow(.8,x),'400·'+pot('0,8',X)],[x=>400-20*x,'400 − 20'+X],[x=>400*Math.pow(1.2,x),'400·'+pot('1,2',X)]];
-   let g;const cv={col:COL.k,hidden:true,f:x=>sel==null?NaN:R[sel][0](x),lab:()=>sel==null?'':K(Y+' = '+R[sel][1]),at:.45,nev:'mg'};let sel=null;
-   const o=opciok(h,R.map(r=>K(Y+' = '+r[1])),{valt:i=>{sel=i;cv.hidden=false;g.upd()}});
-   g=graf(h,{bb:[0,12,0,450],x0:3,xlab:'óra',ylab:'mg',xnev:'idő (óra)',curves:[cv],alairas:'A választott szabály grafikonja'});
-   const m=el('div','mezok');h.append(m);const e=mezo(m,'b) Kb. ennyi óra múlva lesz 100 mg:',{kis:1,utana:'óra'});
-   return {check:()=>o.get()===1&&kozel(e.get(),6.2,.2),solve:()=>{o.set(1);e.set('6,2')},help:l=>{if(l>=2)g.vonal(100)}}},
- help:['Ha 20% távozik, akkor a mennyiség 80%-a marad meg. Mivel szorzódik óránként?',
-   `Válaszd az ${K(Y+' = 400·'+pot('0,8',X))} szabályt! Behúztam az y = 100 vonalat: keresd meg a metszéspontot, és nagyíts rá.`,
-   `${K(Y+' = 400·'+pot('0,8',X))}; 100 mg-ot kb. <b>6,2 óra</b> múlva ér el (ekkor ${K(pot('0,8',X)+' = 0,25')}).`]},
-
-{cim:'Szabály kiválasztása · Hűlő tea',
- szoveg:'Egy 90 °C-os teát a 20 °C-os szobában hagytunk, és percenként mértük a hőmérsékletét (a karikák). a) Melyik szabály illik a mérésekhez? b) Mit jelent ebben a folyamatban a <i>c</i> = 20?',
- build(h){const R=[[x=>90*Math.pow(.9,x),'90·'+pot('0,9',X)],[x=>20+70*Math.pow(.9,x),'20 + 70·'+pot('0,9',X)],[x=>20+70*Math.pow(1.1,x),'20 + 70·'+pot('1,1',X)],[x=>70+20*Math.pow(.9,x),'70 + 20·'+pot('0,9',X)]];
-   let g,sel=null;const cv={col:COL.k,hidden:true,f:x=>sel==null?NaN:R[sel][0](x),lab:()=>sel==null?'':K(Y+' = '+R[sel][1]),at:.4,nev:'°C'};
-   const o=opciok(h,R.map(r=>K(Y+' = '+r[1])),{valt:i=>{sel=i;cv.hidden=false;g.upd()}});
-   g=graf(h,{bb:[0,30,0,100],x0:5,xlab:'perc',ylab:'°C',xnev:'idő (perc)',pts:[[0,90],[5,61.3],[10,44.4],[15,34.4],[20,28.5]],curves:[cv],alairas:'Mért hőmérsékletek és a választott szabály'});
-   const w=el('div','tortenet');w.append(el('p','','b) A <i>c</i> = 20 jelentése:'));h.append(w);
-   const o2=opciok(w,['a tea kezdeti hőmérséklete','a szoba hőmérséklete: ehhez közelít a tea','ennyi fokot hűl a tea percenként','20 perc múlva kihűl a tea']);
-   return {check:()=>o.get()===1&&o2.get()===1,solve:()=>{o.set(1);o2.set(1)}}},
- help:['Nézd meg, mit ad a szabály x = 0-nál: 90-et kell kapnod. Próbáld ki a szabályokat, és nézd, melyik görbe megy át a karikákon.',
-   'A tea nem hűlhet a szoba hőmérséklete alá: a görbe a 20 °C-hoz simul, és csökken (a szorzó 1-nél kisebb).',
-   `a) ${K(Y+' = 20 + 70·'+pot('0,9',X))}; b) a szoba hőmérséklete, ehhez közelít a tea hőmérséklete.`]},
-
 {cim:'Két görbe · Növekedés és csökkenés',
- szoveg:'Az A tóban 200 m² alga van, és területe naponta 20%-kal nő. A B tóban 800 m² alga van, de egy vegyszer miatt naponta 10%-kal csökken. a) Add meg mindkét folyamat szabályát! b) Körülbelül hány nap múlva lesz egyenlő a két terület? (Tizedre kerekítve.)',
+ szoveg:'Az A tóban 200 m² alga van, és területe naponta 20%-kal nő. A B tóban 800 m² alga van, de egy vegyszer miatt naponta 10%-kal csökken.',
  build(h){let g;const v=()=>g&&g.upd();
-   const m1=el('div','mezok');m1.append(el('span','',K('A: '+Y+' = ')));h.append(m1);const bA=mezo(m1,'<i>b</i> =',{valt:v}),aA=mezo(m1,'<i>a</i> =',{kis:1,valt:v});
-   const m2=el('div','mezok');m2.append(el('span','',K('B: '+Y+' = ')));h.append(m2);const bB=mezo(m2,'<i>b</i> =',{valt:v}),aB=mezo(m2,'<i>a</i> =',{kis:1,valt:v});
+   const r1=resz(h,'a','Add meg mindkét folyamat szabályát!');
+   const m1=el('div','mezok');m1.append(el('span','',K('A: '+Y+' = ')));r1.append(m1);const bA=mezo(m1,'<i>b</i> =',{valt:v}),aA=mezo(m1,'<i>a</i> =',{kis:1,valt:v});
+   const m2=el('div','mezok');m2.append(el('span','',K('B: '+Y+' = ')));r1.append(m2);const bB=mezo(m2,'<i>b</i> =',{valt:v}),aB=mezo(m2,'<i>a</i> =',{kis:1,valt:v});
    const f=(b,a)=>x=>isFinite(b.get())&&isFinite(a.get())?b.get()*Math.pow(a.get(),x):NaN;
-   const lab=(n,b,a)=>()=>K(n+': '+Y+' = '+hu(b.get())+'·'+pot(hu(a.get(),String(a.get()).split('.')[1]?.length||0),X));
-   g=graf(h,{bb:[0,8,0,1000],x0:2,xlab:'nap',ylab:'m²',xnev:'nap',curves:[{col:COL.k,f:f(bA,aA),lab:lab('A',bA,aA),at:.7,nev:'A tó'},{col:COL.p,f:f(bB,aB),lab:lab('B',bB,aB),at:.12,nev:'B tó'}],alairas:'A te két szabályod grafikonja'});
-   const m3=el('div','mezok');h.append(m3);const e=mezo(m3,'b) Kb. ennyi nap múlva egyenlő:',{kis:1,utana:'nap'});
-   return {check:()=>bA.get()===200&&kozel(aA.get(),1.2,1e-9)&&bB.get()===800&&kozel(aB.get(),.9,1e-9)&&kozel(e.get(),4.8,.2),
-     solve:()=>{bA.set('200');aA.set('1,2');bB.set('800');aB.set('0,9');e.set('4,8')}}},
+   const lab=(n,b,a)=>()=>K(n+': ')+szabaly(0,b.get(),a.get());
+   g=graf(h,{bb:[-3,8,0,1200],x0:2,xlab:'nap',ylab:'m²',xnev:'nap',curves:[{col:COL.k,f:f(bA,aA),lab:lab('A',bA,aA),at:.72,nev:'A tó'},{col:COL.p,f:f(bB,aB),lab:lab('B',bB,aB),at:.3,nev:'B tó'}],alairas:'A te két szabályod grafikonja'});
+   const r2=resz(h,'b','Körülbelül hány nap múlva lesz egyenlő a két terület? (Tizedre kerekítve.)');const m3=el('div','mezok');r2.append(m3);const e=mezo(m3,'Kb. ennyi nap múlva:',{kis:1,utana:'nap'});
+   const r3=resz(h,'c','Ha a folyamatok korábban is így zajlottak: mekkora volt az alga területe a B tóban 2 nappal a megfigyelés kezdete előtt? (Tizedre.)');const m4=el('div','mezok');r3.append(m4);const e3=mezo(m4,'<i>x</i> = −2 esetén:',{kis:1,utana:'m²'});
+   return {check:()=>[['a',bA.get()===200&&kozel(aA.get(),1.2,1e-9)&&bB.get()===800&&kozel(aB.get(),.9,1e-9)],['b',kozel(e.get(),4.8,.2)],['c',kozel(e3.get(),987.7,.05)]],
+     solve:()=>{bA.set('200');aA.set('1,2');bB.set('800');aB.set('0,9');e.set('4,8');e3.set('987,7')}}},
  help:['Növekedésnél a szorzó 1-nél nagyobb (100% + 20%), csökkenésnél 1-nél kisebb (100% − 10%).',
-   'Ha jók a szabályok, a két görbe metszi egymást: ott egyenlő a két terület. Vidd oda a jelölőt, és nagyíts rá.',
-   `A: ${K(Y+' = 200·'+pot('1,2',X))}, B: ${K(Y+' = 800·'+pot('0,9',X))}. A metszéspont kb. <b>4,8 nap</b> múlva van (ekkor kb. 480 m² mindkettő).`]},
+   `Ahol a két görbe metszi egymást, ott egyenlő a terület. c) A B tó szabályába ${K(X+' = −2')}-t helyettesíts: ${K('800·'+pot('0,9','−2'))}.`,
+   `a) A: ${K(Y+' = 200·'+pot('1,2',X))}, B: ${K(Y+' = 800·'+pot('0,9',X))}; b) kb. <b>4,8 nap</b> (kb. 480 m²); c) ${K('800 : '+pot('0,9','2')+' ≈ 987,7')} m².`]},
 
 {cim:'Csúszkák és leolvasás · Az autó értékvesztése',
- szoveg:`Egy új autó ára 6 millió Ft, és évente 15%-ot veszít az értékéből. a) Állítsd be a csúszkákkal az ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} szabályt (millió forintban)! b) Körülbelül hány év alatt csökken az ára a felére? (Tizedre kerekítve.)`,
- build(h){let g;const b=csuszka(h,'<i>b</i>',1,10,.5,3,()=>g&&g.upd()),a=csuszka(h,'<i>a</i>',.5,1.2,.05,1.1,()=>g&&g.upd());
+ szoveg:'Egy új autó ára 6 millió Ft, és évente 15%-ot veszít az értékéből.',
+ build(h){let g;const r1=resz(h,'a',`Állítsd be a csúszkákkal az ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} szabályt (${K(Y)} millió forintban)!`);
+   const b=csuszka(r1,'<i>b</i>',1,10,.5,3,()=>g&&g.upd()),a=csuszka(r1,'<i>a</i>',.5,1.2,.05,1.1,()=>g&&g.upd());
    g=graf(h,{bb:[0,12,0,8],x0:2,xlab:'év',ylab:'millió Ft',xnev:'év',curves:[{col:COL.k,f:x=>b.get()*Math.pow(a.get(),x),lab:()=>K(Y+' = '+hu(b.get(),1)+'·'+pot(hu(a.get(),2),X)),at:.5,nev:'érték (millió Ft)'}],alairas:'Az autó értéke a te szabályod szerint'});
-   const m=el('div','mezok');h.append(m);const e=mezo(m,'b) Kb. ennyi év alatt feleződik:',{kis:1,utana:'év'});
-   return {check:()=>b.get()===6&&kozel(a.get(),.85,1e-6)&&kozel(e.get(),4.3,.2),solve:()=>{b.set(6);a.set(.85);e.set('4,3');g.upd()},help:l=>{if(l>=2)g.vonal(3)}}},
+   const r2=resz(h,'b','Körülbelül hány év alatt csökken az ára a felére? (Tizedre kerekítve.)');const m=el('div','mezok');r2.append(m);const e=mezo(m,'Kb. ennyi év alatt:',{kis:1,utana:'év'});
+   const r3=resz(h,'c',`Mit jelent ebben a folyamatban az ${K('<i>a</i> = 0,85')}?`);const o3=opciok(r3,['évente 0,85 millió Ft-ot veszít az értékéből','minden évben az előző évi értékének 85%-át éri','85 év múlva értéktelen lesz']);
+   return {check:()=>[['a',b.get()===6&&kozel(a.get(),.85,1e-6)],['b',kozel(e.get(),4.3,.2)],['c',o3.get()===1]],solve:()=>{b.set(6);a.set(.85);e.set('4,3');o3.set(1);g.upd()},help:l=>{if(l>=2)g.vonal(3)}}},
  help:['A <i>b</i> a kezdeti ár (millió Ft-ban). Ha évente 15%-ot veszít, az értékének hány százaléka marad meg?',
    'A szorzó 0,85. A fele ár 3 millió Ft: behúztam az y = 3 vonalat, keresd meg a metszéspontot.',
-   `${K(Y+' = 6·'+pot('0,85',X))}; az ár kb. <b>4,3 év</b> alatt feleződik.`]},
+   `a) ${K(Y+' = 6·'+pot('0,85',X))}; b) kb. <b>4,3 év</b>; c) minden évben az előző évi értékének 85%-át éri.`]},
 
 {cim:'Igaz vagy hamis? · Függvénytulajdonságok',
  szoveg:`Nézd meg a három függvény grafikonját: ${K('<i>f</i>('+X+') = '+pot(2,X))}, ${K('<i>g</i>('+X+') = '+pot('0,5',X))} és ${K('<i>h</i>('+X+') = 4 − 3·'+pot('0,5',X))}. Igazak-e az állítások?`,
@@ -342,57 +427,117 @@ const TASKS=[
    'Megoldás: igaz, igaz, hamis, igaz, hamis.']},
 
 {cim:'Képletalkotás táblázatból · Hűlő vasdarab',
- szoveg:`Egy forró vasdarab hőmérsékletét percenként mérték egy 20 °C-os műhelyben. Add meg a ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))} alakú szabály <i>c</i>, <i>b</i> és <i>a</i> értékét!`,
+ szoveg:'Egy forró vasdarab hőmérsékletét percenként mérték egy 20 °C-os műhelyben.',
  build(h){h.append(el('div','',`<table class="adat"><tr><th>perc</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>°C</th><td>100</td><td>60</td><td>40</td><td>30</td></tr></table>`));
-   const m=el('div','mezok');h.append(m);let g;const v=()=>g&&g.upd();
+   let g;const v=()=>g&&g.upd();
+   const r1=resz(h,'a',`Add meg az ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))} alakú szabály <i>c</i>, <i>b</i> és <i>a</i> értékét!`);const m=el('div','mezok');r1.append(m);
    const c=mezo(m,'<i>c</i> =',{kis:1,valt:v}),b=mezo(m,'<i>b</i> =',{kis:1,valt:v}),a=mezo(m,'<i>a</i> =',{kis:1,valt:v});
    const ok=()=>[c.get(),b.get(),a.get()].every(isFinite);
-   g=graf(h,{bb:[0,6,0,110],x0:1,xlab:'perc',ylab:'°C',xnev:'perc',pts:[[0,100],[1,60],[2,40],[3,30]],curves:[{col:COL.k,f:x=>ok()?c.get()+b.get()*Math.pow(a.get(),x):NaN,lab:()=>szabaly(c.get(),b.get(),a.get()),at:.45,nev:'°C'}],alairas:'Mért értékek (karikák) és a te szabályod'});
-   return {check:()=>c.get()===20&&b.get()===80&&kozel(a.get(),.5,1e-9),solve:()=>{c.set('20');b.set('80');a.set('0,5')}}},
+   g=graf(h,{bb:[-1,6,0,160],x0:1,xlab:'perc',ylab:'°C',xnev:'perc',pts:[[0,100],[1,60],[2,40],[3,30]],curves:[{col:COL.k,f:x=>ok()?c.get()+b.get()*Math.pow(a.get(),x):NaN,lab:()=>ok()?szabaly(c.get(),b.get(),a.get()):'',at:.45,nev:'°C'}],alairas:'Mért értékek (karikák) és a te szabályod'});
+   const r2=resz(h,'b','Mit jelent ebben a folyamatban a <i>c</i>?');const o2=opciok(r2,['a vas kezdeti hőmérséklete','a műhely hőmérséklete: ehhez közelít a vas','percenként ennyit hűl a vas']);
+   const r3=resz(h,'c','Ha a vas korábban is így hűlt: mekkora volt a hőmérséklete fél perccel az első mérés előtt (x = −0,5)? (Egészre kerekítve.)');const m3=el('div','mezok');r3.append(m3);const e3=mezo(m3,'<i>x</i> = −0,5 esetén:',{kis:1,utana:'°C'});
+   return {check:()=>[['a',c.get()===20&&b.get()===80&&kozel(a.get(),.5,1e-9)],['b',o2.get()===1],['c',kozel(e3.get(),133,.5)]],solve:()=>{c.set('20');b.set('80');a.set('0,5');o2.set(1);e3.set('133')}}},
  help:['A <i>c</i>: melyik hőmérséklethez közelít a vas, ha nagyon sokáig hűl?',
-   'Vond le mindegyik mért értékből a 20-at: 80, 40, 20, 10. Mennyi az első szám, és hányszorosára változik percenként?',
-   `${K('<i>c</i> = 20')}, ${K('<i>b</i> = 80')}, ${K('<i>a</i> = 0,5')}, tehát ${K(Y+' = 20 + 80·'+pot('0,5',X))}.`]}
+   `Vond le mindegyik mért értékből a 20-at: 80, 40, 20, 10. Mennyi az első szám, és hányszorosára változik percenként? c) ${K(pot('0,5','−0,5')+' = '+pot(2,'0,5')+' ≈ 1,414')}.`,
+   `a) ${K('<i>c</i> = 20')}, ${K('<i>b</i> = 80')}, ${K('<i>a</i> = 0,5')}; b) a műhely hőmérséklete; c) ${K('20 + 80·'+pot('0,5','−0,5')+' ≈ 133')} °C.`]},
+
+{cim:'Felezés · Radioaktív jód',
+ szoveg:`A kórházban gyógyításra használt radioaktív jód mennyisége 8 naponként a felére csökken. Egy mintában most 200 mg van. A mennyiség ${K(X)} nap múlva: ${K(Y+' = 200·'+pot('0,5',X+'/8'))}.`,
+ build(h){const g=graf(h,{bb:[-10,50,0,450],x0:8,xlab:'nap',ylab:'mg',xnev:'nap',curves:[{col:COL.k,f:x=>200*Math.pow(.5,x/8),lab:K(Y+' = 200·'+pot('0,5',X+'/8')),at:.45,nev:'jód (mg)'}],alairas:'A radioaktív jód mennyisége'});
+   const r1=resz(h,'a','Mennyi jód marad 24 nap múlva?');const m1=el('div','mezok');r1.append(m1);const e1=mezo(m1,'24 nap múlva:',{kis:1,utana:'mg'});
+   const r2=resz(h,'b','Mennyi jód volt a mintában 8 nappal ezelőtt?');const m2=el('div','mezok');r2.append(m2);const e2=mezo(m2,'8 nappal ezelőtt:',{kis:1,utana:'mg'});
+   const r3=resz(h,'c','Körülbelül hány nap múlva csökken 10 mg-ra? Olvasd le a grafikonról (egészre)!');const m3=el('div','mezok');r3.append(m3);const e3=mezo(m3,'Kb. ennyi nap múlva:',{kis:1,utana:'nap'});
+   return {check:()=>[['a',kozel(e1.get(),25,.01)],['b',kozel(e2.get(),400,.01)],['c',kozel(e3.get(),35,1)]],solve:()=>{e1.set('25');e2.set('400');e3.set('35')},help:l=>{if(l>=2)g.vonal(10)}}},
+ help:['24 nap hány felezési idő? 8 nappal ezelőtt: egy felezéssel korábban, tehát visszafelé duplázunk.',
+   `a) ${K('200·'+pot('0,5','3'))}; b) ${K(X+' = −8')}: ${K('200·'+pot('0,5','−1'))}. c) Behúztam az y = 10 vonalat, nagyíts rá a metszéspontra.`,
+   'a) <b>25 mg</b>; b) <b>400 mg</b>; c) kb. <b>35 nap</b> (pontosabban 34,6).']},
+
+{cim:'Múlt és jövő · Egy város lakossága',
+ szoveg:'Egy város lakossága 2020-ban 50 000 fő volt, és azóta évente 2%-kal nő (és korábban is így nőtt). Legyen x a 2020 óta eltelt évek száma.',
+ build(h){let g;const v=()=>g&&g.upd();
+   const r1=resz(h,'a',`Írd fel a lakosság számát ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} alakban!`);const m1=el('div','mezok');r1.append(m1);const b=mezo(m1,'<i>b</i> =',{valt:v}),a=mezo(m1,'<i>a</i> =',{kis:1,valt:v});
+   const ok=()=>[b.get(),a.get()].every(isFinite);
+   g=graf(h,{bb:[-10,15,0,70000],x0:-5,snap:1,xlab:'év',ylab:'fő',xnev:'2020 óta (év)',curves:[{col:COL.k,f:x=>ok()?b.get()*Math.pow(a.get(),x):NaN,lab:()=>ok()?szabaly(0,b.get(),a.get()):'',at:.55,nev:'lakosság (fő)'}],alairas:'A te szabályod grafikonja <span>(a jelölő egész évekre ugrik)</span>'});
+   const r2=resz(h,'b','Hány lakosa volt a városnak 2015-ben? (Egészre kerekítve.)');const m2=el('div','mezok');r2.append(m2);const e2=mezo(m2,'2015-ben:',{utana:'fő'});
+   const r3=resz(h,'c','Melyik évben éri el a lakosság a 60 000 főt?');const m3=el('div','mezok');r3.append(m3);const e3=mezo(m3,'Ebben az évben:',{kis:1});
+   return {check:()=>[['a',b.get()===50000&&kozel(a.get(),1.02,1e-9)],['b',kozel(e2.get(),45287,1)],['c',e3.get()===2029]],solve:()=>{b.set('50000');a.set('1,02');e2.set('45287');e3.set('2029')}}},
+ help:['A 2020-as érték a kezdőérték; 2% növekedés: 1,02-szeres. 2015 az x = −5 helyen van.',
+   `b) ${K('50 000·'+pot('1,02','−5'))}. c) Lépkedj a jelölővel egész évenként: melyik évben lesz először 60 000 fölött? (Vigyázz: x = 9 a 2029-es év.)`,
+   `a) ${K(Y+' = 50 000·'+pot('1,02',X))}; b) kb. <b>45 287 fő</b>; c) <b>2029</b>-ben (x ≈ 9,2).`]},
+
+{cim:'Két görbe · Két csésze kávé',
+ szoveg:`Két csésze kávé hűl egy 20 °C-os szobában. A porceláncsészében lévő: ${K(Y+' = 20 + 70·'+pot('0,92',X))}, a termoszbögrében lévő: ${K(Y+' = 20 + 60·'+pot('0,97',X))} (${K(X)}: perc, ${K(Y)}: °C).`,
+ build(h){const g=graf(h,{bb:[0,30,0,100],x0:5,xlab:'perc',ylab:'°C',xnev:'idő (perc)',curves:[{col:COL.k,f:x=>20+70*Math.pow(.92,x),lab:'porcelán',at:.55,nev:'porcelán',lent:1},{col:COL.p,f:x=>20+60*Math.pow(.97,x),lab:'termosz',at:.7,nev:'termosz'}],alairas:'A két kávé hőmérséklete'});
+   const r1=resz(h,'a','Melyik kávé volt melegebb az elején, és mennyivel?');const o1=opciok(r1,['a porcelánban lévő','a termoszban lévő']);const m1=el('div','mezok');r1.append(m1);const e1=mezo(m1,'Ennyivel melegebb:',{kis:1,utana:'°C'});
+   const r2=resz(h,'b','Körülbelül hány perc múlva egyforma meleg a két kávé? (Tizedre.)');const m2=el('div','mezok');r2.append(m2);const e2=mezo(m2,'Kb. ennyi perc múlva:',{kis:1,utana:'perc'});
+   const r3=resz(h,'c','Melyik kávé melegebb 10 perc múlva?');const o3=opciok(r3,['a porcelánban lévő','a termoszban lévő']);
+   const r4=resz(h,'d','Mit jelent a 0,97 a termoszbögre szabályában?');const o4=opciok(r4,['percenként 0,97 fokot hűl a kávé','percenként a szobánál mért többlethőmérséklet 97%-a marad meg','97 perc alatt hűl ki']);
+   return {check:()=>[['a',o1.get()===0&&kozel(e1.get(),10,.01)],['b',kozel(e2.get(),2.9,.2)],['c',o3.get()===1],['d',o4.get()===1]],solve:()=>{o1.set(0);e1.set('10');e2.set('2,9');o3.set(1);o4.set(1)}}},
+ help:['Az elején x = 0: a porcelánban 20 + 70, a termoszban 20 + 60 fok van.',
+   'A két görbe metszéspontjában egyforma meleg a két kávé: nagyíts rá. A porceláncsésze gyorsabban hűl, mert kisebb a szorzója (0,92 &lt; 0,97).',
+   'a) a porcelánban lévő, 10 °C-kal; b) kb. <b>2,9 perc</b> múlva; c) a termoszban lévő (kb. 64 °C, a másik kb. 50 °C); d) percenként a szobánál mért többlethőmérséklet 97%-a marad meg.']},
+
+{cim:'Negatív értékek · Üdítő a fagyasztóban',
+ szoveg:`Egy 22 °C-os üdítőt betettünk a −18 °C-os fagyasztóba. Hőmérséklete ${K(X)} perc múlva: ${K(Y+' = −18 + 40·'+pot('0,97',X))}.`,
+ build(h){const g=graf(h,{bb:[0,100,-20,25],x0:10,xlab:'perc',ylab:'°C',xnev:'idő (perc)',curves:[{col:COL.k,f:x=>-18+40*Math.pow(.97,x),lab:K(Y+' = −18 + 40·'+pot('0,97',X)),at:.3,nev:'°C'}],alairas:'Az üdítő hőmérséklete'});
+   const r1=resz(h,'a','Mit jelent a −18 a szabályban?');const o1=opciok(r1,['a fagyasztó hőmérséklete: ehhez közelít az üdítő','az üdítő kezdeti hőmérséklete','percenként ennyit hűl az üdítő']);
+   const r2=resz(h,'b','És mit jelent a 40?');const o2=opciok(r2,['kezdetben ennyi fokkal melegebb az üdítő a fagyasztónál','40 perc múlva fagy meg','az üdítő hőmérséklete 40 perc múlva']);
+   const r3=resz(h,'c','Körülbelül hány perc múlva lesz az üdítő 0 °C-os? Olvasd le a grafikonról (egészre)!');const m3=el('div','mezok');r3.append(m3);const e3=mezo(m3,'Kb. ennyi perc múlva:',{kis:1,utana:'perc'});
+   const r4=resz(h,'d','Lehűlhet-e az üdítő ebben a fagyasztóban −20 °C-ra?');const o4=opciok(r4,['igen, ha elég sokáig bent hagyjuk','nem, mert minden értéke −18-nál nagyobb']);
+   return {check:()=>[['a',o1.get()===0],['b',o2.get()===0],['c',kozel(e3.get(),26,1)],['d',o4.get()===1]],solve:()=>{o1.set(0);o2.set(0);e3.set('26');o4.set(1)},help:l=>{if(l>=2)g.vonal(0)}}},
+ help:['Itt <i>c</i> = −18 és <i>b</i> = 40. Nézd meg a puskát: mit jelent a <i>c</i> és a <i>b</i> egy hűlési folyamatban?',
+   'A görbe az y = −18 egyeneshez simul, de sosem éri el. Behúztam az y = 0 vonalat: hol metszi a görbe?',
+   'a) a fagyasztó hőmérséklete; b) kezdetben 40 fokkal melegebb az üdítő; c) kb. <b>26 perc</b> múlva; d) nem, minden értéke −18-nál nagyobb.']}
 ];
-const MEGALLO={4:'<b>Jó megállóhely.</b> Ha itt szól a csengő, a következő feladattal folytasd otthon.',6:'<b>Jó megállóhely.</b> Már kétféle folyamatot (növekedést és csökkenést) is leírtál.',8:'<b>Itt ér véget az órai rész.</b> A 9–12. feladat a házi feladat (vagy tartalék, ha gyorsan haladsz).'};
+const MEGALLO={3:'<b>Jó megállóhely.</b> Ha itt szól a csengő, a következő feladattal folytasd otthon.',5:'<b>Jó megállóhely.</b> Már leírtál növekedést és csökkenést is.',6:'<b>Itt ér véget az órai rész.</b> A 7–16. feladat tartalék és házi feladat (a tanárod jelöli ki, melyiket kell megoldani).'};
+const KOTELEZO=7;
 
 /* ---------- állapot, mentés, napló ---------- */
 const store=(()=>{try{return localStorage}catch(e){return null}})();
 let saved={};try{saved=JSON.parse(store&&store.getItem(STA.tarolo)||'{}')||{}}catch(e){saved={}}
-const state=TASKS.map((t,i)=>Object.assign({done:false,err:0,hn:0},(saved.st||[])[i]||{}));
+if(saved.ver!==2)saved={};
+const state=TASKS.map((t,i)=>Object.assign({done:false,err:0,hn:0,kh:0},(saved.st||[])[i]||{}));
 let pont=saved.pont||0;
-function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,kesz:state.slice(0,KOTELEZO).map(s=>s.done),pont,gyakDb:0,gyakPont:0,st:state}))}catch(e){}}
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,ver:2,kesz:state.slice(0,KOTELEZO).map(s=>s.done),pont,gyakDb:0,gyakPont:0,st:state}))}catch(e){}}
 function naplo(i){const s=state[i];const ered=s.hn>=3?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?2:ered==='megoldas'?0:1;
-  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+(i+1),ered,p,lv:5});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p}
+  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+(TASKS[i].szam||i),ered,p,lv:5});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p}
 const nyitva=i=>i===0||state[i-1].done;
+const szamOf=i=>TASKS[i].szam||String(i);
 
 /* ---------- megjelenítés ---------- */
 const API=[];
-function kartya(i,beszur){const t=TASKS[i],s=state[i];const sec=el('section','fl'+(s.done?' kesz':''));sec.id='f'+(i+1);beszur(sec);
-  sec.append(el('div','sz',String(i+1)));const tart=el('div','tart');sec.append(tart);
+function kartya(i,beszur){const t=TASKS[i],s=state[i];const sec=el('section','fl'+(s.done?' kesz':''));sec.id='f'+i;beszur(sec);
+  sec.append(el('div','sz',szamOf(i)));const tart=el('div','tart');sec.append(tart);
   tart.append(el('div','cimsor',t.cim));
-  if(!nyitva(i)){tart.append(el('div','zarva',IK.lakat+`Akkor nyílik meg, ha az ${i}. feladatot jól megoldottad.`));return sec}
+  if(!nyitva(i)){tart.append(el('div','zarva',IK.lakat+`Akkor nyílik meg, ha az előző feladatot jól megoldottad.`));return sec}
   tart.append(el('p','szoveg',t.szoveg));
   const body=el('div','tart');tart.append(body);
-  const api=t.build.call(t,body);API[i]=api;
+  const api=t.build.call(t,body,s);API[i]=api;
   const seg=el('div','segit');const vj=el('div','vj');vj.hidden=true;const vez=el('div','vez');
   const bS=el('button','gomb halk','Segítség');const bE=el('button','gomb fo','Ellenőrzés');const bT=el('button','gomb fo','Tovább'+IK.le);bT.hidden=true;
   vez.append(bE,bT,bS);tart.append(seg,vj,vez);
-  const tipp=l=>{seg.append(el('div','tipp',`<b>${l===3?'Megoldás':'Segítség '+l}</b>${t.help[l-1]}`));api.help&&api.help(l)};
-  for(let l=1;l<=Math.min(s.hn,3);l++)tipp(l);
-  const segFelirat=()=>{bS.textContent=s.hn>=3?'Nincs több segítség':s.hn===2?'Mutasd a megoldást':'Segítség'+(s.hn?' (még egy)':'');bS.disabled=s.hn>=3};segFelirat();
-  bS.onclick=()=>{if(s.hn>=3)return;s.hn++;tipp(s.hn);segFelirat();save()};
+  const szov=l=>{const x=t.help[l-1];return typeof x==='function'?x():x};
+  const tipp=l=>{seg.append(el('div','tipp',`<b>${l===3?'Megoldás':'Segítség '+l}</b>${szov(l)}`));api.help&&api.help(l)};
+  for(let l=1;l<=Math.min(s.kh,3);l++)tipp(l);
+  const segFelirat=()=>{bS.textContent=s.kh>=3?'Nincs több segítség':s.kh===2?'Mutasd a megoldást':'Segítség'+(s.kh?' (még egy)':'');bS.disabled=s.kh>=3};segFelirat();
+  bS.onclick=()=>{if(s.kh>=3)return;s.kh++;s.hn=Math.max(s.hn,s.kh);tipp(s.kh);segFelirat();save()};
   const kesz=()=>{bE.hidden=true;bT.hidden=i===TASKS.length-1;vj.className='vj jo';vj.hidden=false;vj.innerHTML=IK.jo+'<span>Jó megoldás!</span>';sec.classList.add('kesz')};
   if(s.done){api.solve();kesz();bT.hidden=true}
-  bE.onclick=()=>{let ok=false;try{ok=!!api.check()}catch(e){ok=false}
-    if(ok){s.done=true;naplo(i);save();kesz();nyit(i+1);fejlec()}
-    else{s.err++;save();vj.className='vj rossz';vj.hidden=false;vj.innerHTML=IK.rossz+'<span>Még nem jó. Javítsd, vagy kérj segítséget!</span>';vj.animate&&vj.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}};
-  bT.onclick=()=>{bT.hidden=true;$('f'+(i+2))?.scrollIntoView({behavior:'smooth',block:'start'})};
+  bE.onclick=()=>{let r=false;try{r=api.check()}catch(e){r=false}
+    if(r==='resz'){s.kh=0;seg.innerHTML='';segFelirat();save();vj.className='vj jo';vj.hidden=false;vj.innerHTML=IK.jo+'<span>Talált! Jön a következő görbe.</span>';return}
+    let ok,hibas=[];if(Array.isArray(r)){hibas=r.filter(x=>!x[1]).map(x=>x[0]+')');ok=!hibas.length}else ok=!!r;
+    if(ok){s.done=true;naplo(i);save();kesz();nyit(i+1);fejlec();if(i===0)puskaNyit()}
+    else{s.err++;save();vj.className='vj rossz';vj.hidden=false;vj.innerHTML=IK.rossz+`<span>${hibas.length&&hibas.length<r.length?'Még nem jó: '+hibas.join(', ')+'. Javítsd, vagy kérj segítséget!':'Még nem jó. Javítsd, vagy kérj segítséget!'}</span>`;vj.animate&&vj.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}};
+  bT.onclick=()=>{bT.hidden=true;$('f'+(i+1))?.scrollIntoView({behavior:'smooth',block:'start'})};
   return sec}
-function nyit(i){if(i>=TASKS.length){vege();return}const regi=$('f'+(i+1));kartya(i,u=>regi.replaceWith(u))}
-function vege(){const k=state.filter(s=>s.done).length;const v=$('vege');v.hidden=false;v.innerHTML=`<b>Kész vagy mind a 12 feladattal!</b> Ezt a képernyőt mutathatod meg házi feladatként. Pontszámod: ${pont}.`}
-function fejlec(){const p=$('prog');p.innerHTML='';TASKS.forEach((t,i)=>{if(i===KOTELEZO){p.append(el('span','tav'))}const b=el('button',state[i].done?'kesz':'',String(i+1));b.disabled=!nyitva(i);if(nyitva(i)&&!state[i].done)b.classList.add('akt');b.setAttribute('aria-label',(i+1)+'. feladat');b.onclick=()=>$('f'+(i+1)).scrollIntoView({behavior:'smooth',block:'start'});p.append(b)});
-  const k=state.filter(s=>s.done).length;$('osszpont').textContent=`${k}/12 kész · ${pont} pont`}
-function indul(){const l=$('lista');TASKS.forEach((t,i)=>{kartya(i,u=>l.append(u));if(MEGALLO[i+1])l.append(el('p','megallo',MEGALLO[i+1]))});fejlec();if(state.every(s=>s.done))vege()}
+function nyit(i){if(i>=TASKS.length){vege();return}const regi=$('f'+i);kartya(i,u=>regi.replaceWith(u))}
+function vege(){const v=$('vege');v.hidden=false;v.innerHTML=`<b>Kész vagy az összes feladattal!</b> Ezt a képernyőt mutathatod meg házi feladatként. Pontszámod: ${pont}.`}
+function puskaNyit(){const f=el('div','fedo');f.innerHTML=`<div class="puska" role="dialog" aria-label="Puska"><div class="pfej"><div><h2>Puska: ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))}</h2><div class="kor">Bármikor újra megnyithatod a fejléc Puska gombjával.</div></div><button class="gomb" type="button">Bezárás</button></div>${puskaHTML()}</div>`;
+  const zar=()=>{f.remove();if(location.hash==='#puska')history.replaceState(null,'',location.pathname)};f.querySelector('button').onclick=zar;f.onclick=e=>{if(e.target===f)zar()};document.addEventListener('keydown',function k(e){if(e.key==='Escape'){zar();document.removeEventListener('keydown',k)}});document.body.append(f)}
+function fejlec(){const p=$('prog');p.innerHTML='';TASKS.forEach((t,i)=>{if(i===KOTELEZO){p.append(el('span','tav'))}const b=el('button',state[i].done?'kesz':'',szamOf(i));b.disabled=!nyitva(i);if(nyitva(i)&&!state[i].done)b.classList.add('akt');b.setAttribute('aria-label',szamOf(i)+'. feladat');b.onclick=()=>$('f'+i).scrollIntoView({behavior:'smooth',block:'start'});p.append(b)});
+  const k=state.filter(s=>s.done).length;$('osszpont').textContent=`${k}/${TASKS.length} kész · ${pont} pont`;
+  const bp=$('bPuska');bp.hidden=!state[0].done;bp.onclick=puskaNyit}
+function indul(){const l=$('lista');TASKS.forEach((t,i)=>{kartya(i,u=>l.append(u));if(MEGALLO[i])l.append(el('p','megallo',MEGALLO[i]))});fejlec();if(state.every(s=>s.done))vege();if(location.hash==='#puska'&&state[0].done)puskaNyit()}
 if(window.JXG)indul();else window.addEventListener('load',indul);
 </script>
 </body>
