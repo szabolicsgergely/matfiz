@@ -67,8 +67,8 @@ window.RF = {
     { id: 'm11-3', targy: 'mat', evf: 11, szam: 'III.', cim: 'Exponenciális folyamatok és a logaritmus', allapot: 'aktiv', leiras: 'Exponenciális függvények és folyamatok: kamatos kamat, szaporodás, lebomlás, hűlés; a logaritmus később.',
       allomasok: [
         { id: 'm11-3-k1', cim: 'Exponenciális folyamatok a valóságban', forma: 'lap',
-          alcim: 'Bevezető (Találd el a görbét, puskával) és 16 feladat interaktív grafikonokkal (kötelező a bevezető és az 1–6., tartalék és házi feladat a 7–16.): baktériumok, kamat, két bank, alga mérése, gyógyszer, hűlés, radioaktív jód, lakosság; képletalkotás, csúszkás illesztés, párosítás, igaz–hamis, negatív idők.',
-          fajl: 'allomas-m11-3-k1.html', tarolo: 'rf-allomas-m11-3-k1', kotelezo: 7, allapot: 'aktiv', elofeltetel: [] }
+          alcim: '21 feladat három részben: I. felfedezés (öt egyszerű folyamat), II. rendszerezés (Találd el a görbét, utána puska), III. összetettebb feladatok (kamat, két bank, alga mérése, radioaktív jód, lakosság, chipek, weboldalak…). Kötelező az 1–8., tartalék és házi feladat a 9–21.',
+          fajl: 'allomas-m11-3-k1.html', tarolo: 'rf-allomas-m11-3-k1', kotelezo: 8, allapot: 'aktiv', elofeltetel: [] }
       ], elmelet: [], szim: [] },
     { id: 'm11-4', targy: 'mat', evf: 11, szam: 'IV.', cim: 'Koordinátageometria', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm11-5', targy: 'mat', evf: 11, szam: 'V.', cim: 'Statisztika, valószínűségszámítás', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
