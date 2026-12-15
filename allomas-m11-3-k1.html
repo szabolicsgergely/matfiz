@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Exponenciális folyamatok – feladatsor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/arculat.css">
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.14.3/distrib/jsxgraphcore.js"></script>
+<style>
+/* Feladatsor egy lapon: 12 feladat, sorban nyílnak meg (csak a jó megoldás után lehet továbblépni).
+   Könyv arculat: csendes felület, a feladat szövege a legerősebb; képernyőnként egy citromsárga gomb (a soron következő lépés). */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--tinta);font:17px/1.55 var(--betu);overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.fej{padding:12px max(3vw,16px) 10px;border-bottom:1px solid var(--vonal2)}
+.fej .run{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:14px/1.4 var(--mono);color:var(--tinta2)}
+.fej a{color:var(--tinta2);text-decoration:none}.fej a:hover{color:var(--tinta)}
+.prog{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.prog button{width:26px;height:26px;border:1px solid var(--vonal2);background:var(--mezo);padding:0;font:600 11px/1 var(--mono);color:var(--tinta2)}
+.prog button.kesz{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.prog button.akt{box-shadow:inset 0 -3px 0 var(--tinta);color:var(--tinta)}
+.prog button:disabled{cursor:default;opacity:.55}
+.prog .tav{width:10px}
+main{max-width:860px;margin:0 auto;padding:20px max(3vw,16px) 90px}
+h1{font:700 clamp(26px,4.4vw,36px)/1.12 var(--betu);margin:6px 0 8px}
+.bev{color:var(--tinta2);margin:0 0 6px;max-width:64ch;font-size:16px}
+.fl{display:grid;grid-template-columns:44px 1fr;gap:0 10px;border-top:1px solid var(--vonal2);padding:24px 0 28px;scroll-margin-top:12px}
+.fl .sz{font:700 30px/1 var(--betu);text-align:right;padding-top:2px}
+.fl.kesz .sz{color:var(--helyes)}
+.fl .tart{display:flex;flex-direction:column;gap:14px}
+.cimsor{font:14px/1.3 var(--mono);color:var(--tinta2);text-transform:uppercase;letter-spacing:.05em}
+.szoveg{font-size:20px;line-height:1.5;margin:0;max-width:66ch}
+@media(max-width:560px){.fl{grid-template-columns:30px 1fr;gap:0 8px}.fl .sz{font-size:24px}.szoveg{font-size:18.5px}}
+.zarva{color:var(--tinta2);font:15px/1.4 var(--mono);display:flex;gap:8px;align-items:center}
+.kp-m{font-family:var(--kepl);white-space:nowrap}
+/* ábradoboz */
+.abra{border:1.25px solid var(--tinta);background:#fff}
+.jxg{width:100%;height:clamp(260px,52vw,380px);touch-action:none}
+.abra .sav{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;border-top:1px solid var(--vonal2);padding:6px 8px;font:14px/1.3 var(--mono)}
+.abra .gombok{display:flex;gap:4px}
+.ib{min-width:44px;height:40px;border:1px solid var(--vonal2);background:var(--papir);padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font:600 14px var(--mono)}
+.ib:hover{border-color:var(--tinta)}
+.leolv{font-variant-numeric:tabular-nums;color:var(--tinta);display:flex;flex-wrap:wrap;gap:2px 12px}
+.leolv b{font-weight:600}
+.abra-al{font:600 14px/1.35 var(--betu);padding:6px 8px;border-top:1px solid var(--vonal2);color:var(--tinta)}
+.abra-al span{font-weight:400;color:var(--tinta2);font-family:var(--mono);font-size:13px}
+.jxgcimke{font:16px/1.1 var(--kepl);background:rgba(255,255,255,.85);padding:1px 4px;white-space:nowrap}
+/* beviteli elemek */
+.mezok{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+.mezo{display:flex;flex-direction:column;gap:4px;font:14px/1.2 var(--mono);color:var(--tinta2)}
+.mezo input{width:130px;height:46px;border:1px solid var(--vonal2);border-bottom:1px solid var(--tinta);background:var(--mezo);padding:0 10px;font:20px var(--kepl);color:var(--tinta)}
+.mezo input.kis{width:92px}
+.mezo input:focus{box-shadow:inset 0 -2px 0 var(--tinta);outline:none}
+.mezo.sor{flex-direction:row;align-items:center;gap:8px;font-family:var(--kepl);font-size:20px;color:var(--tinta)}
+.opciok{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;border:1px solid var(--vonal2);background:var(--mezo);padding:6px 14px;text-align:left;font-size:17px}
+.opt:hover{border-color:var(--tinta2)}
+.opt[aria-pressed=true]{border:2px solid var(--tinta);padding:5px 13px;background:var(--papir)}
+.allitas{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--vonal2)}
+.allitas:last-child{border-bottom:0}
+.allitas p{margin:0;font-size:18px}
+.allitas .opciok{flex-wrap:nowrap}
+.allitas .opt{min-width:72px;text-align:center;font:600 15px var(--mono)}
+@media(max-width:560px){.allitas{grid-template-columns:1fr}.allitas p{font-size:17px}}
+.csuszka{display:grid;grid-template-columns:auto 1fr 64px;gap:10px;align-items:center;font-family:var(--kepl);font-size:20px}
+.csuszka output{font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--tinta)}
+.szabaly{font:22px var(--kepl);padding:4px 0}
+.parok{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:620px){.parok{grid-template-columns:repeat(2,1fr)}}
+.kis-abra{border:1.25px solid var(--tinta);background:#fff;display:flex;flex-direction:column}
+.kis-abra svg{width:100%;height:auto;display:block}
+.kis-abra b{font:700 18px var(--betu);padding:2px 8px;border-top:1px solid var(--vonal2)}
+.tortenet{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--vonal2)}
+.tortenet:last-child{border-bottom:0}
+.tortenet p{margin:0;font-size:18px}
+.tortenet .opt{min-width:48px;text-align:center;font:700 17px var(--betu)}
+table.adat{border-collapse:collapse;font:18px var(--kepl)}
+table.adat td,table.adat th{border:1px solid var(--tinta);padding:4px 10px;text-align:center}
+@media(max-width:560px){table.adat{font-size:16px}table.adat td,table.adat th{padding:3px 6px}}
+table.adat th{font:600 14px var(--mono);background:var(--papir)}
+/* vezérlés */
+.vez{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gomb{min-height:46px;padding:0 18px;border:1px solid var(--vonal2);background:var(--papir);font:600 16px var(--mono);display:inline-flex;align-items:center;gap:8px}
+.gomb:hover{border-color:var(--tinta)}
+.gomb.halk{border-color:transparent;background:transparent;color:var(--tinta2);font-weight:400;padding:0 10px}
+.gomb.halk:hover{color:var(--tinta);text-decoration:underline}
+.gomb.fo{background:var(--kiemelo);color:var(--kiemelo-t);border:1.5px solid var(--tinta);box-shadow:2px 2px 0 var(--tinta)}
+.gomb.fo:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--tinta)}
+.ikon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vj{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;font:600 16px/1.4 var(--mono)}
+.vj.jo{border-left:3px solid var(--helyes);background:#E7F1E2;color:var(--helyes)}
+.vj.rossz{border-left:3px solid var(--hibas);background:#F7E3E0;color:var(--hibas)}
+.segit{display:flex;flex-direction:column;gap:8px}
+.tipp{border-left:3px solid var(--tinta);background:var(--papir);padding:8px 12px;font-size:17px}
+.tipp b{font:600 13px var(--mono);color:var(--tinta2);display:block;text-transform:uppercase;letter-spacing:.04em}
+.megallo{margin:4px 0 0;padding:12px 14px;border:1px dashed var(--tinta2);font:15px/1.45 var(--mono);color:var(--tinta2)}
+.megallo b{color:var(--tinta)}
+.vege{border-top:1px solid var(--vonal2);padding:26px 0;font-size:19px}
+</style>
+</head>
+<body>
+<header class="fej">
+  <div class="run"><a href="index.html#tema-m11-3">← III. Exponenciális folyamatok</a><span id="osszpont"></span></div>
+  <div class="prog" id="prog" aria-label="Haladás"></div>
+</header>
+<main>
+  <h1>Exponenciális folyamatok a valóságban</h1>
+  <p class="bev">12 feladat: kamatok, baktériumok, algák, gyógyszer, hűlés. Egy feladat akkor nyílik meg, ha az előzőt jól megoldottad. A grafikonon húzd vagy koppintsd a jelölőt, a pontos értékek alatta olvashatók; a + és − gomb a jelölő körül nagyít. Számológép, füzet mehet.</p>
+  <div id="lista"></div>
+  <div class="vege" id="vege" hidden></div>
+</main>
+<script>
+'use strict';
+const STA={id:'m11-3-k1',tarolo:'rf-allomas-m11-3-k1'};
+const KOTELEZO=8;
+const $=id=>document.getElementById(id);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const COL={k:'#1F4E8C',p:'#B3302A',z:'#2C6B37',n:'#94480C',kh:'#8FC3E3',tinta:'#1C1C1C',t2:'#585A55',vonal:'#D6D5D1'};
+const IK={jo:'<svg class="ikon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',rossz:'<svg class="ikon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',lakat:'<svg class="ikon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',le:'<svg class="ikon" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'};
+/* számok: magyar tizedesvessző, ezres tagolás */
+function hu(v,d=0){if(!isFinite(v))return '–';let s=Math.abs(v).toFixed(d).split('.');let e=s[0];if(e.length>4)e=e.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+v.toFixed(d)!==0?'−':'')+e+(s[1]?','+s[1]:'')}
+function szam(s){if(s==null)return NaN;s=String(s).replace(/\s| /g,'').replace(',','.').replace('−','-');if(s===''||!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return +s}
+const kozel=(v,t,tol)=>isFinite(v)&&Math.abs(v-t)<=tol+1e-9;
+const K=s=>`<span class="kp-m">${s}</span>`;
+const X='<i>x</i>',Y='<i>y</i>';
+const pot=(b,e)=>`${b}<sup>${e}</sup>`;
+const tiz=v=>String(v).split('.')[1]?.length||0;
+const szabaly=(c,b,a)=>K(Y+' = '+(c?hu(c,tiz(c))+(b<0?' − ':' + '):(b<0?'−':''))+hu(Math.abs(b),tiz(b))+'·'+pot(hu(a,tiz(a)),X));
+
+/* ---------- interaktív grafikon (JSXGraph) ---------- */
+let gid=0;
+function graf(host,o){
+  const box=el('div','abra');host.append(box);
+  const div=el('div','jxg');div.id='jx'+(++gid);box.append(div);
+  const sav=el('div','sav');box.append(sav);
+  const leolv=el('div','leolv');
+  const gombok=el('div','gombok');
+  gombok.innerHTML='<button class="ib" data-z="bal" aria-label="Jelölő balra">◀</button><button class="ib" data-z="jobb" aria-label="Jelölő jobbra">▶</button><button class="ib" data-z="ki" aria-label="Kicsinyítés">−</button><button class="ib" data-z="be" aria-label="Ránagyítás a jelölőre">+</button><button class="ib" data-z="alap">Alap</button>';
+  sav.append(leolv,gombok);
+  if(o.alairas){box.append(el('div','abra-al',o.alairas))}
+  const [x0,x1,y0,y1]=o.bb;const W=div.clientWidth||360,H=div.clientHeight||300;const px=x0<0?0:(x1-x0)*46/(W-46),py=y0<0?0:(y1-y0)*30/(H-30);
+  const alapBB=[x0-px,y1,x1,y0-py];
+  const B=JXG.JSXGraph.initBoard(div.id,{boundingbox:alapBB,axis:true,keepAspectRatio:false,showCopyright:false,showNavigation:false,
+    pan:{enabled:true,needTwoFingers:true,needShift:true},zoom:{enabled:true,wheel:true,needShift:false,pinch:true,min:.3,max:400},
+    defaultAxes:{x:{position:'sticky',anchor:'right',anchorDist:(3000/H).toFixed(1)+'%',strokeColor:COL.tinta,strokeWidth:1.2,lastArrow:{type:2,size:7},ticks:{strokeColor:COL.vonal,majorHeight:-1,minorTicks:0,insertTicks:true,minTicksDistance:44,label:{fontSize:12,offset:[-4,-12],cssStyle:'font-family:Arimo,Arial,sans-serif;color:#585A55'}},name:o.xlab||'',withLabel:!!o.xlab,label:{position:'rt',offset:[-8,12],fontSize:13,cssStyle:'font-family:Arimo,Arial,sans-serif'}},
+                 y:{position:'sticky',anchor:'left',anchorDist:(4600/W).toFixed(1)+'%',strokeColor:COL.tinta,strokeWidth:1.2,lastArrow:{type:2,size:7},ticks:{strokeColor:COL.vonal,majorHeight:-1,minorTicks:0,insertTicks:true,minTicksDistance:30,label:{fontSize:12,anchorX:'right',offset:[-6,0],cssStyle:'font-family:Arimo,Arial,sans-serif;color:#585A55'}},name:o.ylab||'',withLabel:!!o.ylab,label:{position:'rt',offset:[8,-6],fontSize:13,cssStyle:'font-family:Arimo,Arial,sans-serif'}}}});
+  const bb=()=>B.getBoundingBox();
+  const snap=o.snap||0;
+  const P=B.create('glider',[o.x0??(x0+(x1-x0)*.3),0,B.defaultAxes.x],{name:'',size:7,fillColor:COL.tinta,strokeColor:COL.tinta,highlight:false,showInfobox:false});
+  const XX=()=>snap?Math.round(P.X()/snap)*snap:P.X();
+  B.create('line',[[XX,0],[XX,1]],{dash:2,strokeColor:COL.t2,strokeWidth:1,fixed:true,highlight:false,straightFirst:true,straightLast:true});
+  const curves=o.curves.map(c=>{
+    const g=B.create('curve',[[],[]],{strokeColor:c.faint?COL.kh:c.col,strokeWidth:c.faint?7:2.6,strokeOpacity:c.faint?.7:1,highlight:false,fixed:true,visible:()=>!c.hidden});
+    g.updateDataArray=function(){const b=bb(),n=400,X=[],Yv=[];for(let k=0;k<=n;k++){const x=b[0]+(b[2]-b[0])*k/n,v=c.f(x);X.push(x);Yv.push(isFinite(v)?v:NaN)}this.dataX=X;this.dataY=Yv};
+    if(!c.faint&&!c.nomark){B.create('point',[XX,()=>{const v=c.f(XX());return isFinite(v)?v:NaN}],{name:'',size:4,fixed:true,highlight:false,fillColor:c.col,strokeColor:COL.tinta,strokeWidth:1,showInfobox:false,visible:()=>!c.hidden&&isFinite(c.f(XX()))})}
+    if(c.lab){
+      const lx=()=>{const b=bb();return b[0]+(b[2]-b[0])*(c.at??.55)};
+      const ly=()=>{const b=bb(),v=c.f(lx());const lo=b[3]+(b[1]-b[3])*.08,hi=b[3]+(b[1]-b[3])*.9;return Math.max(lo,Math.min(hi,isFinite(v)?v:hi))};
+      B.create('text',[lx,ly,()=>typeof c.lab==='function'?c.lab():c.lab],{display:'html',anchorX:'left',anchorY:c.lent?'top':'bottom',offset:[6,c.lent?-6:6],fixed:true,highlight:false,cssClass:'jxgcimke',highlightCssClass:'jxgcimke',cssStyle:'color:'+(c.faint?COL.t2:c.col),visible:()=>!c.hidden&&isFinite(c.f(lx()))});
+    }
+    return g});
+  (o.pts||[]).forEach(p=>B.create('point',p,{name:'',size:4,fixed:true,highlight:false,fillColor:'#fff',strokeColor:COL.tinta,strokeWidth:1.6,showInfobox:false}));
+  let hl=null;
+  function vonal(y){if(hl)return;hl=B.create('line',[[0,y],[1,y]],{dash:3,strokeColor:COL.n,strokeWidth:1.5,fixed:true,highlight:false});B.create('text',[()=>bb()[0]+(bb()[2]-bb()[0])*.02,y,'y = '+hu(y,y%1?1:0)],{anchorY:'bottom',offset:[0,4],fixed:true,highlight:false,cssClass:'jxgcimke',highlightCssClass:'jxgcimke',cssStyle:'color:'+COL.n});B.update()}
+  function dec(r){return Math.max(0,Math.min(4,Math.ceil(-Math.log10(r/300))))}
+  function frissit(){
+    const b=bb(),x=XX(),dx=snap?(snap<1?String(snap).split('.')[1].length:0):dec(b[2]-b[0]),dy=dec(b[1]-b[3])+(o.ydec||0);
+    let h=`<span>${o.xnev||'x'} = <b>${hu(x,dx)}</b></span>`;
+    o.curves.forEach(c=>{if(c.faint||c.hidden||c.nomark)return;const v=c.f(x);h+=`<span style="color:${c.col}">${c.nev||'y'} = <b>${hu(v,Math.max(0,dy))}</b></span>`});
+    leolv.innerHTML=h}
+  B.on('update',frissit);
+  let huz=false;
+  const mozgat=e=>{const c=B.getUsrCoordsOfMouse(e);P.moveTo([c[0],0]);B.update()};
+  B.on('down',e=>{if(e.touches&&e.touches.length>1)return;huz=true;mozgat(e)});
+  B.on('move',e=>{if(huz)mozgat(e)});B.on('up',()=>{huz=false});
+  let anim=0;
+  function bbAnim(cel){cancelAnimationFrame(anim);const s=bb(),t0=performance.now(),T=380;
+    const lep=n=>{let u=Math.min(1,(n-t0)/T);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;B.setBoundingBox(s.map((v,i)=>v+(cel[i]-v)*u),false);if(u<1)anim=requestAnimationFrame(lep);else{B.updateQuality=B.BOARD_QUALITY_HIGH;B.fullUpdate()}};anim=requestAnimationFrame(lep)}
+  function nagyit(k){const b=bb(),x=XX();const c=o.curves.find(c=>!c.faint&&!c.hidden&&isFinite(c.f(x)));let cy=c?c.f(x):(b[1]+b[3])/2;
+    const w=(b[2]-b[0])/k,h=(b[1]-b[3])/k;let L=x-w/2,T=cy+h/2;
+    bbAnim([L,T,L+w,T-h])}
+  gombok.onclick=e=>{const z=e.target.closest('button')?.dataset.z;if(!z)return;const b=bb();
+    if(z==='be')nagyit(2.5);else if(z==='ki')nagyit(1/2.5);else if(z==='alap')bbAnim(alapBB);
+    else{const st=snap||(b[2]-b[0])/200;P.moveTo([XX()+(z==='bal'?-st:st),0]);B.update()}};
+  frissit();
+  return {B,vonal,frissit,upd:()=>B.update(),curves:o.curves}
+}
+
+/* ---------- apró építőelemek ---------- */
+function opciok(host,lista,o={}){const w=el('div','opciok');let val=null;
+  lista.forEach((t,i)=>{const b=el('button','opt',t);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{val=i;[...w.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i?'true':'false'));o.valt&&o.valt(i)};w.append(b)});
+  host.append(w);return {get:()=>val,set:i=>w.children[i].click()}}
+function mezo(host,cimke,o={}){const l=el('label','mezo'+(o.sor?' sor':''));l.innerHTML=`<span>${cimke}</span>`;const i=el('input',o.kis?'kis':'');i.type='text';i.inputMode='decimal';i.autocomplete='off';i.spellcheck=false;if(o.ph)i.placeholder=o.ph;if(o.utana)l.append(i,el('span','',o.utana));else l.append(i);host.append(l);if(o.valt)i.addEventListener('input',o.valt);return {get:()=>szam(i.value),set:v=>{i.value=v;i.dispatchEvent(new Event('input'))}}}
+function csuszka(host,nev,min,max,lep,kezd,valt){const w=el('div','csuszka');w.innerHTML=`<span>${nev}</span>`;const r=el('input');r.type='range';r.min=min;r.max=max;r.step=lep;r.value=kezd;r.setAttribute('aria-label',nev.replace(/<[^>]+>/g,''));const out=el('output');const d=String(lep).includes('.')?String(lep).split('.')[1].length:0;
+  const f=()=>{out.textContent=hu(+r.value,d);valt&&valt()};r.addEventListener('input',f);w.append(r,out);host.append(w);f();return {get:()=>+r.value,set:v=>{r.value=v;f()}}}
+function allitasok(host,lista){const r=lista.map(([t])=>{const w=el('div','allitas');w.append(el('p','',t));const o=opciok(w,['igaz','hamis']);host.append(w);return o});
+  return {ok:()=>r.every((o,i)=>o.get()===(lista[i][1]?0:1)),solve:()=>r.forEach((o,i)=>o.set(lista[i][1]?0:1))}}
+function kisAbra(f,xm,ym,asz){const W=160,H=110,p=10;const sx=x=>p+x/xm*(W-2*p),sy=y=>H-p-y/ym*(H-2*p);let d='';for(let i=0;i<=60;i++){const x=xm*i/60,y=f(x);d+=(i?'L':'M')+sx(x).toFixed(1)+','+Math.max(0,sy(y)).toFixed(1)}
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${p} ${H-p}H${W-4}M${p} ${H-p}V4" stroke="#1C1C1C" stroke-width="1.2" fill="none"/>${asz!=null?`<path d="M${p} ${sy(asz)}H${W-4}" stroke="#585A55" stroke-dasharray="4 3" fill="none"/>`:''}<path d="${d}" stroke="#1F4E8C" stroke-width="2.6" fill="none"/></svg>`}
+
+/* ---------- a feladatok ---------- */
+const TASKS=[
+{cim:'Igaz vagy hamis? · Tendenciák',
+ szoveg:'Döntsd el az állításokról, hogy igazak-e!',
+ build(h){const a=allitasok(h,[
+   ['Egy évi 5%-os kamatra betett összeg minden évben ugyanannyi forinttal nő.',false],
+   ['Ha egy medencéből óránként a benne lévő víz 10%-a párolog el, akkor 10 óra múlva kiürül.',false],
+   [`Az ${K(Y+' = 3·'+pot(2,X))} függvény értéke, ha ${K(X)} 1-gyel nő, mindig a kétszeresére nő.`,true],
+   [`Egy ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} alakú csökkenő folyamat (${K('<i>b</i> &gt; 0')}, ${K('0 &lt; <i>a</i> &lt; 1')}) egyre lassabban csökken.`,true]]);
+   return {check:a.ok,solve:a.solve}},
+ help:['A kamatos kamat és a százalékos csökkenés <b>szorzás</b>, nem összeadás: minden lépésben az <i>aktuális</i> mennyiség változik ugyanannyiszorosára.',
+   'Próbáld ki számokkal! 100 000 Ft 5%-kal: 105 000, majd 110 250 Ft (az első évben 5000, a másodikban 5250 Ft a növekedés). 0,9-cel szorozva sosem kapsz nullát.',
+   'Megoldás: hamis, hamis, igaz, igaz.']},
+
+{cim:'Képletalkotás · Kamatos kamat',
+ szoveg:`Nagymama 200 000 Ft-ot tesz a bankba évi 4%-os kamatos kamatra. Írd fel a betét értékét ${K(X)} év múlva ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))} alakban! Hány forint lesz a számlán 5 év múlva (egész forintra kerekítve)?`,
+ build(h){const m=el('div','mezok');h.append(m);let g;const v=()=>g&&g.upd();
+   const c=mezo(m,'<i>c</i> =',{kis:1,valt:v}),b=mezo(m,'<i>b</i> =',{valt:v}),a=mezo(m,'<i>a</i> =',{kis:1,valt:v});
+   const ok=()=>[c.get(),b.get(),a.get()].every(isFinite);
+   const cv={col:COL.k,f:x=>ok()?(c.get()+b.get()*Math.pow(a.get(),x))/1000:NaN,lab:()=>szabaly(c.get(),b.get(),a.get()),at:.4,nev:'érték (ezer Ft)'};
+   g=graf(h,{bb:[0,10,0,320],curves:[cv],xlab:'év',ylab:'ezer Ft',xnev:'év',alairas:'A te képleted grafikonja <span>(a függőleges tengelyen ezer Ft)</span>',x0:5});
+   const m2=el('div','mezok');h.append(m2);const e=mezo(m2,'5 év múlva a számlán:',{utana:'Ft'});
+   return {check:()=>c.get()===0&&b.get()===200000&&kozel(a.get(),1.04,1e-9)&&kozel(e.get(),243331,1),
+     solve:()=>{c.set('0');b.set('200000');a.set('1,04');e.set('243331')}}},
+ help:['Évente 4%-kal nő az összeg: hányszorosára változik egy év alatt? A kezdőérték az, ami az elején a számlán van.',
+   `A szorzó 1,04 (100% + 4%), a kezdőérték 200 000, eltolás nincs, ezért ${K('<i>c</i> = 0')}. Az 5 év utáni érték: ${K('200 000·'+pot('1,04','5'))}.`,
+   `${K('<i>c</i> = 0')}, ${K('<i>b</i> = 200 000')}, ${K('<i>a</i> = 1,04')}; ${K('200 000·'+pot('1,04','5')+' ≈ 243 331')} Ft.`]},
+
+{cim:'Két görbe · Két bank ajánlata',
+ szoveg:'100 000 Ft-ot szeretnél lekötni. Az <b>A bank</b> azonnal 20 000 Ft bónuszt ír jóvá, és évi 6% kamatot ad (a bónusz is kamatozik). A <b>B bank</b> nem ad bónuszt, de évi 9% kamatot ad. a) Melyik görbe melyik bankhoz tartozik? b) Hányadik év végén lesz először több pénzed a B bankban?',
+ build(h){const g=graf(h,{bb:[0,10,0,250],snap:1,x0:3,xlab:'év',ylab:'ezer Ft',xnev:'év',
+     curves:[{col:COL.k,f:x=>100*Math.pow(1.09,x),lab:'1. görbe',at:.72,nev:'1. görbe',lent:1},{col:COL.p,f:x=>120*Math.pow(1.06,x),lab:'2. görbe',at:.25,nev:'2. görbe'}],
+     alairas:'A betét értéke ezer forintban <span>(a jelölő egész évekre ugrik)</span>'});
+   const s1=el('div','tortenet');s1.innerHTML='<p>a) Az <b style="color:#1F4E8C">1. görbe</b> a</p>';const o1=opciok(s1,['A bank','B bank']);
+   const s2=el('div','tortenet');s2.innerHTML='<p>Az <b style="color:#B3302A">2. görbe</b> a</p>';const o2=opciok(s2,['A bank','B bank']);
+   const m=el('div','mezok');const e=mezo(m,'b) Először ennyi év végén több a B bankban:',{kis:1,utana:'. év'});h.append(s1,s2,m);
+   return {check:()=>o1.get()===1&&o2.get()===0&&e.get()===7,solve:()=>{o1.set(1);o2.set(0);e.set('7')}}},
+ help:['Nézd meg, honnan indulnak a görbék (x = 0). A bónusz miatt az A bank 120 000 Ft-tal indul, a B bank 100 000 Ft-tal.',
+   'Léptesd a jelölőt egész évenként (◀ ▶), és hasonlítsd össze a két leolvasott értéket. Hol cserélődik meg a sorrend?',
+   'Az 1. görbe a B bank, a 2. görbe az A bank. A 6. év végén A: 170 222 Ft, B: 167 710 Ft; a 7. év végén A: 180 436 Ft, B: 182 804 Ft. Tehát a <b>7.</b> év végén.']},
+
+{cim:'Leolvasás · Baktériumok',
+ szoveg:'Egy tápoldatban 300 baktérium van, a számuk 20 percenként megduplázódik. Körülbelül hány perc múlva éri el a számuk a 10 000-et? Olvasd le a grafikonról (egész percre)!',
+ build(h){const g=graf(h,{bb:[0,160,0,20000],x0:40,xlab:'perc',ylab:'db',xnev:'idő (perc)',
+     curves:[{col:COL.k,f:x=>300*Math.pow(2,x/20),lab:K(Y+' = 300·'+pot(2,X+'/20')),at:.35,nev:'baktérium (db)'}],alairas:'A baktériumok száma az idő függvényében'});
+   const m=el('div','mezok');h.append(m);const e=mezo(m,'Kb. ennyi perc múlva:',{kis:1,utana:'perc'});this.g=g;
+   return {check:()=>kozel(e.get(),101,3),solve:()=>e.set('101'),help:l=>{if(l>=2)g.vonal(10000)}}},
+ help:['Keresd meg, hol éri el a görbe a 10 000-es magasságot, és olvasd le ott az időt.',
+   'Behúztam az y = 10 000 vonalat. Vidd a jelölőt oda, ahol a görbe metszi, és nagyíts rá a + gombbal a pontosabb leolvasáshoz.',
+   `Kb. <b>101 perc</b> múlva (1 óra 41 perc). Ellenőrzés: ${K('300·'+pot(2,'101/20')+' ≈ 10 000')}.`]},
+
+{cim:'Párosítás · Melyik görbe melyik történet?',
+ szoveg:'Párosítsd a történeteket a grafikonokkal! (A szaggatott vonal a szoba hőmérséklete.)',
+ build(h){const p=el('div','parok');
+   const G=[[x=>20-16*Math.pow(.85,x),20,24,20],[x=>3*Math.pow(1.5,x),8,80,null],[x=>20+60*Math.pow(.85,x),20,90,20],[x=>70*Math.pow(.75,x),12,80,null]];
+   G.forEach((g,i)=>{const d=el('div','kis-abra',kisAbra(...g));d.append(el('b','','ABCD'[i]));p.append(d)});h.append(p);
+   const T=['Egy tó algával borított területe naponta másfélszeresére nő.','A vérben lévő gyógyszer mennyisége óránként 25%-kal csökken.','A forró tea a 20 °C-os szobában hűl.','A hűtőből kivett 4 °C-os joghurt a 20 °C-os szobában melegszik.'];
+   const jo=[1,3,2,0];const os=T.map(t=>{const w=el('div','tortenet');w.append(el('p','',t));h.append(w);return opciok(w,['A','B','C','D'])});
+   return {check:()=>os.every((o,i)=>o.get()===jo[i]),solve:()=>os.forEach((o,i)=>o.set(jo[i]))}},
+ help:['Először döntsd el minden történetnél: nő vagy csökken a mennyiség?',
+   'Ha a folyamat egy határhoz tart (a szoba hőmérsékletéhez), a görbe egy vízszintes egyeneshez simul: ilyenkor <i>c</i> ≠ 0. Ha a mennyiség a nullához tart, a görbe az x tengelyhez simul.',
+   'Alga: B · gyógyszer: D · tea: C · joghurt: A.']},
+
+{cim:'Csúszkák · Alga a tóban',
+ szoveg:`Egy tó algával borított területét (m²) naponta megmérték. Állítsd be a csúszkákkal az ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} görbét úgy, hogy pontosan a halvány célgörbére kerüljön!`,
+ build(h){const t=el('div','',`<table class="adat"><tr><th>nap</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>m²</th><td>50</td><td>75</td><td>112,5</td><td>168,75</td><td>253,1</td></tr></table>`);t.style.overflowX='auto';h.append(t);
+   let g,b,a;const cv={col:COL.k,f:x=>b&&a?b.get()*Math.pow(a.get(),x):NaN,lab:()=>b&&a?K(Y+' = '+hu(b.get())+'·'+pot(hu(a.get(),2),X)):'',at:.62,nev:'te görbéd'};
+   g=graf(h,{bb:[0,6,0,700],x0:2,xlab:'nap',ylab:'m²',xnev:'nap',pts:[[0,50],[1,75],[2,112.5],[3,168.75],[4,253.125]],
+     curves:[{faint:1,f:x=>50*Math.pow(1.5,x),lab:'célgörbe',at:.8,lent:1},cv],alairas:'Mért értékek (karikák), célgörbe (halvány) és a te görbéd (kék)'});
+   b=csuszka(h,'<i>b</i>',10,100,5,20,()=>g&&g.upd());a=csuszka(h,'<i>a</i>',1.1,2,.05,1.9,()=>g&&g.upd());g.upd();
+   return {check:()=>b.get()===50&&kozel(a.get(),1.5,1e-6),solve:()=>{b.set(50);a.set(1.5);g.upd()}}},
+ help:['A <i>b</i> a kezdőérték: hol metszi a görbe az y tengelyt (0. nap)?',
+   'Az <i>a</i> a napi szorzó: hányszorosára nő a terület egy nap alatt? Számold ki: 75 : 50 = ?',
+   `${K('<i>b</i> = 50')}, ${K('<i>a</i> = 1,5')}, tehát ${K(Y+' = 50·'+pot('1,5',X))}.`]},
+
+{cim:'Szabály és leolvasás · Gyógyszer',
+ szoveg:'Egy beteg 400 mg gyógyszert kap. A szervezete óránként a benne lévő mennyiség 20%-át üríti ki. a) Melyik szabály írja le a szervezetben lévő gyógyszer mennyiségét? b) Körülbelül hány óra múlva csökken 100 mg-ra? (Tizedre kerekítve.)',
+ build(h){const R=[[x=>400*Math.pow(.2,x),'400·'+pot('0,2',X)],[x=>400*Math.pow(.8,x),'400·'+pot('0,8',X)],[x=>400-20*x,'400 − 20'+X],[x=>400*Math.pow(1.2,x),'400·'+pot('1,2',X)]];
+   let g;const cv={col:COL.k,hidden:true,f:x=>sel==null?NaN:R[sel][0](x),lab:()=>sel==null?'':K(Y+' = '+R[sel][1]),at:.45,nev:'mg'};let sel=null;
+   const o=opciok(h,R.map(r=>K(Y+' = '+r[1])),{valt:i=>{sel=i;cv.hidden=false;g.upd()}});
+   g=graf(h,{bb:[0,12,0,450],x0:3,xlab:'óra',ylab:'mg',xnev:'idő (óra)',curves:[cv],alairas:'A választott szabály grafikonja'});
+   const m=el('div','mezok');h.append(m);const e=mezo(m,'b) Kb. ennyi óra múlva lesz 100 mg:',{kis:1,utana:'óra'});
+   return {check:()=>o.get()===1&&kozel(e.get(),6.2,.2),solve:()=>{o.set(1);e.set('6,2')},help:l=>{if(l>=2)g.vonal(100)}}},
+ help:['Ha 20% távozik, akkor a mennyiség 80%-a marad meg. Mivel szorzódik óránként?',
+   `Válaszd az ${K(Y+' = 400·'+pot('0,8',X))} szabályt! Behúztam az y = 100 vonalat: keresd meg a metszéspontot, és nagyíts rá.`,
+   `${K(Y+' = 400·'+pot('0,8',X))}; 100 mg-ot kb. <b>6,2 óra</b> múlva ér el (ekkor ${K(pot('0,8',X)+' = 0,25')}).`]},
+
+{cim:'Szabály kiválasztása · Hűlő tea',
+ szoveg:'Egy 90 °C-os teát a 20 °C-os szobában hagytunk, és percenként mértük a hőmérsékletét (a karikák). a) Melyik szabály illik a mérésekhez? b) Mit jelent ebben a folyamatban a <i>c</i> = 20?',
+ build(h){const R=[[x=>90*Math.pow(.9,x),'90·'+pot('0,9',X)],[x=>20+70*Math.pow(.9,x),'20 + 70·'+pot('0,9',X)],[x=>20+70*Math.pow(1.1,x),'20 + 70·'+pot('1,1',X)],[x=>70+20*Math.pow(.9,x),'70 + 20·'+pot('0,9',X)]];
+   let g,sel=null;const cv={col:COL.k,hidden:true,f:x=>sel==null?NaN:R[sel][0](x),lab:()=>sel==null?'':K(Y+' = '+R[sel][1]),at:.4,nev:'°C'};
+   const o=opciok(h,R.map(r=>K(Y+' = '+r[1])),{valt:i=>{sel=i;cv.hidden=false;g.upd()}});
+   g=graf(h,{bb:[0,30,0,100],x0:5,xlab:'perc',ylab:'°C',xnev:'idő (perc)',pts:[[0,90],[5,61.3],[10,44.4],[15,34.4],[20,28.5]],curves:[cv],alairas:'Mért hőmérsékletek és a választott szabály'});
+   const w=el('div','tortenet');w.append(el('p','','b) A <i>c</i> = 20 jelentése:'));h.append(w);
+   const o2=opciok(w,['a tea kezdeti hőmérséklete','a szoba hőmérséklete: ehhez közelít a tea','ennyi fokot hűl a tea percenként','20 perc múlva kihűl a tea']);
+   return {check:()=>o.get()===1&&o2.get()===1,solve:()=>{o.set(1);o2.set(1)}}},
+ help:['Nézd meg, mit ad a szabály x = 0-nál: 90-et kell kapnod. Próbáld ki a szabályokat, és nézd, melyik görbe megy át a karikákon.',
+   'A tea nem hűlhet a szoba hőmérséklete alá: a görbe a 20 °C-hoz simul, és csökken (a szorzó 1-nél kisebb).',
+   `a) ${K(Y+' = 20 + 70·'+pot('0,9',X))}; b) a szoba hőmérséklete, ehhez közelít a tea hőmérséklete.`]},
+
+{cim:'Két görbe · Növekedés és csökkenés',
+ szoveg:'Az A tóban 200 m² alga van, és területe naponta 20%-kal nő. A B tóban 800 m² alga van, de egy vegyszer miatt naponta 10%-kal csökken. a) Add meg mindkét folyamat szabályát! b) Körülbelül hány nap múlva lesz egyenlő a két terület? (Tizedre kerekítve.)',
+ build(h){let g;const v=()=>g&&g.upd();
+   const m1=el('div','mezok');m1.append(el('span','',K('A: '+Y+' = ')));h.append(m1);const bA=mezo(m1,'<i>b</i> =',{valt:v}),aA=mezo(m1,'<i>a</i> =',{kis:1,valt:v});
+   const m2=el('div','mezok');m2.append(el('span','',K('B: '+Y+' = ')));h.append(m2);const bB=mezo(m2,'<i>b</i> =',{valt:v}),aB=mezo(m2,'<i>a</i> =',{kis:1,valt:v});
+   const f=(b,a)=>x=>isFinite(b.get())&&isFinite(a.get())?b.get()*Math.pow(a.get(),x):NaN;
+   const lab=(n,b,a)=>()=>K(n+': '+Y+' = '+hu(b.get())+'·'+pot(hu(a.get(),String(a.get()).split('.')[1]?.length||0),X));
+   g=graf(h,{bb:[0,8,0,1000],x0:2,xlab:'nap',ylab:'m²',xnev:'nap',curves:[{col:COL.k,f:f(bA,aA),lab:lab('A',bA,aA),at:.7,nev:'A tó'},{col:COL.p,f:f(bB,aB),lab:lab('B',bB,aB),at:.12,nev:'B tó'}],alairas:'A te két szabályod grafikonja'});
+   const m3=el('div','mezok');h.append(m3);const e=mezo(m3,'b) Kb. ennyi nap múlva egyenlő:',{kis:1,utana:'nap'});
+   return {check:()=>bA.get()===200&&kozel(aA.get(),1.2,1e-9)&&bB.get()===800&&kozel(aB.get(),.9,1e-9)&&kozel(e.get(),4.8,.2),
+     solve:()=>{bA.set('200');aA.set('1,2');bB.set('800');aB.set('0,9');e.set('4,8')}}},
+ help:['Növekedésnél a szorzó 1-nél nagyobb (100% + 20%), csökkenésnél 1-nél kisebb (100% − 10%).',
+   'Ha jók a szabályok, a két görbe metszi egymást: ott egyenlő a két terület. Vidd oda a jelölőt, és nagyíts rá.',
+   `A: ${K(Y+' = 200·'+pot('1,2',X))}, B: ${K(Y+' = 800·'+pot('0,9',X))}. A metszéspont kb. <b>4,8 nap</b> múlva van (ekkor kb. 480 m² mindkettő).`]},
+
+{cim:'Csúszkák és leolvasás · Az autó értékvesztése',
+ szoveg:`Egy új autó ára 6 millió Ft, és évente 15%-ot veszít az értékéből. a) Állítsd be a csúszkákkal az ${K(Y+' = <i>b</i>·'+pot('<i>a</i>',X))} szabályt (millió forintban)! b) Körülbelül hány év alatt csökken az ára a felére? (Tizedre kerekítve.)`,
+ build(h){let g;const b=csuszka(h,'<i>b</i>',1,10,.5,3,()=>g&&g.upd()),a=csuszka(h,'<i>a</i>',.5,1.2,.05,1.1,()=>g&&g.upd());
+   g=graf(h,{bb:[0,12,0,8],x0:2,xlab:'év',ylab:'millió Ft',xnev:'év',curves:[{col:COL.k,f:x=>b.get()*Math.pow(a.get(),x),lab:()=>K(Y+' = '+hu(b.get(),1)+'·'+pot(hu(a.get(),2),X)),at:.5,nev:'érték (millió Ft)'}],alairas:'Az autó értéke a te szabályod szerint'});
+   const m=el('div','mezok');h.append(m);const e=mezo(m,'b) Kb. ennyi év alatt feleződik:',{kis:1,utana:'év'});
+   return {check:()=>b.get()===6&&kozel(a.get(),.85,1e-6)&&kozel(e.get(),4.3,.2),solve:()=>{b.set(6);a.set(.85);e.set('4,3');g.upd()},help:l=>{if(l>=2)g.vonal(3)}}},
+ help:['A <i>b</i> a kezdeti ár (millió Ft-ban). Ha évente 15%-ot veszít, az értékének hány százaléka marad meg?',
+   'A szorzó 0,85. A fele ár 3 millió Ft: behúztam az y = 3 vonalat, keresd meg a metszéspontot.',
+   `${K(Y+' = 6·'+pot('0,85',X))}; az ár kb. <b>4,3 év</b> alatt feleződik.`]},
+
+{cim:'Igaz vagy hamis? · Függvénytulajdonságok',
+ szoveg:`Nézd meg a három függvény grafikonját: ${K('<i>f</i>('+X+') = '+pot(2,X))}, ${K('<i>g</i>('+X+') = '+pot('0,5',X))} és ${K('<i>h</i>('+X+') = 4 − 3·'+pot('0,5',X))}. Igazak-e az állítások?`,
+ build(h){graf(h,{bb:[-4,4,-6,8],x0:1,curves:[{col:COL.k,f:x=>Math.pow(2,x),lab:K('<i>f</i>'),at:.86,nev:'f(x)'},{col:COL.p,f:x=>Math.pow(.5,x),lab:K('<i>g</i>'),at:.06,nev:'g(x)'},{col:COL.z,f:x=>4-3*Math.pow(.5,x),lab:K('<i>h</i>'),at:.8,nev:'h(x)',lent:1}],alairas:'Az f (kék), a g (piros) és a h (zöld) grafikonja'});
+   const a=allitasok(h,[['Az <i>f</i> és a <i>g</i> grafikonja ugyanabban a pontban metszi az y tengelyt.',true],
+     ['A <i>h</i> függvény minden értéke 4-nél kisebb.',true],['A <i>g</i> függvény felvesz negatív értéket, ha <i>x</i> elég nagy.',false],
+     ['Az <i>f</i> és a <i>g</i> grafikonja egymás tükörképe az y tengelyre.',true],['A <i>h</i> függvény csökkenő.',false]]);
+   return {check:a.ok,solve:a.solve}},
+ help:['Számold ki az értékeket x = 0-nál! A jelölővel nézd meg, mi történik nagy és kis x-eknél.',
+   `${K(pot('0,5',X))} mindig pozitív, ezért ${K('4 − 3·'+pot('0,5',X))} mindig 4-nél kisebb. A ${K(pot('0,5',X))} csökken, így ${K('−3·'+pot('0,5',X))} nő.`,
+   'Megoldás: igaz, igaz, hamis, igaz, hamis.']},
+
+{cim:'Képletalkotás táblázatból · Hűlő vasdarab',
+ szoveg:`Egy forró vasdarab hőmérsékletét percenként mérték egy 20 °C-os műhelyben. Add meg a ${K(Y+' = <i>c</i> + <i>b</i>·'+pot('<i>a</i>',X))} alakú szabály <i>c</i>, <i>b</i> és <i>a</i> értékét!`,
+ build(h){h.append(el('div','',`<table class="adat"><tr><th>perc</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>°C</th><td>100</td><td>60</td><td>40</td><td>30</td></tr></table>`));
+   const m=el('div','mezok');h.append(m);let g;const v=()=>g&&g.upd();
+   const c=mezo(m,'<i>c</i> =',{kis:1,valt:v}),b=mezo(m,'<i>b</i> =',{kis:1,valt:v}),a=mezo(m,'<i>a</i> =',{kis:1,valt:v});
+   const ok=()=>[c.get(),b.get(),a.get()].every(isFinite);
+   g=graf(h,{bb:[0,6,0,110],x0:1,xlab:'perc',ylab:'°C',xnev:'perc',pts:[[0,100],[1,60],[2,40],[3,30]],curves:[{col:COL.k,f:x=>ok()?c.get()+b.get()*Math.pow(a.get(),x):NaN,lab:()=>szabaly(c.get(),b.get(),a.get()),at:.45,nev:'°C'}],alairas:'Mért értékek (karikák) és a te szabályod'});
+   return {check:()=>c.get()===20&&b.get()===80&&kozel(a.get(),.5,1e-9),solve:()=>{c.set('20');b.set('80');a.set('0,5')}}},
+ help:['A <i>c</i>: melyik hőmérséklethez közelít a vas, ha nagyon sokáig hűl?',
+   'Vond le mindegyik mért értékből a 20-at: 80, 40, 20, 10. Mennyi az első szám, és hányszorosára változik percenként?',
+   `${K('<i>c</i> = 20')}, ${K('<i>b</i> = 80')}, ${K('<i>a</i> = 0,5')}, tehát ${K(Y+' = 20 + 80·'+pot('0,5',X))}.`]}
+];
+const MEGALLO={4:'<b>Jó megállóhely.</b> Ha itt szól a csengő, a következő feladattal folytasd otthon.',6:'<b>Jó megállóhely.</b> Már kétféle folyamatot (növekedést és csökkenést) is leírtál.',8:'<b>Itt ér véget az órai rész.</b> A 9–12. feladat a házi feladat (vagy tartalék, ha gyorsan haladsz).'};
+
+/* ---------- állapot, mentés, napló ---------- */
+const store=(()=>{try{return localStorage}catch(e){return null}})();
+let saved={};try{saved=JSON.parse(store&&store.getItem(STA.tarolo)||'{}')||{}}catch(e){saved={}}
+const state=TASKS.map((t,i)=>Object.assign({done:false,err:0,hn:0},(saved.st||[])[i]||{}));
+let pont=saved.pont||0;
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,kesz:state.slice(0,KOTELEZO).map(s=>s.done),pont,gyakDb:0,gyakPont:0,st:state}))}catch(e){}}
+function naplo(i){const s=state[i];const ered=s.hn>=3?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?2:ered==='megoldas'?0:1;
+  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+(i+1),ered,p,lv:5});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p}
+const nyitva=i=>i===0||state[i-1].done;
+
+/* ---------- megjelenítés ---------- */
+const API=[];
+function kartya(i,beszur){const t=TASKS[i],s=state[i];const sec=el('section','fl'+(s.done?' kesz':''));sec.id='f'+(i+1);beszur(sec);
+  sec.append(el('div','sz',String(i+1)));const tart=el('div','tart');sec.append(tart);
+  tart.append(el('div','cimsor',t.cim));
+  if(!nyitva(i)){tart.append(el('div','zarva',IK.lakat+`Akkor nyílik meg, ha az ${i}. feladatot jól megoldottad.`));return sec}
+  tart.append(el('p','szoveg',t.szoveg));
+  const body=el('div','tart');tart.append(body);
+  const api=t.build.call(t,body);API[i]=api;
+  const seg=el('div','segit');const vj=el('div','vj');vj.hidden=true;const vez=el('div','vez');
+  const bS=el('button','gomb halk','Segítség');const bE=el('button','gomb fo','Ellenőrzés');const bT=el('button','gomb fo','Tovább'+IK.le);bT.hidden=true;
+  vez.append(bE,bT,bS);tart.append(seg,vj,vez);
+  const tipp=l=>{seg.append(el('div','tipp',`<b>${l===3?'Megoldás':'Segítség '+l}</b>${t.help[l-1]}`));api.help&&api.help(l)};
+  for(let l=1;l<=Math.min(s.hn,3);l++)tipp(l);
+  const segFelirat=()=>{bS.textContent=s.hn>=3?'Nincs több segítség':s.hn===2?'Mutasd a megoldást':'Segítség'+(s.hn?' (még egy)':'');bS.disabled=s.hn>=3};segFelirat();
+  bS.onclick=()=>{if(s.hn>=3)return;s.hn++;tipp(s.hn);segFelirat();save()};
+  const kesz=()=>{bE.hidden=true;bT.hidden=i===TASKS.length-1;vj.className='vj jo';vj.hidden=false;vj.innerHTML=IK.jo+'<span>Jó megoldás!</span>';sec.classList.add('kesz')};
+  if(s.done){api.solve();kesz();bT.hidden=true}
+  bE.onclick=()=>{let ok=false;try{ok=!!api.check()}catch(e){ok=false}
+    if(ok){s.done=true;naplo(i);save();kesz();nyit(i+1);fejlec()}
+    else{s.err++;save();vj.className='vj rossz';vj.hidden=false;vj.innerHTML=IK.rossz+'<span>Még nem jó. Javítsd, vagy kérj segítséget!</span>';vj.animate&&vj.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:220})}};
+  bT.onclick=()=>{bT.hidden=true;$('f'+(i+2))?.scrollIntoView({behavior:'smooth',block:'start'})};
+  return sec}
+function nyit(i){if(i>=TASKS.length){vege();return}const regi=$('f'+(i+1));kartya(i,u=>regi.replaceWith(u))}
+function vege(){const k=state.filter(s=>s.done).length;const v=$('vege');v.hidden=false;v.innerHTML=`<b>Kész vagy mind a 12 feladattal!</b> Ezt a képernyőt mutathatod meg házi feladatként. Pontszámod: ${pont}.`}
+function fejlec(){const p=$('prog');p.innerHTML='';TASKS.forEach((t,i)=>{if(i===KOTELEZO){p.append(el('span','tav'))}const b=el('button',state[i].done?'kesz':'',String(i+1));b.disabled=!nyitva(i);if(nyitva(i)&&!state[i].done)b.classList.add('akt');b.setAttribute('aria-label',(i+1)+'. feladat');b.onclick=()=>$('f'+(i+1)).scrollIntoView({behavior:'smooth',block:'start'});p.append(b)});
+  const k=state.filter(s=>s.done).length;$('osszpont').textContent=`${k}/12 kész · ${pont} pont`}
+function indul(){const l=$('lista');TASKS.forEach((t,i)=>{kartya(i,u=>l.append(u));if(MEGALLO[i+1])l.append(el('p','megallo',MEGALLO[i+1]))});fejlec();if(state.every(s=>s.done))vege()}
+if(window.JXG)indul();else window.addEventListener('load',indul);
+</script>
+</body>
+</html>

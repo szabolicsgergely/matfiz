@@ -64,7 +64,12 @@ window.RF = {
     /* ---- 11. évfolyam (emelt szintű témákkal) ---- */
     { id: 'm11-1', targy: 'mat', evf: 11, szam: 'I.', cim: 'Trigonometria', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm11-2', targy: 'mat', evf: 11, szam: 'II.', cim: 'Kombinatorika és gráfok', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
-    { id: 'm11-3', targy: 'mat', evf: 11, szam: 'III.', cim: 'Exponenciális folyamatok és a logaritmus', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
+    { id: 'm11-3', targy: 'mat', evf: 11, szam: 'III.', cim: 'Exponenciális folyamatok és a logaritmus', allapot: 'aktiv', leiras: 'Exponenciális függvények és folyamatok: kamatos kamat, szaporodás, lebomlás, hűlés; a logaritmus később.',
+      allomasok: [
+        { id: 'm11-3-k1', cim: 'Exponenciális folyamatok a valóságban', forma: 'lap',
+          alcim: '12 feladat interaktív grafikonokkal (kötelező az 1–8., házi feladat a 9–12.): két bank ajánlata, baktériumok, alga, gyógyszer, hűlő tea, autó értékvesztése; képletalkotás, csúszkás illesztés, párosítás, igaz–hamis.',
+          fajl: 'allomas-m11-3-k1.html', tarolo: 'rf-allomas-m11-3-k1', kotelezo: 8, allapot: 'aktiv', elofeltetel: [] }
+      ], elmelet: [], szim: [] },
     { id: 'm11-4', targy: 'mat', evf: 11, szam: 'IV.', cim: 'Koordinátageometria', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm11-5', targy: 'mat', evf: 11, szam: 'V.', cim: 'Statisztika, valószínűségszámítás', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
     { id: 'm11-6', targy: 'mat', evf: 11, szam: 'VI.', cim: 'Számelmélet', allapot: 'terv', leiras: 'Tervezés alatt: a könyvtáros kutatásával indul.', allomasok: [], elmelet: [], szim: [] },
