@@ -142,11 +142,13 @@ SZ.reg('erotorveny',{cim:'A gravitációs erőtörvény',mount(el,c={},opt={}){c
   const lap=(R,kiem)=>{let q=poly([[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([u,v])=>pt(R,u,v)),kiem?C.hl:'#EEEDE9',C.ink,kiem?1.8:1.1,kiem?.75:.55);
    const N=Math.round(R);if(Math.abs(R-N)<0.02)for(let k=1;k<N;k++)q+=vonal(pt(R,-.5+k/N,-.5),pt(R,-.5+k/N,.5),C.ink,1)+vonal(pt(R,-.5,-.5+k/N),pt(R,.5,-.5+k/N),C.ink,1);return q;};
   [1,2,3].forEach(R=>{if(Math.abs(R-r)>0.02)el_.push([pt(R,0,0)[2],lap(R,false)]);});el_.push([pt(r,0,0)[2]-0.01,lap(r,true)]);
+  {let q='';for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const P_=pt(r,-.5+i/n,-.5+j/n);q+=`<circle cx="${P_[0].toFixed(1)}" cy="${P_[1].toFixed(1)}" r="4" fill="${C.a}" stroke="${C.ink}" stroke-width=".8"/>`;}
+   el_.push([pt(r,0,0)[2]-0.02,q]);}
   // a Föld: áll (a vetítésben mindig ugyanaz a kör), a gúla csúcsa a középpontjában
   el_.push([o[2],`<circle cx="${o[0]}" cy="${o[1]}" r="${(RF3*sc*o[3]).toFixed(1)}" fill="${C.wf}" stroke="${C.ink}" stroke-width="1.6"/>`+T(o[0],o[1]+5,'Föld',{s:13})]);
   s+=`<defs><clipPath id="${pre}c3"><rect x="${PX}" y="${PY}" width="${PW}" height="${PH}"/></clipPath></defs><g clip-path="url(#${pre}c3)">`;el_.sort((a,b)=>b[0]-a[0]).forEach(e=>s+=e[1]);
   [1,2,3].forEach(R=>{const p=pt(R,.5,-.5);s+=Qi(p[0]+6,p[1]+18,R===1?'r':R+'r',C.ink2,{s:16,i:0});});
-  s+='</g>'+T(PX+10,PY+PH-12,'húzd az ábrát: a gúla forog',{s:12,a:'start',c:C.ink2});
+  s+='</g>'+T(PX+10,PY+24,'a sárga felületet mindig '+(n+1)*(n+1)+' erővonal döfi át (piros pöttyök)',{s:15,a:'start',c:C.a,halo:1})+T(PX+10,PY+PH-12,'húzd az ábrát: a gúla forog',{s:12,a:'start',c:C.ink2});
   s+=`<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" fill="none" stroke="${C.ink}" stroke-width="1.25"/>`;
   // jobb oldal: egységnyi felületre jutó vonalak (az erő) a távolság függvényében
   const gx=x=>GX+(x-1)/2*GW,gy=v=>GY+GH-v*GH;

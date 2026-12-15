@@ -106,6 +106,21 @@ SZ.reg('muhold',{cim:'Műhold körpályán',mount(el,c,opt={}){const pre=opt.pre
  const set=h=>{$('mh').value=Math.round(kh(h));draw();};$('mp1').onclick=()=>set(420);$('mp2').onclick=()=>set(20200);$('mp3').onclick=()=>set(35786);
  bind(['mh'],draw);lp.start();return {stop(){lp.stop();}};}});
 
+/* ---------- F ∼ mM/r² (2026.12.15.): arányosság γ nélkül – m, M, r csúszkával, az erő a kiindulóhoz képest ---------- */
+SZ.reg('aranyos',{cim:'F ∼ mM/r²',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
+ SZ.UI(el,'Hányszorosára változik a vonzóerő?',[['am','m (az alma tömege, ×)',1,4,0.5,1],['aM','M (a Föld tömege, ×)',1,4,0.5,1],['ar','r (a távolság, ×)',1,3,0.5,1]],pre);
+ const x0=(v)=>fmt(v,v%1?1:0);
+ function draw(){const m_=S2('am'),M_=S2('aM'),r=S2('ar'),k=m_*M_/(r*r),W=640,H=330,y=150,X0=95,d=160*r*0.95,X1=X0+d;
+  const RM=42*Math.cbrt(M_),Rm=11*Math.cbrt(m_),L=Math.max(14,Math.min(230,60*Math.sqrt(k)));let s=SZ.DEFS;
+  s+=ln(X0,y+80,X1,y+80,C.ink2,1.2)+ln(X0,y+72,X0,y+88,C.ink2,1.2)+ln(X1,y+72,X1,y+88,C.ink2,1.2)+Qi((X0+X1)/2-30,y+108,'r',C.ink2,{s:20})+T((X0+X1)/2-14,y+106,'×'+x0(r),{s:17,a:'start',c:C.ink2});
+  s+=kor(X0,y,RM,C.wf)+Qi(X0-8,y+7,'M',C.ink,{s:22})+kor(X1,y,Rm,'#D6D5D1',1.4)+Qi(X1-6,y-Rm-10,'m',C.ink,{s:20});
+  s+=arrow(X1-Rm,y,X1-Rm-L,y,C.a,4)+arrow(X0+RM,y,X0+RM+L,y,C.a,4);
+  s+=Qi(X1-Rm-L/2-8,y-16,'F',C.a,{s:22})+Qi(X0+RM+L/2-8,y-16,'F',C.a,{s:22});
+  s+=Qi(330,48,'F',C.a,{s:30})+T(356,46,' = '+(k>=1?x0(Math.round(k*100)/100):fmt(k,2))+' × F₀',{s:28,a:'start',c:C.a,f:'STIX Two Text,serif'});
+  $('wf').innerHTML=svg(W,H,s);$('amo').textContent='×'+x0(m_);$('aMo').textContent='×'+x0(M_);$('aro').textContent='×'+x0(r);
+  $('wv').innerHTML=`<span>${x0(m_)} · ${x0(M_)} / ${x0(r)}² = <b style="padding:0">${fmt(k,k<1?3:2)}</b>-szeres erő</span>`;$('wr').innerHTML='';}
+ bind(['am','aM','ar'],draw);return {stop(){}};}});
+
 /* ---------- 5. Föld–Hold semleges pont ---------- */
 SZ.reg('semleges',{cim:'Föld–Hold semleges pont (Apollo)',mount(el,c,opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
  /* 2026.12.14. (2.): a gravitációs térerősség (N/kg) a Föld–Hold egyenesen; a függőleges tengely az eredő térerősség (fel: a Hold felé, le: a Föld felé).

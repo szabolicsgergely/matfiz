@@ -102,7 +102,7 @@ const aranyos=`<div class="cols half" style="align-items:center">
   <div class="big frag"><p>Newton III.: az alma ugyanakkora erővel vonzza a Földet, ezért ${m('F∼M')} is.</p></div>
   <div class="eq frag">${m('F∼\\f{m·M}{r^2}')} ⇒ ${m('F=γ\\f{m·M}{r^2}')}</div>
   <div class="big frag"><p>Mekkora a <b>γ</b>? Ehhez két ismert tömegű test vonzását kell megmérni.</p></div></div>
- <div class="abr" data-rajz="foldalma"></div></div>`;
+ <div class="szimdoboz" data-szim="aranyos"></div></div>`;
 const torveny=`<div class="cols half" style="align-items:center">
  <div><p class="kicker">Newton gravitációs törvénye</p>
   <div class="eq">${m('F=γ\\f{m_1·m_2}{r^2}')}</div>
