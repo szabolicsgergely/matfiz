@@ -79,7 +79,7 @@ BEMUTATO({
  <p>1) Ki vonzza nagyobb erővel a másikat: a Föld az almát vagy az alma a Földet? → <b>B, egyforma</b> (Newton III.).</p>
  <p>2) Cavendish: 1,5·10⁻⁷ N, mindkét tömeg kétszeres → <b>C, 6·10⁻⁷ N</b>.</p>
  <p>3) Űrhajó 10 000 km-re, kétszer olyan messze, közben fél tömeg → <b>D, a nyolcadára</b>.</p>`},
-/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',kep:'bemutatok/kep/newton-agyu.svg',kepcim:'Newton ágyúja (ábra: Brian Brondel, CC BY-SA 3.0)',cfg:{v:6,h:9,sl:['kv','kh','ka'],gombok:[],savok:['be','fo'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
+/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',cfg:{v:6,h:9,sl:['kv','kh','ka'],gombok:[],savok:['be','fo'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
  tabla:tabla('N1','','L'),
  szoveg:'<p>Newton gondolatkísérlete: a Mount Everest csúcsáról (8,8 km) vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs (<i>g</i> = 10 m/s², <i>R</i> = 6400 km).</p>',
  kerdes:['Mekkora sebességgel kell kilőni, hogy körbeessen a Földön?','Mennyi idő múlva találja el hátulról az ágyút?','<b>Dönts!</b> Egy kétszer nehezebb golyót nagyobb sebességgel kell kilőni?'],
@@ -130,12 +130,12 @@ BEMUTATO({
  <p>c) <i>r</i>³ = γ<i>MT</i>²/4π²: a) <i>r</i> ≈ 16 800 km → <b><i>h</i> ≈ 10 400 km</b>; b) <i>r</i> ≈ 26 600 km → <b><i>h</i> ≈ 20 200 km</b> (épp a GPS magassága). (Pontozás: 2 + 2 + 8 pont.)</p>
  <p><b>Dönts (ráadás):</b> melyiket olcsóbb feljuttatni? Az a)-t: alacsonyabban kering, és a Föld forgása is segít.</p>
  <p><b>Szim:</b> felülnézet, „A Földhöz képest”: az érettségi a) és b) gombbal a műhold 8 óránként ér ugyanoda (kiolvasás: „a Földhöz képest egy kör”). A „Földhöz képest” gombot kikapcsolva az álló csillagokhoz képest 6 h, illetve 12 h.</p>`},
-/* csoportos */ {fej:'Csoportos feladatok',tipus:'html',lista:'Csoportos feladatmegoldás (A–F)',tabla:tabla('E','O','R'),
+/* csoportos */ {fej:'Csoportos feladatok',tipus:'html',lista:'Csoportos feladatmegoldás (A–E)',tabla:tabla('E','O','R'),
  html:`<div style="display:flex;align-items:center;gap:4vw;height:100%">${QR('width:min(62vh,40vw);height:auto;display:block;background:#fff')}
- <div style="font:26px Arimo,Arial,sans-serif;line-height:1.5"><p>A · Lebegés az ISS-en</p><p>B · Parabolarepülés</p><p>C · A nehezebb műhold</p><p>D · Magasabb pálya = gyorsabb?</p><p>E · Hogyan jut fel a rakéta?</p><p>F · Forgó űrállomás</p>
+ <div style="font:26px Arimo,Arial,sans-serif;line-height:1.5"><p>A · Lebegés az ISS-en</p><p>B · A nehezebb műhold</p><p>C · Magasabb pálya = gyorsabb?</p><p>D · Hogyan jut fel a rakéta?</p><p>E · Forgó űrállomás</p>
  <p style="margin-top:.8em"><b>Füzetbe dolgozzatok! Mindent számoljatok ki, a szimulációval csak ellenőrizzetek.</b></p></div></div>`,
- jegyzet:`<p><b>56–80′.</b> 4 csoport × 3 fő; csoportonként 2 feladat (pl. A+B, C+D, E+F, B+F). A lecke minden részkérdésénél Segítség és Ellenőrzés gomb. A végén 1–1 csoport bemutatja a döntését (tévképzetek: „nincs gravitáció”, „magasan vannak, ezért lebegnek”, „a nehezebb gyorsabb”, „magasabban gyorsabb”, „kozmikus sebességgel lövik ki”).</p>
- <p><b>Házi:</b> a KG4 lecke befejezése; bónusz ★: Verne ágyúja (v₂), Ki a Naprendszerből (v₃), súlyos és tehetetlen tömeg (Eötvös), kettőscsillag.</p>`},
+ jegyzet:`<p><b>56–80′.</b> 4 csoport × 3 fő; csoportonként 2 feladat (pl. A+B, C+D, A+E, B+D). A lecke minden részkérdésénél Segítség és Ellenőrzés gomb. A végén 1–1 csoport bemutatja a döntését (tévképzetek: „nincs gravitáció”, „magasan vannak, ezért lebegnek”, „a nehezebb gyorsabb”, „magasabban gyorsabb”, „kozmikus sebességgel lövik ki”).</p>
+ <p><b>Házi:</b> a KG4 lecke befejezése; bónusz ★: kettőscsillag, SpinLaunch, Verne ágyúja (v₂), Ki a Naprendszerből (v₃).</p>`},
 /* összefoglaló */ {fej:'Összefoglalás',tipus:'html',lista:'Összefoglalás',tabla:tabla('O','','T'),
  html:`<p class="kicker">Összefoglaló ábra</p><h2>Körpályák és súlytalanság</h2>
  <div class="cols half"><div class="big"><p>${m('v_1=\\sq{gR}≈8')} km/s – körpálya a felszín közelében</p><p class="frag">Körpálya: ${m('v=\\sq{γ\\f{M}{r}}')} – magasabban lassabban</p><p class="frag">${m('v_2≈11,2')} km/s – nem tér vissza</p></div>

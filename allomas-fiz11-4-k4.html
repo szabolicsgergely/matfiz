@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KG4 – Kozmikus sebességek és súlytalanság</title>
-<meta name="claude:search" content="Interaktív emelt szintű fizika feladatok a kozmikus sebességekhez: Newton ágyúja, az ISS pályája, geostacionárius műhold, egyenlítői műhold (érettségi), súlytalanság repülőgépen, forgó űrállomás, rakétaindítás; bónusz: Verne ágyúja, New Horizons, súlyos és tehetetlen tömeg, kettőscsillag.">
+<meta name="claude:search" content="Interaktív emelt szintű fizika feladatok a kozmikus sebességekhez: Newton ágyúja, az ISS pályája, geostacionárius műhold, egyenlítői műhold (érettségi), csoportos feladatok (ISS, nehezebb műhold, magasabb pálya, rakéta, forgó űrállomás); bónusz: kettőscsillag, SpinLaunch, Verne ágyúja, ki a Naprendszerből.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -32,6 +32,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1F4E8C;outline-offset:2px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.frac>span:last-child{padding:0 .2em}
+/* 2026.12.16.: gyökjel – a szára a kifejezés magasságáig nyúlik */
+.gy{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .04em}.gyj{flex:none;width:.6em;height:auto;overflow:visible;margin-right:-1px}.sq{border-top:1.3px solid currentColor;padding:.05em .1em 0 .06em;display:inline-flex;align-items:center}
+
 .eq{font-family:"STIX Two Text","Cambria Math",serif;font-size:19px;margin:.45em 0 .45em 1.2em}
 .plate{border:1.25px solid #1C1C1C}.plate svg{display:block;width:100%;height:auto}
 .cap{font-weight:700;font-size:15px;margin:.35em 0 0}
@@ -71,7 +74,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:22px 0 8px;text-wrap
 <header class="head">
  <div class="run"><span><a class="back" href="index.html#tema-fiz11-4">← IV. Körmozgás és gravitáció</a> · KG4 · Kozmikus sebességek</span><span class="k" id="prog"></span></div>
  <h1>Kozmikus sebességek és súlytalanság</h1>
- <details class="hogyan" id="hogyan"><summary>Ugyanaz a feladatsor, mint a nyomtatott lapon · kattints egy feladatra a megoldáshoz · ★ = bónusz · <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Kattints a feladatra: a részkérdések alatt beírhatod az eredményeidet, ha elakadsz, kérj segítséget. Ha megvan a megoldás, jön a szimuláció és néhány kérdés. Órán annyit oldunk meg, amennyi belefér, a többit otthon fejezd be. A csoportos feladatoknál (5–10.) dolgozz a füzetbe: mindent számolj ki, a szimulációval csak ellenőrizz! Kötelező minden feladat, ami nem bónusz (★): 1–10.</p></details>
+ <details class="hogyan" id="hogyan"><summary>Ugyanaz a feladatsor, mint a nyomtatott lapon · kattints egy feladatra a megoldáshoz · ★ = bónusz · <span class="hm">Hogyan működik?</span></summary><p class="lead">Oldd meg a feladatot a füzetedben, mint egy dolgozatban! Kattints a feladatra: a részkérdések alatt beírhatod az eredményeidet, ha elakadsz, kérj segítséget. Ha megvan a megoldás, jön a szimuláció és néhány kérdés. Órán annyit oldunk meg, amennyi belefér, a többit otthon fejezd be. A csoportos feladatoknál (5–9.) dolgozz a füzetbe: mindent számolj ki, a szimulációval csak ellenőrizz! Kötelező minden feladat, ami nem bónusz (★): 1–9.</p></details>
  <script>try{const k='rf-hogyan-fiz11-4-k4',d=document.getElementById('hogyan');if(!localStorage.getItem(k))d.open=true;localStorage.setItem(k,'1')}catch(e){}</script>
  <div class="ctl noprint" id="gyak" hidden></div>
  
@@ -157,12 +160,12 @@ const shape=(svgShape)=>`<g transform="translate(1.6 1.1)" fill-opacity="1">${sv
 const disc=(cx,cy,r,f)=>shape({fill:`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/>`,r:`<circle cx="${cx}" cy="${cy}" r="${r}"/>`,o:`<circle cx="${cx}" cy="${cy}" r="${r}"/>`});
 
 /* ================= FELADATOK ================= */
-const fm=x=>{let p;do{p=x;x=x.replace(/\\f\{([^{}]*)\}\{([^{}]*)\}/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\\s\{([^{}]*)\}/g,'√<span style="border-top:1px solid">$1</span>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');}while(x!==p);return x.replace(/\^(\d)/g,'<sup>$1</sup>');};
+const fm=x=>{let p;do{p=x;x=x.replace(/\\f\{([^{}]*)\}\{([^{}]*)\}/g,'<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\\s\{([^{}]*)\}/g,'<span class="gy"><svg class="gyj" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L6 19.2 L10 0.4" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="sq">$1</span></span>').replace(/_\{([^{}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>');}while(x!==p);return x.replace(/\^(\d)/g,'<sup>$1</sup>');};
 const M=s=>s.replace(/\[\[([\s\S]+?)\]\]/g,(_,x)=>'<span class="eqi">'+fm(x)+'</span>');
 const YN=['Igen','Nem'];
 const TASKS=[
 /* ---------- ÓRÁN, frontális (1–4) ---------- */
-{id:1,grp:'Órán',title:'Newton ágyúja',level:7,kep:'bemutatok/kep/newton-agyu.svg',kepcim:'Newton ágyúja (ábra: Brian Brondel, CC BY-SA 3.0)',
+{id:1,grp:'Órán',title:'Newton ágyúja',level:7,
  text:`<p>Newton gondolatkísérlete: a Mount Everest csúcsáról (8,8 km) vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs; <i>g</i> = 10 m/s², <i>R</i> = 6400 km.</p>`,
  parts:[
   {q:'Mekkora sebességgel kell kilőni, hogy körbeessen a Földön?',unit:'km/s',ans:8,tol:.02,wrong:[[7900,8100,'Ez m/s-ban jó – km/s-ban kérdezzük.']],sol:M(String.raw`<p>h = 8,8 km ≪ R, ezért r ≈ R. Körpályán a gravitáció adja a centripetális erőt: [[mg = m\f{v^2}{R}]] ⇒ [[v_{1} = \s{gR} = \s{10 · 6,4·10^{6}} m/s = 8000 m/s = 8 km/s]] – ez az <b>első kozmikus sebesség</b>.</p>`)},
@@ -209,7 +212,7 @@ const TASKS=[
  widget:'palyak',cfg:{p:'er_a',gombok:['er_a','er_b','geo'],foldhoz:true,felul:true},
  quiz:[{q:'Az érettségi a) és b) gombbal figyeld a kiolvasást! Mennyi idő alatt ér a műhold a Földhöz képest ugyanoda?',opts:['6 óra, illetve 12 óra','mindkettőnél 8 óra','24 óra'],ok:1,exp:'A Földhöz képest mindkettő 8 óránként ér ugyanoda – ez a feladat adata.'},
   {q:'Kapcsold ki „A Földhöz képest” nézetet! Mennyi az a) műhold keringési ideje az álló csillagokhoz képest?',opts:['8 óra','6 óra','12 óra'],ok:1,exp:'Az álló csillagokhoz képest a keringési idő 6 óra; a Földhöz képest 8 óra, mert közben a Föld is elfordul.'}]},
-/* ---------- CSOPORTOS (A–F) ---------- */
+/* ---------- CSOPORTOS (A–E) ---------- */
 {id:5,grp:'Órán',title:'A · Lebegés az ISS-en',level:7,kep:'bemutatok/kep/iss.jpg',kepcim:'A Nemzetközi Űrállomás (ISS)',
  text:`<p>Az ISS 400 km magasan, körpályán kering. Egy 80 kg-os űrhajós lebeg a fedélzetén. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, γ<i>M</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s²)</p>`,
  parts:[
@@ -223,20 +226,7 @@ const TASKS=[
  widget:'sulytalan',cfg:{mod:'iss'},
  quiz:[{q:'Nézd a gyorsulásokat! Mekkora az ISS és az űrhajós gyorsulása?',opts:['az ISS-é 8,9 m/s², az űrhajósé 0','mindkettőé 8,9 m/s², a Föld felé','mindkettőé 0, mert lebegnek'],ok:1,exp:'Mindkettő ugyanazzal a gyorsulással esik a Föld felé – ezért nem nyomja az űrhajós a mérleget.'},
   {q:'Kapcsold be a sebességet is! Miért nem esik le az ISS, ha a Föld felé gyorsul?',opts:['mert nincs rá ható erő','mert közben nagy (7,7 km/s) vízszintes sebességgel halad, így körbeesik a Földet','mert a napelemek tartják'],ok:1,exp:'Esik – csak közben annyit halad oldalra, hogy a Föld felszíne „elgörbül” alóla: körbeesik.'}]},
-{id:6,grp:'Órán',title:'B · Súlytalanság repülőgépen',level:7,
- text:`<p>A súlytalansági repülésen a gép 45°-os emelkedésben, 141 m/s sebességnél a hajtóművek tolóerejét éppen a légellenállásnyira csökkenti: ettől kezdve úgy repül, mint egy elhajított kő (ferde hajítás). A súlytalanság addig tart, amíg a gép 45°-ban lefelé nem halad. (<i>g</i> = 10 m/s²)</p>`,
- parts:[
-  {q:'Mekkora a gép sebességének függőleges összetevője a parabola elején?',unit:'m/s',ans:100,tol:.02,sol:M(String.raw`<p>[[v_{y} = v · sin 45° = 141 · 0,707 m/s ≈ 100 m/s]]; a vízszintes összetevő ugyanennyi: [[v_{x} ≈ 100 m/s]].</p>`)},
-  {q:'Mennyi ideig tart a súlytalanság?',unit:'s',ans:20,tol:.03,sol:M(String.raw`<p>A függőleges sebesség +100 m/s-ról −100 m/s-ra változik [[g]] gyorsulással: [[t = \f{200}{10} s = 20 s]].</p>`)},
-  {q:'Mennyit emelkedik a gép a parabola tetejéig?',unit:'m',ans:500,tol:.03,sol:M(String.raw`<p>[[h = \f{v_{y}^2}{2g} = \f{100^2}{20} m = 500 m]]</p>`)},
-  {q:'Mekkora a gép sebessége a parabola tetején?',unit:'m/s',ans:100,tol:.03,sol:'<p>A tetején csak a vízszintes összetevő marad: <b>100 m/s</b>.</p>'},
-  {q:'A parabola előtt és után a gép erősen kanyarodik: a padló az utasokat a nehézségi erő 1,8-szeresével nyomja. Mekkora ekkor egy 70 kg-os utas súlya?',unit:'N',ans:1260,tol:.02,sol:M(String.raw`<p>A súly az az erő, amellyel az utas a padlót nyomja – ez ugyanakkora, mint amivel a padló őt: [[G = 1,8 · mg = 1,8 · 700 N = 1260 N]].</p>`)},
-  {q:'<b>Dönts!</b> A parabola első felében a gép felfelé halad. Súlytalanok ekkor is az utasok?',choice:['Igen','Nem, csak lefelé haladva'],ok:0,sol:'<p><b>Igen</b>: a súlytalansághoz nem az kell, hogy lefelé haladjanak, hanem hogy csak a gravitáció hasson – a gép és az utas ugyanúgy, <i>g</i> gyorsulással mozog (mint egy feldobott labda: felfelé is „esik”).</p>'}],
- hints:[['1. Felbontás','[[v_{x} = v cos 45°]], [[v_{y} = v sin 45°]]'],['2. Idő','Függőlegesen: +100 m/s-ról −100 m/s-ra, 10 m/s² lassulással.'],['3. Súly','A súly az az erő, amellyel a test nyomja az alátámasztást.']].map(([a,b])=>[a,M(b)]),
- widget:'sulytalan',cfg:{mod:'repulo'},
- quiz:[{q:'Figyeld a mérleget! Mit mutat, miközben a gép a parabola első felén még felfelé halad?',opts:['1260 N-t','700 N-t','0-t'],ok:2,exp:'A parabolán végig csak a gravitáció hat a gépre és az utasra is: mindkettő g-vel gyorsul lefelé, akkor is, ha még felfelé halad.'},
-  {q:'Mekkora a gép gyorsulása a felhúzás alján?',opts:['0','8 m/s², felfelé','10 m/s², lefelé'],ok:1,exp:'A gép köríven fordul felfelé: a gyorsulása 8 m/s², felfelé. A padló ezért a nehézségi erő 1,8-szeresével nyomja az utast.'}]},
-{id:7,grp:'Órán',title:'C · A nehezebb műhold',level:7,kep:'bemutatok/kep/oco2.jpg',kepcim:'Az OCO-2 (NASA); a Terra ugyanezen a pályán',
+{id:6,grp:'Órán',title:'B · A nehezebb műhold',level:7,
  text:`<p>Az OCO-2 (kb. 500 kg) és a Terra (kb. 5 t) műhold ugyanazon a 700 km magas körpályán kering, néhány perc távolságra egymás mögött. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, γ<i>M</i> = 4,1·10¹⁴ m³/s²)</p>`,
  parts:[
   {q:'Mekkora a gravitációs térerősség a pályán?',unit:'N/kg',ans:8.13,tol:.02,sol:M(String.raw`<p>[[r = 7100 km]], [[g = 10 · (\f{6400}{7100})^2 ≈ 8,1 N/kg]]</p>`)},
@@ -248,7 +238,7 @@ const TASKS=[
  hints:[['1. Sugár','r = R + h = 7100 km.'],['2. Gyorsulás','[[a = \\f{F}{m} = γ\\f{M}{r^2}]] – a műhold tömege kiesik.'],['3. Energia','Mozgási energia: [[\\f{1}{2}mv^2]].']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:7.6,h:700,m:500,sl:['kv','kh','km'],gombok:['v1']},
  quiz:[{q:'Változtasd a tömeget 500 kg és 5 t között! Mi változik a szimulációban?',opts:['a pálya','a keringési idő','az erő és az energia'],ok:2,exp:'A pályát és az időt a tömeg nem befolyásolja.'}]},
-{id:8,grp:'Órán',title:'D · Magasabb pálya = gyorsabb?',level:7,kep:'bemutatok/kep/gps.jpg',kepcim:'GPS-műhold (NASA)',
+{id:7,grp:'Órán',title:'C · Magasabb pálya = gyorsabb?',level:7,
  text:`<p><b>„A magasabb pályán keringő műholdnak nagyobb kört kell befutnia, ezért gyorsabban kell mennie.”</b></p><p>Mielőtt számolsz, írd le a füzetedbe a hipotézisedet, indoklással! (γ<i>M</i> = 4,1·10¹⁴ m³/s², <i>R</i> = 6400 km; ISS: 400 km, GPS: 20 200 km magasan, Hold: 384 000 km-re a Föld középpontjától)</p>`,
  parts:[
   {q:'Hipotézis: magasabb pályán a keringési sebesség…',hip:1,choice:['nagyobb','ugyanakkora','kisebb'],ok:2,sol:'<p>Rögzítetted. Most számolj – az utolsó kérdésnél kiderül, igazad volt-e.</p>'},
@@ -261,7 +251,7 @@ const TASKS=[
  hints:[['1. Sebesség','[[v = \\s{\\f{γM}{r}}]], ahol r a Föld középpontjától mért távolság.'],['2. Arány','Ha r négyszeres, √r kétszeres.']].map(([a,b])=>[a,M(b)]),
  widget:'palyak',cfg:{p:'iss',gombok:['iss','maszat','gps','geo']},
  quiz:[{q:'A szimulációban válts ISS → GPS → geostacionárius pályára! A kiolvasott sebesség…',opts:['nő','csökken','nem változik'],ok:1,exp:'v = √(γM/r): nagyobb sugárnál kisebb a körpályasebesség (7,7 → 3,9 → 3,1 km/s).'}]},
-{id:9,grp:'Órán',title:'E · Hogyan jut fel a rakéta?',level:7,kep:'bemutatok/kep/falcon9-start.jpg',kepcim:'Falcon 9 indítása (NASA)',
+{id:8,grp:'Órán',title:'D · Hogyan jut fel a rakéta?',level:7,
  text:`<p><b>„Ha a rakétát nem kozmikus sebességgel lövik ki, akkor hogyan jut ki az űrbe?”</b> Egy rakéta 400 km magas, 7,8 km/s sebességű körpályára állít egy űrhajót. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km)</p>`,
  parts:[
   {q:'Mi lenne, ha a talajon már 8 km/s-mal indulna?',choice:['semmi gond','a sűrű levegő lefékezné és felhevítené','gyorsabban érne fel'],ok:1,sol:'<p>A sűrű alsó légkörben ekkora sebességnél a légellenállás óriási: a test lefékeződne és felhevülne. Ezért indul a rakéta lassan és függőlegesen.</p>'},
@@ -273,7 +263,7 @@ const TASKS=[
  hints:[['1. Idő','Egyenletes gyorsulás: v = a·t.'],['2. Ülés','Newton II. az űrhajósra: [[F_{ülés} − mg = ma]].'],['3. Forgás','Az Egyenlítő 24 óra alatt 2πR utat tesz meg.']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:2.75,h:0,a:90,sl:['kv','ka','kh'],gombok:['v1','iss','fel']},
  quiz:[{q:'Lőj a felszínről függőlegesen (90°) 2,75 km/s-mal! Mi történik?',opts:['pályára áll','kb. 400 km-re felér, majd visszaesik','elszökik'],ok:1,exp:'Függőleges lövéssel nem lesz körpálya: a vízszintes sebesség hiányzik.'}]},
-{id:10,grp:'Órán',title:'F · Forgó űrállomás',level:8,
+{id:9,grp:'Órán',title:'E · Forgó űrállomás',level:8,
  text:`<p>Hosszú űrutazáson a súlytalanság árt a szervezetnek. Ötlet: egy <i>r</i> = 250 m sugarú, gyűrű alakú űrállomás forog a tengelye körül, a gyűrű belső oldalán (a „padlón”) állók így súlyt éreznek. Azt szeretnénk, hogy a súlyuk akkora legyen, mint a Földön (<i>g</i> = 10 m/s²).</p>`,
  parts:[
   {q:'Mekkora szögsebességgel kell forognia?',unit:'1/s',ans:0.2,tol:.02,sol:M(String.raw`<p>A padló adja a centripetális erőt: [[mω^2 r = mg]] ⇒ [[ω = \s{\f{g}{r}} = \s{\f{10}{250}} \f{1}{s} = 0,2 \f{1}{s}]]</p>`)},
@@ -284,8 +274,31 @@ const TASKS=[
   {q:'<b>Dönts!</b> Az ember kb. 2 fordulat/perc felett szédül. Építsünk inkább 50 m sugarú állomást?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: 4,3 fordulat/perc túl sok, az utasok szédülnének. Ezért kell a nagy (több száz méteres) sugár – ilyen állomás még nem épült.</p>'}],
  hints:[['1. Centripetális erő','A padló nyomóereje adja a centripetális erőt; ez legyen mg: [[mω^2 r = mg]].'],['2. Fordulatszám','[[n = \\f{ω}{2π}]] (1/s-ban), percenként 60-szor ennyi.']].map(([a,b])=>[a,M(b)]),
  quiz:[]},
-/* ---------- BÓNUSZ ★ (otthoni felfedeztető) ---------- */
-{id:11,grp:'Bónusz',title:'Verne ágyúja – a második kozmikus sebesség',level:8,kep:'bemutatok/kep/verne-sulytalansag.jpg',kepcim:'Verne: Utazás a Hold körül (1869)',
+/* ---------- BÓNUSZ ★ (otthoni) ---------- */
+{id:10,grp:'Bónusz',title:'Kettőscsillag',level:9,
+ text:`<p>Két csillag (<i>m</i>₁ = 2·10³⁰ kg, kb. a Nap tömege, és <i>m</i>₂ = 6·10³⁰ kg) egymástól <i>d</i> = 6·10¹¹ m-re (4 CsE) a közös tömegközéppontjuk körül körpályán kering. (γ = 6,67·10⁻¹¹ N·m²/kg², 1 év = 3,156·10⁷ s; JEE Advanced 2010 alapján)</p>`,
+ parts:[
+  {q:'Milyen messze van a közös tömegközéppont a kisebb csillagtól?',unit:'m',ans:4.5e11,tol:.02,sol:M(String.raw`<p>[[m_{1}r_{1} = m_{2}r_{2}]], [[r_{1} + r_{2} = d]] ⇒ [[r_{1} = d\f{m_{2}}{m_{1}+m_{2}} = 4,5·10^{11} m]], [[r_{2} = 1,5·10^{11} m]]</p>`)},
+  {q:'Mekkora erővel vonzzák egymást?',unit:'N',ans:2.22e27,tol:.03,sol:M(String.raw`<p>[[F = γ\f{m_{1}m_{2}}{d^2} = 6,67·10^{−11} · \f{1,2·10^{61}}{3,6·10^{23}} N ≈ 2,2·10^{27} N]]</p>`)},
+  {q:'Mennyi a keringési idő? (A két csillag szögsebessége egyenlő.)',unit:'év',ans:4.0,tol:.02,sol:M(String.raw`<p>[[F = m_{2}ω^2 r_{2}]] ⇒ [[ω^2 = \f{γ(m_{1}+m_{2})}{d^3}]], [[T = 2π\s{\f{d^3}{γ(m_{1}+m_{2})}} ≈ 1,26·10^{8} s ≈ 4,0 év]]</p>`)},
+  {q:'Mekkora a kisebb csillag sebessége?',unit:'km/s',ans:22.4,tol:.03,sol:M(String.raw`<p>[[v_{1} = ωr_{1} = \f{2π · 4,5·10^{11}}{1,26·10^{8}} m/s ≈ 22 km/s]]; a nagyobbé 7,5 km/s.</p>`)},
+  {q:'<b>Dönts!</b> A nagyobb csillag ugyanakkora sugarú körön mozog, mint a Föld a Nap körül (1,5·10¹¹ m). Egy év alatt tesz meg egy kört?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>, 4 év alatt: a vonzóerőt a csillagok 6·10¹¹ m-es távolsága szabja meg, nem a kör sugara. (JEE: T = n·T<sub>Föld</sub>, n² = 4³/4 = 16 ⇒ n = 4.)</p>'}],
+ hints:[['1. Tömegközéppont','[[m_{1}r_{1} = m_{2}r_{2}]]'],['2. Keringés','Mindkét csillagra ugyanaz a vonzóerő hat, ez adja a centripetális erőt: [[F = m_{2}ω^2 r_{2}]].']].map(([a,b])=>[a,M(b)]),
+ widget:'kettos',cfg:{m1:2,m2:6,d:6},
+ quiz:[{q:'Kétszerezd meg a távolságot! A keringési idő…',opts:['kétszeres','négyszeres','kb. 2,8-szoros (2√2)'],ok:2,exp:'T ∼ d^{3/2}: 2^{1,5} ≈ 2,83.'}]},
+{id:11,grp:'Bónusz',title:'SpinLaunch – kilövés parittyával',level:8,
+ text:`<p>A SpinLaunch cég vákuumkamrában forgó, <i>r</i> = 50 m sugarú karral pörgetné fel a 200 kg-os kis rakétát, majd elengedné: 2 km/s sebességgel repülne ki. Kb. 60 km magasan begyújtja a hajtóművét, és onnan áll pályára 400 km magasan, 7,8 km/s sebességgel. (<i>g</i> = 10 m/s²)</p>`,
+ parts:[
+  {q:'Hány fordulatot tesz a kar percenként az elengedés pillanatában?',unit:'1/perc',ans:382,tol:.03,sol:M(String.raw`<p>[[ω = \f{v}{r} = \f{2000}{50} \f{1}{s} = 40 \f{1}{s}]], [[n = \f{ω}{2π} · 60 ≈ 382 \f{1}{perc}]] – másodpercenként több mint 6 fordulat.</p>`)},
+  {q:'A gravitációs gyorsulás hányszorosa a rakéta gyorsulása a kar végén?',unit:'-szoros',ans:8000,tol:.03,sol:M(String.raw`<p>[[a_{cp} = \f{v^2}{r} = \f{(2000)^2}{50} \f{m}{s^2} = 80 000 \f{m}{s^2}]] = 8000 g – ezt csak különlegesen erős szerkezet bírja ki, ember nem utazhat így.</p>`)},
+  {q:'Mekkora mozgási energiát kap a rakéta az elengedéskor?',unit:'J',ans:4e8,tol:.03,sol:M(String.raw`<p>[[E = \f{1}{2}mv^2 = \f{1}{2} · 200 · (2000)^2 J = 4·10^{8} J]]</p>`)},
+  {q:'Becsüld meg <i>mgh</i>-val: mennyi energia kell összesen ahhoz, hogy a 200 kg-os rakomány 400 km magasan 7,8 km/s-mal keringjen?',unit:'J',ans:6.88e9,tol:.04,sol:M(String.raw`<p>[[mgh = 200 · 10 · 4·10^{5} J = 8·10^{8} J]], [[\f{1}{2}mv^2 = \f{1}{2} · 200 · (7800)^2 J ≈ 6,1·10^{9} J]], összesen [[≈ 6,9·10^{9} J]].</p>`)},
+  {q:'Ha a teljes energiát egy elektromos hajítógép adná 40%-os hatásfokkal, hány kWh elektromos energia kellene?',unit:'kWh',ans:4780,tol:.04,wrong:[[1850,2000,'Ez a felhasznált energia 40%-a – a hatásfok miatt több kell, nem kevesebb!']],sol:M(String.raw`<p>[[E_{el} = \f{6,9·10^{9} J}{0,4} ≈ 1,7·10^{10} J]]; [[1 kWh = 3,6·10^{6} J]] ⇒ [[≈ 4800 kWh]] – egy háztartás kb. két évi áramfogyasztása.</p>`)},
+  {q:'<b>Dönts!</b> A SpinLaunch a pályasebesség kb. negyedét (2 km/s a 7,8-ból) adja. Megspórolja ezzel a szükséges energia negyedét is?',choice:['Igen','Nem'],ok:1,sol:M(String.raw`<p><b>Nem</b>: a mozgási energia a sebesség négyzetével nő: [[(\f{2}{7,8})^2 ≈ 0,066]], a kilövés a szükséges energiának csak kb. 6%-át adja (4·10⁸ J a 6,9·10⁹ J-ból). A nagy részét továbbra is a rakéta hajtóművének kell fedeznie.</p>`)}],
+ hints:[['1. Forgás','[[ω = \\f{v}{r}]], a fordulatszám [[n = \\f{ω}{2π}]] (1/s-ban), percenként 60-szor ennyi.'],['2. Gyorsulás','[[a_{cp} = \\f{v^2}{r}]]'],['3. Energia','Emelés (h ≪ R): [[mgh]], gyorsítás: [[\\f{1}{2}mv^2]]; a hatásfok: [[η = \\f{E_{hasznos}}{E_{összes}}]].']].map(([a,b])=>[a,M(b)]),
+ widget:'kozmikus',cfg:{v:2,h:0,a:60,sl:['kv','ka','kh'],gombok:['v1','iss','fel']},
+ quiz:[{q:'Lőj a felszínről 2 km/s-mal, 60°-os szögben! Mi történik a rakétával, ha nem gyújtja be a hajtóművét?',opts:['pályára áll','kb. 150 km-re felér, majd visszaesik','elhagyja a Földet'],ok:1,exp:'2 km/s messze van a körpályához szükséges 7,8 km/s-tól: a rakéta visszaesne. Ezért kell a hajtómű.'}]},
+{id:12,grp:'Bónusz',title:'Verne ágyúja – a második kozmikus sebesség',level:8,kep:'bemutatok/kep/verne.jpg',kepcim:'Jules Verne: Utazás a Holdba (1865)',
  text:`<p>Jules Verne regényében (1865) egy 270 m hosszú ágyúcső lövi ki az utasokat szállító, kb. 1 t-s lövedéket a Hold felé. Mekkora sebességgel kell indulnia, hogy ne essen vissza? (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, légellenállás nincs.) Fedezd fel a szimulációval: a munka az <i>F</i>–<i>r</i> grafikon alatti terület.</p>`,
  parts:[
   {q:'Mennyi munka kellene a lövedék felemeléséhez 6400 km magasra <i>mgh</i>-val számolva?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>[[mgh = 1000 · 10 · 6,4·10^{6} J = 6,4·10^{10} J]]</p>`)},
@@ -297,7 +310,7 @@ const TASKS=[
  hints:[['1. Terület','A munka az F–r grafikon alatti terület; a szimulációban zöld.'],['2. A végtelenig','2R-ig 0,5 mgR, 10R-ig 0,9 mgR, 100R-ig 0,99 mgR – hová tart?'],['3. Csőben','Egyenletes gyorsulás: [[v^2 = 2as]].']].map(([a,b])=>[a,M(b)]),
  widget:'utszamito',cfg:{m:1000,mod:'vegtelen',lr:0.3},
  quiz:[{q:'Húzd a távolság-csúszkát a végére! Mihez közelít a munka?',opts:['végtelen nagy lesz','mgR-hez','0-hoz'],ok:1,exp:'Messze az erő már olyan kicsi, hogy a terület alig nő: a végtelenig összesen mgR.'}]},
-{id:12,grp:'Bónusz',title:'Ki a Naprendszerből – a harmadik kozmikus sebesség',level:9,kep:'bemutatok/kep/new-horizons-palya.jpg',kepcim:'A New Horizons pályája (NASA)',
+{id:13,grp:'Bónusz',title:'Ki a Naprendszerből – a harmadik kozmikus sebesség',level:9,
  text:`<p>A New Horizons szonda 16,26 km/s-mal hagyta el a Földet (2006, a valaha volt leggyorsabb kilövés). A Föld 1,5·10¹¹ m sugarú körpályán 1 év (3,15·10⁷ s) alatt kerüli meg a Napot. A Föld felszínéről a szökési sebesség 11,3 km/s.</p>`,
  parts:[
   {q:'Mekkora a Föld keringési sebessége?',unit:'km/s',ans:29.9,tol:.02,sol:M(String.raw`<p>[[v_{F} = \f{2πr}{T} = \f{2π · 1,5·10^{11}}{3,15·10^{7}} m/s ≈ 30 km/s]]</p>`)},
@@ -308,28 +321,7 @@ const TASKS=[
   {q:'<b>Dönts!</b> Elég lenne a 16,26 km/s, ha a szonda a Föld felszínéről indulna?',choice:['Igen','Nem'],ok:1,sol:'<p>16,26 &lt; 16,7 – a felszínről indulva <b>nem</b>. A valóságban a rakéta hajtóműve sok száz km magasan állt le, ahol a szökési sebesség kisebb: ott épp elég volt.</p>'}],
  hints:[['1. Szökés','A szökési sebesség mindig √2-szerese az ugyanott érvényes körpályasebességnek.'],['2. Energia','A felszínről indulva előbb a Föld vonzásából kell kiszabadulni (½v₂²), és utána még maradjon ½v∞².']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:16.26,h:0,nap:true,sl:['kv'],gombok:['v3']},
- quiz:[{q:'A Naprendszer-nézetben lőj 16,26 km/s-mal, majd a v₃ gombbal! Mi a különbség?',opts:['16,26-tal a Nap foglya marad, v₃-mal kiszökik','mindkettővel kiszökik','egyikkel sem szökik ki'],ok:0,exp:'A szimuláció a felszínről indít: ott 16,7 km/s kell.'}]},
-{id:13,grp:'Bónusz',title:'Súlyos és tehetetlen tömeg',level:9,
- text:`<p>A tömeg két törvényben is szerepel: <i>F</i> = γ<i>Mm</i>/<i>r</i>² mutatja, mennyire vonzza a Föld a testet (<b>súlyos tömeg</b>), <i>F</i> = <i>ma</i> pedig, mennyire nehéz gyorsítani (<b>tehetetlen tömeg</b>). Miért ugyanaz a kettő? Eötvös Loránd torziós ingával 10⁻⁸ pontossággal kimutatta, hogy egyenlők. (<i>g</i> = 10 m/s²)</p>`,
- parts:[
-  {q:'Ha a súlyos és a tehetetlen tömeg egyenlő, milyen gyorsulással esik szabadon egy test?',choice:['a tömegétől függ','mindegyik g-vel','a nehezebb gyorsabban'],ok:1,sol:M(String.raw`<p>[[m_{t}a = m_{s}g]] ⇒ [[a = \f{m_{s}}{m_{t}}g = g]] – minden test ugyanúgy esik.</p>`)},
-  {q:'Mennyi ideig esik egy golyó 80 m magasról?',unit:'s',ans:4,tol:.02,sol:M(String.raw`<p>[[t = \s{\f{2h}{g}} = \s{\f{160}{10}} s = 4 s]]</p>`)},
-  {q:'Egy másik golyónál a súlyos tömeg 1%-kal nagyobb a tehetetlennél. Mennyivel érne le hamarabb?',unit:'s',ans:0.02,tol:.06,sol:M(String.raw`<p>[[a = 1,01 g]], [[t' = \f{4 s}{\s{1,01}} ≈ 3,980 s]] ⇒ [[Δt ≈ 0,02 s]] – ez stopperrel sem mérhető biztosan.</p>`)},
-  {q:'És ha csak 10⁻⁸ részben (Eötvös pontosságával) különbözne?',unit:'s',ans:2e-8,tol:.1,sol:M(String.raw`<p>Kis eltérésnél [[Δt ≈ t · \f{ε}{2}]]: 1%-nál [[4 · 0,005 = 0,02 s]], [[ε = 10^{−8}]]-nál [[Δt ≈ 2·10^{−8} s]].</p>`)},
-  {q:'<b>Dönts!</b> Ki lehetne mutatni ekkora eltérést ejtési kísérlettel és stopperrel?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: 2·10⁻⁸ s-ot semmilyen stopper nem mér. Eötvös ezért nem ejtett, hanem torziós ingán mérte a Föld vonzása és a forgásból adódó (tehetetlenségi) hatás arányát különböző anyagokra. Einstein erre (az ekvivalencia-elvre) építette az általános relativitáselméletet.</p>'}],
- hints:[['1. Gyorsulás','Newton II.: [[m_{t}a = m_{s}g]].'],['2. Idő','[[h = \\f{1}{2}at^2]] ⇒ [[t = \\s{\\f{2h}{a}}]]']].map(([a,b])=>[a,M(b)]),
- quiz:[]},
-{id:14,grp:'Bónusz',title:'Kettőscsillag',level:9,kep:'bemutatok/kep/kettoscsillag.jpg',kepcim:'Kettőscsillag (NASA, fantáziakép)',
- text:`<p>Két csillag (<i>m</i>₁ = 2·10³⁰ kg, kb. a Nap tömege, és <i>m</i>₂ = 6·10³⁰ kg) egymástól <i>d</i> = 6·10¹¹ m-re (4 CsE) a közös tömegközéppontjuk körül körpályán kering. (γ = 6,67·10⁻¹¹ N·m²/kg², 1 év = 3,156·10⁷ s; JEE Advanced 2010 alapján)</p>`,
- parts:[
-  {q:'Milyen messze van a közös tömegközéppont a kisebb csillagtól?',unit:'m',ans:4.5e11,tol:.02,sol:M(String.raw`<p>[[m_{1}r_{1} = m_{2}r_{2}]], [[r_{1} + r_{2} = d]] ⇒ [[r_{1} = d\f{m_{2}}{m_{1}+m_{2}} = 4,5·10^{11} m]], [[r_{2} = 1,5·10^{11} m]]</p>`)},
-  {q:'Mekkora erővel vonzzák egymást?',unit:'N',ans:2.22e27,tol:.03,sol:M(String.raw`<p>[[F = γ\f{m_{1}m_{2}}{d^2} = 6,67·10^{−11} · \f{1,2·10^{61}}{3,6·10^{23}} N ≈ 2,2·10^{27} N]]</p>`)},
-  {q:'Mennyi a keringési idő? (A két csillag szögsebessége egyenlő.)',unit:'év',ans:4.0,tol:.02,sol:M(String.raw`<p>[[F = m_{2}ω^2 r_{2}]] ⇒ [[ω^2 = \f{γ(m_{1}+m_{2})}{d^3}]], [[T = 2π\s{\f{d^3}{γ(m_{1}+m_{2})}} ≈ 1,26·10^{8} s ≈ 4,0 év]]</p>`)},
-  {q:'Mekkora a kisebb csillag sebessége?',unit:'km/s',ans:22.4,tol:.03,sol:M(String.raw`<p>[[v_{1} = ωr_{1} = \f{2π · 4,5·10^{11}}{1,26·10^{8}} m/s ≈ 22 km/s]]; a nagyobbé 7,5 km/s.</p>`)},
-  {q:'<b>Dönts!</b> A nagyobb csillag ugyanakkora sugarú körön mozog, mint a Föld a Nap körül (1,5·10¹¹ m). Egy év alatt tesz meg egy kört?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>, 4 év alatt: a vonzóerőt a csillagok 6·10¹¹ m-es távolsága szabja meg, nem a kör sugara. (JEE: T = n·T<sub>Föld</sub>, n² = 4³/4 = 16 ⇒ n = 4.)</p>'}],
- hints:[['1. Tömegközéppont','[[m_{1}r_{1} = m_{2}r_{2}]]'],['2. Keringés','Mindkét csillagra ugyanaz a vonzóerő hat, ez adja a centripetális erőt: [[F = m_{2}ω^2 r_{2}]].']].map(([a,b])=>[a,M(b)]),
- widget:'kettos',cfg:{m1:2,m2:6,d:6},
- quiz:[{q:'Kétszerezd meg a távolságot! A keringési idő…',opts:['kétszeres','négyszeres','kb. 2,8-szoros (2√2)'],ok:2,exp:'T ∼ d^{3/2}: 2^{1,5} ≈ 2,83.'}]}
+ quiz:[{q:'A Naprendszer-nézetben lőj 16,26 km/s-mal, majd a v₃ gombbal! Mi a különbség?',opts:['16,26-tal a Nap foglya marad, v₃-mal kiszökik','mindkettővel kiszökik','egyikkel sem szökik ki'],ok:0,exp:'A szimuláció a felszínről indít: ott 16,7 km/s kell.'}]}
 ];
 
 
@@ -337,7 +329,7 @@ const TASKS=[
 const FIG={};
 const LAP={};TASKS.forEach(t=>{LAP[t.id]={fej:`<b>${t.id}. ${t.title}.</b> `+t.text.replace(/<\/?p>/g,' ').trim(),reszek:t.parts.filter(p=>!p.info).map((p,j)=>`<i>${'abcdefg'[j]})</i> `+p.q)};});
 const LAPKEP={};TASKS.forEach(t=>{if(t.kep)LAPKEP[t.id]=t.kep;});
-const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>F</i> = <i>γ</i><span class=\"frac\"><span><i>Mm</i></span><span><i>r</i>²</span></span></span> · <span class=\"eqi\"><i>v</i><sub>1</sub> = √<span style=\"border-top:1px solid\"><i>gR</i></span></span> · <span class=\"eqi\"><i>v</i> = √<span style=\"border-top:1px solid\"><i>γM</i>/<i>r</i></span></span> · <span class=\"eqi\"><i>r</i>³ = <span class=\"frac\"><span><i>γMT</i>²</span><span>4π²</span></span></span> · <span class=\"eqi\"><i>ω</i><sub>rel</sub> = <i>ω</i> ∓ <i>ω</i><sub>F</sub></span><span class=\"adat\"><b>Adatok:</b> <i>g</i> = 10 m/s² · <i>R</i> = 6400 km · <i>γM</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s² · Nap: <i>γM</i><sub>Nap</sub> = 1,33·10²⁰ m³/s², Föld–Nap távolság 1,5·10¹¹ m · a Föld forgása: 24 óra</span><i class=\"alj\">Dolgozz a füzetbe! Mindent számolj ki, a szimulációval csak ellenőrizz. Előbb számold ki a kérdezett mennyiséget, aztán dönts! A ★ bónusz feladatot jelöl.</i>";
+const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>F</i> = <i>γ</i><span class=\"frac\"><span><i>Mm</i></span><span><i>r</i>²</span></span></span> · <span class=\"eqi\"><i>v</i><sub>1</sub> = <span class=\"gy\"><svg class=\"gyj\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0.5 12.5 L3 11 L6 19.2 L10 0.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"sq\"><i>gR</i></span></span></span> · <span class=\"eqi\"><i>v</i> = <span class=\"gy\"><svg class=\"gyj\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0.5 12.5 L3 11 L6 19.2 L10 0.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"sq\"><i>γM</i>/<i>r</i></span></span></span> · <span class=\"eqi\"><i>r</i>³ = <span class=\"frac\"><span><i>γMT</i>²</span><span>4π²</span></span></span> · <span class=\"eqi\"><i>ω</i><sub>rel</sub> = <i>ω</i> ∓ <i>ω</i><sub>F</sub></span><span class=\"adat\"><b>Adatok:</b> <i>g</i> = 10 m/s² · <i>R</i> = 6400 km · <i>γM</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s² · Nap: <i>γM</i><sub>Nap</sub> = 1,33·10²⁰ m³/s², Föld–Nap távolság 1,5·10¹¹ m · a Föld forgása: 24 óra</span><i class=\"alj\">Dolgozz a füzetbe! Mindent számolj ki, a szimulációval csak ellenőrizz. Előbb számold ki a kérdezett mennyiséget, aztán dönts! A ★ bónusz feladatot jelöl.</i>";
 const W={};let anim=null;
 const S2=id=>+$(id).value;
 const rd=(l,v)=>`<div class="rd"><span>${l}</span><b>${v}</b></div>`;
@@ -357,13 +349,13 @@ let aktSzim=null;
 /* ================= FELÜLET ================= */
 const STA={id:'fiz11-4-k4',tarolo:'rf-allomas-fiz11-4-k4',ext:''};
 const store=(()=>{try{return localStorage}catch(e){return null}})();
-const load=()=>{try{const d=JSON.parse(store.getItem(STA.tarolo))||{};if(d.ver!==3){delete d.st;delete d.kesz;}return d;}catch(e){return{}}}; /* ver 3: 2026.12.16. este, új feladatsor (14 feladat) */
+const load=()=>{try{const d=JSON.parse(store.getItem(STA.tarolo))||{};if(d.ver!==4){delete d.st;delete d.kesz;}return d;}catch(e){return{}}}; /* ver 4: 2026.12.16. este, új sorrend (13 feladat) */
 const saved=load();
 const state=TASKS.map((t,i)=>Object.assign({ok:t.parts.map(()=>false),hn:0,stage:0,full:false,err:0,q:t.quiz.map(()=>false),done:false},(saved.st||[])[i]||{}));
 let pont=saved.pont||0;
 function extDone(){try{return !!(JSON.parse(store.getItem(STA.ext))||{}).kesz?.[0]}catch(e){return false}}
 TASKS.forEach((t,i)=>{if(t.external)state[i].done=extDone();});
-function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,ver:3,kesz:KOT().map(i=>state[i].done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
+function save(){try{store.setItem(STA.tarolo,JSON.stringify({v2:1,ver:4,kesz:KOT().map(i=>state[i].done),pont,gyakDb:saved.gyakDb||0,gyakPont:saved.gyakPont||0,st:state}))}catch(e){}}
 function naplo(i){const s=state[i],L=TASKS[i].level;const ered=s.full&&!s.ok.every(Boolean)?'megoldas':s.hn?'tipp':s.err>=2?'tobb':'elso';const p=ered==='elso'?L:ered==='megoldas'?0:Math.ceil(L/2);
  try{const N=JSON.parse(store.getItem('rf-naplo')||'[]');N.push({t:Date.now(),a:STA.id,tip:'feladat-'+TASKS[i].id,ered,p,lv:L});store.setItem('rf-naplo',JSON.stringify(N.slice(-5000)))}catch(e){}pont+=p;}
 function checkDone(i){const s=state[i];if(!s.done&&(s.ok.every(Boolean)||s.full)){s.done=true;naplo(i);}save();tabs();}
