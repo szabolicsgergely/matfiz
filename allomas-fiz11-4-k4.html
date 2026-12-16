@@ -226,7 +226,7 @@ const TASKS=[
  widget:'sulytalan',cfg:{mod:'iss'},
  quiz:[{q:'Nézd a gyorsulásokat! Mekkora az ISS és az űrhajós gyorsulása?',opts:['az ISS-é 8,9 m/s², az űrhajósé 0','mindkettőé 8,9 m/s², a Föld felé','mindkettőé 0, mert lebegnek'],ok:1,exp:'Mindkettő ugyanazzal a gyorsulással esik a Föld felé – ezért nem nyomja az űrhajós a mérleget.'},
   {q:'Kapcsold be a sebességet is! Miért nem esik le az ISS, ha a Föld felé gyorsul?',opts:['mert nincs rá ható erő','mert közben nagy (7,7 km/s) vízszintes sebességgel halad, így körbeesik a Földet','mert a napelemek tartják'],ok:1,exp:'Esik – csak közben annyit halad oldalra, hogy a Föld felszíne „elgörbül” alóla: körbeesik.'}]},
-{id:6,grp:'Órán',title:'B · A nehezebb műhold',level:7,
+{id:6,grp:'Órán',title:'B · A nehezebb műhold',level:7,kep:'bemutatok/kep/oco2-terra.jpg',kepcim:'Balra az OCO-2 (kb. 500 kg), jobbra a Terra (kb. 5 t)',
  text:`<p>Az OCO-2 (kb. 500 kg) és a Terra (kb. 5 t) műhold ugyanazon a 700 km magas körpályán kering, néhány perc távolságra egymás mögött. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, γ<i>M</i> = 4,1·10¹⁴ m³/s²)</p>`,
  parts:[
   {q:'Mekkora a gravitációs térerősség a pályán?',unit:'N/kg',ans:8.13,tol:.02,sol:M(String.raw`<p>[[r = 7100 km]], [[g = 10 · (\f{6400}{7100})^2 ≈ 8,1 N/kg]]</p>`)},
@@ -327,7 +327,7 @@ const TASKS=[
 
 /* ================= SZIMULÁCIÓK ================= */
 const FIG={};
-const LAP={};TASKS.forEach(t=>{LAP[t.id]={fej:`<b>${t.id}. ${t.title}.</b> `+t.text.replace(/<\/?p>/g,' ').trim(),reszek:t.parts.filter(p=>!p.info).map((p,j)=>`<i>${'abcdefg'[j]})</i> `+p.q)};});
+const LAP={};TASKS.forEach(t=>{LAP[t.id]={fej:`<b>${t.id}. ${t.title}${/[?!.]$/.test(t.title)?'':'.'}</b> `+t.text.replace(/<\/?p>/g,' ').trim(),reszek:t.parts.filter(p=>!p.info).map((p,j)=>`<i>${'abcdefg'[j]})</i> `+p.q)};});
 const LAPKEP={};TASKS.forEach(t=>{if(t.kep)LAPKEP[t.id]=t.kep;});
 const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>F</i> = <i>γ</i><span class=\"frac\"><span><i>Mm</i></span><span><i>r</i>²</span></span></span> · <span class=\"eqi\"><i>v</i><sub>1</sub> = <span class=\"gy\"><svg class=\"gyj\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0.5 12.5 L3 11 L6 19.2 L10 0.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"sq\"><i>gR</i></span></span></span> · <span class=\"eqi\"><i>v</i> = <span class=\"gy\"><svg class=\"gyj\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0.5 12.5 L3 11 L6 19.2 L10 0.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"sq\"><i>γM</i>/<i>r</i></span></span></span> · <span class=\"eqi\"><i>r</i>³ = <span class=\"frac\"><span><i>γMT</i>²</span><span>4π²</span></span></span> · <span class=\"eqi\"><i>ω</i><sub>rel</sub> = <i>ω</i> ∓ <i>ω</i><sub>F</sub></span><span class=\"adat\"><b>Adatok:</b> <i>g</i> = 10 m/s² · <i>R</i> = 6400 km · <i>γM</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s² · Nap: <i>γM</i><sub>Nap</sub> = 1,33·10²⁰ m³/s², Föld–Nap távolság 1,5·10¹¹ m · a Föld forgása: 24 óra</span><i class=\"alj\">Dolgozz a füzetbe! Mindent számolj ki, a szimulációval csak ellenőrizz. Előbb számold ki a kérdezett mennyiséget, aztán dönts! A ★ bónusz feladatot jelöl.</i>";
 const W={};let anim=null;
