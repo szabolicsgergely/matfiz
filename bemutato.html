@@ -111,6 +111,12 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .video-l{text-align:center;font:18px Arimo,Arial,sans-serif;margin:8px 0 0}.video-l a{color:#1F4E8C}
 .fkep{margin:18px 0 0;max-width:520px}.fkep img{display:block;max-width:100%;max-height:400px;border:1.25px solid #1C1C1C}.fkep figcaption{font:700 18px Tinos,serif;margin-top:4px}
 .fel.nyit .fkep{max-width:200px}.fel.nyit .fkep img{max-height:96px}.fel.nyit .fkep figcaption{display:none}
+/* 2026.12.16.: „oldalt” feladat-dia – a szimuláció megnyitásakor a feladat szövege balra, keskeny hasábba kerül, a szim kitölti a többit */
+.fel.oldalt.nyit{grid-template-columns:minmax(0,29fr) minmax(0,71fr);gap:26px}
+.fel.oldalt.nyit .fsz{display:block}
+.fel.oldalt.nyit .fsz .big,.fel.oldalt.nyit .fsz .q{font-size:23px;line-height:1.35}.fel.oldalt.nyit .fsz .big p{margin:0 0 10px}.fel.oldalt.nyit .fsz .q{margin-top:8px}
+.fel.oldalt.nyit .szimdoboz{font-size:19px}.fel.oldalt.nyit .szimdoboz .plate svg{max-height:540px}
+.fel.oldalt.nyit .szimdoboz .cap{font-size:18px;margin:2px 0 0}
 .szkep{display:flex;gap:22px;align-items:flex-start}.szkep>.szimdoboz{flex:1;min-width:0}.szkep>figure{flex:0 0 230px;margin:40px 0 0}.szkep>figure img{display:block;width:100%;border:1.25px solid #1C1C1C}.szkep>figure figcaption{font:400 16px Tinos,serif;margin-top:4px}
 .osszf{position:relative;width:1472px;height:790px}
 .osszf>.abr,.osszf>.fragabr{position:absolute;left:0;top:0;width:1472px;height:790px}
@@ -231,7 +237,7 @@ const tarol={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON
 /* ---------- egy dia felépítése ---------- */
 function diaHTML(d,pre){const t=d.tipus||'html';
  if(t==='video'){const yt=d.youtube;return `${d.cim?`<p class="kicker">${d.cim} · videó</p>`:''}<div class="vidbox">${/^p/.test(pre)?`<div class="video-he">Videó: ${d.cim||yt}</div>`:`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${d.cim||'videó'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><p class="video-l"><a href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">Ha nem indul el: megnyitás a YouTube-on ↗</a></p>`;}
- if(t==='feladat')return `<div class="fel${d.szeles?' szeles':''}"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
+ if(t==='feladat')return `<div class="fel${d.szeles?' szeles':''}${d.oldalt?' oldalt':''}"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
  if(t==='szim')return `${d.cim?`<h2 class="kis">${d.cim}</h2>`:''}${d.kep?`<div class="szkep"><figure><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure><div class="szimdoboz teljes" data-szim="${d.szim}"></div></div>`:`<div class="szimdoboz teljes" data-szim="${d.szim}"></div>`}${d.alatta?`<div class="alatta frag">${d.alatta}</div>`:''}`;
  return d.html||'';}
 function epit(i,pre){const d=DEF.diak[i];const s=document.createElement('section');s.className='slide '+(d.tipus||'html');

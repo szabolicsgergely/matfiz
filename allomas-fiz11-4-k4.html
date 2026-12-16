@@ -138,7 +138,7 @@ h3{font-size:22px;margin:0 0 4px}
 <script src="assets/abra-fiz.js"></script>
 <script src="assets/abra-fiz11.js"></script>
 <script src="assets/szim/kozos.js?v=1216a"></script>
-<script src="assets/szim/kozmikus.js?v=1216b"></script>
+<script src="assets/szim/kozmikus.js?v=1216c"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -164,9 +164,10 @@ const TASKS=[
  parts:[
   {q:'Mekkora sebességgel kell kilőni, hogy körbeessen a Földön?',unit:'km/s',ans:8,tol:.02,wrong:[[7900,8100,'Ez m/s-ban jó – km/s-ban kérdezzük.']],sol:M(String.raw`<p>h = 8,8 km ≪ R, ezért r ≈ R. Körpályán a gravitáció adja a centripetális erőt: [[mg = m\f{v^2}{R}]] ⇒ [[v_{1} = \s{gR} = \s{10 · 6,4·10^{6}} m/s = 8000 m/s = 8 km/s]]</p>`)},
   {q:'Mennyi idő múlva találja el hátulról az ágyút?',unit:'perc',ans:84,tol:.03,sol:M(String.raw`<p>[[T = \f{2πR}{v_{1}} = \f{2π · 6,4·10^{6}}{8000} s ≈ 5030 s ≈ 84 perc]]</p>`)},
-  {q:'<b>Dönts!</b> Egy utas a golyóban ül. Nyomja a golyó falát (érez súlyt)?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: a golyó és az utas is csak a gravitáció hatására, ugyanazzal a gyorsulással esik – <b>súlytalanság</b>. Ugyanígy lebegnek az űrhajósok az ISS-ben.</p>'}],
+  {q:'Mekkora sebességgel kering az ISS 400 km magasan?',unit:'km/s',ans:7.76,tol:.02,sol:M(String.raw`<p>[[r = 6400 km + 400 km = 6800 km]]; ott a térerősség [[g' = g · (\f{R}{r})^2 = 10 · (\f{6400}{6800})^2 \f{N}{kg} ≈ 8,9 \f{N}{kg}]]. [[mg' = m\f{v^2}{r}]] ⇒ [[v = \s{g'r} = \s{8,86 · 6,8·10^{6}} m/s ≈ 7,8 km/s]], a keringési idő [[T = \f{2πr}{v} ≈ 92 perc]].</p>`)},
+  {q:'<b>Dönts!</b> Az ISS-en még 8,9 N/kg a térerősség. Éreznek súlyt az űrhajósok?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: az űrállomás és az űrhajós is csak a gravitáció hatására, ugyanazzal a gyorsulással esik (körbeesik a Földön), nem nyomják egymást – <b>súlytalanság</b>. Ugyanígy nem nyomná a falat Newton ágyúgolyójában ülő utas sem.</p>'}],
  hints:[['1. Ötlet','Körbeesés: a nehézségi erő adja a centripetális erőt.'],['2. Egyenlet','[[mg = m\\f{v^2}{R}]] – a golyó tömege kiesik.']].map(([a,b])=>[a,M(b)]),
- widget:'kozmikus',cfg:{v:6,h:9,gombok:['v1','v2']},
+ widget:'kozmikus',cfg:{v:6,h:9,sl:['kv','kh'],gombok:['v1','v2','iss']},
  quiz:[{q:'Lőj 6 km/s-mal, majd a v₁ gombbal! Mi történik 9 km/s-nál?',opts:['becsapódik','körpályán marad','ellipszispályán kering, messzebbre is eltávolodik'],ok:2,exp:'v₁ és v₂ között ellipszispálya: a golyó a Föld foglya marad, de messzebbre is eltávolodik (az összes energia még negatív).'}]},
 {id:2,grp:'Órán',title:'Mennyi energia kell a felemeléshez?',level:7,kep:'bemutatok/kep/terra.jpg',kepcim:'Műhold pályán (NASA)',
  text:`<p>Egy 1 t-s műholdat a Föld felszínéről 6400 km magasra (a Föld középpontjától 2<i>R</i> távolságra) viszünk fel. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km)</p>`,
@@ -174,7 +175,9 @@ const TASKS=[
   {q:'Mennyi lenne a helyzeti energia növekedése <i>mgh</i>-val számolva?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>[[mgh = 1000 · 10 · 6,4·10^{6} J = 6,4·10^{10} J]]</p>`)},
   {q:'Mekkora gravitációs erő hat a műholdra 2<i>R</i> távolságban?',unit:'N',ans:2500,tol:.02,sol:M(String.raw`<p>A felszínen [[mg = 10^{4} N]]; [[F ∼ \f{1}{r^2}]], kétszeres távolságban negyed akkora: [[F = 2500 N]]. Az erő tehát nem állandó!</p>`)},
   {q:'Mennyi munka kell valójában a felemeléshez (az <i>F</i>–<i>r</i> grafikon alatti terület)?',unit:'J',ans:3.2e10,tol:.03,sol:M(String.raw`<p>[[W = γMm(\f{1}{R} − \f{1}{2R}) = \f{γMm}{2R} = \f{mgR}{2} = 3,2·10^{10} J]] – pontosan a fele (a grafikonról négyzetek számolásával is).</p>`)},
-  {q:'<b>Dönts!</b> Jó becslés az <i>mgh</i>?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: kétszer akkora energiát adna. Az <i>mgh</i> csak a felszín közelében jó, ahol <i>g</i> állandónak vehető. Messzebbre: <span class="eqi"><i>E</i><sub>hely</sub> = −γ<i>Mm</i>/<i>r</i></span> (nullszint a végtelenben).</p>'}],
+  {q:'Mennyi munka kell, ha a műholdat 10<i>R</i> távolságra visszük?',unit:'J',ans:5.76e10,tol:.02,sol:M(String.raw`<p>Lépésekre bontva (minden lépésben a két végpont közti [[\f{γMm}{r_{i}r_{i+1}}]] erővel) a munka [[ΔE = γMm(\f{1}{R} − \f{1}{r})]]. [[γM = gR^2]] miatt [[ΔE = mgR(1 − \f{R}{r}) = 6,4·10^{10} · 0,9 J = 5,76·10^{10} J]]</p>`)},
+  {q:'Mennyi munka kell ahhoz, hogy a műholdat a végtelenbe vigyük?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>2R: 0,5 mgR; 10R: 0,9 mgR; 100R: 0,99 mgR; … [[r → ∞]]: [[\f{R}{r} → 0]], így [[ΔE → \f{γMm}{R} = mgR = 6,4·10^{10} J]] – véges! Ha a nullszint a végtelen, a felszínen [[E_{hely} = −mgR]], általában [[E_{hely} = −γ\f{Mm}{r}]].</p>`)},
+  {q:'<b>Dönts!</b> Jó becslés az <i>mgh</i>?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: kétszer akkora energiát adna. Az <i>mgh</i> csak a felszín közelében jó, ahol <i>g</i> állandónak vehető. Messzebbre: Δ<i>E</i> = γ<i>Mm</i>(1/<i>R</i> − 1/<i>r</i>).</p>'}],
  hints:[['1. Ötlet','F ∼ 1/r²: 2R-ben az erő negyed akkora.'],['2. Terület','A munka az F–r grafikon alatti terület; a szimulációban zöld, négyzetekkel megszámolható.'],['3. Képlet','[[ΔE = γMm\(\\f{1}{R} − \\f{1}{r}\)]], és γM = gR².']].map(([a,b])=>[a,M(b)]),
  widget:'utszamito',cfg:{m:1000},
  quiz:[{q:'Vezesd a műholdat A-ból B-be két különböző úton! Mit mutat a munkaszámláló?',opts:['a hosszabb úton több munka kell','mindkét úton ugyanannyi','a rövidebb úton több munka kell'],ok:1,exp:'Útfüggetlen: csak a kezdő- és a végpont távolsága számít. Körív mentén (energiaszinten) mozogva nincs munka, mert F ⊥ elmozdulás.'}]},
@@ -194,10 +197,10 @@ const TASKS=[
   {q:'Mekkora sebesség kell a Föld pályájáról a Nap vonzásából kiszökéshez?',unit:'km/s',ans:42.4,tol:.02,sol:M(String.raw`<p>Ugyanaz a gondolat, mint v₂-nél: a körpályához [[v = \s{γM_{N}/r}]], a szökéshez √2-szer több: [[\s{2} · 30 ≈ 42,4 km/s]]</p>`)},
   {q:'A Föld mozgásának irányába indítva mekkora sebesség kell még a Föld vonzásából kiérve?',unit:'km/s',ans:12.4,tol:.03,sol:M(String.raw`<p>A Föld 30 km/s-át „ingyen” kapjuk: [[v_{∞} = 42,4 − 30 = 12,4 km/s]]</p>`)},
   {q:'Mekkora sebességgel kell indulni a Föld felszínéről (3. kozmikus sebesség)?',unit:'km/s',ans:16.8,tol:.02,wrong:[[23.5,23.9,'Ez a két sebesség összege – de az energiák adódnak, nem a sebességek!']],sol:M(String.raw`<p>[[\f{1}{2}v_{3}^2 = \f{1}{2}v_{∞}^2 + γ\f{M}{R} = \f{1}{2}v_{∞}^2 + \f{1}{2}v_{2}^2]] ⇒ [[v_{3} = \s{12,4^2 + 11,3^2} ≈ 16,8 km/s]] (pontos adatokkal 16,7 km/s)</p>`)},
-  {q:'<b>Dönts!</b> Elég lenne a 16,26 km/s, ha a szonda a Föld felszínéről indulna?',choice:['Igen','Nem'],ok:1,sol:'<p>16,26 &lt; 16,7 – a felszínről indulva <b>nem</b>. A valóságban a rakéta hajtóműve sok száz km magasan állt le, ahol a szökési sebesség kisebb: ott épp elég volt, a New Horizons közvetlenül kilépő pályára állt. A Jupiter mellett elhaladva még gyorsult (kb. 3 évvel rövidebb út a Plútóig).</p>'}],
+  {q:'<b>Dönts!</b> Elég lenne a 16,26 km/s, ha a szonda a Föld felszínéről indulna?',choice:['Igen','Nem'],ok:1,sol:'<p>16,26 &lt; 16,7 – a felszínről indulva <b>nem</b>. A valóságban a rakéta hajtóműve sok száz km magasan állt le, ahol a szökési sebesség kisebb: ott épp elég volt, a New Horizons közvetlenül kilépő pályára állt.</p>'}],
  hints:[['1. Szökés','A szökési sebesség mindig √2-szerese az ugyanott érvényes körpályasebességnek.'],['2. Energia','A felszínről indulva előbb a Föld vonzásából kell kiszabadulni (½v₂²), és utána még maradjon ½v∞².']].map(([a,b])=>[a,M(b)]),
- widget:'kozmikus',cfg:{v:16.26,h:0,nap:true,sl:['kv'],gombok:['v3','nap']},
- quiz:[{q:'Nap-nézetben lőj 16,26 km/s-mal, majd a v₃ gombbal! Mi a különbség?',opts:['16,26-tal a Nap foglya marad, v₃-mal kiszökik','mindkettővel kiszökik','egyikkel sem szökik ki'],ok:0,exp:'A szimuláció a felszínről indít: ott 16,7 km/s kell.'}]},
+ widget:'kozmikus',cfg:{v:16.26,h:0,nap:true,sl:['kv'],gombok:['v3']},
+ quiz:[{q:'A Naprendszer-nézetben lőj 16,26 km/s-mal, majd a v₃ gombbal! Mi a különbség?',opts:['16,26-tal a Nap foglya marad, v₃-mal kiszökik','mindkettővel kiszökik','egyikkel sem szökik ki'],ok:0,exp:'A szimuláció a felszínről indít: ott 16,7 km/s kell.'}]},
 /* ---------- CSOPORTOS (A–E) ---------- */
 {id:5,grp:'Órán',title:'A · Lebegés az ISS-en',level:7,kep:'bemutatok/kep/iss.jpg',kepcim:'A Nemzetközi Űrállomás (NASA)',
  text:`<p>Az ISS 400 km magasan, körpályán kering. Egy 80 kg-os űrhajós lebeg a fedélzetén. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, γ<i>M</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s²)</p>`,
@@ -469,6 +472,14 @@ tr.cur td{background:#E2E1DD!important}
 .wid .szimdoboz{font-size:17px}
 .sl{grid-template-columns:9em minmax(0,1fr) 6em;font-size:16px;color:var(--ink)}
 @media print{.flny,.flzar{display:none}.flmunka{display:none}}
+</style>
+<style>/* 2026.12.16.: álló telefonon a csúszka teljes szélességű, alatta a színes sáv */
+@media (orientation:portrait) and (max-width:600px){
+ .sl{grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+ .sl label{grid-row:1;grid-column:1}.sl output{grid-row:1;grid-column:2}
+ .sl input[type=range]{grid-row:2;grid-column:1/-1}
+ .sl [id$=ksv]{grid-row:3;grid-column:1/-1!important}
+}
 </style>
 <style>/* 2026.12.14.: órán telefonról, fektetve – a feladatlap a főszereplő */
 .osszef .adat{display:block;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:4px}

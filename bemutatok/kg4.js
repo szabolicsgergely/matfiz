@@ -1,6 +1,7 @@
 /* KG4 – Kozmikus sebességek és súlytalanság (fizika 11, IV. Körmozgás és gravitáció, 2026.12.17., csüt. 6–7. óra)
-   Menet: Plickers (gravitációs törvény) → 1. f. Newton ágyúja (v₁) + súlytalanság → 2. f. felemelés: helyzeti energia centrális térben
-   (útszámító: útfüggetlenség, energiaszintek = körök) → 3. f. Verne ágyúja (v₂) → 4. f. New Horizons (v₃) → csoportos feladatmegoldás (KG4 lecke).
+   Problémaközpontú menet (2026.12.16. du.): Plickers → 1. Newton ágyúja (v₁, ISS, súlytalanság) → 2. a műhold felemelése (ΔE_hely,
+   útfüggetlenség) → 3. Verne ágyúja (v₂) → 4. ki a Naprendszerből (v₃) → csoportos A–E (KG4 lecke). Új fogalom csak a problémából, a táblára;
+   külön definíciós dia nincs.
    Adatok: g = 10 m/s², R = 6400 km (γM = gR²). Egyetlen szimuláció az 1–2–3. kozmikus sebességhez: assets/szim/kozmikus.js. */
 (function(){
 const m=s=>`<span class="m" data-m="${s}"></span>`;
@@ -20,35 +21,39 @@ const RAJZ={
  emel:sv(K(60,80,30)+Tx(60,85,'R',W,13)+K(60,80,60,Z,1,'4 4')+`<rect x="54" y="13" width="12" height="9" fill="none" stroke="${W}" stroke-width="1.4"/>`+N(60,22,60,38,R)+Tx(70,34,'F',R,13,'start')
   +L(150,118,290,118,W,1.2)+L(150,118,150,10,W,1.2)+`<path d="M158 20 Q190 80 285 108" fill="none" stroke="${R}" stroke-width="2"/>`+`<path d="M158 20 Q190 80 220 95 L220 118 L158 118Z" fill="${Z}" fill-opacity=".35"/>`
   +Tx(158,128,'R',W,11)+Tx(220,128,'2R',W,11)+Tx(286,128,'r',W,12)+Tx(146,18,'F',W,12,'end')),
+ lepcso:sv(L(30,118,290,118,W,1.2)+L(30,118,30,8,W,1.2)+`<path d="M34 14 Q70 80 140 100 T288 112" fill="none" stroke="${R}" stroke-width="2"/>`
+  +`<rect x="34" y="40" width="40" height="78" fill="${Z}" fill-opacity=".3" stroke="${Z}" stroke-width="1.2"/><rect x="74" y="80" width="40" height="38" fill="${Z}" fill-opacity=".3" stroke="${Z}" stroke-width="1.2"/><rect x="114" y="96" width="40" height="22" fill="${Z}" fill-opacity=".3" stroke="${Z}" stroke-width="1.2"/>`
+  +Tx(34,129,'R',W,11)+Tx(74,129,'r₁',W,11)+Tx(114,129,'r₂',W,11)+Tx(154,129,'r',W,11)+L(230,60,290,60,Y,1.2,'5 4')+Tx(260,52,'mgR',Y,12)),
  verne:sv(K(60,70,40)+Tx(60,75,'Föld',W,12)+L(60,30,72,8,W,3)+N(74,6,110,-20,B)+`<path d="M74 8 Q140 -10 290 30" fill="none" stroke="${R}" stroke-width="1.6" stroke-dasharray="5 4"/>`
   +Tx(200,70,'E = ½mv² − γmM/R',W,14)+Tx(200,96,'≥ 0',Y,15)),
  nap:sv(K(70,70,8,Y,1.6,Y)+Tx(70,96,'Nap',W,11)+K(70,70,34,W,1)+K(70,36,4,B,1.6,B)+N(74,36,110,36,B)+Tx(96,30,'30',B,12)+`<path d="M74 36 Q160 30 240 120" fill="none" stroke="${R}" stroke-width="1.6"/>`
   +Tx(215,30,'√2·30 = 42,4',W,13)+Tx(215,52,'42,4 − 30 = 12,4',W,13))
 };
 const F={
- N1:`<h4>1. f. Newton ágyúja</h4>${RAJZ.agyu}
+ N1:`<h4>1. Newton ágyúja</h4>${RAJZ.agyu}
   ${e('Everest: '+i('h')+' = 8,8 km ≪ '+i('R')+' = 6400 km')}
   ${e(i('mg')+' = '+i('m')+fr(i('v')+'²',i('R'))+'  ⇒  '+i('v')+'<sub>1</sub> = √('+i('gR')+')')}
   ${e(i('v')+'<sub>1</sub> = √(10 · 6,4·10⁶) = <span class="p">8 km/s</span>')}
-  ${e(i('T')+' = '+fr('2π'+i('R'),i('v')+'<sub>1</sub>')+' ≈ 5000 s ≈ <span class="p">84 perc</span>')}`,
- SU:`<h4>Súlytalanság</h4>
-  ${e('csak a gravitáció hat → <span class="k">szabadon esik</span>')}
-  ${e('minden test ugyanazzal a '+i('g')+'-vel gyorsul')}
-  ${e('→ nem nyomják egymást: <span class="p">a mérleg 0-t mutat</span>')}
-  ${e('ISS (400 km): '+i('g')+' = 8,9 N/kg – van gravitáció!')}
-  ${e('<span class="z">körbeesik a Földet</span>')}`,
- E2:`<h4>2. f. Felemelés 2R-re (1 t)</h4>${RAJZ.emel}
+  ${e(i('T')+' = '+fr('2π'+i('R'),i('v')+'<sub>1</sub>')+' ≈ 5000 s ≈ <span class="p">84 perc</span>')}
+  ${e('b) ISS: '+i('g')+'′ = 10·(6400/6800)² ≈ 8,9 N/kg → '+i('v')+' ≈ <span class="p">7,8 km/s</span>')}
+  ${e('c) <span class="k">súlytalanság</span>: együtt esnek, nem nyomják egymást')}`,
+ E2:`<h4>2. A műhold felemelése (1 t, 2R)</h4>${RAJZ.emel}
   ${e(i('mgh')+' = 1000·10·6,4·10⁶ = 6,4·10¹⁰ J ?')}
   ${e(i('F')+'('+i('R')+') = 10⁴ N,  '+i('F')+'(2'+i('R')+') = 2,5·10³ N')}
-  ${e(i('W')+' = terület = '+fr(i('mgR'),'2')+' = <span class="p">3,2·10¹⁰ J</span>  (a fele!)')}
-  ${e('<span class="k">Δ'+i('E')+' = γ'+i('Mm')+'('+fr('1',i('R'))+' − '+fr('1',i('r'))+')</span>')}
-  ${e('<span class="k">'+i('E')+'<sub>hely</sub> = −γ'+fr(i('Mm'),i('r'))+'</span>  (0 a végtelenben)')}`,
- V2:`<h4>3. f. Verne ágyúja</h4>${RAJZ.verne}
+  ${e(i('W')+' = terület ≈ 25 négyzet = '+fr(i('mgR'),'2')+' = <span class="p">3,2·10¹⁰ J</span>  (a fele!)')}
+  ${e('nem számít az út (körív mentén nincs munka)')}`,
+ E2b:`<h4>2. … tetszőleges r-re, a végtelenig</h4>${RAJZ.lepcso}
+  ${e('1 lépés: '+i('F')+' ≈ '+fr('γ'+i('Mm'),i('R')+'·'+i('r'))+' ⇒ '+i('W')+' = γ'+i('Mm')+fr(i('r')+' − '+i('R'),i('R')+'·'+i('r')))}
+  ${e('<span class="k">Δ'+i('E')+'<sub>hely</sub> = γ'+i('Mm')+'('+fr('1',i('R'))+' − '+fr('1',i('r'))+')</span>  (a lépésszám nem számít)')}
+  ${e('2'+i('R')+': 0,5 · 10'+i('R')+': 0,9 · 100'+i('R')+': 0,99 · 1000'+i('R')+': 0,999 ('+i('mgR')+')')}
+  ${e(i('r')+' → ∞: γ'+fr(i('Mm'),i('R'))+' = '+i('mgR')+' = <span class="p">6,4·10¹⁰ J</span> – véges!')}
+  ${e('(0 a végtelenben: '+i('E')+'<sub>hely</sub> = −γ'+fr(i('Mm'),i('r'))+')')}`,
+ V2:`<h4>3. Verne ágyúja</h4>${RAJZ.verne}
   ${e('½'+i('mv')+'<sub>2</sub>² − γ'+fr(i('Mm'),i('R'))+' = 0,  γ'+fr(i('M'),i('R'))+' = '+i('gR'))}
   ${e(i('v')+'<sub>2</sub> = √(2'+i('gR')+') = √2·'+i('v')+'<sub>1</sub> ≈ <span class="p">11,3 km/s</span>')}
   ${e('cső: '+i('a')+' = '+fr(i('v')+'²','2'+i('s'))+' = '+fr('1,28·10⁸','540')+' ≈ 2,4·10⁵ m/s²')}
   ${e('≈ 24 000 '+i('g')+' → <span class="p">nem élnék túl</span>')}`,
- V3:`<h4>4. f. Ki a Naprendszerből</h4>${RAJZ.nap}
+ V3:`<h4>4. Ki a Naprendszerből</h4>${RAJZ.nap}
   ${e(i('v')+'<sub>F</sub> = '+fr('2π·1,5·10¹¹ m','3,15·10⁷ s')+' ≈ 30 km/s')}
   ${e('Napból: √2·30 ≈ 42,4 km/s → '+i('v')+'<sub>∞</sub> = 12,4 km/s')}
   ${e('½'+i('v')+'<sub>3</sub>² = ½'+i('v')+'<sub>∞</sub>² + ½'+i('v')+'<sub>2</sub>²')}
@@ -57,13 +62,11 @@ const F={
  O:`<h4>A kozmikus sebességek</h4>${sv(K(60,65,30)+Tx(60,70,'Föld',W,11)+K(60,65,40,Z,1.6)+`<ellipse cx="95" cy="65" rx="75" ry="48" fill="none" stroke="${B}" stroke-width="1.4"/>`+`<path d="M60 25 Q170 15 295 70" fill="none" stroke="${R}" stroke-width="1.6"/>`+Tx(60,20,'',W)+Tx(250,40,'v ≥ v₂',R,13)+Tx(190,110,'v₁ < v < v₂',B,13)+Tx(28,118,'v₁',Z,13))}
   ${e('<span class="k">'+i('v')+'<sub>1</sub> = √(γ'+fr(i('M'),i('R'))+') = √('+i('gR')+') ≈ 8 km/s</span> körpálya')}
   ${e('<span class="k">'+i('v')+'<sub>2</sub> = √(2γ'+fr(i('M'),i('R'))+') = √2·'+i('v')+'<sub>1</sub> ≈ 11,3 km/s</span> szökés')}
-  ${e('<span class="k">'+i('v')+'<sub>3</sub> ≈ 16,7 km/s</span> ki a Naprendszerből')}
+  ${e('<span class="k">'+i('v')+'<sub>3</sub> ≈ 16,8 km/s</span> ki a Naprendszerből')}
   ${e(i('E')+'<sub>hely</sub> = −γ'+fr(i('Mm'),i('r'))+';  '+i('E')+'<sub>össz</sub> ≥ 0 ⇒ kiszökik')}`
 };
 const tabla=(bal,jobb,most)=>most==='T'?`<div class="tb"><div class="fe teli most">${F[bal]}</div></div>`:
  `<div class="tb"><div class="fe${most==='L'?' most':''}">${bal?F[bal]:'<span class="ures">(üres)</span>'}</div><div class="fe${most==='R'?' most':''}">${jobb?F[jobb]:'<span class="ures">(üres)</span>'}</div></div>`;
-const K4='bemutatok/kep/';
-const kep2=(a,b,ca,cb)=>`<div style="display:flex;gap:24px;align-items:flex-start;justify-content:center"><figure style="margin:0;flex:1"><img src="${K4+a}" style="display:block;width:100%;max-height:520px;object-fit:contain;border:1.25px solid #1C1C1C" alt=""><figcaption style="font:400 18px Tinos,serif;margin-top:4px">${ca}</figcaption></figure><figure style="margin:0;flex:1"><img src="${K4+b}" style="display:block;width:100%;max-height:520px;object-fit:contain;border:1.25px solid #1C1C1C" alt=""><figcaption style="font:400 18px Tinos,serif;margin-top:4px">${cb}</figcaption></figure></div>`;
 
 BEMUTATO({
  id:'kg4',
@@ -79,70 +82,78 @@ BEMUTATO({
  <p>1) Ki vonzza nagyobb erővel a másikat: a Föld az almát vagy az alma a Földet? → <b>B, egyforma</b> (Newton III.; az alma gyorsulása 9,8 m/s², a Földé ≈ 3·10⁻²⁵ m/s²).</p>
  <p>2) Cavendish: 1,5·10⁻⁷ N, mindkét tömeg kétszeres → <b>C, 6·10⁻⁷ N</b> (F ∼ m₁m₂: 4×; D = 8× a tipikus hiba).</p>
  <p>3) Űrhajó 10 000 km-re a Föld középpontjától, kétszer olyan messze, közben fél tömeg → <b>D, a nyolcadára</b> ((1/2)/2² = 1/8).</p>`},
-/* 1 */ {fej:'1. feladat',tipus:'feladat',kicker:'1. feladat',cim:'Newton ágyúja',szim:'kozmikus',cfg:{v:6,h:9,gombok:['v1','v2'],cim:'Newton ágyúja az Everesten (9 km) – méretarányos, légellenállás nélkül'},
- kep:K4+'newton-agyu.svg',kepcim:'Newton rajza (A Treatise of the System of the World, 1728)',tabla:tabla('N1','','L'),
- szoveg:'<p>Newton gondolatkísérlete: a Mount Everest csúcsáról vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs (<i>g</i> = 10 m/s², <i>R</i> = 6400 km).</p>',
- kerdes:'Mekkora sebességgel kell kilőni, hogy körbeessen a Földön, és hátulról eltalálja az ágyút? Mikor?',
- jegyzet:`<p><b>8–16′. Jóslás:</b> „Mi történik, ha egyre gyorsabban lövünk?” (egyre messzebb esik le → egyszer „lefut” a Föld görbülete alól). „Mitől függ? Számít a golyó tömege?” (nem).</p>
- <p><b>Megoldás:</b> h = 8,8 km ≪ R, ezért r ≈ R. Körpályán a gravitáció adja a centripetális erőt: <i>mg</i> = <i>mv</i>²/<i>R</i> ⇒ <i>v</i>₁ = √(<i>gR</i>) = √(10·6,4·10⁶) = <b>8000 m/s = 8 km/s</b>; <i>T</i> = 2π<i>R</i>/<i>v</i> ≈ 5000 s ≈ <b>84 perc</b>.</p>
- <p><b>Szim:</b> ▶ Lövés 6 km/s-mal (becsapódik) → <b>v = v₁</b> gomb → kör (a jobb oldalon az energiacsíkok: az összes energia negatív, „a Föld foglya”). Utána v₂ gombbal megmutatható a szökés is, de azt a 3. feladatban számoljuk.</p>`},
-/* súlytalanság */ {fej:'Súlytalanság',tipus:'html',lista:'Súlytalanság: körbeesés',tabla:tabla('N1','SU','R'),
- html:`<p class="kicker">Súlytalanság</p>${kep2('iss-belul.jpg','verne-sulytalansag.jpg','A Nemzetközi Űrállomáson (NASA)','Verne: Utazás a Hold körül (1869) – a lövedékben')}
- <div class="big frag" style="margin-top:14px"><p><b>Súlytalanság:</b> ha a testre csak a gravitációs erő hat, szabadon esik; minden test ugyanazzal a gyorsulással esik, ezért nem nyomják egymást.</p></div>`,
- jegyzet:`<p><b>16–22′.</b> „Miért lebegnek az űrhajósok? Nincs ott gravitáció?” Az ISS 400 km magasan van: g = 10·(6400/6800)² ≈ 8,9 N/kg – a felszíni 89%-a! Azért lebegnek, mert az ISS-szel együtt <b>szabadon esnek</b>: körbeesik a Földet (Newton ágyúgolyója).</p>
- <p><b>Kísérlet: lyukas PET-palack.</b> Az alján két lyuk, vízzel töltve folyik belőle a víz. Leejtve (vödör fölött) esés közben <b>nem folyik</b> – a víz és a palack együtt esik, nem nyomják egymást. „Földi” súlytalanság: zuhanó lift, ugrás a trambulinon, parabolarepülés.</p>
- <p>Verne regényében (1869) az utasok csak a semleges pontban lebegnek – valójában a kilövés után végig súlytalanok lettek volna (szabadon estek).</p>`},
-/* v1 def */ {fej:'Az első kozmikus sebesség',tipus:'html',lista:'Def.: első kozmikus sebesség',tabla:tabla('N1','SU','L'),
- html:`<p class="kicker">Definíció</p><div class="big"><p><b>Első kozmikus sebesség:</b> az a sebesség, amellyel egy test a Föld felszíne közelében körpályán keringhet.</p></div>
- <div class="eq frag">${m('m\\f{v_1^2}{R}=γ\\f{mM}{R^2}')} ⇒ ${m('v_1=\\sq{γ\\f{M}{R}}=\\sq{gR}≈7,9')} km/s</div>`,
- jegyzet:`<p>A pontos adatokkal (g = 9,81 m/s², R = 6370 km) 7,9 km/s; mi kerekítve 8 km/s-mal számolunk. Magasabb pályán kisebb: <i>v</i> = √(γ<i>M</i>/<i>r</i>) (a csoportos D feladat).</p>`},
-/* 2 */ {fej:'2. feladat',tipus:'feladat',kicker:'2. feladat',cim:'Mennyi energia kell a felemeléshez?',szim:'utszamito',cfg:{m:1000},
- kep:K4+'terra.jpg',kepcim:'Műhold pályán (NASA)',tabla:tabla('E2','','L'),
+/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',cfg:{v:6,h:9,sl:['kv','kh'],gombok:['iss'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
+ tabla:tabla('N1','','L'),
+ szoveg:'<p>Newton gondolatkísérlete: a Mount Everest csúcsáról (8,8 km) vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs (<i>g</i> = 10 m/s², <i>R</i> = 6400 km).</p>',
+ kerdes:'<b>a)</b> Mekkora sebességgel kell kilőni, hogy körbeessen a Földön? Mikor találja el hátulról az ágyút?<br><b>b)</b> Mekkora sebességgel kering az ISS 400 km magasan?<br><b>c) Dönts!</b> Éreznek súlyt az ISS-en az űrhajósok?',
+ jegyzet:`<p><b>8–24′. Mi fog történni?</b> „Egyre gyorsabban lövünk vízszintesen.” Jóslás: rajzolják be a füzetbe a pályákat (egyre messzebb esik le → egyszer „lefut” a Föld görbülete alól, körbeesik). <b>Számít a golyó tömege?</b> Nem.</p>
+ <p><b>a)</b> h = 8,8 km ≪ R, ezért r ≈ R. Körpályán a gravitáció adja a centripetális erőt: <i>mg</i> = <i>mv</i>²/<i>R</i> ⇒ <i>v</i>₁ = √(<i>gR</i>) = √(10·6,4·10⁶) = <b>8 km/s</b>; <i>T</i> = 2π<i>R</i>/<i>v</i>₁ ≈ 5000 s ≈ <b>84 perc</b>. Táblára: <b>első kozmikus sebesség</b>.</p>
+ <p><b>b)</b> r = 6800 km: <i>g</i>′ = <i>g</i>·(<i>R</i>/<i>r</i>)² = 10·(6400/6800)² ≈ 8,9 N/kg; <i>mg</i>′ = <i>mv</i>²/<i>r</i> ⇒ <i>v</i> = √(<i>g</i>′<i>r</i>) ≈ <b>7,8 km/s</b>, <i>T</i> ≈ <b>92 perc</b>.</p>
+ <p><b>c) Dönts!</b> Ott még 8,9 N/kg a térerősség – mégis lebegnek: az ISS-szel együtt <b>szabadon esnek</b>, nem nyomják egymást → <b>súlytalanság</b> (táblára). Kísérlet: lyukas PET-palack leejtve – esés közben nem folyik a víz.</p>
+ <p><b>Szim (csak ellenőrzés):</b> ▶ Lövés 6, 7, 7,5 km/s-mal – a régi pályák halványan megmaradnak (Newton rajza) –, aztán 8 km/s: kör. A csúszka alatti színes sáv mutatja, melyik sebességnél mi történik. „ISS · 400 km” gomb a b) részhez.</p>`},
+/* 2a */ {fej:'2. probléma',tipus:'feladat',oldalt:1,kicker:'2. probléma',cim:'A műhold felemelése',szim:'utszamito',cfg:{m:1000},
+ tabla:tabla('N1','E2','R'),
  szoveg:'<p>Egy 1 t-s műholdat a Föld felszínéről 6400 km magasra (a Föld középpontjától 2<i>R</i> távolságra) viszünk fel.</p>',
- kerdes:'Mennyivel nő a helyzeti energiája? Elég, ha mgh-val számolunk?',
- jegyzet:`<p><b>22–37′. Jóslás párban:</b> <i>mgh</i> = 1000·10·6,4·10⁶ = 6,4·10¹⁰ J. „Mi a hiba?” – fent a vonzás már csak negyed akkora: <i>F</i>(<i>R</i>) = 10⁴ N, <i>F</i>(2<i>R</i>) = 2,5·10³ N. A munka = az <i>F</i>–<i>r</i> grafikon alatti terület (négyzetek számolása): <b><i>mgR</i>/2 = 3,2·10¹⁰ J</b>, pontosan a fele. (Trapézzal 4·10¹⁰ J – túl sok, a görbe homorú.)</p>
- <p><b>Útszámító:</b> egy diák vezeti a műholdat A-ból B-be (WASD, vagy „sugár / érintő” vezérlés: W/S kifelé–befelé, A/D körív mentén). Két-három különböző út → a munka mindig ugyanannyi (lent a lista). Körív mentén haladva a munkaszámláló nem változik: <b>az energiaszint-körökön mozogva nincs munka</b> (F ⊥ elmozdulás). Csak az számít, melyik körről melyikre megyünk.</p>`},
-/* E_hely */ {fej:'Helyzeti energia a gravitációs térben',tipus:'html',lista:'E_hely = −γMm/r (levezetés)',tabla:tabla('E2','','L'),
- html:`<p class="kicker">Helyzeti energia centrális erőtérben</p>
- <div class="big"><p>A grafikon alatti terület ${m('R')}-től ${m('r')}-ig:</p></div>
- <div class="eq frag">${m('ΔE=γMm(\\f{1}{R}−\\f{1}{r})')}</div>
- <div class="big frag"><p>Útfüggetlen: csak a kezdő- és a végpont távolsága számít. Az energiaszintek koncentrikus gömbök.</p></div>
- <div class="big frag"><p>Nullszint a végtelenben (${m('r→∞')}):</p></div>
- <div class="eq frag">${m('E_{hely}=−γ\\f{Mm}{r}')}</div>`,
- jegyzet:`<p>Ellenőrzés: <i>r</i> = 2<i>R</i>: γ<i>Mm</i>(1/<i>R</i> − 1/2<i>R</i>) = γ<i>Mm</i>/2<i>R</i> = <i>mgR</i>/2 ✓. Integrálás nélkül, a terület szemléletes. Miért negatív? Mert a végtelenhez képest mérjük: ahhoz, hogy a test „kiszabaduljon”, energiát kell befektetni. (Ez kell a 2. kozmikus sebességhez.) Az erőtér szimuláció „Helyzeti energia” módja is ezt mutatja.</p>`},
-/* 3 */ {fej:'3. feladat',tipus:'feladat',kicker:'3. feladat',cim:'Verne ágyúja',szim:'kozmikus',cfg:{v:11.3,h:0,a:45,sl:['kv','ka'],gombok:['v1','v2'],cim:'Kilövés a felszínről – légellenállás nélkül'},
- kep:K4+'verne-sulytalansag.jpg',kepcim:'Verne: Utazás a Hold körül (1869)',tabla:tabla('E2','V2','R'),
+ kerdes:'Mennyivel nő a helyzeti energiája? Jósolj: elég, ha <i>mgh</i>-val számolunk?',
+ jegyzet:`<p><b>24–28′. Mi fog történni? Jóslás párban:</b> <i>mgh</i> = 1000·10·6,4·10⁶ = 6,4·10¹⁰ J. A többség ezt mondja.</p>
+ <p><b>„Állandó az erő?”</b> Szim: egy diák a W billentyűvel (vagy ↑ kifelé gombbal) egyenesen felviszi a testet. A piros erőnyíl rövidül, a grafikon pontja lefelé fut: <i>F</i>(<i>R</i>) = 10⁴ N, <i>F</i>(2<i>R</i>) = 2,5·10³ N (negyed akkora, 1/<i>r</i>²).</p>
+ <p><b>„Számít?”</b> A szaggatott téglalap az <i>mgh</i> (mintha végig 10⁴ N lenne), a zöld terület a valódi munka: jóval kisebb. <b>Az mgh túl sok.</b> Táblára: <i>F</i>(<i>R</i>), <i>F</i>(2<i>R</i>), „mgh = 6,4·10¹⁰ J?” áthúzva.</p>`},
+/* 2b */ {fej:'2. probléma',tipus:'feladat',oldalt:1,kicker:'2. probléma',cim:'Számít az út?',szim:'utszamito',cfg:{m:1000},
+ tabla:tabla('N1','E2','R'),
+ szoveg:'<p>A műholdat most kerülő úton visszük A-ból B-be: előbb körív mentén, aztán felfelé, vagy cikcakkban.</p>',
+ kerdes:'<b>Dönts!</b> Megúszhatjuk kevesebb munkával, ha ügyesen választjuk meg az utat?',
+ jegyzet:`<p><b>28–33′. Jóslás:</b> kézfeltartással – „rövidebb út, kevesebb munka?”, „ferdén könnyebb?”.</p>
+ <p><b>Szim:</b> két-három diák vezet egy-egy utat (A/D körív mentén, W/S kifelé–befelé). „Vissza A-ba” után az út halványan megmarad, a végén a szükséges energia. Mindig <b>ugyanannyi</b> (3,2·10¹⁰ J).</p>
+ <p><b>Miért?</b> Körív mentén az erő merőleges az elmozdulásra → nincs munka; csak a kifelé tett lépések számítanak. Ezért beszélhetünk <b>helyzeti energiáról</b>; az energiaszintek (zöld szaggatott körök) a Föld körüli gömbök. Táblára: „nem számít az út”.</p>`},
+/* 2c */ {fej:'2. probléma',tipus:'feladat',oldalt:1,kicker:'2. probléma',cim:'Mennyi?',szim:'utszamito',cfg:{m:1000},
+ tabla:tabla('N1','E2','R'),
+ szoveg:'<p>A munka az erő–távolság grafikon alatti terület. A grafikon egy kis négyzete 0,2<i>R</i> széles és 10³ N magas.</p>',
+ kerdes:'Mekkora munkával juttatjuk fel a műholdat 2<i>R</i>-re? Hányszorosa ez az <i>mgh</i>-nak?',
+ jegyzet:`<p><b>33–37′. Hogyan oldanánk meg?</b> Vigyük fel a testet 2<i>R</i>-re, és számoljuk meg a zöld terület négyzeteit (a csonka négyzeteket párosítva): kb. <b>25 négyzet</b>.</p>
+ <p>Egy négyzet: 0,2·6,4·10⁶ m · 10³ N = 1,28·10⁹ J → <i>W</i> ≈ 25·1,28·10⁹ = <b>3,2·10¹⁰ J</b> = <i>mgR</i>/2 – <b>pont a fele</b> az <i>mgh</i>-nak.</p>
+ <p>Táblára: <i>W</i> = terület ≈ 3,2·10¹⁰ J. Átvezetés: „És ha 3<i>R</i>-re, 10<i>R</i>-re visszük? Mindig négyzeteket számolunk?”</p>`},
+/* 2d */ {fej:'2. probléma',tipus:'feladat',oldalt:1,kicker:'2. probléma',cim:'Bármilyen magasra',szim:'utszamito',cfg:{m:1000,mod:'lepcso',n:1},
+ tabla:tabla('E2','E2b','R'),
+ szoveg:'<p>Most a műholdat tetszőleges <i>r</i> távolságra visszük. Bontsuk az emelést lépésekre! Egy lépésben az erő <i>γMm</i>/<i>r</i>ᵢ²-ről <i>γMm</i>/<i>r</i>ᵢ₊₁²-re csökken; számoljunk a kettő közti <i>γMm</i>/(<i>r</i>ᵢ·<i>r</i>ᵢ₊₁) erővel.</p>',
+ kerdes:'Mennyi munka kell egy lépéshez? És az egész úthoz?',
+ jegyzet:`<p><b>37–43′. Hogyan oldanánk meg?</b> Előbb <b>egyetlen lépés</b> (szim: 1 lépés): a téglalap magassága γ<i>Mm</i>/(<i>R</i>·<i>r</i>) – a két végponti erő közé esik. Területe: γ<i>Mm</i>(<i>r</i> − <i>R</i>)/(<i>R</i>·<i>r</i>) = <b>γ<i>Mm</i>(1/<i>R</i> − 1/<i>r</i>)</b> (a táblán: a törtet kettébontjuk).</p>
+ <p><b>„Számít, hány lépés?”</b> Csúszka 1 → 10 lépés: a téglalapok egyre jobban kitöltik a görbe alatti területet, <b>az összegük mégsem változik</b> (a szim felül írja). Ok: minden lépés γ<i>Mm</i>(1/<i>r</i>ᵢ − 1/<i>r</i>ᵢ₊₁), összeadva a közbülső tagok kiesnek.</p>
+ <p>Ellenőrzés: <i>r</i> = 2<i>R</i> → γ<i>Mm</i>/(2<i>R</i>) = <i>mgR</i>/2 = 3,2·10¹⁰ J ✓ (γ<i>M</i> = <i>gR</i>²). Táblára (keretben): <b>Δ<i>E</i><sub>hely</sub> = γ<i>Mm</i>(1/<i>R</i> − 1/<i>r</i>)</b>.</p>`},
+/* 2e */ {fej:'2. probléma',tipus:'feladat',oldalt:1,kicker:'2. probléma',cim:'A végtelenig',szim:'utszamito',cfg:{m:1000,mod:'vegtelen',lr:0.3},
+ tabla:tabla('E2','E2b','R'),
+ szoveg:'<p>Vigyük a műholdat egyre messzebb: 2<i>R</i>, 10<i>R</i>, 100<i>R</i>, 1000<i>R</i> távolságra.</p>',
+ kerdes:'<b>Dönts!</b> Végtelen messzire végtelen sok munka kell?',
+ jegyzet:`<p><b>43–48′. Jóslás:</b> „végtelen út → végtelen munka?”. Számoljanak a képlettel (táblára táblázat): 2<i>R</i>: 0,5 <i>mgR</i>; 10<i>R</i>: 0,9 <i>mgR</i>; 100<i>R</i>: 0,99 <i>mgR</i>; 1000<i>R</i>: 0,999 <i>mgR</i>.</p>
+ <p><b>Szim:</b> a távolság csúszkával: a zöld terület egyre lassabban nő, a jobb oldali görbe a szaggatott <i>mgR</i> vonalhoz simul. <b>Nem végtelen:</b> a végtelenig γ<i>Mm</i>/<i>R</i> = <i>mgR</i> = <b>6,4·10¹⁰ J</b> kell (épp annyi, amennyit az <i>mgh</i>-val 2<i>R</i>-re jósoltunk).</p>
+ <p><b>Honnan a negatív előjel?</b> „Nullszint: a végtelenben” gomb: a görbe lecsúszik, a végtelenben 0, a felszínen −<i>mgR</i>. Egy mondat a táblára: ha a nullszint a végtelen, <i>E</i><sub>hely</sub> = −γ<i>Mm</i>/<i>r</i> – mindenhol negatív, mert a testet még fel kell emelnünk, hogy a nullára jusson (gödör alján vagyunk). Ezzel tovább nem számolunk.</p>`},
+/* 3 */ {fej:'3. probléma',tipus:'feladat',oldalt:1,kicker:'3. probléma',cim:'Verne ágyúja',szim:'kozmikus',cfg:{v:11.3,h:0,a:45,sl:['kv','ka'],gombok:[],cim:'Kilövés a felszínről – légellenállás nélkül'},
+ tabla:tabla('E2b','V2','R'),
  szoveg:'<p>Jules Verne regényében (1865) egy 270 m hosszú ágyúcső lövi ki az utasokat szállító lövedéket a Hold felé.</p>',
- kerdes:'Mekkora sebességgel kell elhagyniuk a csövet, hogy ne essenek vissza a Földre? Túlélnék a kilövést?',
- jegyzet:`<p><b>37–45′.</b> Ne essen vissza = „kiér a végtelenbe” (ott a mozgási energia legalább 0): ½<i>mv</i>² − γ<i>Mm</i>/<i>R</i> = 0, γ<i>M</i>/<i>R</i> = <i>gR</i> ⇒ <i>v</i>₂ = √(2<i>gR</i>) = √2·<i>v</i>₁ = √(1,28·10⁸) ≈ <b>11,3 km/s</b>. A tömeg kiesik; <b>az irány nem számít</b> (az energia skalár) – a szimulációban az irány csúszkával megmutatható, csak a Földbe ne csapódjon.</p>
- <p><b>Túlélnék?</b> <i>a</i> = <i>v</i>²/(2<i>s</i>) = 1,28·10⁸/540 ≈ 2,4·10⁵ m/s² ≈ <b>24 000 g</b> – nem (az ember rövid ideig kb. 10 g-t bír). Plusz a légellenállás: a levegőben 11 km/s-mal a lövedék elégne.</p>`},
-/* v2 def */ {fej:'A második kozmikus sebesség',tipus:'html',lista:'Def.: második kozmikus sebesség',tabla:tabla('E2','V2','R'),
- html:`<p class="kicker">Definíció</p><div class="big"><p><b>Második kozmikus sebesség (szökési sebesség):</b> az a legkisebb sebesség, amellyel egy test a Föld felszínéről elindulva végleg elhagyja a Földet.</p></div>
- <div class="eq frag">${m('\\f{1}{2}mv_2^2−γ\\f{Mm}{R}=0')} ⇒ ${m('v_2=\\sq{2γ\\f{M}{R}}=\\sq{2}·v_1≈11,2')} km/s</div>`,
- jegyzet:`<p>Pontos adatokkal 11,2 km/s (mi 11,3-mal számoltunk). Ha az összes energia ≥ 0, a test kiszökik; ha &lt; 0, a Föld foglya (ellipszispálya). A szimuláció energiacsíkjai pont ezt mutatják.</p>`},
-/* 4 */ {fej:'4. feladat',tipus:'feladat',kicker:'4. feladat',cim:'Ki a Naprendszerből',szim:'kozmikus',cfg:{v:16.26,h:0,nap:true,sl:['kv'],gombok:['v3','nap']},
- kep:K4+'new-horizons-palya.jpg',kepcim:'A New Horizons pályája (NASA)',tabla:tabla('V2','V3','R'),
+ kerdes:'Kilőhető-e így ember a Holdra? Mekkora sebességgel kell elhagynia a csövet, hogy soha ne essen vissza? <b>Dönts!</b> Túlélné az utas a kilövést?',
+ jegyzet:`<p><b>48–60′. Hogyan oldanánk meg?</b> „Soha ne essen vissza” = a végtelenbe is eljut, ott legfeljebb megáll. Az előbb láttuk (táblázat a táblán): a végtelenig is csak véges munka kell, γ<i>Mm</i>/<i>R</i> = <i>mgR</i>. Ezt a mozgási energiának kell fedeznie: ½<i>mv</i>₂² = <i>mgR</i>.</p>
+ <p>½<i>mv</i>₂² = <i>mgR</i> ⇒ <i>v</i>₂ = √(2<i>gR</i>) = √(1,28·10⁸) ≈ <b>11,3 km/s</b> = √2·<i>v</i>₁. <b>Számít a tömeg, az irány?</b> Nem (az energia skalár). Táblára: <b>második kozmikus sebesség</b>.</p>
+ <p><b>Dönts!</b> <i>a</i> = <i>v</i>²/(2<i>L</i>) = 1,28·10⁸/540 ≈ 2,4·10⁵ m/s² ≈ <b>24 000 g</b> – az ember legfeljebb kb. 10 g-t bír tartósan: <b>nem éli túl</b> (és a levegőben 11 km/s-mal el is égne).</p>
+ <p><b>Szim:</b> 11 km/s-mal visszaesik (Föld–Hold nézet), 11,4-gyel kiszökik; az irány csúszkával megmutatható, hogy az irány nem számít.</p>`},
+/* 4 */ {fej:'4. probléma',tipus:'feladat',oldalt:1,kicker:'4. probléma',cim:'Ki a Naprendszerből',szim:'kozmikus',cfg:{v:16.26,h:0,nap:true,sl:['kv'],gombok:[]},
+ tabla:tabla('V2','V3','R'),
  szoveg:'<p>A New Horizons szonda 16,26 km/s-mal hagyta el a Földet (2006, a leggyorsabb kilövés). A Föld 1,5·10¹¹ m sugarú pályán 1 év alatt kerüli meg a Napot.</p>',
- kerdes:'Elhagyja a Naprendszert a Jupiter segítsége nélkül is?',
- jegyzet:`<p><b>45–55′.</b> a) <i>v</i><sub>F</sub> = 2π·1,5·10¹¹/3,15·10⁷ ≈ <b>30 km/s</b>. b) A Napból kiszökés a Föld pályájáról – ugyanaz a gondolat, mint <i>v</i>₂-nél: √2·30 ≈ <b>42,4 km/s</b>. c) A Föld mozgásának irányába indítva „ingyen” kapjuk a 30 km/s-ot: a Föld vonzásából kiérve még <i>v</i><sub>∞</sub> = <b>12,4 km/s</b> kell. d) A felszínen: ½<i>v</i>₃² = ½<i>v</i><sub>∞</sub>² + γ<i>M</i>/<i>R</i> ⇒ <i>v</i>₃ = √(12,4² + 11,3²) ≈ <b>16,8 km/s</b> (pontos adatokkal 16,7).</p>
- <p><b>Tévképzet:</b> 12,4 + 11,3 = 23,7 km/s ✗ – az energiák adódnak, nem a sebességek!</p>
- <p><b>Döntés:</b> 16,26 &lt; 16,7 – de a hajtómű sok száz km magasan állt le, ahol a szökési sebesség kisebb: <b>épp elég volt</b>, közvetlenül kilépő pályára állt. A Jupiter csak gyorsított rajta (kb. 3 évvel rövidebb út a Plútóig). Szim: Nap-nézet, 16,26-tal „a Nap foglya” (mert a szimuláció a felszínről indít), v₃ gombbal kiszökik.</p>`},
-/* v3 def */ {fej:'A harmadik kozmikus sebesség',tipus:'html',lista:'Def.: harmadik kozmikus sebesség',tabla:tabla('V2','V3','R'),
- html:`<p class="kicker">Definíció</p><div class="big"><p><b>Harmadik kozmikus sebesség:</b> az a legkisebb sebesség, amellyel egy test a Föld felszínéről (a Föld keringésének irányában) indulva elhagyja a Naprendszert.</p></div>
- <div class="eq frag">${m('v_3=\\sq{v_∞^2+v_2^2}≈16,7')} km/s</div>
- <div class="big frag"><p>Az energiák adódnak, nem a sebességek.</p></div>`,
- jegyzet:`<p>A Voyager-szondák kisebb sebességgel indultak, nekik a Jupiter (és a Szaturnusz) hintamanővere kellett a kiszökéshez.</p>`},
+ kerdes:'Elhagyhatja a Naprendszert egy ilyen sebességgel a Földről kilőtt szonda?',
+ jegyzet:`<p><b>60–70′. Jóslás:</b> „Mekkora sebesség kell a Naprendszer elhagyásához? 42,4 km/s? 12,4 + 11,3 = 23,7?”</p>
+ <p>a) <i>v</i><sub>F</sub> = 2π·1,5·10¹¹/3,15·10⁷ ≈ <b>30 km/s</b>. b) A Napból kiszökés a Föld pályájáról – ugyanaz a gondolat, mint <i>v</i>₂-nél: √2·30 ≈ <b>42,4 km/s</b>. c) A Föld mozgásának irányában indítva a Föld vonzásából kiérve még <i>v</i>∞ = 42,4 − 30 = <b>12,4 km/s</b> kell.</p>
+ <p>d) A felszínen: ½<i>v</i>₃² = ½<i>v</i>∞² + ½<i>v</i>₂² ⇒ <i>v</i>₃ = √(12,4² + 11,3²) ≈ <b>16,8 km/s</b>. Az energiák adódnak, nem a sebességek! Táblára: <b>harmadik kozmikus sebesség</b>.</p>
+ <p><b>Dönts!</b> A felszínről indítva 16,26 &lt; 16,8: <b>nem</b>. (A valóságban a hajtómű sok száz km magasan állt le, ott kisebb a szökési sebesség – épp elég volt.)</p>
+ <p><b>Szim:</b> „Egész Naprendszer” nézet, ▶ Lövés 16,26-tal (a Nap foglya marad), majd 16,8-cal (kiszökik). A „Föld közel” gombbal látszik az indulás.</p>`},
 /* csoportos */ {fej:'Csoportos feladatok',tipus:'html',lista:'Csoportos feladatmegoldás (A–E)',tabla:tabla('','O','R'),
  html:`<div style="display:flex;align-items:center;gap:4vw;height:100%"><svg viewBox="-2 -2 41 41" style="width:min(62vh,46vw);height:auto;display:block;background:#fff" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM21 9h1v1h-1zM26 9h1v1h-1zM31 9h1v1h-1zM34 9h1v1h-1zM35 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM36 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM36 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM1 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM31 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM36 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM36 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM33 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM36 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM35 23h1v1h-1zM36 23h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM34 24h1v1h-1zM36 24h1v1h-1zM0 25h1v1h-1zM1 25h1v1h-1zM2 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM29 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM3 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM0 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM21 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM17 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM0 30h1v1h-1zM1 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM0 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM8 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM20 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM11 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM22 36h1v1h-1zM24 36h1v1h-1zM25 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1z"/></svg><div class="big"><p class="kicker">Csoportos feladatok · KG4 lecke</p>
  <p>A · Lebegés az ISS-en</p><p>B · Geostacionárius műhold</p><p>C · A nehezebb műhold</p><p>D · Magasabb pálya = gyorsabb?</p><p>E · Hogyan jut fel a rakéta?</p><p style="color:#585A55">★ Bónusz: kettőscsillag</p>
  <p style="margin-top:.8em"><b>Füzetbe dolgozzatok! Mindent számoljatok ki, a szimulációval csak ellenőrizzetek.</b></p></div></div>`,
- jegyzet:`<p><b>55–78′.</b> 4 csoport × 3 fő; csoportonként 1–2 feladat (A+D, B, C+E, a gyorsak: bónusz). A lecke minden részkérdésénél Segítség és Ellenőrzés gomb. A végén csoportonként egy döntés bemutatása (a tévképzetek: „nincs gravitáció”, „Budapest felett”, „a nehezebb gyorsabb”, „magasabban gyorsabb”, „kozmikus sebességgel lövik ki”).</p>
+ jegyzet:`<p><b>70–78′.</b> 4 csoport × 3 fő; csoportonként 1–2 feladat (A+D, B, C+E, a gyorsak: bónusz). A lecke minden részkérdésénél Segítség és Ellenőrzés gomb. A végén csoportonként egy döntés bemutatása (a tévképzetek: „nincs gravitáció”, „Budapest felett”, „a nehezebb gyorsabb”, „magasabban gyorsabb”, „kozmikus sebességgel lövik ki”).</p>
  <p>A megoldások a táblán (közös tábla, KG4 oldal). <b>78–80′ Házi:</b> a KG4 lecke befejezése.</p>`},
 /* összefoglaló */ {fej:'Összefoglalás',tipus:'html',lista:'A kozmikus sebességek',tabla:tabla('O','','T'),
  html:`<p class="kicker">Összefoglaló ábra</p><h2>A kozmikus sebességek</h2>
- <div class="cols half"><div class="big"><p>${m('v_1=\\sq{gR}≈7,9')} km/s – körpálya a felszín közelében</p><p class="frag">${m('v_2=\\sq{2}·v_1≈11,2')} km/s – szökés a Földről</p><p class="frag">${m('v_3≈16,7')} km/s – szökés a Naprendszerből</p></div>
+ <div class="cols half"><div class="big"><p>${m('v_1=\\sq{gR}≈8')} km/s – körpálya a felszín közelében</p><p class="frag">${m('v_2=\\sq{2}·v_1≈11,3')} km/s – szökés a Földről</p><p class="frag">${m('v_3≈16,8')} km/s – szökés a Naprendszerből</p></div>
  <div class="big frag"><p>${m('E_{hely}=−γ\\f{Mm}{r}')}</p><p>${m('E_{össz}<0')}: a Föld foglya (kör, ellipszis)</p><p>${m('E_{össz}≥0')}: kiszökik</p><p>Súlytalanság = szabadesés: csak a gravitáció hat.</p></div></div>`,
- jegyzet:`<p>Ha marad idő, a kozmikus sebességek szimulációval egyben: v₁ → kör, v₁ és v₂ között ellipszis, v₂ fölött szökés, Nap-nézet: v₃.</p>`}
+ jegyzet:`<p>A kilövés-szimuláció csúszkája alatti színes sáv ugyanezt mutatja: becsapódik / a Föld foglya / a Nap foglya / elhagyja a Naprendszert.</p>`}
  ]
 });
 })();
