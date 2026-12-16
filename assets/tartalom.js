@@ -113,7 +113,9 @@ window.RF = {
         { id: 'fiz11-4-k3', cim: 'KG3 · A gravitációs erő', forma: 'lap',
           alcim: 'A teljes feladatsor egy lapon, mint a nyomtatott változat (15 feladat, kötelező az 1–10., ★ bónusz 11–15.): Newton almája és a Hold, Cavendish torziós ingája, a Föld lemérése, ISS, semleges pont, ember és tankönyv, Mars, Jupiter…',
           fajl: 'allomas-fiz11-4-k3.html', tarolo: 'rf-allomas-fiz11-4-k3', kotelezo: 10, allapot: 'aktiv', elofeltetel: [] },
-        { id: 'fiz11-4-k4', cim: 'KG4 · Műholdak, súly és súlytalanság, kozmikus sebességek', alcim: 'Tervezés alatt (benne: 2012. májusi emelt érettségi – műhold).', allapot: 'terv' },
+        { id: 'fiz11-4-k4', cim: 'KG4 · Kozmikus sebességek és súlytalanság', forma: 'lap',
+          alcim: 'A teljes feladatsor egy lapon (10 feladat, kötelező az 1–9., ★ bónusz a 10.): Newton ágyúja, a felemelés munkája, Verne ágyúja, ki a Naprendszerből, csoportos feladatok (ISS, geostacionárius műhold, nehezebb műhold, magasabb pálya, rakéta), kettőscsillag.',
+          fajl: 'allomas-fiz11-4-k4.html', tarolo: 'rf-allomas-fiz11-4-k4', kotelezo: 9, allapot: 'aktiv', elofeltetel: [] },
         { id: 'fiz11-4-k5', cim: 'KG5 · Kepler-törvények', alcim: 'Tervezés alatt.', allapot: 'terv' },
         { id: 'fiz11-4-k6', cim: 'KG6 · Összefoglalás, gyakorlás', alcim: 'A témazáró előtt: vegyes, érettségi szintű feladatok.', allapot: 'terv' }
       ],
