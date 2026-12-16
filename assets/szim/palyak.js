@@ -128,14 +128,18 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
   if(bs[2]>0){g.fillStyle=C.ros;g.beginPath();g.arc(bs[0],bs[1],3.6,0,2*Math.PI);g.fill();g.font='12px Arimo,Arial,sans-serif';g.textAlign='left';g.fillStyle=C.ink;g.fillText('Budapest',bs[0]+6,bs[1]+4);}
   /* 2026.12.16. este: „Budapest fölött” – a Föld középpontjából Budapesten át húzott félegyenes a Földdel forog, és kúpot súrol;
      rajta egy csúszkával mozgatható pont, a pontban a gravitációs térerősség (a Föld középpontja felé) és a pont által leírt kör középpontja */
-  if(st.bp){const dd=S2('pd')*RF,bl2=BP.lat*D,u=bw.map(x=>x/RF);const far=Math.max(dd*1.06,RF*1.35);
+  if(st.bp){g.save();g.beginPath();g.rect(0,0,H+12,H);g.clip();const dd=S2('pd')*RF,bl2=BP.lat*D,u=bw.map(x=>x/RF);const far=Math.max(dd*1.06,1.6*H/sc);
    const P3=s=>vet([u[0]*s,u[1]*s,u[2]*s],A,gx,gy,sc);
    const kz=dd*Math.sin(bl2),kr=dd*Math.cos(bl2);
    /* kúp: a pont köre és néhány alkotó */
    const kk=[];for(let k=0;k<=120;k++){const a=k/120*2*Math.PI;kk.push(vet([kr*Math.cos(a),kr*Math.sin(a),kz],A,gx,gy,sc));}
    vonal(kk,'rgba(119,59,112,.35)',1.4,false,[5,4]);vonal(kk,C.p,1.8,true,[7,4]);
-   for(let j=0;j<12;j++){const a=j/12*2*Math.PI,dv=[Math.cos(bl2)*Math.cos(a),Math.cos(bl2)*Math.sin(a),Math.sin(bl2)];const al=[];
-    for(let k=0;k<=30;k++){const s2=RF+(dd-RF)*k/30;al.push(vet([dv[0]*s2,dv[1]*s2,dv[2]*s2],A,gx,gy,sc));}vonal(al,'rgba(119,59,112,.28)',1,true);}
+   /* Budapest szélességi köre (a pályája a Föld forgásával) */
+   const szk=[];for(let k=0;k<=160;k++){const a=k/160*2*Math.PI;szk.push(vet([RF*Math.cos(bl2)*Math.cos(a),RF*Math.cos(bl2)*Math.sin(a),RF*Math.sin(bl2)],A,gx,gy,sc));}
+   vonal(szk,C.p,2.6,true);vonal(szk,'rgba(119,59,112,.45)',1.4,false,[4,4]);
+   /* a kúp alkotói a felszíntől a végtelenig (a kép széléig) */
+   for(let j=0;j<16;j++){const a=j/16*2*Math.PI,dv=[Math.cos(bl2)*Math.cos(a),Math.cos(bl2)*Math.sin(a),Math.sin(bl2)];const al=[];
+    for(let k=0;k<=40;k++){const s2=RF+(far-RF)*k/40;al.push(vet([dv[0]*s2,dv[1]*s2,dv[2]*s2],A,gx,gy,sc));}vonal(al,'rgba(119,59,112,.3)',1,true);vonal(al,'rgba(119,59,112,.14)',1,false);}
    /* félegyenes: a Földön belül szaggatott, kívül telt */
    const bel=[P3(0),P3(RF)];g.strokeStyle=C.ros;g.lineWidth=1.6;g.setLineDash([5,4]);g.beginPath();g.moveTo(bel[0][0],bel[0][1]);g.lineTo(bel[1][0],bel[1][1]);g.stroke();g.setLineDash([]);
    const kint=[];for(let k=0;k<=60;k++)kint.push(P3(RF+(far-RF)*k/60));vonal(kint,'rgba(162,48,78,.4)',1.6,false,[3,3]);vonal(kint,C.ros,2.4,true);
@@ -153,7 +157,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
     g.fillStyle=C.ros;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(Ps[0],Ps[1],6,0,2*Math.PI);g.fill();g.stroke();
     const jobb=ax<0;g.textAlign=jobb?'left':'right';
     g.font='italic bold 20px "STIX Two Text",serif';g.fillStyle=C.a;{const tx=Ps[0]+(jobb?24:-24),ty=Ps[1]+(ay>0?34:-22),tt='g = '+SZ.fmt(gv,2)+' N/kg';g.strokeStyle='#fff';g.lineWidth=5;g.lineJoin='round';g.strokeText(tt,tx,ty);g.fillText(tt,tx,ty);}}
-  }
+  g.restore();}
   /* elülső pályarészek */
   vonal(kor,'#5C7FA0',1.4,true,[5,4]);vonal(relp,C.p,2,true);
   /* műhold */
