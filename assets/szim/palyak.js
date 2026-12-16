@@ -1,7 +1,7 @@
 /* =====================================================================
    PÁLYÁK – műholdak pályája a forgó Föld körül (3D gömb + kiterített térkép)
    SZ.reg('palyak', …)  ·  cfg: {p:'iss'|'maszat'|'gps'|'geo'|'geoszinkron'|'er_a'|'er_b', h (km), i (fok),
-     gombok:[…], foldhoz:false, felul:false, fut:true}
+     gombok:[…], foldhoz:false, felul:false, fut:true, sug:false (sugár), va:false (sebesség- és gyorsulásvektor)}
    Körpálya, valódi adatok: γM = 3,986·10¹⁴ m³/s², R = 6371 km, a Föld forgási ideje 23 h 56 min.
    A szárazföldek: assets/szim/foldterkep.js (Natural Earth 1:110m, közkincs).
    2026.12.16. (KG4): ISS-pálya, geostacionárius/geoszinkron, emelt érettségi 2012. máj. III/1 (relatív ω).
@@ -56,7 +56,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  SZ.UI(el,c.cim||'Műholdpályák – körpálya, valódi adatok (a Föld forog)',[
   ['ph','magasság',0,10000,1,sh(h0)],['pi','dőlésszög az Egyenlítő síkjához',0,180,0.1,i0],['ps','időgyorsítás',0,1000,1,sps(c.sp||ajSeb(h0))]],pre);
  const GB=(c.gombok||['iss','maszat','gps','geo','geoszinkron','er_a','er_b']).filter(k=>PRE[k]);
- el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'pgo','❚❚ Megállít')}${gomb(pre,'ptor','Nyom törlése')}<span class="szk-sep"></span>${gomb(pre,'pfh','A Földhöz képest')}${gomb(pre,'pfe','Felülről')}<span class="szk-sep"></span>${GB.map(k=>gomb(pre,'pb_'+k,PRE[k][0])).join('')}</div>`);
+ el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'pgo','❚❚ Megállít')}${gomb(pre,'ptor','Nyom törlése')}<span class="szk-sep"></span>${gomb(pre,'pfh','A Földhöz képest')}${gomb(pre,'pfe','Felülről')}<span class="szk-sep"></span>${gomb(pre,'psug','Sugár')}${gomb(pre,'pva','Sebesség, gyorsulás')}<span class="szk-sep"></span>${GB.map(k=>gomb(pre,'pb_'+k,PRE[k][0])).join('')}</div>`);
  $('wr').style.display='none';
  const plate=$('wf');plate.style.position='relative';plate.style.background='#FFFFFF';
  const kimg=document.createElement('img');kimg.style.cssText='position:absolute;left:8px;top:8px;width:22%;max-width:220px;border:1px solid #1C1C1C;display:none;pointer-events:none';plate.appendChild(kimg);
@@ -64,13 +64,13 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  const cv=document.createElement('canvas');cv.style.display='block';cv.style.width='100%';cv.style.touchAction='none';plate.appendChild(cv);
  const g=cv.getContext('2d');
  const M=maszk();
- const st={t:0,u:0,fut:c.fut!==false,foldhoz:!!c.foldhoz,felul:!!c.felul,az:-35*D,el:22*D,nyom:[],rel:[],nev:c.nev||p0[0]};
+ const st={t:0,u:0,fut:c.fut!==false,foldhoz:!!c.foldhoz,felul:!!c.felul,sug:!!c.sug,va:!!c.va,az:-35*D,el:22*D,nyom:[],rel:[],nev:c.nev||p0[0]};
  if(st.felul)st.el=89*D;
  function ajSeb(h){const r=RF+h*1000,T=2*Math.PI*Math.sqrt(r*r*r/GM);return Math.min(SPMAX,Math.max(SPMIN,T/12));}
  const par=()=>{const h=hs(S2('ph')),r=RF+h*1000,inc=S2('pi')*D,n=Math.sqrt(GM/(r*r*r));return {h,r,inc,n,T:2*Math.PI/n,v:n*r,sp:spd(S2('ps'))};};
  /* gömbi render-puffer */
  let W=0,H=0,dpr=1,G=null,gimg=null,gs=0;
- function meret(){const w=plate.clientWidth||800;dpr=Math.min(2,window.devicePixelRatio||1);W=w;H=Math.round(w*0.43);
+ function meret(){const w=plate.clientWidth||800;dpr=Math.min(2,window.devicePixelRatio||1);W=w;H=Math.round(Math.min(w*0.43,el.closest('.slide')?600:1e9));
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);
   gs=Math.min(340,Math.round(H*0.94));G=document.createElement('canvas');G.width=gs;G.height=gs;gimg=G.getContext('2d').createImageData(gs,gs);rajz();}
  /* geometria */
@@ -92,6 +92,8 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
    if(land){d[i]=0xBF*sh;d[i+1]=0xD9*sh;d[i+2]=0xA8*sh;}else{d[i]=0xC4*sh;d[i+1]=0xE0*sh;d[i+2]=0xEE*sh;}d[i+3]=255;}}
   G.getContext('2d').putImageData(gimg,0,0);
  }
+ function nyil(x1,y1,x2,y2,col,w){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<3)return;const ux=dx/L,uy=dy/L,hl=Math.min(13,L*.45),hw=hl*.42,bx=x2-ux*hl,by=y2-uy*hl;
+  g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(bx,by);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x2,y2);g.lineTo(bx-uy*hw,by+ux*hw);g.lineTo(bx+uy*hw,by-ux*hw);g.closePath();g.fill();}
  function vet(p,A,gx,gy,sc){const v=mul(transzp(A),p);return [gx+v[0]*sc,gy-v[1]*sc,v[2]];}
  function rajz(){
   if(!W)return;const {P,gx,gy,Rg,sc}=geo();const th=WF*st.t;
@@ -128,13 +130,22 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
   vonal(kor,'#5C7FA0',1.4,true,[5,4]);vonal(relp,C.p,2,true);
   /* műhold */
   const sp=allas(P,st.u);const ss=pont(sp);
+  /* 2026.12.16.: sugár (a Föld középpontjától) és a sebesség-, gyorsulásvektor, ki-be kapcsolható */
+  if(lathato(ss)&&st.sug){g.strokeStyle=C.ink;g.lineWidth=1.6;g.setLineDash([7,5]);g.beginPath();g.moveTo(gx,gy);g.lineTo(ss[0],ss[1]);g.stroke();g.setLineDash([]);
+   g.fillStyle=C.ink;g.beginPath();g.arc(gx,gy,3,0,2*Math.PI);g.fill();
+   g.font='italic 18px "STIX Two Text",serif';g.textAlign='center';const mx=(gx+ss[0])/2,my=(gy+ss[1])/2,nx=-(ss[1]-gy),ny=ss[0]-gx,nl=Math.hypot(nx,ny)||1;g.fillText('r',mx+nx/nl*12,my+ny/nl*12+6);}
+  if(lathato(ss)&&st.va){const du=0.002,s2=pont(allas(P,st.u+du));let dx=s2[0]-ss[0],dy=s2[1]-ss[1];const vl=Math.hypot(dx,dy)||1,proj=Math.min(1,vl/(sc*P.r*du));
+   const Lv=(34+30*Math.min(1,P.v/8000))*Math.max(.35,proj);nyil(ss[0],ss[1],ss[0]+dx/vl*Lv,ss[1]+dy/vl*Lv,C.v,3);
+   g.font='italic bold 20px "STIX Two Text",serif';g.fillStyle=C.v;g.textAlign='center';g.fillText('v',ss[0]+dx/vl*(Lv+12),ss[1]+dy/vl*(Lv+12)+6);
+   const ax=gx-ss[0],ay=gy-ss[1],al=Math.hypot(ax,ay)||1,ga=GM/(P.r*P.r),La=Math.min(al-4,22+30*Math.sqrt(Math.min(1,ga/9.8)));
+   nyil(ss[0],ss[1],ss[0]+ax/al*La,ss[1]+ay/al*La,C.a,3);g.fillStyle=C.a;g.fillText('a',ss[0]+ax/al*(La+12)+8,ss[1]+ay/al*(La+12)+6);}
   if(lathato(ss)){g.fillStyle=C.v;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(ss[0],ss[1],6,0,2*Math.PI);g.fill();g.stroke();
    g.font='bold 13px Arimo,Arial,sans-serif';g.fillStyle=C.v;const lw=g.measureText(st.nev).width,bal=ss[0]+9+lw>H+14;if(bal){g.textAlign='center';g.fillText(st.nev,Math.max(lw/2+4,Math.min(ss[0],H+14-lw/2)),ss[1]-12);}else{g.textAlign='left';g.fillText(st.nev,ss[0]+9,ss[1]-7);}}
   /* felirat a gömbhöz */
   g.font='12px Arimo,Arial,sans-serif';g.fillStyle=C.ink2;g.textAlign='left';
   g.fillText(st.foldhoz?'nézet: a Földdel együtt forgó kamera':'nézet: a csillagokhoz rögzített kamera (a Föld forog)',8,H-8);
   /* ----- térkép ----- */
-  const mx0=H+18,mw=W-mx0-8,mh=mw/2,my0=8;
+  const mx0=H+18,mw=Math.min(W-mx0-8,2*(H-92)),mh=mw/2,my0=8;
   g.drawImage(M.cm,mx0,my0,mw,mh);g.strokeStyle=C.ink;g.lineWidth=1.2;g.strokeRect(mx0,my0,mw,mh);
   const MX=lo=>mx0+(lo+180)/360*mw,MY=la=>my0+(90-la)/180*mh;
   g.lineWidth=.6;g.strokeStyle='rgba(28,28,28,.25)';for(let lo=-150;lo<=150;lo+=30){g.beginPath();g.moveTo(MX(lo),my0);g.lineTo(MX(lo),my0+mh);g.stroke();}
@@ -155,7 +166,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
   const cw=mw/3;sor.forEach((s,k)=>{const x=mx0+(k%3)*cw,y=ty+Math.floor(k/3)*38;g.fillStyle=C.ink2;g.font='11.5px Arimo,Arial,sans-serif';g.textAlign='left';const fw=g.measureText(s[0]).width;if(fw>cw-8)g.font=(11.5*(cw-8)/fw).toFixed(1)+'px Arimo,Arial,sans-serif';g.fillText(s[0],x,y);
    g.fillStyle=C.ink;g.font='17px "STIX Two Text","Cambria Math",serif';g.fillText(s[1],x,y+19);});
   $('pho').textContent=SZ.fmt(P.h,0)+' km';$('pio').textContent=SZ.fmt(S2('pi'),1)+'°';$('pso').textContent=SZ.fmt(P.sp,0)+'×';
-  $('pgo').textContent=st.fut?'❚❚ Megállít':'▶ Indít';$('pfh').classList.toggle('on',st.foldhoz);$('pfe').classList.toggle('on',st.el>80*D);
+  $('pgo').textContent=st.fut?'❚❚ Megállít':'▶ Indít';$('pfh').classList.toggle('on',st.foldhoz);$('pfe').classList.toggle('on',st.el>80*D);$('psug').classList.toggle('on',st.sug);$('pva').classList.toggle('on',st.va);
   GB.forEach(k=>$('pb_'+k).classList.toggle('on',Math.abs(PRE[k][1]-P.h)<P.h*0.004&&Math.abs(PRE[k][2]-S2('pi'))<0.3));
   const geoOk=Math.abs(P.h-35786)<150&&S2('pi')<0.3;
   $('wv').innerHTML=geoOk?'Geostacionárius: mindig ugyanazon pont fölött áll.':(Math.abs(P.h-35786)<150?'Geoszinkron: naponta egyszer kerül ugyanoda, de É–D irányban ingázik.':'');
@@ -172,6 +183,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  $('ps').addEventListener('input',rajz);
  $('pgo').addEventListener('click',()=>{st.fut=!st.fut;rajz();});
  $('ptor').addEventListener('click',()=>{torol();rajz();});
+ $('psug').addEventListener('click',()=>{st.sug=!st.sug;rajz();});$('pva').addEventListener('click',()=>{st.va=!st.va;rajz();});
  $('pfh').addEventListener('click',()=>{st.foldhoz=!st.foldhoz;torol();rajz();});
  $('pfe').addEventListener('click',()=>{st.el=st.el>80*D?22*D:89*D;rajz();});
  GB.forEach(k=>$('pb_'+k).addEventListener('click',()=>{const p=PRE[k];$('ph').value=sh(p[1]);$('pi').value=p[2];$('ps').value=sps(ajSeb(p[1]));st.nev=p[0];torol();st.t=0;st.u=0;kepFris();rajz();}));

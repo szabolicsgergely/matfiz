@@ -1,6 +1,6 @@
 /* KG4 – Kozmikus sebességek és súlytalanság (fizika 11, IV. Körmozgás és gravitáció, 2026.12.17., csüt. 6–7. óra)
    v7 (2026.12.16. este, Szabolics): Plickers → 1. Newton ágyúja (v₁; v₂ csak említés) → 2. az ISS körpályája → 3. súly és súlytalanság
-   (a súly meghatározása, Plickers 2 szkennelve, 2 videó, PET-palack) → 4. geostacionárius és geoszinkron műhold → 5. emelt érettségi 2012. máj. III/1
+   (a súly meghatározása, 2 videó, PET-palack; a súly-Plickers kimaradt, 12.16. este) → 4. geostacionárius és geoszinkron műhold → 5. emelt érettségi 2012. máj. III/1
    (relatív ω) → csoportos A–F (KG4 lecke). Új fogalom csak a problémából, a táblára; külön definíciós dia nincs.
    Szimulációk: assets/szim/kozmikus.js (Kilövés), assets/szim/palyak.js (Pályák, 3D gömb + térkép; foldterkep.js kell hozzá). */
 (function(){
@@ -44,8 +44,7 @@ const F={
   ${e('<span class="k">'+i('v')+' = √(γ'+fr(i('M'),i('r'))+')</span> → magasabban <span class="p">lassabban</span>')}`,
  S:`<h4>3. Súly és súlytalanság</h4>${RAJZ.suly}
   ${e('<span class="k">súly</span>: az az erő, amellyel a test nyomja az alátámasztást vagy húzza a felfüggesztést')}
-  ${e('<span class="k">súlytalanság</span>: nem nyom, nem húz – együtt szabadon esnek')}
-  ${e('Plickers: repülő B · hinta A · Hold, esés D · Mars C · ISS D')}`,
+  ${e('<span class="k">súlytalanság</span>: nem nyom, nem húz – együtt szabadon esnek')}`,
  G:`<h4>4. Geostacionárius műhold</h4>${RAJZ.geo}
   ${e(i('T')+' = 1 nap = 86 160 s;  γ'+fr(i('Mm'),i('r')+'²')+' = '+i('m')+fr('4π²'+i('r'),i('T')+'²'))}
   ${e(i('r')+' ≈ <span class="p">42 500 km</span>, '+i('h')+' ≈ <span class="p">36 000 km</span>, '+i('v')+' ≈ 3,1 km/s')}
@@ -69,7 +68,7 @@ const KEPEK={iss:'bemutatok/kep/iss.jpg',maszat:'bemutatok/kep/maszat.jpg'};
 BEMUTATO({
  id:'kg4',
  cim:'KG4 · Kozmikus sebességek és súlytalanság',
- modulok:['kozmikus','foldterkep','palyak'],
+ modulok:['kozmikus','foldterkep','palyak','sulytalan'],
  diak:[
 /* QR */ {fej:'A mai feladatok',tipus:'html',lista:'QR-kód a feladatokhoz',tabla:tabla('','',''),
  html:`<div style="display:flex;align-items:center;justify-content:center;gap:5vw;height:100%">${QR('width:min(62vh,46vw);height:auto;display:block;background:#fff')}</div>`,
@@ -80,10 +79,10 @@ BEMUTATO({
  <p>1) Ki vonzza nagyobb erővel a másikat: a Föld az almát vagy az alma a Földet? → <b>B, egyforma</b> (Newton III.).</p>
  <p>2) Cavendish: 1,5·10⁻⁷ N, mindkét tömeg kétszeres → <b>C, 6·10⁻⁷ N</b>.</p>
  <p>3) Űrhajó 10 000 km-re, kétszer olyan messze, közben fél tömeg → <b>D, a nyolcadára</b>.</p>`},
-/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',cfg:{v:6,h:9,sl:['kv','kh','ka'],gombok:[],savok:['be','fo'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
+/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',kep:'bemutatok/kep/newton-agyu.svg',kepcim:'Newton ágyúja (ábra: Brian Brondel, CC BY-SA 3.0)',cfg:{v:6,h:9,sl:['kv','kh','ka'],gombok:[],savok:['be','fo'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
  tabla:tabla('N1','','L'),
  szoveg:'<p>Newton gondolatkísérlete: a Mount Everest csúcsáról (8,8 km) vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs (<i>g</i> = 10 m/s², <i>R</i> = 6400 km).</p>',
- kerdes:'Mekkora sebességgel kell kilőni, hogy körbeessen a Földön? Mikor találja el hátulról az ágyút?',
+ kerdes:['Mekkora sebességgel kell kilőni, hogy körbeessen a Földön?','Mennyi idő múlva találja el hátulról az ágyút?','<b>Dönts!</b> Egy kétszer nehezebb golyót nagyobb sebességgel kell kilőni?'],
  jegyzet:`<p><b>8–17′. Mi fog történni?</b> „Egyre gyorsabban lövünk vízszintesen.” Jóslás: rajzolják be a füzetbe a pályákat (egyre messzebb esik le → egyszer „lefut” a Föld görbülete alól, körbeesik). <b>Számít a golyó tömege?</b> Nem.</p>
  <p>r ≈ R. Körpályán a gravitáció adja a centripetális erőt: <i>mg</i> = <i>mv</i>²/<i>R</i> ⇒ <i>v</i>₁ = √(<i>gR</i>) = <b>8 km/s</b>; <i>T</i> = 2π<i>R</i>/<i>v</i>₁ ≈ <b>84 perc</b>. Táblára: <b>első kozmikus sebesség</b>.</p>
  <p><b>Szim:</b> ▶ Lövés 6, 7, 7,5 km/s-mal (a régi pályák halványan megmaradnak), aztán 8 km/s: kör.</p>
@@ -92,45 +91,40 @@ BEMUTATO({
  cfg:{p:'iss',gombok:['iss','maszat','gps','geo'],kepek:{maszat:KEPEK.maszat},cim:'Műholdpályák – körpálya, valódi adatok'},
  tabla:tabla('N1','I','R'),
  szoveg:'<p>A Nemzetközi Űrállomás (ISS) kb. 400 km magasan, körpályán kering.</p>',
- kerdes:'Mekkora sebességgel kering, és hány perc alatt kerüli meg a Földet? <b>Dönts!</b> Egy magasabb körpályán gyorsabban vagy lassabban kell keringeni?',
+ kerdes:['Mekkora a gravitációs térerősség a pályáján?','Mekkora sebességgel kering?','Hány perc alatt kerüli meg a Földet?','<b>Dönts!</b> Egy magasabb körpályán gyorsabban vagy lassabban kell keringeni?'],
  jegyzet:`<p><b>17–24′. Jóslás:</b> „ugyanúgy 8 km/s?”, „magasabban gyorsabban kell mennie, mert nagyobb kört fut be?” (hipotézis a füzetbe)</p>
  <p>r = 6800 km: <i>g</i>′ = <i>g</i>·(<i>R</i>/<i>r</i>)² ≈ <b>8,9 N/kg</b>; <i>mg</i>′ = <i>mv</i>²/<i>r</i> ⇒ <i>v</i> ≈ <b>7,8 km/s</b>, <i>T</i> ≈ <b>92 perc</b>.</p>
  <p><b>Általánosan (táblára):</b> γ<i>Mm</i>/<i>r</i>² = <i>mv</i>²/<i>r</i> ⇒ <b><i>v</i> = √(γ<i>M</i>/<i>r</i>)</b> – magasabban <b>lassabban</b>.</p>
  <p><b>Szim (Pályák):</b> az ISS nyoma a térképen hullámvonal (51,6°-os dőlés → az ISS ±51,6° szélesség között jár, Budapest fölé is eljut). Körönként kb. 23°-kal nyugatabbra kerül, mert közben a Föld elfordul. A gombokkal: MASZAT-1 (az első magyar műhold, 2012; a valódi pálya 350–1450 km-es ellipszis, itt 900 km-es körrel), GPS (20 200 km, 12 óra), geostacionárius – a sebesség egyre kisebb.</p>`},
-/* 3 */ {fej:'3. probléma',tipus:'html',lista:'Súly és súlytalanság',tabla:tabla('I','S','R'),
- html:`<p class="kicker">3. probléma · Súly és súlytalanság</p><div class="big"><p>Az ISS pályáján a gravitációs térerősség 8,9 N/kg – alig kisebb, mint itt lent.</p></div>
- <p class="q" style="font-size:34px;font-weight:700;margin-top:4vh">Dönts! Van súlyuk az ISS-en az űrhajósoknak? Miért lebegnek?</p>`,
+/* 3 */ {fej:'3. probléma',tipus:'feladat',kicker:'3. probléma',cim:'Súly és súlytalanság',lista:'Súly és súlytalanság',tabla:tabla('I','S','R'),
+ kep:KEPEK.iss,kepcim:'A Nemzetközi Űrállomás (ISS)',szim:'sulytalan',cfg:{mod:'iss'},
+ szoveg:'<p>Az ISS pályáján a gravitációs térerősség 8,9 N/kg – alig kisebb, mint itt lent.</p>',
+ kerdes:['<b>Dönts!</b> Van súlyuk az ISS-en az űrhajósoknak?','Miért lebegnek?'],
  jegyzet:`<p><b>24–36′. Jóslás:</b> „ott már nincs gravitáció” (tévképzet!) – de 8,9 N/kg, különben nem keringene.</p>
  <p><b>Hogyan döntsük el?</b> Mit mér a fürdőszobamérleg? Azt az erőt, amellyel nyomjuk. Táblára: <b>A súly az az erő, amellyel a test nyomja az alátámasztást vagy húzza a felfüggesztést.</b> (tankönyv 230. o.)</p>
- <p>Utána <b>Plickers 2</b> (következő dia), majd a két videó, végül a lyukas PET-palack.</p>`},
-/* Plickers 2 */ {fej:'Plickers 2',tipus:'html',lista:'Plickers – súly (5 kérdés)',tabla:tabla('I','S','R'),
- html:`<div style="display:flex;align-items:center;justify-content:center;height:100%"><p style="font:700 5vw Tinos,serif">Plickers – a súly</p></div>`,
- jegyzet:`<p><b>Plickers 2 – szkennelve</b> (a Plickers saját vetítésével). Mindegyik: <i>Mekkora egy 1 kg-os test súlya…?</i> A: több mint 10 N · B: kb. 10 N · C: kevesebb, de nem 0 · D: 0</p>
- <p>1) utasszállító repülőn, 10 km magasan → <b>B</b> (9,97 N – a repülő egyenletesen halad, a padló tartja).</p>
- <p>2) hintán, a legalsó ponton áthaladva → <b>A</b> (<i>F</i> = <i>mg</i> + <i>mv</i>²/<i>r</i>).</p>
- <p>3) a Holdon leejtve, esés közben → <b>D</b> (szabadon esik; a Holdon állva 1,6 N lenne).</p>
- <p>4) a Mars felszínén, nyugalomban → <b>C</b> (≈ 3,7 N).</p>
- <p>5) az ISS fedélzetén → <b>D</b> (az ISS-szel együtt esik). Ha kérdezik: a repülőből kiugorva is 0 – amíg a légellenállás nem nő meg.</p>`},
+ <p>Utána a két videó, végül a lyukas PET-palack.</p>`},
 /* videó 1 */ {fej:'Súlytalanság repülőgépen',tipus:'video',youtube:'1ieR8hIXUIg',start:170,end:240,cim:'Súlytalanság repülőgépen (2:50–4:00)',lista:'Videó: súlytalanság repülőgépen',tabla:tabla('I','S','R'),
  jegyzet:`<p><b>Videó 2:50–4:00.</b> Kérdés közben: „A repülő 8–10 km magasan van – ott alig kisebb a <i>g</i>. Akkor miért lebegnek?” → mert a géppel együtt szabadon esnek (ferde hajítás). A csoportos B feladat ugyanezt számolja (20 s súlytalanság).</p>`},
+/* repülő szim */ {fej:'Súlytalanság repülőgépen – szimuláció',tipus:'szim',szim:'sulytalan',cfg:{mod:'repulo'},lista:'Szim: súlytalanság repülőgépen',tabla:tabla('I','S','R'),
+ jegyzet:`<p><b>A videó után.</b> „Gyorsulás” gomb: a parabolán a gép és az utas gyorsulása ugyanaz, <i>g</i> = 10 m/s² lefelé → a mérleg 0. Felhúzáskor és kivételkor a gép felfelé gyorsul (8 m/s²), a padló nyomja az utast: a mérleg 1260 N (1,8-szoros súly). Kérdés: „Felfelé haladva is súlytalanok?” – igen, a parabola első felében is.</p>`},
 /* videó 2 */ {fej:'Mogyorókrém az ISS-en',tipus:'video',youtube:'DjpueFi5Jms',cim:'Mogyorókrém az ISS-en',lista:'Videó: mogyorókrém az ISS-en',tabla:tabla('I','S','R'),
  jegyzet:`<p><b>Videó (teljes).</b> Utána <b>kísérlet:</b> lyukas PET-palack vízzel, leejtve – esés közben nem folyik ki a víz.</p>
  <p>Táblára: <b>súlytalanság: a test nem nyomja az alátámasztást, nem húzza a felfüggesztést – az alátámasztással együtt szabadon esik.</b> A gravitációs erő nem 0, a súly 0. Az ISS „körbeesik” a Földön (mint Newton golyója).</p>`},
-/* 4 */ {fej:'4. probléma',tipus:'feladat',oldalt:1,kicker:'4. probléma',cim:'Geostacionárius műhold',szim:'palyak',
+/* 4 */ {fej:'4. probléma',tipus:'feladat',oldalt:1,kicker:'4. probléma',cim:'Geostacionárius műhold',szim:'palyak',kep:'bemutatok/kep/geostac.jpg',kepcim:'Geostacionárius távközlési műhold',
  cfg:{p:'geo',gombok:['geo','geoszinkron','gps','iss'],kepek:{},cim:'Műholdpályák – körpálya, valódi adatok'},
  tabla:tabla('S','G','R'),
  szoveg:'<p>A tetőkön a parabolaantennák egész évben mozdulatlanul ugyanarra a pontra néznek az égen.</p>',
- kerdes:'Milyen magasan kering a műhold, amelyre néznek? <b>Dönts!</b> Állhat ilyen műhold Budapest fölött?',
+ kerdes:['Mennyi a műhold keringési ideje?','Milyen magasan kering?','<b>Dönts!</b> Állhat ilyen műhold Budapest fölött?'],
  jegyzet:`<p><b>36–46′. Jóslás:</b> „Az antenna felfelé néz?” (Budapesten dél felé, kb. 35°-ra.) „Hol a műhold?”</p>
  <p>Mindig ugyanott: a Földdel együtt forog → <b><i>T</i> = 1 nap</b> (pontosan 23 h 56 min = 86 160 s). γ<i>Mm</i>/<i>r</i>² = <i>m</i>·4π²<i>r</i>/<i>T</i>² ⇒ <i>r</i>³ = γ<i>MT</i>²/4π² ⇒ <i>r</i> ≈ <b>42 500 km</b> (a szim valódi adatokkal 42 164 km), <i>h</i> ≈ <b>36 000 km</b>, <i>v</i> ≈ 3,1 km/s.</p>
  <p><b>Dönts!</b> Nem: a gravitáció a Föld középpontja felé húz, ezért a pálya síkja átmegy a Föld középpontján. A Föld tengelye körül együtt forogni csak az <b>Egyenlítő síkjában</b> lehet (táblára: <b>geostacionárius</b>).</p>
  <p><b>Szim:</b> „A Földhöz képest” gomb: a műhold áll. Geoszinkron gomb (30°): naponta egyszer ugyanoda ér, de É–D irányban ingázik (8-as a térképen) – az antennát mozgatni kellene. A dőlésszög csúszkát 0 → 30°-ra húzva látszik az átmenet.</p>
  <p><b>Ha marad idő:</b> hány geostacionárius műhold kell, hogy (a sarkvidékek kivételével) mindenhonnan látsszon egy? cos θ = <i>R</i>/<i>r</i> ≈ 0,15 → θ ≈ 81°, egy műhold 162°-ot lát be → <b>3</b> (Arthur C. Clarke ötlete, 1945).</p>`},
-/* 5 */ {fej:'5. feladat',tipus:'feladat',oldalt:1,kicker:'5. feladat · emelt érettségi, 2012. május',cim:'Egyenlítői műhold',szim:'palyak',
+/* 5 */ {fej:'5. feladat',tipus:'feladat',oldalt:1,kicker:'5. feladat · emelt érettségi, 2012. május',cim:'Egyenlítői műhold',szim:'palyak',kep:KEPEK.maszat,kepcim:'MASZAT-1, az első magyar műhold (2012)',
  cfg:{p:'er_a',gombok:['er_a','er_b','geo'],kepek:{},foldhoz:true,felul:true,cim:'Egyenlítői pályák – felülnézet, a Földdel együtt forgó kamera'},
  tabla:tabla('G','E','R'),
  szoveg:'<p>Egy műhold az Egyenlítő fölött körpályán kering a Föld körül. A teljes egyenlítői tartomány fölötti elhaladáshoz 8 órára van szüksége.</p><p style="font-size:.8em">γ = 6,67·10⁻¹¹ N·m²/kg², <i>M</i> = 5,97·10²⁴ kg, <i>R</i> = 6370 km</p>',
- kerdes:'a) Mekkora a keringési ideje, ha a Föld forgásával egy irányban kering? b) És ha ellentétesen? c) Milyen magasan kering az a) esetben, és milyen magasra kellene feljuttatni a b) esetben?',
+ kerdes:['Mekkora a keringési ideje, ha a Föld forgásával egy irányban kering?','Mekkora, ha ellentétes irányban kering?','Milyen magasan kering az a) esetben, és milyen magasra kellene feljuttatni a b) esetben?'],
  jegyzet:`<p><b>46–56′. Jóslás:</b> „8 óra a keringési idő?” – Nem: a 8 óra a Földhöz képest mért idő, közben a Föld is elfordul.</p>
  <p>A Földhöz képest ω<sub>rel</sub> = 2π/8 h. a) Egy irányban: ω − ω<sub>F</sub> = ω<sub>rel</sub> ⇒ 1/<i>T</i> = 1/8 h + 1/24 h ⇒ <b><i>T</i> = 6 h</b>. b) Ellentétesen: ω + ω<sub>F</sub> = ω<sub>rel</sub> ⇒ 1/<i>T</i> = 1/8 h − 1/24 h ⇒ <b><i>T</i> = 12 h</b>.</p>
  <p>c) <i>r</i>³ = γ<i>MT</i>²/4π²: a) <i>r</i> ≈ 16 800 km → <b><i>h</i> ≈ 10 400 km</b>; b) <i>r</i> ≈ 26 600 km → <b><i>h</i> ≈ 20 200 km</b> (épp a GPS magassága). (Pontozás: 2 + 2 + 8 pont.)</p>

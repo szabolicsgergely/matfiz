@@ -138,9 +138,10 @@ h3{font-size:22px;margin:0 0 4px}
 <script src="assets/abra-fiz.js"></script>
 <script src="assets/abra-fiz11.js"></script>
 <script src="assets/szim/kozos.js?v=1216a"></script>
-<script src="assets/szim/kozmikus.js?v=1216e"></script>
+<script src="assets/szim/kozmikus.js?v=1216f"></script>
 <script src="assets/szim/foldterkep.js?v=1216a"></script>
-<script src="assets/szim/palyak.js?v=1216b"></script>
+<script src="assets/szim/palyak.js?v=1216c"></script>
+<script src="assets/szim/sulytalan.js?v=1216a"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -182,7 +183,7 @@ const TASKS=[
  quiz:[{q:'Nézd az ISS nyomát (piros) a térképen! Melyik szélességek fölött jár?',opts:['csak az Egyenlítő fölött','az é. sz. 51,6° és a d. sz. 51,6° között – Budapest fölé is eljut','a sarkok fölött is'],ok:1,exp:'A pálya síkja 51,6°-ot zár be az Egyenlítő síkjával, ezért az ISS ±51,6° szélesség között jár. Budapest (47,5°) fölé is eljut – szabad szemmel is látható.'},
   {q:'Egy kör után merre kerül az ISS nyoma a térképen?',opts:['keletebbre','kb. 23°-kal nyugatabbra','pontosan ugyanoda'],ok:1,exp:'Egy kör (92 perc) alatt a Föld 360° · 92/1436 ≈ 23°-ot fordul el kelet felé, ezért a nyom nyugatra tolódik.'},
   {q:'Kattints a MASZAT-1 gombra (az első magyar műhold, 2012)! Mi a különbség az ISS pályájához képest?',opts:['a sarkok közelében is jár, és lassabban kering','gyorsabban kering','az Egyenlítő fölött áll'],ok:0,exp:'A MASZAT-1 pályájának dőlése 69,5°, és magasabban (itt 900 km-es körrel közelítve) kering, ezért lassabb.'}]},
-{id:3,grp:'Órán',title:'Geostacionárius műhold',level:8,kep:'bemutatok/kep/geostac-tdrs.jpg',kepcim:'Geostacionárius pályára álló műhold (NASA)',
+{id:3,grp:'Órán',title:'Geostacionárius műhold',level:8,kep:'bemutatok/kep/geostac.jpg',kepcim:'Geostacionárius távközlési műhold',
  text:`<p>A tetőkön a parabolaantennák egész évben mozdulatlanul ugyanarra a pontra néznek: a tévéadást egy geostacionárius műhold sugározza, amely mindig ugyanazon pont fölött áll. (γ<i>M</i> = 4,1·10¹⁴ m³/s², <i>R</i> = 6400 km)</p>`,
  parts:[
   {q:'Mennyi a műhold keringési ideje?',unit:'óra',ans:24,tol:.01,sol:'<p>Ugyanannyi, mint a Föld forgásáé: <b>24 óra</b> (pontosan 23 óra 56 perc).</p>'},
@@ -196,7 +197,7 @@ const TASKS=[
  widget:'palyak',cfg:{p:'geo',gombok:['geo','geoszinkron','gps']},
  quiz:[{q:'Kapcsold be „A Földhöz képest” nézetet! Mit csinál a geostacionárius műhold?',opts:['egy helyben áll az Egyenlítő fölött','lassan kelet felé halad','nyugat felé halad'],ok:0,exp:'A Földhöz képest áll: pontosan annyi idő alatt kerüli meg a Földet, amennyi alatt a Föld egyszer megfordul.'},
   {q:'Válts a geoszinkron gombra (30°-os dőlés, ugyanakkora magasság)! Milyen a nyoma a térképen?',opts:['egyetlen pont','8-as: naponta ugyanoda ér vissza, de É–D irányban ingázik','hullámvonal körbe a Földön'],ok:1,exp:'A keringési idő itt is 1 nap, ezért naponta ugyanoda ér vissza – de a dőlés miatt észak–dél irányban ingázik. Az antennát mozgatni kellene. Húzd a dőlésszög-csúszkát 0°-ra: a 8-as egy ponttá zsugorodik.'}]},
-{id:4,grp:'Órán',title:'Egyenlítői műhold (emelt érettségi, 2012)',level:8,
+{id:4,grp:'Órán',title:'Egyenlítői műhold (emelt érettségi, 2012)',level:8,kep:'bemutatok/kep/maszat.jpg',kepcim:'MASZAT-1, az első magyar műhold (2012)',
  text:`<p>Egy műhold az Egyenlítő fölött körpályán kering a Föld körül. A teljes egyenlítői tartomány fölötti elhaladáshoz 8 órára van szüksége. (γ = 6,67·10⁻¹¹ N·m²/kg², <i>M</i> = 5,97·10²⁴ kg, <i>R</i> = 6370 km)</p>`,
  parts:[
   {q:'Mennyi a keringési ideje, ha a Föld forgásával egy irányban kering?',unit:'óra',ans:6,tol:.02,wrong:[[7.9,8.1,'A 8 óra a Földhöz képest mért idő – közben a Föld is elfordul!']],sol:M(String.raw`<p>A Földhöz képest [[ω_{rel} = \f{2π}{8 h}]]. Egy irányban a műhold „előzi” a Földet: [[ω − ω_{F} = ω_{rel}]] ⇒ [[\f{1}{T} = \f{1}{8 h} + \f{1}{24 h} = \f{4}{24 h}]] ⇒ [[T = 6 h]]</p>`)},
@@ -219,8 +220,9 @@ const TASKS=[
   {q:'Az űrhajós ráállna egy fürdőszobamérlegre, amelyet a padlóhoz rögzítettek. Mit mutatna?',choice:['800 N-t','kb. 710 N-t','0-t'],ok:2,sol:'<p><b>0-t</b>: a mérleg azt az erőt méri, amellyel nyomjuk. Az űrhajós, a mérleg és az ISS ugyanazzal a gyorsulással (<i>g</i>′ = 8,9 m/s²) esik – nem nyomják egymást. A súlya 0, a gravitációs erő 710 N.</p>'},
   {q:'<b>Dönts!</b> „Az űrhajósok azért lebegnek, mert ott fent nincs gravitáció.” Igaz?',choice:['Igaz','Hamis'],ok:1,sol:'<p><b>Hamis</b>: a vonzás a felszíni 89%-a – enélkül az ISS nem is keringene, hanem egyenesen elrepülne. Azért lebegnek, mert az ISS-szel együtt <b>szabadon esnek</b> (körbeesik a Földet).</p>'}],
  hints:[['1. Sugár','r = R + h = 6800 km – a Föld középpontjától mérünk!'],['2. Térerősség','[[g′ = g · (\\f{R}{r})^2]]'],['3. Súly','A súly az az erő, amellyel a test nyomja az alátámasztást. Nyomja-e, ha együtt esnek?']].map(([a,b])=>[a,M(b)]),
- widget:'kozmikus',cfg:{v:7.76,h:400,m:80,sl:['kv','kh','km'],gombok:['v1','iss','fel']},
- quiz:[{q:'A szimulációban állítsd a tömeget 80 kg-ról 400 t-ra (az ISS tömege)! Mi változik?',opts:['a pálya','a sebesség','csak az erő'],ok:2,exp:'A pálya és a sebesség nem függ a keringő test tömegétől; az erő egyenesen arányos vele.'}]},
+ widget:'sulytalan',cfg:{mod:'iss'},
+ quiz:[{q:'Nézd a gyorsulásokat! Mekkora az ISS és az űrhajós gyorsulása?',opts:['az ISS-é 8,9 m/s², az űrhajósé 0','mindkettőé 8,9 m/s², a Föld felé','mindkettőé 0, mert lebegnek'],ok:1,exp:'Mindkettő ugyanazzal a gyorsulással esik a Föld felé – ezért nem nyomja az űrhajós a mérleget.'},
+  {q:'Kapcsold be a sebességet is! Miért nem esik le az ISS, ha a Föld felé gyorsul?',opts:['mert nincs rá ható erő','mert közben nagy (7,7 km/s) vízszintes sebességgel halad, így körbeesik a Földet','mert a napelemek tartják'],ok:1,exp:'Esik – csak közben annyit halad oldalra, hogy a Föld felszíne „elgörbül” alóla: körbeesik.'}]},
 {id:6,grp:'Órán',title:'B · Súlytalanság repülőgépen',level:7,
  text:`<p>A súlytalansági repülésen a gép 45°-os emelkedésben, 141 m/s sebességnél a hajtóművek tolóerejét éppen a légellenállásnyira csökkenti: ettől kezdve úgy repül, mint egy elhajított kő (ferde hajítás). A súlytalanság addig tart, amíg a gép 45°-ban lefelé nem halad. (<i>g</i> = 10 m/s²)</p>`,
  parts:[
@@ -231,7 +233,9 @@ const TASKS=[
   {q:'A parabola előtt és után a gép erősen kanyarodik: a padló az utasokat a nehézségi erő 1,8-szeresével nyomja. Mekkora ekkor egy 70 kg-os utas súlya?',unit:'N',ans:1260,tol:.02,sol:M(String.raw`<p>A súly az az erő, amellyel az utas a padlót nyomja – ez ugyanakkora, mint amivel a padló őt: [[G = 1,8 · mg = 1,8 · 700 N = 1260 N]].</p>`)},
   {q:'<b>Dönts!</b> A parabola első felében a gép felfelé halad. Súlytalanok ekkor is az utasok?',choice:['Igen','Nem, csak lefelé haladva'],ok:0,sol:'<p><b>Igen</b>: a súlytalansághoz nem az kell, hogy lefelé haladjanak, hanem hogy csak a gravitáció hasson – a gép és az utas ugyanúgy, <i>g</i> gyorsulással mozog (mint egy feldobott labda: felfelé is „esik”).</p>'}],
  hints:[['1. Felbontás','[[v_{x} = v cos 45°]], [[v_{y} = v sin 45°]]'],['2. Idő','Függőlegesen: +100 m/s-ról −100 m/s-ra, 10 m/s² lassulással.'],['3. Súly','A súly az az erő, amellyel a test nyomja az alátámasztást.']].map(([a,b])=>[a,M(b)]),
- quiz:[]},
+ widget:'sulytalan',cfg:{mod:'repulo'},
+ quiz:[{q:'Figyeld a mérleget! Mit mutat, miközben a gép a parabola első felén még felfelé halad?',opts:['1260 N-t','700 N-t','0-t'],ok:2,exp:'A parabolán végig csak a gravitáció hat a gépre és az utasra is: mindkettő g-vel gyorsul lefelé, akkor is, ha még felfelé halad.'},
+  {q:'Mekkora a gép gyorsulása a felhúzás alján?',opts:['0','8 m/s², felfelé','10 m/s², lefelé'],ok:1,exp:'A gép köríven fordul felfelé: a gyorsulása 8 m/s², felfelé. A padló ezért a nehézségi erő 1,8-szeresével nyomja az utast.'}]},
 {id:7,grp:'Órán',title:'C · A nehezebb műhold',level:7,kep:'bemutatok/kep/oco2.jpg',kepcim:'Az OCO-2 (NASA); a Terra ugyanezen a pályán',
  text:`<p>Az OCO-2 (kb. 500 kg) és a Terra (kb. 5 t) műhold ugyanazon a 700 km magas körpályán kering, néhány perc távolságra egymás mögött. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, γ<i>M</i> = 4,1·10¹⁴ m³/s²)</p>`,
  parts:[
@@ -348,7 +352,7 @@ function bars(x,y,w,need,have,l1,l2){const mx=Math.max(need,have)*1.15||1,h=110,
 /* 1, 12, 15 · 2 · 3, 9 · 5, 8, 11: közös modulok (assets/szim/) – ugyanezek futnak a bemutatóban is */
 let aktSzim=null;
 /* KG4: minden feladat a bemutató közös szimulációit használja (assets/szim/) */
-['kozmikus','utszamito','kettos','palyak'].forEach(k=>{W[k]=(el,c)=>{if(aktSzim){try{aktSzim.stop()}catch(e){}aktSzim=null;}el.innerHTML='<div class="szimdoboz"></div>';aktSzim=SZ.mount(k,el.firstChild,c);};});
+['kozmikus','utszamito','kettos','palyak','sulytalan'].forEach(k=>{W[k]=(el,c)=>{if(aktSzim){try{aktSzim.stop()}catch(e){}aktSzim=null;}el.innerHTML='<div class="szimdoboz"></div>';aktSzim=SZ.mount(k,el.firstChild,c);};});
 
 /* ================= FELÜLET ================= */
 const STA={id:'fiz11-4-k4',tarolo:'rf-allomas-fiz11-4-k4',ext:''};

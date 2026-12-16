@@ -37,7 +37,7 @@ function indit(r0,v,al){const E=v*v/2-MU/r0,h=r0*v*Math.cos(al);let fi=-Math.PI/
 function gyors(X,Y,t){const sx=AU*Math.cos(OM*t),sy=AU*Math.sin(OM*t),x=X-sx,y=Y-sy,r=Math.hypot(x,y),d=Math.hypot(X,Y);
  return [-MU*x/r**3-MUS*X/d**3,-MU*y/r**3-MUS*Y/d**3,r,d];}
 /* RK4, változó lépésköz, heliocentrikus változókkal; a tárolt pont: [x, y, t] a Föld középpontjától */
-function repul(r0,v,al){const s=indit(r0,v,al);let X=AU+s.x,Y=s.y,VX=s.vx,VY=VF+s.vy,t=0,swE=0,swS=0,phE=Math.atan2(s.y,s.x),phS=null;const P=[[s.x,s.y,0]];let ki='ido';
+function repul(r0,v,al){const s=indit(r0,v,al);let X=AU+s.x,Y=s.y,VX=s.vx,VY=VF+s.vy,t=0,swE=0,swS=0,phE=Math.atan2(s.y,s.x),phS=null;const P=[[s.x,s.y,0]];let ki='ido',tK=null;
  const f=(xx,yy,vvx,vvy,tt)=>{const g=gyors(xx,yy,tt);return [vvx,vvy,g[0],g[1]];};
  for(let i=0;i<150000;i++){const g0=gyors(X,Y,t),r=g0[2],d=g0[3];
   if(r<R-1){ki='becsapodik';break;}
@@ -46,14 +46,14 @@ function repul(r0,v,al){const s=indit(r0,v,al);let X=AU+s.x,Y=s.y,VX=s.vx,VY=VF+
   const k1=[VX,VY,g0[0],g0[1]],k2=f(X+k1[0]*h/2,Y+k1[1]*h/2,VX+k1[2]*h/2,VY+k1[3]*h/2,t+h/2),k3=f(X+k2[0]*h/2,Y+k2[1]*h/2,VX+k2[2]*h/2,VY+k2[3]*h/2,t+h/2),k4=f(X+k3[0]*h,Y+k3[1]*h,VX+k3[2]*h,VY+k3[3]*h,t+h);
   X+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);Y+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);VX+=h/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);VY+=h/6*(k1[3]+2*k2[3]+2*k3[3]+k4[3]);t+=h;
   const x=X-AU*Math.cos(OM*t),y=Y-AU*Math.sin(OM*t);P.push([x,y,t]);
-  const pe=Math.atan2(y,x);let dd=pe-phE;if(dd>Math.PI)dd-=2*Math.PI;if(dd<-Math.PI)dd+=2*Math.PI;swE+=dd;phE=pe;
+  const pe=Math.atan2(y,x);let dd=pe-phE;if(dd>Math.PI)dd-=2*Math.PI;if(dd<-Math.PI)dd+=2*Math.PI;swE+=dd;phE=pe;if(tK==null&&Math.abs(swE)>=2*Math.PI)tK=t-h*(Math.abs(swE)-2*Math.PI)/Math.max(1e-12,Math.abs(dd));
   const rr=Math.hypot(x,y);
   if(rr<SOI&&Math.abs(swE)>2*Math.PI+0.03){ki='kor';break;}
   if(rr>2*SOI){const ps=Math.atan2(Y,X);if(phS!==null){let q=ps-phS;if(q>Math.PI)q-=2*Math.PI;if(q<-Math.PI)q+=2*Math.PI;swS+=q;}phS=ps;
    if(Math.abs(swS)>2*Math.PI){ki='napkor';break;}}
   if(t>1.5e9){ki='ido';break;}}
  const Pc=P[P.length-1];if(ki==='becsapodik'){const k=R/Math.hypot(Pc[0],Pc[1]);P.push([Pc[0]*k,Pc[1]*k,Pc[2]]);}
- return {P,ki,fi:s.fi,T:P[P.length-1][2],E:(VX*VX+VY*VY)/2-MUS/Math.hypot(X,Y)};}
+ return {P,ki,fi:s.fi,T:ki==='kor'&&tK!=null?tK:P[P.length-1][2],E:(VX*VX+VY*VY)/2-MUS/Math.hypot(X,Y)};}
 /* a sebesség-csúszka alatti tartományok (km/s), indítás r0 magasságból, α szögben */
 function tartomanyok(r0,al){const v2=Math.sqrt(2*MU/r0),v1=Math.sqrt(MU/r0),v3=Math.sqrt(VINF3**2+v2*v2),c=Math.cos(al);let vc;
  if(r0<R*1.0002)vc=al<1e-6?v1:v2;else{const den=(r0*c/R)**2-1;vc=den<=0?v2:Math.min(v2,Math.sqrt(2*MU*(1/R-1/r0)/den));}
@@ -67,19 +67,20 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  const slk=['kv','kh','ka','km'].filter(k=>k!=='km'||(c.sl||[]).includes('km')); /* 2026.12.16.: a magasság és a szög mindig állítható */
  SZ.UI(el,c.cim||'Kilövés a Földről – légellenállás nélkül, a Hold vonzása nélkül',slk.map(k=>slAll[k]).concat([['kz','nagyítás',ZMIN,ZMAX,0.01,z0??ZMIN]]),pre);
  const GB={v1:'v = v₁',v2:'v = v₂',v3:'v = v₃',iss:'ISS · 400 km',gps:'GPS · 20 200 km',geo:'geostac.',hold:'Hold',fel:'felszín'};const gb=(c.gombok||['v1','v2','v3']).filter(k=>GB[k]);
- el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'kgo','▶ Lövés')}${gomb(pre,'ktor','Pályák törlése')}<span class="szk-sep"></span>${NEZET.map((n,i)=>gomb(pre,'kn'+i,n[0])).join('')}<span class="szk-sep"></span>${gomb(pre,'kft','Erőtér')}${gomb(pre,'ken','Energiaszintek')}${gb.length?'<span class="szk-sep"></span>':''}${gb.map(k=>gomb(pre,'kb_'+k,GB[k])).join('')}</div>`);
+ el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'kgo','▶ Lövés')}${gomb(pre,'ktor','Pályák törlése')}<span class="szk-sep"></span>${NEZET.map((n,i)=>gomb(pre,'kn'+i,n[0])).join('')}<span class="szk-sep"></span>${gomb(pre,'kft','Erőtér')}${gomb(pre,'ken','Energiaszintek')}${gomb(pre,'kva','Sebesség, gyorsulás')}${gb.length?'<span class="szk-sep"></span>':''}${gb.map(k=>gomb(pre,'kb_'+k,GB[k])).join('')}</div>`);
  /* színes tartományok a sebesség-csúszka alatt */
  const SAV=[['be','becsapódik',C.af],['fo','a Föld foglya',C.vf],['na','a Nap foglya',C.gf],['ki','elhagyja a Naprendszert',C.of]];
  const lathato=new Set(c.savok||SAV.map(x=>x[0])); /* 2026.12.16.: a tartományok egyenként ki-be kapcsolhatók (cfg.savok: a kezdetben látható tartományok) */
  const kvRow=$('kv').closest('.sl');kvRow.insertAdjacentHTML('beforeend',`<div id="${pre}ksv" style="grid-column:2;position:relative;height:28px;margin-top:-6px"></div><div id="${pre}ksk" style="grid-column:2;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:-4px">${SAV.map(([k,t,col])=>`<button type="button" id="${pre}ks_${k}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:12px Arimo,Arial,sans-serif;color:#1C1C1C;padding:2px 0"><span style="width:14px;height:12px;border:1px solid #1C1C1C;background:${col}"></span>${t}</button>`).join('')}</div>`);
  SAV.forEach(([k])=>$('ks_'+k).addEventListener('click',()=>{lathato.has(k)?lathato.delete(k):lathato.add(k);savok();}));
  if(vet)$('wr').style.display='none';
- const st={ter:c.ter!==false,szint:c.szint!==false,path:null,regi:[],tPlay:0,fut:false};
+ const st={ter:c.ter!==false,szint:c.szint!==false,va:!!c.va,path:null,regi:[],tPlay:0,fut:false};
  const get=()=>({v:S2('kv')*1000,h:$('kh')?hk(S2('kh'))*1000:(c.h??9)*1000,m:$('km')?(x=>{const e=Math.pow(10,Math.floor(Math.log10(x))-1);return Math.round(x/e)*e;})(Math.pow(10,S2('km'))):(c.m??1000),al:($('ka')?S2('ka'):(c.a??0))*SZ.D});
  const illeszt=()=>{const {h}=get();const r0=R+h;$('kz').value=Math.max(ZMIN,Math.min(ZMAX,Math.log10(Math.max(2.25*R,r0*1.35))));};
  if(z0==null)illeszt();
  const rate=()=>{const z=S2('kz'),V=Math.pow(10,z),w=sstep(9.3,10.6,z),lm=Math.log10(MU)*(1-w)+Math.log10(MUS)*w;return Math.pow(V,1.5)/Math.pow(10,lm/2)/2.2;};
- const lp=SZ.loop(dt=>{const p=st.path;if(!p)return false;st.tPlay+=dt*rate();if(st.tPlay>=p.T){st.tPlay=p.T;draw();return false;}draw();});
+ /* 2026.12.16.: zárt (körül-/ellipszis-) pályán a golyó nem áll meg egy kör után, csak becsapódáskor vagy kiszökéskor */
+ const lp=SZ.loop(dt=>{const p=st.path;if(!p)return false;st.tPlay+=dt*rate();if(p.ki!=='kor'&&st.tPlay>=p.T){st.tPlay=p.T;draw();return false;}draw();});
  const idx=(P,t)=>{let a=0,b=P.length-1;if(t>=P[b][2])return b;while(b-a>1){const m=(a+b)>>1;if(P[m][2]<=t)a=m;else b=m;}return a;};
  function savok(){const {h,al}=get(),tt=tartomanyok(R+h,al),mx=20000,f=v=>Math.max(0,Math.min(1,v/mx));
   const seg=(a,b,col,t)=>{if(b<=a||a>=mx)return'';const x1=f(a),x2=f(Math.min(b,mx));return `<div title="${t}" style="position:absolute;top:2px;bottom:2px;left:calc(10px + (100% - 20px)*${x1});width:calc((100% - 20px)*${x2-x1});background:${col};border:1px solid #1C1C1C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px/24px Arimo,Arial,sans-serif;color:#1C1C1C;padding-left:4px">${t}</div>`;};
@@ -90,7 +91,7 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  /* a rajz geometriája */
  const W=1000,H=520,CX=W/2,CY=H/2,HW=W/2-10;
  function draw(){const {v,h,m,al}=get(),r0=R+h,z=S2('kz'),V=Math.pow(10,z),sc=HW/V,w=sstep(9.3,10.6,z),tt=tartomanyok(r0,al);
-  const p=st.path,tn=p?Math.min(st.tPlay,p.T):0,fi=p?p.fi:indit(r0,v,al).fi,rho=(Math.PI/2-fi)*(1-w),cr=Math.cos(rho),sr=Math.sin(rho);
+  const p=st.path,zart=p&&p.ki==='kor',tn=p?(zart?st.tPlay%p.T:Math.min(st.tPlay,p.T)):0,fi=p?p.fi:indit(r0,v,al).fi,rho=(Math.PI/2-fi)*(1-w),cr=Math.cos(rho),sr=Math.sin(rho);
   const EX=t=>AU*Math.cos(OM*t),EY=t=>AU*Math.sin(OM*t);
   const D=(x,y,t)=>{const X=x+w*EX(t),Y=y+w*EY(t);return [CX+(X*cr-Y*sr)*sc,CY-(X*sr+Y*cr)*sc];};
   const Dinv=(sx,sy)=>{const X=(sx-CX)/sc,Y=-(sy-CY)/sc;return [X*cr+Y*sr,-X*sr+Y*cr];}; /* képernyő → (nem forgatott) rajzkoordináta */
@@ -121,14 +122,19 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
   const re=Math.max(R*sc,4);s+=kor(ex,ey,re,C.wf,re>12?1.6:1.2);if(re>30&&w<0.5)s+=T(ex,ey+5,'Föld',{s:14});else if(re<=30)s+=T(ex+re+6,ey+16,'Föld',{s:13,a:'start',c:C.ink2,halo:1});
   if(re>40){const top=ey-re,hh=Math.max(h*sc,20),hw=Math.max(14,Math.min(26,re*.11));s+=`<path d="M${ex-hw} ${top+1} L${ex} ${top-hh} L${ex+hw} ${top+1}Z" fill="${C.brf}" stroke="${C.br}" stroke-width="1.2"/>`;
    s+=`<rect x="${ex-4}" y="${top-hh-6}" width="16" height="7" fill="${C.ink}" transform="rotate(${-al/SZ.D} ${ex} ${top-hh-2})"/>`;}
-  if(p){const k=idx(p.P,tn);s+=vonal(p.P,k,`stroke="${C.a}" stroke-width="2.6"`);const [qx,qy]=D(p.P[k][0],p.P[k][1],p.P[k][2]);if(qx>-10&&qx<W+10&&qy>-10&&qy<H+10)s+=`<circle cx="${qx}" cy="${qy}" r="6" fill="${C.ink}" stroke="#fff" stroke-width="1.5"/>`;}
+  if(p){const k=idx(p.P,tn);s+=vonal(p.P,zart&&st.tPlay>=p.T?p.P.length-1:k,`stroke="${C.a}" stroke-width="2.6"`);const [qx,qy]=D(p.P[k][0],p.P[k][1],p.P[k][2]);const bent=qx>-10&&qx<W+10&&qy>-10&&qy<H+10;
+   if(bent&&st.va){const k2=Math.min(p.P.length-1,k+1),k1=k2-1,q1=p.P[k1],q2=p.P[k2],dtt=q2[2]-q1[2]||1,vx=(q2[0]-q1[0])/dtt,vy=(q2[1]-q1[1])/dtt,vv=Math.hypot(vx,vy)||1;
+    const sx=(vx*cr-vy*sr)/vv,sy=-(vx*sr+vy*cr)/vv,Lv=30+50*Math.min(1,vv/12000);s+=arrow(qx,qy,qx+sx*Lv,qy+sy*Lv,C.v,3.4)+Qi(qx+sx*(Lv+14)-6,qy+sy*(Lv+14)+7,'v',C.v,{s:22});
+    const rx=p.P[k][0],ry=p.P[k][1],rr=Math.hypot(rx,ry)||1,ga=MU/(rr*rr),ax=-(rx*cr-ry*sr)/rr,ay=(rx*sr+ry*cr)/rr,La=24+36*Math.sqrt(Math.min(1,ga/9.8));
+    s+=arrow(qx,qy,qx+ax*La,qy+ay*La,C.a,3.4)+Qi(qx+ax*(La+14)-6,qy+ay*(La+14)+7,'a',C.a,{s:22});}
+   if(bent)s+=`<circle cx="${qx}" cy="${qy}" r="6" fill="${C.ink}" stroke="#fff" stroke-width="1.5"/>`;}
   else if(re>40){const top=ey-re-Math.max(h*sc,20)-2,L=30+50*Math.min(1,v/16000);s+=arrow(ex+8,top,ex+8+Math.cos(al)*L,top-Math.sin(al)*L,C.v,3.2)+Qi(ex+14+Math.cos(al)*L,top-6-Math.sin(al)*L,'v',C.v,{s:20});}
   s+='</g>'+`<rect x="0.6" y="0.6" width="${W-1.2}" height="${H-1.2}" fill="none" stroke="${C.ink}" stroke-width="1.2"/>`;
   /* feliratok: sebesség, kimenet, idő, látómező */
-  const ty=tipus(v,tt),kesz=p&&tn>=p.T;
+  const ty=tipus(v,tt),kesz=p&&(zart?st.tPlay>=p.T:tn>=p.T);
   s+=T(14,34,'v = '+fmt(v/1000,2)+' km/s',{s:24,a:'start',c:C.v,w:700,halo:1,f:'STIX Two Text,serif'});
   if(p)s+=T(14,62,(kesz?'':'… ')+ty,{s:19,a:'start',w:700,halo:1,c:ty==='becsapódik'?C.a:C.ink});
-  if(p)s+=T(14,H-14,'eltelt idő: '+idoS(tn),{s:15,a:'start',c:C.ink2,halo:1});
+  if(p)s+=T(14,H-14,'eltelt idő: '+idoS(zart?st.tPlay:tn),{s:15,a:'start',c:C.ink2,halo:1});
   const L=2*V;s+=T(W-14,H-14,'a kép szélessége: '+(L<3e9?fmt(L/1000,0)+' km':fmt(L/AU,L<3*AU?2:0)+' CsE'),{s:14,a:'end',c:C.ink2,halo:1});
   if(st.szint)s+=T(W-14,26,'zöld szaggatott: energiaszintek',{s:13,a:'end',c:C.g,halo:1});
   $('wf').innerHTML=svg(W,H,s);
@@ -140,7 +146,7 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
    +(slk.includes('km')||c.mutatE?rd('gravitációs erő',sci(m*g)+' N')+rd('mozgási energia',sci(m*v*v/2)+' J')+rd('ΔE<sub>hely</sub> a felszínhez',sci(MU*m*(1/R-1/r0))+' J'):'')
    +(vinf?rd('a Föld vonzásából kiérve',fmt(vinf/1000,1)+' km/s')+rd('a Naphoz képest',fmt((VF+vinf)/1000,1)+' km/s'):'')+rd('a pálya',ty);
   $('wv').innerHTML='';
-  $('kft').classList.toggle('on',st.ter);$('ken').classList.toggle('on',st.szint);}
+  $('kft').classList.toggle('on',st.ter);$('ken').classList.toggle('on',st.szint);$('kva').classList.toggle('on',st.va);}
  /* nagyítás animálva (mindkét ablak maga animálja, a kattintás tükröződik) */
  let za=null;const zoomTo=b=>{const e=$('kz'),a=+e.value,t0=performance.now(),dur=1600;if(za)cancelAnimationFrame(za);
   const l=now=>{const u=Math.min(1,(now-t0)/dur),k=u<.5?2*u*u:1-2*(1-u)*(1-u);e.value=a+(b-a)*k;draw();if(u<1)za=requestAnimationFrame(l);else za=null;};za=requestAnimationFrame(l);};
@@ -151,7 +157,7 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  $('kz').addEventListener('input',draw);
  $('kgo').onclick=()=>{const {v,h,al}=get();if(st.path&&st.tPlay>0){st.regi.push(st.path);if(st.regi.length>8)st.regi.shift();}st.path=repul(R+h,v,al);st.tPlay=0;lp.start();draw();};
  $('ktor').onclick=()=>{st.regi=[];draw();};
- $('kft').onclick=()=>{st.ter=!st.ter;draw();};$('ken').onclick=()=>{st.szint=!st.szint;draw();};
+ $('kft').onclick=()=>{st.ter=!st.ter;draw();};$('kva').onclick=()=>{st.va=!st.va;draw();};$('ken').onclick=()=>{st.szint=!st.szint;draw();};
  const setV=x=>{$('kv').value=(x/1000).toFixed(2);ujra();},setH=hh=>{if($('kh')){$('kh').value=Math.round(kh(hh));st.regi=[];illeszt();}ujra();};
  const r0f=()=>R+get().h;
  const act={v1:()=>setV(Math.ceil(Math.sqrt(MU/r0f())/10)*10),v2:()=>setV(Math.sqrt(2*MU/r0f())+5),v3:()=>setV(Math.sqrt(VINF3**2+2*MU/r0f())+5),
@@ -293,6 +299,7 @@ SZ.reg('utszamito',{cim:'Útszámító – a gravitáció munkája',mount(el,c={
 /* ---------- Kettőscsillag (bónusz) ---------- */
 SZ.reg('kettos',{cim:'Kettőscsillag',mount(el,c={},opt={}){const pre=opt.pre||'';const {$,S2,bind}=SZ.ui$(pre);
  SZ.UI(el,'Két csillag a közös tömegközéppont körül (1 s = 1 év)',[['m1','m₁ (10³⁰ kg)',1,10,0.5,c.m1??2],['m2','m₂ (10³⁰ kg)',1,10,0.5,c.m2??6],['dd','távolság (10¹¹ m)',2,10,0.5,c.d??6]],pre);
+ el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'kva','Sebesség, gyorsulás')}</div>`);let va=!!c.va;$('kva').onclick=()=>{va=!va;draw();};
  let fi=0;const lp=SZ.loop(dt=>{const d=S2('dd')*1e11,M=(S2('m1')+S2('m2'))*1e30,T_=2*Math.PI*Math.sqrt(d**3/(G*M));fi+=dt*3.156e7*2*Math.PI/T_;draw();});
  function draw(){const m1=S2('m1')*1e30,m2=S2('m2')*1e30,d=S2('dd')*1e11,M=m1+m2,r1=d*m2/M,r2=d*m1/M,om=Math.sqrt(G*M/d**3),T_=2*Math.PI/om,cx=260,cy=215,sc=190/(10e11*0.75);let s=SZ.DEFS;
   s+=`<circle cx="${cx}" cy="${cy}" r="${r1*sc}" fill="none" stroke="${C.o}" stroke-dasharray="5 4"/>`+`<circle cx="${cx}" cy="${cy}" r="${r2*sc}" fill="none" stroke="${C.v}" stroke-dasharray="5 4"/>`;
@@ -300,9 +307,11 @@ SZ.reg('kettos',{cim:'Kettőscsillag',mount(el,c={},opt={}){const pre=opt.pre||'
   s+=`<circle cx="${cx}" cy="${cy}" r="${1.496e11*sc}" fill="none" stroke="${C.hair}" stroke-width="1"/>`;
   const x1=cx+r1*sc*Math.cos(fi),y1=cy-r1*sc*Math.sin(fi),x2=cx-r2*sc*Math.cos(fi),y2=cy+r2*sc*Math.sin(fi);
   s+=kor(x1,y1,8+2*Math.cbrt(m1/1e30),C.of)+kor(x2,y2,8+2*Math.cbrt(m2/1e30),C.vf);s+=Qi(x1+14,y1-10,'m₁',C.ink,{s:15})+Qi(x2+14,y2-10,'m₂',C.ink,{s:15});
+  if(va){const rm=Math.max(r1,r2),tx=-Math.sin(fi),ty=-Math.cos(fi);[[x1,y1,r1,1],[x2,y2,r2,-1]].forEach(([x,y,r,sg])=>{const L=18+52*r/rm;s+=arrow(x,y,x+sg*tx*L,y+sg*ty*L,C.v,3)+Qi(x+sg*tx*(L+12)-5,y+sg*ty*(L+12)+6,'v',C.v,{s:19});
+   const ax=cx-x,ay=cy-y,al=Math.hypot(ax,ay)||1,La=Math.min(al-6,14+40*r/rm);if(La>4)s+=arrow(x,y,x+ax/al*La,y+ay/al*La,C.a,3)+Qi(x+ax/al*(La+12)-5,y+ay/al*(La+12)+6,'a',C.a,{s:19});});}
   s+=T(560,60,'r₁ = d·m₂/(m₁+m₂),  r₂ = d·m₁/(m₁+m₂)',{s:15,a:'start',f:'STIX Two Text,serif'})+T(560,92,'ω² = γ(m₁+m₂)/d³',{s:15,a:'start',f:'STIX Two Text,serif'})+T(560,124,'halvány kör: a Föld pályája (1 CsE)',{s:13,a:'start',c:C.ink2});
   $('wf').innerHTML=svg(900,430,s);$('m1o').textContent=fmt(S2('m1'),1);$('m2o').textContent=fmt(S2('m2'),1);$('ddo').textContent=fmt(S2('dd'),1);
   $('wr').innerHTML=rd('r₁',sci(r1)+' m')+rd('r₂',sci(r2)+' m')+rd('vonzóerő',sci(G*m1*m2/d**2)+' N')+rd('keringési idő',fmt(T_/3.156e7,2)+' év')+rd('v₁',fmt(om*r1/1000,1)+' km/s')+rd('v₂',fmt(om*r2/1000,1)+' km/s');
-  $('wv').innerHTML='';}
+  $('wv').innerHTML='';$('kva').classList.toggle('on',va);}
  bind(['m1','m2','dd'],draw);lp.start();return {stop(){lp.stop();}};}});
 })();

@@ -40,7 +40,9 @@ h2{font-size:52px;line-height:1.1;margin:0 0 20px}
 .m .op{margin:0 .22em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.1}
 .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .12em}
-.sq{border-top:1.5px solid currentColor;padding:0 .08em}
+/* 2026.12.16.: gyökjel – a √ szára az alatta lévő kifejezés magasságához nyúlik, a vízszintes vonal hozzá csatlakozik */
+.gy{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .05em}.gyj{flex:none;width:.62em;height:auto;overflow:visible;margin-right:-1px}
+.sq{border-top:1.5px solid currentColor;padding:.06em .1em 0 .08em;display:inline-flex;align-items:center}
 .vek{position:relative;display:inline-block}.vek::before{content:'';position:absolute;left:8%;right:0;top:-.1em;height:.32em;background:no-repeat right center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6'%3E%3Cpath d='M0 3h17M14 .5L19 3 14 5.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E")}
 .eq{font-size:58px;margin:18px 0}
 .eq.kozep{text-align:center}
@@ -81,7 +83,7 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .fel.nyit .fsz .big,.fel.szeles.nyit .fsz .big{font-size:24px;line-height:1.35;flex:1 1 900px}.fel.nyit .fsz .big p{margin:0}
 .fel.nyit .fsz .q,.fel.szeles.nyit .fsz .q{font-size:24px;margin:2px 0 0;flex:1 1 100%;font-weight:700}
 .fel.nyit .fkep{display:block;flex:0 0 auto;margin:0 0 0 auto;order:2}.fel.nyit .fsz .big{order:1}.fel.nyit .fsz .q{order:3}
-.fel.nyit:has(.fkep) .fsz .big{flex:1 1 700px}.fel.nyit:has(.fkep) .szimdoboz .plate svg{max-height:440px}
+.fel.nyit:has(.fkep) .fsz .big{flex:1 1 700px}
 .fel.nyit .szimdoboz .plate svg{max-height:560px;width:auto;max-width:100%;margin:0 auto;display:block}
 .fel.nyit .szimdoboz .plate{display:flex;justify-content:center}
 .fel.szeles .szimdoboz .plate svg{max-height:none}
@@ -91,6 +93,18 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .szimdoboz.teljes .plate svg{max-height:690px}
 .szimdoboz.teljes .read{font-size:17px}.szimdoboz.teljes .verdict{font-size:22px}
 .slide .szimdoboz .cap{font:700 22px Tinos,'Times New Roman',serif;margin:6px 0 0}.slide .szimdoboz .cap span{font-weight:400}
+/* 2026.12.16. este: feladat-dián megnyitott szim – fölötte a feladat, a csúszkák és a kiolvasás jobb oldali sávban, így az ábra kapja a helyet */
+.fel.nyit .szimdoboz{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-content:start;font-size:18px}
+.fel.nyit .szimdoboz>.szk{grid-column:1/-1}
+.fel.nyit .szimdoboz>.plate{grid-column:1;grid-row:2/span 30;align-self:start}
+.fel.nyit .szimdoboz>:not(.szk):not(.plate){grid-column:2}
+.fel.nyit .szimdoboz>.cap{font-size:18px;margin:0 0 8px}
+.fel.nyit .szimdoboz .plate svg{max-height:600px}
+.fel.nyit .szimdoboz .sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;margin:4px 0 6px}
+.fel.nyit .szimdoboz .sl label{white-space:normal;font-size:17px}.fel.nyit .szimdoboz .sl output{min-width:0;font-size:20px;text-align:right}
+.fel.nyit .szimdoboz .sl input{grid-column:1/-1;width:100%}.fel.nyit .szimdoboz .sl>div{grid-column:1/-1!important}
+.fel.nyit .szimdoboz .read{grid-template-columns:1fr 1fr;font-size:15px}.fel.nyit .szimdoboz .verdict{font-size:17px}
+.fel.nyit .szimdoboz .szk .btn{font-size:18px}
 .slide.szim h2.kis{font:400 18px Arimo,Arial,sans-serif;color:var(--ink2);margin:0 0 4px}
 .alatta{font-size:28px;margin-top:10px}
 /* táblakép az előadói jegyzetben: a most felkerülő rész nagyban + a teljes 2 m × 1,5 m-es tábla kicsiben (4:3) */
@@ -110,13 +124,17 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .video-he{color:#F4F3F0;font:700 40px Arimo,Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:100%}
 .video-l{text-align:center;font:18px Arimo,Arial,sans-serif;margin:8px 0 0}.video-l a{color:#1F4E8C}
 .fkep{margin:18px 0 0;max-width:520px}.fkep img{display:block;max-width:100%;max-height:400px;border:1.25px solid #1C1C1C}.fkep figcaption{font:700 18px Tinos,serif;margin-top:4px}
-.fel.nyit .fkep{max-width:200px}.fel.nyit .fkep img{max-height:96px}.fel.nyit .fkep figcaption{display:none}
-/* 2026.12.16.: „oldalt” feladat-dia – a szimuláció megnyitásakor a feladat szövege balra, keskeny hasábba kerül, a szim kitölti a többit */
-.fel.oldalt.nyit{grid-template-columns:minmax(0,29fr) minmax(0,71fr);gap:26px}
-.fel.oldalt.nyit .fsz{display:block}
-.fel.oldalt.nyit .fsz .big,.fel.oldalt.nyit .fsz .q{font-size:23px;line-height:1.35}.fel.oldalt.nyit .fsz .big p{margin:0 0 10px}.fel.oldalt.nyit .fsz .q{margin-top:8px}
-.fel.oldalt.nyit .szimdoboz{font-size:19px}.fel.oldalt.nyit .szimdoboz .plate svg{max-height:540px}
-.fel.oldalt.nyit .szimdoboz .cap{font-size:18px;margin:2px 0 0}
+/* 2026.12.16. este (Szabolics, általános elv): a szim megjelenésekor a feladat szövege a szim FÖLÉ kerül kevés hosszú sorba, a fotó eltűnik.
+   Szim nélkül: a szöveg balra, a kép jobbra nagyban; a részkérdések a), b), c) egymás alatt. (A régi „oldalt” változat megszűnt.) */
+.fel.nyit .fkep{display:none}
+.fel:not(.nyit) .fsz:has(.fkep){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);column-gap:44px;align-items:start}
+.fel:not(.nyit) .fsz:has(.fkep)>*:not(.fkep){grid-column:1}
+.fel:not(.nyit) .fsz:has(.fkep) .fkep{grid-column:2;grid-row:1/span 4;max-width:none;margin:34px 0 0}
+.fel:not(.nyit) .fsz:has(.fkep) .fkep img{width:100%;max-height:640px;object-fit:contain}
+.fel:not(.nyit) .fsz:has(.fkep) .big{font-size:40px}
+.qr p{margin:.2em 0 0;padding-left:1.4em;text-indent:-1.4em}.qr p>b:first-child{display:inline-block;width:1.4em;text-indent:0}
+.fel:not(.nyit) .q.qr{font-size:36px;font-weight:400}
+.fel.nyit .q.qr{font-weight:400}.fel.nyit .qr p{display:inline;padding:0;text-indent:0;margin:0 1.1em 0 0}.fel.nyit .qr p>b:first-child{width:auto;margin-right:.2em}
 .szkep{display:flex;gap:22px;align-items:flex-start}.szkep>.szimdoboz{flex:1;min-width:0}.szkep>figure{flex:0 0 230px;margin:40px 0 0}.szkep>figure img{display:block;width:100%;border:1.25px solid #1C1C1C}.szkep>figure figcaption{font:400 16px Tinos,serif;margin-top:4px}
 .osszf{position:relative;width:1472px;height:790px}
 .osszf>.abr,.osszf>.fragabr{position:absolute;left:0;top:0;width:1472px;height:790px}
@@ -186,7 +204,7 @@ const VC={v:C.v,a:C.a,g:C.a,r:C.len,L:C.len,l:C.len,h:C.len,s:C.len,F:C.F,K:C.F,
 function col(b,sub){if(b==='F'&&sub==='cp')return C.a;if(b==='F'&&/^(t|s|cs)$/.test(sub||''))return C.Fs;if(b==='F'&&sub==='teh')return C.ros;if(b==='a'&&sub==='rendszer')return C.a;if(b==='t'||b==='T'||b==='m'||b==='π')return C.ink;return VC[b]||C.ink}
 function M(s){let o='',k=0;const grp=()=>{if(s[k]!=='{')return s[k++]||'';let d=0,st=++k;for(;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'){if(!d)break;d--}}const r=s.slice(st,k);k++;return r};
  while(k<s.length){const c=s[k];
-  if(c==='\\'){const m=/^\\(f|sq|t)/.exec(s.slice(k));k+=m[0].length;if(m[1]==='f'){const a=grp(),b=grp();o+=`<span class="frac"><span>${M(a)}</span><span>${M(b)}</span></span>`}else if(m[1]==='sq')o+=`√<span class="sq">${M(grp())}</span>`;else o+=`<span class="up">${grp()}</span>`;continue}
+  if(c==='\\'){const m=/^\\(f|sq|t)/.exec(s.slice(k));k+=m[0].length;if(m[1]==='f'){const a=grp(),b=grp();o+=`<span class="frac"><span>${M(a)}</span><span>${M(b)}</span></span>`}else if(m[1]==='sq')o+=`<span class="gy"><svg class="gyj" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 12.5 L3 11 L6 19.2 L10 0.4" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="sq">${M(grp())}</span></span>`;else o+=`<span class="up">${grp()}</span>`;continue}
   if(c===' '){o+=' ';k++;continue}
   if('=+−-·<>≤≥≈⇒∼'.includes(c)){o+=`<span class="op">${c==='-'?'−':c}</span>`;k++;continue}
   if(/[0-9,()\[\]%°.\/:;!?]/.test(c)){o+=c;k++;continue}
@@ -237,7 +255,7 @@ const tarol={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON
 /* ---------- egy dia felépítése ---------- */
 function diaHTML(d,pre){const t=d.tipus||'html';
  if(t==='video'){const yt=d.youtube;return `${d.cim?`<p class="kicker">${d.cim} · videó</p>`:''}<div class="vidbox">${/^p/.test(pre)?`<div class="video-he">Videó: ${d.cim||yt}</div>`:`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0${d.start?'&start='+d.start:''}${d.end?'&end='+d.end:''}" title="${d.cim||'videó'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div><p class="video-l"><a href="https://www.youtube.com/watch?v=${yt}${d.start?'&t='+d.start+'s':''}" target="_blank" rel="noopener">Ha nem indul el: megnyitás a YouTube-on ↗</a></p>`;}
- if(t==='feladat')return `<div class="fel${d.szeles?' szeles':''}${d.oldalt?' oldalt':''}"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
+ if(t==='feladat')return `<div class="fel${d.szeles?' szeles':''}${d.oldalt?' oldalt':''}"><div class="fsz"><p class="kicker">${[d.kicker,d.cim].filter(Boolean).join(' · ')}</p><div class="big">${d.szoveg||''}</div>${Array.isArray(d.kerdes)?`<div class="q qr">${d.kerdes.map((x,j)=>`<p><b>${'abcdefgh'[j]})</b> ${x}</p>`).join('')}</div>`:d.kerdes?`<p class="q">${d.kerdes}</p>`:''}${d.kep?`<figure class="fkep"><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure>`:''}</div><div class="fszim frag"><div class="szimdoboz" data-szim="${d.szim}"></div></div></div>`;
  if(t==='szim')return `${d.cim?`<h2 class="kis">${d.cim}</h2>`:''}${d.kep?`<div class="szkep"><figure><img src="${d.kep}" alt="${d.kepalt||''}">${d.kepcim?`<figcaption>${d.kepcim}</figcaption>`:''}</figure><div class="szimdoboz teljes" data-szim="${d.szim}"></div></div>`:`<div class="szimdoboz teljes" data-szim="${d.szim}"></div>`}${d.alatta?`<div class="alatta frag">${d.alatta}</div>`:''}`;
  return d.html||'';}
 function epit(i,pre){const d=DEF.diak[i];const s=document.createElement('section');s.className='slide '+(d.tipus||'html');
