@@ -165,7 +165,7 @@ const M=s=>s.replace(/\[\[([\s\S]+?)\]\]/g,(_,x)=>'<span class="eqi">'+fm(x)+'</
 const YN=['Igen','Nem'];
 const TASKS=[
 /* ---------- ÓRÁN, frontális (1–4) ---------- */
-{id:1,grp:'Órán',title:'Newton ágyúja',level:7,
+{id:1,grp:'Órán',title:'Newton ágyúja',level:7,kep:'bemutatok/kep/newton.jpg',kepcim:'Newton ágyúja – Newton saját ábrája (A világ rendszeréről, 1728)',
  text:`<p>Newton gondolatkísérlete: a Mount Everest csúcsáról (8,8 km) vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs; <i>g</i> = 10 m/s², <i>R</i> = 6400 km.</p>`,
  parts:[
   {q:'Mekkora sebességgel kell kilőni, hogy körbeessen a Földön?',unit:'km/s',ans:8,tol:.02,wrong:[[7900,8100,'Ez m/s-ban jó – km/s-ban kérdezzük.']],sol:M(String.raw`<p>h = 8,8 km ≪ R, ezért r ≈ R. Körpályán a gravitáció adja a centripetális erőt: [[mg = m\f{v^2}{R}]] ⇒ [[v_{1} = \s{gR} = \s{10 · 6,4·10^{6}} m/s = 8000 m/s = 8 km/s]] – ez az <b>első kozmikus sebesség</b>.</p>`)},
@@ -251,7 +251,7 @@ const TASKS=[
  hints:[['1. Sebesség','[[v = \\s{\\f{γM}{r}}]], ahol r a Föld középpontjától mért távolság.'],['2. Arány','Ha r négyszeres, √r kétszeres.']].map(([a,b])=>[a,M(b)]),
  widget:'palyak',cfg:{p:'iss',gombok:['iss','maszat','gps','geo']},
  quiz:[{q:'A szimulációban válts ISS → GPS → geostacionárius pályára! A kiolvasott sebesség…',opts:['nő','csökken','nem változik'],ok:1,exp:'v = √(γM/r): nagyobb sugárnál kisebb a körpályasebesség (7,7 → 3,9 → 3,1 km/s).'}]},
-{id:8,grp:'Órán',title:'D · Hogyan jut fel a rakéta?',level:7,
+{id:8,grp:'Órán',title:'D · Hogyan jut fel a rakéta?',level:7,kep:'bemutatok/kep/saturnv.jpg',kepcim:'A Saturn V rakéta indítása (Apollo-program)',
  text:`<p><b>„Ha a rakétát nem kozmikus sebességgel lövik ki, akkor hogyan jut ki az űrbe?”</b> Egy rakéta 400 km magas, 7,8 km/s sebességű körpályára állít egy űrhajót. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km)</p>`,
  parts:[
   {q:'Mi lenne, ha a talajon már 8 km/s-mal indulna?',choice:['semmi gond','a sűrű levegő lefékezné és felhevítené','gyorsabban érne fel'],ok:1,sol:'<p>A sűrű alsó légkörben ekkora sebességnél a légellenállás óriási: a test lefékeződne és felhevülne. Ezért indul a rakéta lassan és függőlegesen.</p>'},
@@ -263,7 +263,7 @@ const TASKS=[
  hints:[['1. Idő','Egyenletes gyorsulás: v = a·t.'],['2. Ülés','Newton II. az űrhajósra: [[F_{ülés} − mg = ma]].'],['3. Forgás','Az Egyenlítő 24 óra alatt 2πR utat tesz meg.']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:2.75,h:0,a:90,sl:['kv','ka','kh'],gombok:['v1','iss','fel']},
  quiz:[{q:'Lőj a felszínről függőlegesen (90°) 2,75 km/s-mal! Mi történik?',opts:['pályára áll','kb. 400 km-re felér, majd visszaesik','elszökik'],ok:1,exp:'Függőleges lövéssel nem lesz körpálya: a vízszintes sebesség hiányzik.'}]},
-{id:9,grp:'Órán',title:'E · Forgó űrállomás',level:8,
+{id:9,grp:'Órán',title:'E · Forgó űrállomás',level:8,kep:'bemutatok/kep/urallomas-2001.jpg',kepcim:'A forgó űrállomás a 2001: Űrodüsszeia című filmben (1968)',
  text:`<p>Hosszú űrutazáson a súlytalanság árt a szervezetnek. Ötlet: egy <i>r</i> = 250 m sugarú, gyűrű alakú űrállomás forog a tengelye körül, a gyűrű belső oldalán (a „padlón”) állók így súlyt éreznek. Azt szeretnénk, hogy a súlyuk akkora legyen, mint a Földön (<i>g</i> = 10 m/s²).</p>`,
  parts:[
   {q:'Mekkora szögsebességgel kell forognia?',unit:'1/s',ans:0.2,tol:.02,sol:M(String.raw`<p>A padló adja a centripetális erőt: [[mω^2 r = mg]] ⇒ [[ω = \s{\f{g}{r}} = \s{\f{10}{250}} \f{1}{s} = 0,2 \f{1}{s}]]</p>`)},
@@ -275,7 +275,7 @@ const TASKS=[
  hints:[['1. Centripetális erő','A padló nyomóereje adja a centripetális erőt; ez legyen mg: [[mω^2 r = mg]].'],['2. Fordulatszám','[[n = \\f{ω}{2π}]] (1/s-ban), percenként 60-szor ennyi.']].map(([a,b])=>[a,M(b)]),
  quiz:[]},
 /* ---------- BÓNUSZ ★ (otthoni) ---------- */
-{id:10,grp:'Bónusz',title:'Kettőscsillag',level:9,
+{id:10,grp:'Bónusz',title:'Kettőscsillag',level:9,kep:'bemutatok/kep/tatooine.jpg',kepcim:'Két nap a Tatooine egén (Csillagok háborúja, 1977)',
  text:`<p>Két csillag (<i>m</i>₁ = 2·10³⁰ kg, kb. a Nap tömege, és <i>m</i>₂ = 6·10³⁰ kg) egymástól <i>d</i> = 6·10¹¹ m-re (4 CsE) a közös tömegközéppontjuk körül körpályán kering. (γ = 6,67·10⁻¹¹ N·m²/kg², 1 év = 3,156·10⁷ s; JEE Advanced 2010 alapján)</p>`,
  parts:[
   {q:'Milyen messze van a közös tömegközéppont a kisebb csillagtól?',unit:'m',ans:4.5e11,tol:.02,sol:M(String.raw`<p>[[m_{1}r_{1} = m_{2}r_{2}]], [[r_{1} + r_{2} = d]] ⇒ [[r_{1} = d\f{m_{2}}{m_{1}+m_{2}} = 4,5·10^{11} m]], [[r_{2} = 1,5·10^{11} m]]</p>`)},
@@ -286,7 +286,7 @@ const TASKS=[
  hints:[['1. Tömegközéppont','[[m_{1}r_{1} = m_{2}r_{2}]]'],['2. Keringés','Mindkét csillagra ugyanaz a vonzóerő hat, ez adja a centripetális erőt: [[F = m_{2}ω^2 r_{2}]].']].map(([a,b])=>[a,M(b)]),
  widget:'kettos',cfg:{m1:2,m2:6,d:6},
  quiz:[{q:'Kétszerezd meg a távolságot! A keringési idő…',opts:['kétszeres','négyszeres','kb. 2,8-szoros (2√2)'],ok:2,exp:'T ∼ d^{3/2}: 2^{1,5} ≈ 2,83.'}]},
-{id:11,grp:'Bónusz',title:'SpinLaunch – kilövés parittyával',level:8,
+{id:11,grp:'Bónusz',title:'SpinLaunch – kilövés parittyával',level:8,kep:'bemutatok/kep/spinlaunch.jpg',kepcim:'A SpinLaunch tesztgyorsítója',
  text:`<p>A SpinLaunch cég vákuumkamrában forgó, <i>r</i> = 50 m sugarú karral pörgetné fel a 200 kg-os kis rakétát, majd elengedné: 2 km/s sebességgel repülne ki. Kb. 60 km magasan begyújtja a hajtóművét, és onnan áll pályára 400 km magasan, 7,8 km/s sebességgel. (<i>g</i> = 10 m/s²)</p>`,
  parts:[
   {q:'Hány fordulatot tesz a kar percenként az elengedés pillanatában?',unit:'1/perc',ans:382,tol:.03,sol:M(String.raw`<p>[[ω = \f{v}{r} = \f{2000}{50} \f{1}{s} = 40 \f{1}{s}]], [[n = \f{ω}{2π} · 60 ≈ 382 \f{1}{perc}]] – másodpercenként több mint 6 fordulat.</p>`)},
