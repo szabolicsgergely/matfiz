@@ -70,7 +70,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  const par=()=>{const h=hs(S2('ph')),r=RF+h*1000,inc=S2('pi')*D,n=Math.sqrt(GM/(r*r*r));return {h,r,inc,n,T:2*Math.PI/n,v:n*r,sp:spd(S2('ps'))};};
  /* gömbi render-puffer */
  let W=0,H=0,dpr=1,G=null,gimg=null,gs=0;
- function meret(){const w=plate.clientWidth||800;dpr=Math.min(2,window.devicePixelRatio||1);W=w;H=Math.round(Math.min(w*0.43,el.closest('.slide')?600:1e9));
+ function meret(){const w=plate.clientWidth||800;dpr=Math.min(2,window.devicePixelRatio||1);W=w;const sl=el.closest('.slide');let cap=1e9;if(sl){cap=625;const rs=sl.getBoundingClientRect(),rp=plate.getBoundingClientRect();if(rs.height>0&&rp.height>0){const k=rs.height/sl.offsetHeight;cap=Math.max(380,Math.min(660,sl.offsetHeight-(rp.top-rs.top)/k-74));}}H=Math.round(Math.min(w*0.43,cap));
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);
   gs=Math.min(340,Math.round(H*0.94));G=document.createElement('canvas');G.width=gs;G.height=gs;gimg=G.getContext('2d').createImageData(gs,gs);rajz();}
  /* geometria */
@@ -192,7 +192,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  cv.addEventListener('pointermove',e=>{if(!drag)return;st.az=drag.az-(e.clientX-drag.x)*0.008;st.el=Math.max(-89*D,Math.min(89*D,drag.el+(e.clientY-drag.y)*0.008));rajz();});
  cv.addEventListener('pointerup',()=>{drag=null;});
  kepFris();
- const ro=new ResizeObserver(()=>meret());ro.observe(plate);meret();
+ let rtm=0;const ro=new ResizeObserver(()=>{meret();if(el.closest('.slide')){clearTimeout(rtm);rtm=setTimeout(()=>{if(el.isConnected)meret();},600);}});ro.observe(plate);meret();
  L.start();
  return {stop(){L.stop();ro.disconnect();}};
 }});

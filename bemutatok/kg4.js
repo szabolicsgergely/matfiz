@@ -102,14 +102,14 @@ BEMUTATO({
  kerdes:['<b>Dönts!</b> Van súlyuk az ISS-en az űrhajósoknak?','Miért lebegnek?'],
  jegyzet:`<p><b>24–36′. Jóslás:</b> „ott már nincs gravitáció” (tévképzet!) – de 8,9 N/kg, különben nem keringene.</p>
  <p><b>Hogyan döntsük el?</b> Mit mér a fürdőszobamérleg? Azt az erőt, amellyel nyomjuk. Táblára: <b>A súly az az erő, amellyel a test nyomja az alátámasztást vagy húzza a felfüggesztést.</b> (tankönyv 230. o.)</p>
- <p>Utána a két videó, végül a lyukas PET-palack.</p>`},
+ <p>Utána a mogyorókrém-videó és a lyukas PET-palack, majd a repülős videó és a szim.</p>`},
+/* videó 2 */ {fej:'Mogyorókrém az ISS-en',tipus:'video',youtube:'DjpueFi5Jms',cim:'Mogyorókrém az ISS-en',lista:'Videó: mogyorókrém az ISS-en',tabla:tabla('I','S','R'),
+ jegyzet:`<p><b>Videó (teljes).</b> Utána <b>kísérlet:</b> lyukas PET-palack vízzel, leejtve – esés közben nem folyik ki a víz.</p>
+ <p>Táblára: <b>súlytalanság: a test nem nyomja az alátámasztást, nem húzza a felfüggesztést – az alátámasztással együtt szabadon esik.</b> A gravitációs erő nem 0, a súly 0. Az ISS „körbeesik” a Földön (mint Newton golyója).</p>`},
 /* videó 1 */ {fej:'Súlytalanság repülőgépen',tipus:'video',youtube:'1ieR8hIXUIg',start:170,end:240,cim:'Súlytalanság repülőgépen (2:50–4:00)',lista:'Videó: súlytalanság repülőgépen',tabla:tabla('I','S','R'),
  jegyzet:`<p><b>Videó 2:50–4:00.</b> Kérdés közben: „A repülő 8–10 km magasan van – ott alig kisebb a <i>g</i>. Akkor miért lebegnek?” → mert a géppel együtt szabadon esnek (ferde hajítás). A csoportos B feladat ugyanezt számolja (20 s súlytalanság).</p>`},
 /* repülő szim */ {fej:'Súlytalanság repülőgépen – szimuláció',tipus:'szim',szim:'sulytalan',cfg:{mod:'repulo'},lista:'Szim: súlytalanság repülőgépen',tabla:tabla('I','S','R'),
  jegyzet:`<p><b>A videó után.</b> „Gyorsulás” gomb: a parabolán a gép és az utas gyorsulása ugyanaz, <i>g</i> = 10 m/s² lefelé → a mérleg 0. Felhúzáskor és kivételkor a gép felfelé gyorsul (8 m/s²), a padló nyomja az utast: a mérleg 1260 N (1,8-szoros súly). Kérdés: „Felfelé haladva is súlytalanok?” – igen, a parabola első felében is.</p>`},
-/* videó 2 */ {fej:'Mogyorókrém az ISS-en',tipus:'video',youtube:'DjpueFi5Jms',cim:'Mogyorókrém az ISS-en',lista:'Videó: mogyorókrém az ISS-en',tabla:tabla('I','S','R'),
- jegyzet:`<p><b>Videó (teljes).</b> Utána <b>kísérlet:</b> lyukas PET-palack vízzel, leejtve – esés közben nem folyik ki a víz.</p>
- <p>Táblára: <b>súlytalanság: a test nem nyomja az alátámasztást, nem húzza a felfüggesztést – az alátámasztással együtt szabadon esik.</b> A gravitációs erő nem 0, a súly 0. Az ISS „körbeesik” a Földön (mint Newton golyója).</p>`},
 /* 4 */ {fej:'4. probléma',tipus:'feladat',oldalt:1,kicker:'4. probléma',cim:'Geostacionárius műhold',szim:'palyak',kep:'bemutatok/kep/geostac.jpg',kepcim:'Geostacionárius távközlési műhold',
  cfg:{p:'geo',gombok:['geo','geoszinkron','gps','iss'],kepek:{},cim:'Műholdpályák – körpálya, valódi adatok'},
  tabla:tabla('S','G','R'),

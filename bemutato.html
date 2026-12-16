@@ -105,6 +105,13 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .fel.nyit .szimdoboz .sl input{grid-column:1/-1;width:100%}.fel.nyit .szimdoboz .sl>div{grid-column:1/-1!important}
 .fel.nyit .szimdoboz .read{grid-template-columns:1fr 1fr;font-size:15px}.fel.nyit .szimdoboz .verdict{font-size:17px}
 .fel.nyit .szimdoboz .szk .btn{font-size:18px}
+/* 2026.12.16. 20h: műholdpályás szim (palyak) – a csúszkák alul, egymás mellett; az ábra a teljes szélességet kapja */
+.fel.nyit .szimdoboz[data-szim="palyak"]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.fel.nyit .szimdoboz[data-szim="palyak"]>*{grid-column:1/-1}
+.fel.nyit .szimdoboz[data-szim="palyak"]>.plate{grid-row:auto}
+.fel.nyit .szimdoboz[data-szim="palyak"]>.sl{grid-column:auto;margin:6px 0 0}
+.fel.nyit .szimdoboz[data-szim="palyak"]>.cap{display:none}
+.fel.nyit .szimdoboz[data-szim="palyak"] .sl output{grid-row:1;grid-column:2}.fel.nyit .szimdoboz[data-szim="palyak"] .sl input{grid-row:2}
 .slide.szim h2.kis{font:400 18px Arimo,Arial,sans-serif;color:var(--ink2);margin:0 0 4px}
 .alatta{font-size:28px;margin-top:10px}
 /* táblakép az előadói jegyzetben: a most felkerülő rész nagyban + a teljes 2 m × 1,5 m-es tábla kicsiben (4:3) */
