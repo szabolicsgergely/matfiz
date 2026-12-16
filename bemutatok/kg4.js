@@ -79,7 +79,7 @@ BEMUTATO({
  <p>1) Ki vonzza nagyobb erővel a másikat: a Föld az almát vagy az alma a Földet? → <b>B, egyforma</b> (Newton III.).</p>
  <p>2) Cavendish: 1,5·10⁻⁷ N, mindkét tömeg kétszeres → <b>C, 6·10⁻⁷ N</b>.</p>
  <p>3) Űrhajó 10 000 km-re, kétszer olyan messze, közben fél tömeg → <b>D, a nyolcadára</b>.</p>`},
-/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',cfg:{v:6,h:9,sl:['kv','kh','ka'],gombok:[],savok:['be','fo'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
+/* 1 */ {fej:'1. probléma',tipus:'feladat',oldalt:1,kicker:'1. probléma',cim:'Newton ágyúja',szim:'kozmikus',cfg:{v:6,h:9,sl:['kv','kh','ka'],gombok:['issa'],savok:['be','fo'],cim:'Newton ágyúja az Everesten – méretarányos rajz, légellenállás nélkül'},
  tabla:tabla('N1','','L'),
  szoveg:'<p>Newton gondolatkísérlete: a Mount Everest csúcsáról (8,8 km) vízszintesen kilövünk egy ágyúgolyót. Légellenállás nincs (<i>g</i> = 10 m/s², <i>R</i> = 6400 km).</p>',
  kerdes:['Mekkora sebességgel kell kilőni, hogy körbeessen a Földön?','Mennyi idő múlva találja el hátulról az ágyút?','<b>Dönts!</b> Egy kétszer nehezebb golyót nagyobb sebességgel kell kilőni?'],

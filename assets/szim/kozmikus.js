@@ -66,7 +66,7 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  const slAll={kv:['kv','sebesség (km/s)',0,20,0.01,c.v??7.9],kh:['kh','magasság',0,1000,1,Math.round(kh(c.h??9))],km:['km','tömeg (kg)',1,4,0.001,Math.log10(c.m??1000)],ka:['ka','irány a vízszinteshez',0,90,1,c.a??0]};
  const slk=['kv','kh','ka','km'].filter(k=>k!=='km'||(c.sl||[]).includes('km')); /* 2026.12.16.: a magasság és a szög mindig állítható */
  SZ.UI(el,c.cim||'Kilövés a Földről – légellenállás nélkül, a Hold vonzása nélkül',slk.map(k=>slAll[k]).concat([['kz','nagyítás',ZMIN,ZMAX,0.01,z0??ZMIN]]),pre);
- const GB={v1:'v = v₁',v2:'v = v₂',v3:'v = v₃',iss:'ISS · 400 km',gps:'GPS · 20 200 km',geo:'geostac.',hold:'Hold',fel:'felszín'};const gb=(c.gombok||['v1','v2','v3']).filter(k=>GB[k]);
+ const GB={v1:'v = v₁',v2:'v = v₂',v3:'v = v₃',iss:'ISS · 400 km',issa:'ISS-adatok',gps:'GPS · 20 200 km',geo:'geostac.',hold:'Hold',fel:'felszín'};const gb=(c.gombok||['v1','v2','v3']).filter(k=>GB[k]);
  el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'kgo','▶ Lövés')}${gomb(pre,'ktor','Pályák törlése')}<span class="szk-sep"></span>${NEZET.map((n,i)=>gomb(pre,'kn'+i,n[0])).join('')}<span class="szk-sep"></span>${gomb(pre,'kft','Erőtér')}${gomb(pre,'ken','Energiaszintek')}${gomb(pre,'kva','Sebesség, gyorsulás')}${gb.length?'<span class="szk-sep"></span>':''}${gb.map(k=>gomb(pre,'kb_'+k,GB[k])).join('')}</div>`);
  /* színes tartományok a sebesség-csúszka alatt */
  const SAV=[['be','becsapódik',C.af],['fo','a Föld foglya',C.vf],['na','a Nap foglya',C.gf],['ki','elhagyja a Naprendszert',C.of]];
@@ -161,7 +161,7 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  const setV=x=>{$('kv').value=(x/1000).toFixed(2);ujra();},setH=hh=>{if($('kh')){$('kh').value=Math.round(kh(hh));st.regi=[];illeszt();}ujra();};
  const r0f=()=>R+get().h;
  const act={v1:()=>setV(Math.ceil(Math.sqrt(MU/r0f())/10)*10),v2:()=>setV(Math.sqrt(2*MU/r0f())+5),v3:()=>setV(Math.sqrt(VINF3**2+2*MU/r0f())+5),
-  iss:()=>setH(400),gps:()=>setH(20200),geo:()=>setH(36200),hold:()=>setH(378000),fel:()=>setH(0)};
+  iss:()=>setH(400),issa:()=>{if($('kh')){$('kh').step='any';$('kh').value=kh(400);st.regi=[];illeszt();}if($('ka'))$('ka').value=0;setV(Math.round(Math.sqrt(MU/r0f())/10)*10);$('kgo').onclick();},gps:()=>setH(20200),geo:()=>setH(36200),hold:()=>setH(378000),fel:()=>setH(0)};
  gb.forEach(k=>{const b=$('kb_'+k);if(b)b.onclick=act[k];});
  savok();draw();if(c.auto)$('kgo').onclick();return {stop(){lp.stop();if(za)cancelAnimationFrame(za);}};}});
 
