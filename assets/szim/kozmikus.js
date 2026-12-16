@@ -265,7 +265,7 @@ SZ.reg('utszamito',{cim:'Útszámító – a gravitáció munkája',mount(el,c={
   if(r>RX)s.v+=arrow(g.rx(RX)-30,H-90,g.rx(RX)+18,H-90,C.g,3)+Q(g.rx(RX)+20,H-98,'…',{a:'start',c:C.g,w:700});
   /* táblázat a bal grafikon üres jobb felső részén */
   const sor=[[2,'2R'],[10,'10R'],[100,'100R'],[1000,'1000R']];let ty=86;s.v+=Q(250,ty-26,'r',{a:'start',i:1,w:700})+Q(320,ty-26,'ΔE (J)',{a:'start',w:700});
-  sor.forEach(([q,t])=>{const on=r>=q-1e-6;s.v+=Q(250,ty,t,{a:'start',i:1,c:on?C.ink:C.hair})+Q(320,ty,on?sci(mgR*(1-1/q),3):'?',{a:'start',c:on?C.g:C.ink2,w:on?700:400});ty+=28;});
+  sor.forEach(([q,t])=>{const on=r>=q*0.995;s.v+=Q(250,ty,t,{a:'start',i:1,c:on?C.ink:C.hair})+Q(320,ty,on?sci(mgR*(1-1/q),3):'?',{a:'start',c:on?C.g:C.ink2,w:on?700:400});ty+=28;});
   s.v+=ln(500,8,500,H-8,C.hair,1);
   /* ΔE–r (vagy E_hely–r) grafikon */
   const hx=580,hy=H-70,hw=380,hh=H-150,ex=q=>hx+(q-1)/(RX-1)*hw,ey=E=>null0?hy-hh-(E/mgR)*hh*0.92:hy-(E/mgR)*hh*0.92; /* null0: E_hely ≤ 0, a 0 a grafikon tetején */

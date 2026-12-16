@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KG4 – Kozmikus sebességek és súlytalanság</title>
-<meta name="claude:search" content="Interaktív emelt szintű fizika feladatok a kozmikus sebességekhez: Newton ágyúja, súlytalanság, helyzeti energia centrális erőtérben, Verne ágyúja, a New Horizons, ISS, geostacionárius műhold, rakétaindítás, kettőscsillag.">
+<meta name="claude:search" content="Interaktív emelt szintű fizika feladatok a kozmikus sebességekhez: Newton ágyúja, súlytalanság, a műhold felemelése, Verne ágyúja, a New Horizons, ISS, geostacionárius műhold, rakétaindítás, kettőscsillag.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -138,7 +138,7 @@ h3{font-size:22px;margin:0 0 4px}
 <script src="assets/abra-fiz.js"></script>
 <script src="assets/abra-fiz11.js"></script>
 <script src="assets/szim/kozos.js?v=1216a"></script>
-<script src="assets/szim/kozmikus.js?v=1216d"></script>
+<script src="assets/szim/kozmikus.js?v=1216e"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -174,20 +174,19 @@ const TASKS=[
  parts:[
   {q:'Mennyi lenne a helyzeti energia növekedése <i>mgh</i>-val számolva?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>[[mgh = 1000 · 10 · 6,4·10^{6} J = 6,4·10^{10} J]]</p>`)},
   {q:'Mekkora gravitációs erő hat a műholdra 2<i>R</i> távolságban?',unit:'N',ans:2500,tol:.02,sol:M(String.raw`<p>A felszínen [[mg = 10^{4} N]]; [[F ∼ \f{1}{r^2}]], kétszeres távolságban negyed akkora: [[F = 2500 N]]. Az erő tehát nem állandó!</p>`)},
-  {q:'Mennyi munka kell valójában a felemeléshez (az <i>F</i>–<i>r</i> grafikon alatti terület)?',unit:'J',ans:3.2e10,tol:.03,sol:M(String.raw`<p>[[W = γMm(\f{1}{R} − \f{1}{2R}) = \f{γMm}{2R} = \f{mgR}{2} = 3,2·10^{10} J]] – pontosan a fele (a grafikonról négyzetek számolásával is).</p>`)},
-  {q:'Mennyi munka kell, ha a műholdat 10<i>R</i> távolságra visszük?',unit:'J',ans:5.76e10,tol:.02,sol:M(String.raw`<p>A grafikon alatti terület (most kimondjuk, nem vezetjük le): [[ΔE = γMm(\f{1}{R} − \f{1}{r})]]; 2R-re ez épp [[\f{mgR}{2}]], mint a négyzetekből. [[γM = gR^2]] miatt [[ΔE = mgR(1 − \f{R}{r}) = 6,4·10^{10} · 0,9 J = 5,76·10^{10} J]]</p>`)},
-  {q:'Mennyi munka kell ahhoz, hogy a műholdat a végtelenbe vigyük?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>2R: 0,5 mgR; 10R: 0,9 mgR; 100R: 0,99 mgR; … [[r → ∞]]: [[\f{R}{r} → 0]], így [[ΔE → \f{γMm}{R} = mgR = 6,4·10^{10} J]] – véges! Ha a nullszint a végtelen, a felszínen [[E_{hely} = −mgR]], általában [[E_{hely} = −γ\f{Mm}{r}]].</p>`)},
-  {q:'<b>Dönts!</b> Jó becslés az <i>mgh</i>?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: kétszer akkora energiát adna. Az <i>mgh</i> csak a felszín közelében jó, ahol <i>g</i> állandónak vehető. Messzebbre: Δ<i>E</i> = γ<i>Mm</i>(1/<i>R</i> − 1/<i>r</i>).</p>'}],
- hints:[['1. Ötlet','F ∼ 1/r²: 2R-ben az erő negyed akkora.'],['2. Terület','A munka az F–r grafikon alatti terület; a szimulációban zöld, négyzetekkel megszámolható.'],['3. Képlet','[[ΔE = γMm\(\\f{1}{R} − \\f{1}{r}\)]], és γM = gR².']].map(([a,b])=>[a,M(b)]),
+  {q:'Kb. mennyi munka kell valójában a felemeléshez (az <i>F</i>–<i>r</i> grafikon alatti terület)?',unit:'J',ans:3.2e10,tol:.08,sol:M(String.raw`<p>A szimuláció zöld területe kb. fele az [[mgh]]-téglalapnak (négyzetek számolásával kb. 25 négyzet × 1,28·10⁹ J): [[W ≈ \f{mgR}{2} = 3,2·10^{10} J]].</p>`)},
+  {q:'Mennyi munka kell ahhoz, hogy a műholdat a végtelenbe vigyük?',unit:'J',ans:6.4e10,tol:.03,sol:M(String.raw`<p>Egyre messzebb a terület nő, de egyre lassabban, mert messze az erő már kicsi: 2R-ig 0,5 mgR, 10R-ig 0,9 mgR, 100R-ig 0,99 mgR … A végtelenig: [[W = mgR = 6,4·10^{10} J]] – véges!</p>`)},
+  {q:'<b>Dönts!</b> Jó becslés az <i>mgh</i>?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: kétszer akkora energiát adna. Az <i>mgh</i> csak a felszín közelében (<i>h</i> ≪ <i>R</i>) jó, ahol <i>g</i> állandónak vehető.</p>'}],
+ hints:[['1. Ötlet','F ∼ 1/r²: 2R-ben az erő negyed akkora.'],['2. Terület','A munka az F–r grafikon alatti terület; a szimulációban zöld, négyzetekkel megszámolható.'],['3. A végtelenig','2R-ig 0,5 mgR, 10R-ig 0,9 mgR, 100R-ig 0,99 mgR – hová tart?']].map(([a,b])=>[a,M(b)]),
  widget:'utszamito',cfg:{m:1000},
  quiz:[{q:'Vezesd a műholdat A-ból B-be két különböző úton! Mit mutat a munkaszámláló?',opts:['a hosszabb úton több munka kell','mindkét úton ugyanannyi','a rövidebb úton több munka kell'],ok:1,exp:'Útfüggetlen: csak a kezdő- és a végpont távolsága számít. Körív mentén (energiaszinten) mozogva nincs munka, mert F ⊥ elmozdulás.'}]},
 {id:3,grp:'Órán',title:'Verne ágyúja',level:7,kep:'bemutatok/kep/verne-sulytalansag.jpg',kepcim:'Verne: Utazás a Hold körül (1869)',
  text:`<p>Jules Verne regényében (1865) egy 270 m hosszú ágyúcső lövi ki az utasokat szállító lövedéket a Hold felé. (<i>g</i> = 10 m/s², <i>R</i> = 6400 km, légellenállás nincs)</p>`,
  parts:[
-  {q:'Mekkora sebességgel kell elhagynia a csövet, hogy ne essen vissza a Földre?',unit:'km/s',ans:11.31,tol:.015,sol:M(String.raw`<p>„Kiér a végtelenbe”: [[\f{1}{2}mv_{2}^2 − γ\f{Mm}{R} = 0]], γM/R = gR ⇒ [[v_{2} = \s{2gR} = \s{2}·v_{1} ≈ 11,3 km/s]]. A tömeg kiesik, és az irány sem számít.</p>`)},
+  {q:'Mekkora sebességgel kell elhagynia a csövet, hogy ne essen vissza a Földre?',unit:'km/s',ans:11.31,tol:.015,sol:M(String.raw`<p>„Kiér a végtelenbe”: oda [[mgR]] munka kell (2. feladat), ezt a mozgási energia fedezi: [[\f{1}{2}mv_{2}^2 = mgR]] ⇒ [[v_{2} = \s{2gR} = \s{2}·v_{1} ≈ 11,3 km/s]]. A tömeg kiesik, és az irány sem számít.</p>`)},
   {q:'Mekkora lenne az átlagos gyorsulás a csőben?',unit:'m/s²',ans:2.37e5,tol:.03,sol:M(String.raw`<p>[[a = \f{v^2}{2s} = \f{(1,13·10^{4})^2}{2 · 270} m/s^2 ≈ 2,4·10^{5} m/s^2]] ≈ 24 000 g</p>`)},
   {q:'<b>Dönts!</b> Túlélnék az utasok a kilövést (az ember rövid ideig kb. 10 <i>g</i>-t bír)?',choice:['Igen','Nem'],ok:1,sol:'<p>24 000 <i>g</i> ≫ 10 <i>g</i> – <b>nem</b>. Ráadásul a sűrű levegőben 11 km/s-mal a lövedék elégne. Ezért nincs „űrágyú”.</p>'}],
- hints:[['1. Ötlet','A végtelenben a helyzeti energia 0; „éppen kiér”: ott a mozgási energia is 0.'],['2. Csőben','Egyenletes gyorsulás: [[v^2 = 2as]].']].map(([a,b])=>[a,M(b)]),
+ hints:[['1. Ötlet','A végtelenig mgR munka kell (2. feladat) – ezt a mozgási energiának kell fedeznie.'],['2. Csőben','Egyenletes gyorsulás: [[v^2 = 2as]].']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:11.3,h:0,a:45,sl:['kv','ka'],gombok:['v1','v2']},
  quiz:[{q:'Állítsd v = v₂-re, és változtasd az irányt! Mi történik?',opts:['csak függőlegesen szökik ki','minden irányban kiszökik (ha nem csapódik a Földbe)','vízszintesen nem szökik ki'],ok:1,exp:'Az energia skalár: a szökéshez csak a sebesség nagysága számít.'}]},
 {id:4,grp:'Órán',title:'Ki a Naprendszerből',level:8,kep:'bemutatok/kep/new-horizons-palya.jpg',kepcim:'A New Horizons pályája (NASA)',
@@ -209,8 +208,8 @@ const TASKS=[
   {q:'Mekkora erővel vonzza a Föld az űrhajóst?',unit:'N',ans:709,tol:.02,sol:M(String.raw`<p>[[F = mg = 80 · 8,86 N ≈ 710 N]] (a felszínen 800 N)</p>`)},
   {q:'Mekkora az ISS sebessége?',unit:'km/s',ans:7.76,tol:.015,sol:M(String.raw`<p>[[v = \s{\f{γM}{r}} = \s{\f{4,1·10^{14}}{6,8·10^{6}}} m/s ≈ 7,8 km/s]]</p>`)},
   {q:'Mennyi a keringési ideje?',unit:'perc',ans:91.8,tol:.02,sol:M(String.raw`<p>[[T = \f{2πr}{v} ≈ 5500 s ≈ 92 perc]] – naponta kb. 15,7 kör.</p>`)},
-  {q:'Mennyivel nagyobb az űrhajós helyzeti energiája, mint a felszínen?',unit:'J',ans:3.0e8,tol:.04,sol:M(String.raw`<p>[[ΔE = γMm(\f{1}{R} − \f{1}{r}) = 4,1·10^{14} · 80 · (\f{1}{6,4·10^{6}} − \f{1}{6,8·10^{6}}) J ≈ 3,0·10^{8} J]]</p>`)},
-  {q:'Mekkora a mozgási energiája?',unit:'J',ans:2.41e9,tol:.03,sol:M(String.raw`<p>[[E = \f{1}{2}mv^2 = \f{1}{2} · 80 · (7760)^2 J ≈ 2,4·10^{9} J]] – nyolcszor több, mint a felemeléshez kellett!</p>`)},
+  {q:'Becsüld meg <i>mgh</i>-val (<i>h</i> ≪ <i>R</i>): mennyivel nagyobb az űrhajós helyzeti energiája, mint a felszínen?',unit:'J',ans:3.2e8,tol:.08,sol:M(String.raw`<p>[[mgh = 80 · 10 · 4·10^{5} J = 3,2·10^{8} J]] (fent kicsit kisebb a g, ezért a pontos érték kb. 6%-kal kevesebb).</p>`)},
+  {q:'Mekkora a mozgási energiája?',unit:'J',ans:2.41e9,tol:.03,sol:M(String.raw`<p>[[E = \f{1}{2}mv^2 = \f{1}{2} · 80 · (7760)^2 J ≈ 2,4·10^{9} J]] – hét-nyolcszor több, mint a felemeléshez kellett!</p>`)},
   {q:'<b>Dönts!</b> „Az űrhajósok azért lebegnek, mert ott fent nincs gravitáció.” Igaz?',choice:['Igaz','Hamis'],ok:1,sol:'<p><b>Hamis</b>: a vonzás a felszíni 89%-a. Azért lebegnek, mert az ISS-szel együtt <b>szabadon esnek</b> (körbeesik a Földet): minden ugyanazzal a gyorsulással esik, nem nyomják egymást.</p>'}],
  hints:[['1. Sugár','r = R + h = 6800 km – a Föld középpontjától mérünk!'],['2. Térerősség','[[g(r) = g · \(\\f{R}{r}\)^2]]'],['3. Sebesség','[[m\\f{v^2}{r} = γ\\f{Mm}{r^2}]] ⇒ [[v = \\s{γM/r}]]']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:7.76,h:400,m:80,sl:['kv','kh','km'],gombok:['v1','iss','fel']},
@@ -235,9 +234,9 @@ const TASKS=[
   {q:'Mekkora gravitációs erő hat a Terrára?',unit:'N',ans:40600,tol:.02,sol:M(String.raw`<p>[[F = mg = 5000 · 8,13 N ≈ 4,1·10^{4} N]] – az OCO-2-re tízszer kisebb: 4,1·10³ N.</p>`)},
   {q:'Mekkora a két műhold gyorsulása?',unit:'m/s²',ans:8.13,tol:.02,sol:M(String.raw`<p>[[a = \f{F}{m} = g ≈ 8,1 m/s^2]] – mindkettőé ugyanannyi.</p>`)},
   {q:'Mekkora a sebességük?',unit:'km/s',ans:7.6,tol:.015,sol:M(String.raw`<p>[[v = \s{\f{γM}{r}} = \s{\f{4,1·10^{14}}{7,1·10^{6}}} m/s ≈ 7,6 km/s]] – a tömeg kiesik, mindkettőé ugyanannyi.</p>`)},
-  {q:'Mennyi energia kell a Terra pályára állításához (emelés + gyorsítás)?',unit:'J',ans:1.76e11,tol:.04,sol:M(String.raw`<p>[[E = γMm(\f{1}{R} − \f{1}{r}) + \f{1}{2}mv^2 = γMm(\f{1}{R} − \f{1}{2r}) ≈ 1,8·10^{11} J]]; az OCO-2-höz tizedannyi: 1,8·10¹⁰ J.</p>`)},
+  {q:'Mekkora a Terra mozgási energiája?',unit:'J',ans:1.44e11,tol:.04,sol:M(String.raw`<p>[[E = \f{1}{2}mv^2 = \f{1}{2} · 5000 · (7600)^2 J ≈ 1,4·10^{11} J]]; az OCO-2-é tizedannyi: 1,4·10¹⁰ J. A tömeg az energiában számít!</p>`)},
   {q:'<b>Dönts!</b> „A nehezebb műholdnak gyorsabban kell keringenie, különben leesik.” Igaz?',choice:['Igaz','Hamis'],ok:1,sol:'<p><b>Hamis</b>: a pályán a tömeg nem számít (a gyorsulás és a sebesség ugyanaz). A tömeg ott számít, ahol az erő és az energia: a nehezebb műhold pályára állításához tízszer annyi energia, vagyis üzemanyag kell.</p>'}],
- hints:[['1. Sugár','r = R + h = 7100 km.'],['2. Gyorsulás','[[a = \\f{F}{m} = γ\\f{M}{r^2}]] – a műhold tömege kiesik.'],['3. Energia','Emelés: [[γMm(1/R − 1/r)]], gyorsítás: [[\\f{1}{2}mv^2]].']].map(([a,b])=>[a,M(b)]),
+ hints:[['1. Sugár','r = R + h = 7100 km.'],['2. Gyorsulás','[[a = \\f{F}{m} = γ\\f{M}{r^2}]] – a műhold tömege kiesik.'],['3. Energia','Mozgási energia: [[\\f{1}{2}mv^2]].']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:7.6,h:700,m:500,sl:['kv','kh','km'],gombok:['v1']},
  quiz:[{q:'Változtasd a tömeget 500 kg és 5 t között! Mi változik a szimulációban?',opts:['a pálya','a keringési idő','az erő és az energiák'],ok:2,exp:'A pályát és az időt a tömeg nem befolyásolja.'}]},
 {id:8,grp:'Órán',title:'D · Magasabb pálya = gyorsabb?',level:7,kep:'bemutatok/kep/gps.jpg',kepcim:'GPS-műhold (NASA)',
@@ -258,12 +257,12 @@ const TASKS=[
  parts:[
   {q:'Mi lenne, ha a talajon már 8 km/s-mal indulna?',choice:['semmi gond','a sűrű levegő lefékezné és felhevítené','gyorsabban érne fel'],ok:1,sol:'<p>A sűrű alsó légkörben ekkora sebességnél a légellenállás óriási: a test lefékeződne és felhevülne. Ezért indul a rakéta lassan és függőlegesen.</p>'},
   {q:'A rakéta átlagosan 30 m/s² (3<i>g</i>) gyorsulással gyorsul. Mennyi idő alatt éri el a 7,8 km/s-ot?',unit:'s',ans:260,tol:.03,sol:M(String.raw`<p>[[t = \f{v}{a} = \f{7800}{30} s = 260 s ≈ 4,3 perc]] (a valóságban kb. 8–9 perc).</p>`)},
-  {q:'Mennyi energia kell 1 kg felemeléséhez 400 km magasra?',unit:'J',ans:3.77e6,tol:.04,sol:M(String.raw`<p>[[γM(\f{1}{R} − \f{1}{r}) = 4,1·10^{14} · (\f{1}{6,4·10^{6}} − \f{1}{6,8·10^{6}}) J ≈ 3,8·10^{6} J]]</p>`)},
-  {q:'És mennyi 1 kg felgyorsításához 7,8 km/s-ra?',unit:'J',ans:3.04e7,tol:.03,sol:M(String.raw`<p>[[\f{1}{2}v^2 = \f{1}{2} · 7800^2 J ≈ 3,0·10^{7} J]] – nyolcszor több! Az üzemanyag nagy része a <b>vízszintes</b> sebességre megy.</p>`)},
-  {q:'Ha csak függőlegesen lőnénk fel 400 km-re, mekkora indulási sebesség kellene (légellenállás nélkül)?',unit:'km/s',ans:2.75,tol:.03,sol:M(String.raw`<p>[[\f{1}{2}v^2 = 3,77·10^{6} J/kg]] ⇒ [[v ≈ 2,7 km/s]] – felér, de visszaesik.</p>`)},
+  {q:'Becsüld meg <i>mgh</i>-val: mennyi energia kell 1 kg felemeléséhez 400 km magasra?',unit:'J',ans:4.0e6,tol:.08,sol:M(String.raw`<p>[[gh = 10 · 4·10^{5} J = 4·10^{6} J]] (1 kg-ra; pontosan kb. 3,8·10⁶ J, mert fent kisebb a g)</p>`)},
+  {q:'És mennyi 1 kg felgyorsításához 7,8 km/s-ra?',unit:'J',ans:3.04e7,tol:.03,sol:M(String.raw`<p>[[\f{1}{2}v^2 = \f{1}{2} · 7800^2 J ≈ 3,0·10^{7} J]] – hét-nyolcszor több! Az üzemanyag nagy része a <b>vízszintes</b> sebességre megy.</p>`)},
+  {q:'Ha csak függőlegesen lőnénk fel 400 km-re, mekkora indulási sebesség kellene (légellenállás nélkül, <i>g</i> ≈ állandó)?',unit:'km/s',ans:2.83,tol:.04,sol:M(String.raw`<p>[[\f{1}{2}v^2 = gh]] ⇒ [[v = \s{2gh} = \s{8·10^{6}} m/s ≈ 2,8 km/s]] – felér, de visszaesik.</p>`)},
   {q:'Mekkora sebességet ad „ingyen” a Föld forgása az Egyenlítőn?',unit:'m/s',ans:465,tol:.02,sol:M(String.raw`<p>[[v = \f{2πR}{T} = \f{2π · 6,4·10^{6}}{86 400} m/s ≈ 465 m/s]] – ezért indítanak kelet felé és az Egyenlítő közelében.</p>`)},
   {q:'<b>Dönts!</b> „A rakétát kozmikus sebességgel lövik ki.” Igaz?',choice:['Igaz','Hamis'],ok:1,sol:'<p><b>Hamis</b>: a rakéta lassan indul, előbb függőlegesen kijut a sűrű légkörből, aztán fokozatosan vízszintesbe fordul, és a 7,8 km/s-ot fent, vízszintesen éri el.</p>'}],
- hints:[['1. Idő','Egyenletes gyorsulás: v = a·t.'],['2. Energia','Emelés: [[γM(1/R − 1/r)]] (1 kg-ra), gyorsítás: [[\\f{1}{2}v^2]].'],['3. Forgás','Az Egyenlítő 24 óra alatt 2πR utat tesz meg.']].map(([a,b])=>[a,M(b)]),
+ hints:[['1. Idő','Egyenletes gyorsulás: v = a·t.'],['2. Energia','Emelés (h ≪ R): [[gh]] (1 kg-ra), gyorsítás: [[\\f{1}{2}v^2]].'],['3. Forgás','Az Egyenlítő 24 óra alatt 2πR utat tesz meg.']].map(([a,b])=>[a,M(b)]),
  widget:'kozmikus',cfg:{v:2.75,h:0,a:90,sl:['kv','ka','kh'],gombok:['v1','iss','fel']},
  quiz:[{q:'Lőj a felszínről függőlegesen (90°) 2,75 km/s-mal! Mi történik?',opts:['pályára áll','kb. 400 km-re felér, majd visszaesik','elszökik'],ok:1,exp:'Függőleges lövéssel nem lesz körpálya: a vízszintes sebesség hiányzik.'}]},
 /* ---------- BÓNUSZ ---------- */
@@ -285,7 +284,7 @@ const TASKS=[
 const FIG={};
 const LAP={};TASKS.forEach(t=>{LAP[t.id]={fej:`<b>${t.id}. ${t.title}.</b> `+t.text.replace(/<\/?p>/g,' ').trim(),reszek:t.parts.filter(p=>!p.info).map((p,j)=>`<i>${'abcdefg'[j]})</i> `+p.q)};});
 const LAPKEP={};TASKS.forEach(t=>{if(t.kep)LAPKEP[t.id]=t.kep;});
-const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>F</i> = <i>γ</i><span class=\"frac\"><span><i>Mm</i></span><span><i>r</i>²</span></span></span> · <span class=\"eqi\"><i>v</i><sub>1</sub> = √<span style=\"border-top:1px solid\"><i>gR</i></span></span> · <span class=\"eqi\"><i>E</i><sub>hely</sub> = −<i>γ</i><span class=\"frac\"><span><i>Mm</i></span><span><i>r</i></span></span></span> · <span class=\"eqi\"><i>v</i><sub>2</sub> = √<span style=\"border-top:1px solid\">2<i>gR</i></span></span><span class=\"adat\"><b>Adatok:</b> <i>g</i> = 10 m/s² · <i>R</i> = 6400 km · <i>γM</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s² · Nap: <i>γM</i><sub>Nap</sub> = 1,33·10²⁰ m³/s², Föld–Nap távolság 1,5·10¹¹ m</span><i class=\"alj\">Dolgozz a füzetbe! Mindent számolj ki, a szimulációval csak ellenőrizz. Előbb számold ki a kérdezett mennyiséget, aztán dönts! A ★ bónusz feladatot jelöl.</i>";
+const OSSZEF="<b>Összefüggések:</b> <span class=\"eqi\"><i>F</i> = <i>γ</i><span class=\"frac\"><span><i>Mm</i></span><span><i>r</i>²</span></span></span> · <span class=\"eqi\"><i>v</i><sub>1</sub> = √<span style=\"border-top:1px solid\"><i>gR</i></span></span> · <span class=\"eqi\"><i>v</i> = √<span style=\"border-top:1px solid\"><i>γM</i>/<i>r</i></span></span> · <span class=\"eqi\"><i>v</i><sub>2</sub> = √<span style=\"border-top:1px solid\">2<i>gR</i></span></span><span class=\"adat\"><b>Adatok:</b> <i>g</i> = 10 m/s² · <i>R</i> = 6400 km · <i>γM</i> = <i>gR</i>² = 4,1·10¹⁴ m³/s² · Nap: <i>γM</i><sub>Nap</sub> = 1,33·10²⁰ m³/s², Föld–Nap távolság 1,5·10¹¹ m</span><i class=\"alj\">Dolgozz a füzetbe! Mindent számolj ki, a szimulációval csak ellenőrizz. Előbb számold ki a kérdezett mennyiséget, aztán dönts! A ★ bónusz feladatot jelöl.</i>";
 const W={};let anim=null;
 const S2=id=>+$(id).value;
 const rd=(l,v)=>`<div class="rd"><span>${l}</span><b>${v}</b></div>`;
