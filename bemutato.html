@@ -106,7 +106,7 @@ table.mer input{font:600 28px "STIX Two Text",serif;width:130px;border:0;border-
 .fel.nyit .szimdoboz .read{grid-template-columns:1fr 1fr;font-size:15px}.fel.nyit .szimdoboz .verdict{font-size:17px}
 .fel.nyit .szimdoboz .szk .btn{font-size:18px}
 /* 2026.12.16. 20h: műholdpályás szim (palyak) – a csúszkák alul, egymás mellett; az ábra a teljes szélességet kapja */
-.fel.nyit .szimdoboz[data-szim="palyak"]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+.fel.nyit .szimdoboz[data-szim="palyak"]{grid-template-columns:repeat(var(--psl,3),minmax(0,1fr));column-gap:28px}
 .fel.nyit .szimdoboz[data-szim="palyak"]>*{grid-column:1/-1}
 .fel.nyit .szimdoboz[data-szim="palyak"]>.plate{grid-row:auto}
 .fel.nyit .szimdoboz[data-szim="palyak"]>.sl{grid-column:auto;margin:6px 0 0}

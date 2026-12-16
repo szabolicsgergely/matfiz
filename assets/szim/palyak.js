@@ -54,9 +54,9 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  const p0=PRE[c.p||'iss']||PRE.iss;
  const h0=c.h??p0[1],i0=c.i??p0[2];
  SZ.UI(el,c.cim||'Műholdpályák – körpálya, valódi adatok (a Föld forog)',[
-  ['ph','magasság',0,10000,1,sh(h0)],['pi','dőlésszög az Egyenlítő síkjához',0,180,0.1,i0],['ps','időgyorsítás',0,1000,1,sps(c.sp||ajSeb(h0))]],pre);
+  ['ph','magasság',0,10000,1,sh(h0)],['pi','dőlésszög az Egyenlítő síkjához',0,180,0.1,i0],['ps','időgyorsítás',0,1000,1,sps(c.sp||ajSeb(h0))],['pd','a pont távolsága a középponttól',1,7,0.01,c.bpd??2.5]],pre);
  const GB=(c.gombok||['iss','maszat','gps','geo','geoszinkron','er_a','er_b']).filter(k=>PRE[k]);
- el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'pgo','❚❚ Megállít')}${gomb(pre,'ptor','Nyom törlése')}<span class="szk-sep"></span>${gomb(pre,'pfh','A Földhöz képest')}${gomb(pre,'pfe','Felülről')}<span class="szk-sep"></span>${gomb(pre,'psug','Sugár')}${gomb(pre,'pva','Sebesség, gyorsulás')}<span class="szk-sep"></span>${GB.map(k=>gomb(pre,'pb_'+k,PRE[k][0])).join('')}</div>`);
+ el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'pgo','❚❚ Megállít')}${gomb(pre,'ptor','Nyom törlése')}<span class="szk-sep"></span>${gomb(pre,'pfh','A Földhöz képest')}${gomb(pre,'pfe','Felülről')}<span class="szk-sep"></span>${gomb(pre,'psug','Sugár')}${gomb(pre,'pva','Sebesség, gyorsulás')}${gomb(pre,'pbp','Budapest fölött')}<span class="szk-sep"></span>${GB.map(k=>gomb(pre,'pb_'+k,PRE[k][0])).join('')}</div>`);
  $('wr').style.display='none';
  const plate=$('wf');plate.style.position='relative';plate.style.background='#FFFFFF';
  const kimg=document.createElement('img');kimg.style.cssText='position:absolute;left:8px;top:8px;width:22%;max-width:220px;border:1px solid #1C1C1C;display:none;pointer-events:none';plate.appendChild(kimg);
@@ -64,7 +64,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  const cv=document.createElement('canvas');cv.style.display='block';cv.style.width='100%';cv.style.touchAction='none';plate.appendChild(cv);
  const g=cv.getContext('2d');
  const M=maszk();
- const st={t:0,u:0,fut:c.fut!==false,foldhoz:!!c.foldhoz,felul:!!c.felul,sug:!!c.sug,va:!!c.va,az:-35*D,el:22*D,nyom:[],rel:[],nev:c.nev||p0[0]};
+ const st={t:0,u:0,fut:c.fut!==false,foldhoz:!!c.foldhoz,felul:!!c.felul,sug:!!c.sug,va:!!c.va,bp:!!c.bp,az:-35*D,el:22*D,nyom:[],rel:[],nev:c.nev||p0[0]};
  if(st.felul)st.el=89*D;
  function ajSeb(h){const r=RF+h*1000,T=2*Math.PI*Math.sqrt(r*r*r/GM);return Math.min(SPMAX,Math.max(SPMIN,T/12));}
  const par=()=>{const h=hs(S2('ph')),r=RF+h*1000,inc=S2('pi')*D,n=Math.sqrt(GM/(r*r*r));return {h,r,inc,n,T:2*Math.PI/n,v:n*r,sp:spd(S2('ps'))};};
@@ -74,7 +74,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);
   gs=Math.min(340,Math.round(H*0.94));G=document.createElement('canvas');G.width=gs;G.height=gs;gimg=G.getContext('2d').createImageData(gs,gs);rajz();}
  /* geometria */
- const geo=()=>{const P=par();const gx=H*0.5+6,gy=H*0.5,Rmax=H*0.46;const rs=Math.max(P.r*1.06,RF*1.12);const Rg=Rmax*RF/rs;return {P,gx,gy,Rg,sc:Rg/RF};};
+ const geo=()=>{const P=par();const gx=H*0.5+6,gy=H*0.5,Rmax=H*0.46;const rs=Math.max(P.r*1.06,RF*1.12,st.bp?S2('pd')*RF*1.12:0);const Rg=Rmax*RF/rs;return {P,gx,gy,Rg,sc:Rg/RF};};
  const allas=(P,u)=>{const cu=Math.cos(u),su=Math.sin(u);return [P.r*cu,P.r*su*Math.cos(P.inc),P.r*su*Math.sin(P.inc)];};
  const ecef=(p,th)=>{const c2=Math.cos(th),s2=Math.sin(th);return [c2*p[0]+s2*p[1],-s2*p[0]+c2*p[1],p[2]];};
  const lonlat=p=>{const r=Math.hypot(p[0],p[1],p[2]);return [Math.atan2(p[1],p[0])/D,Math.asin(p[2]/r)/D];};
@@ -126,6 +126,34 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
   const bl=BP.lat*D,bo=BP.lon*D;const be=[RF*Math.cos(bl)*Math.cos(bo),RF*Math.cos(bl)*Math.sin(bo),RF*Math.sin(bl)];
   const bw=st.foldhoz?be:[Math.cos(th)*be[0]-Math.sin(th)*be[1],Math.sin(th)*be[0]+Math.cos(th)*be[1],be[2]];const bs=vet(bw,A,gx,gy,sc);
   if(bs[2]>0){g.fillStyle=C.ros;g.beginPath();g.arc(bs[0],bs[1],3.6,0,2*Math.PI);g.fill();g.font='12px Arimo,Arial,sans-serif';g.textAlign='left';g.fillStyle=C.ink;g.fillText('Budapest',bs[0]+6,bs[1]+4);}
+  /* 2026.12.16. este: „Budapest fölött” – a Föld középpontjából Budapesten át húzott félegyenes a Földdel forog, és kúpot súrol;
+     rajta egy csúszkával mozgatható pont, a pontban a gravitációs térerősség (a Föld középpontja felé) és a pont által leírt kör középpontja */
+  if(st.bp){const dd=S2('pd')*RF,bl2=BP.lat*D,u=bw.map(x=>x/RF);const far=Math.max(dd*1.06,RF*1.35);
+   const P3=s=>vet([u[0]*s,u[1]*s,u[2]*s],A,gx,gy,sc);
+   const kz=dd*Math.sin(bl2),kr=dd*Math.cos(bl2);
+   /* kúp: a pont köre és néhány alkotó */
+   const kk=[];for(let k=0;k<=120;k++){const a=k/120*2*Math.PI;kk.push(vet([kr*Math.cos(a),kr*Math.sin(a),kz],A,gx,gy,sc));}
+   vonal(kk,'rgba(119,59,112,.35)',1.4,false,[5,4]);vonal(kk,C.p,1.8,true,[7,4]);
+   for(let j=0;j<12;j++){const a=j/12*2*Math.PI,dv=[Math.cos(bl2)*Math.cos(a),Math.cos(bl2)*Math.sin(a),Math.sin(bl2)];const al=[];
+    for(let k=0;k<=30;k++){const s2=RF+(dd-RF)*k/30;al.push(vet([dv[0]*s2,dv[1]*s2,dv[2]*s2],A,gx,gy,sc));}vonal(al,'rgba(119,59,112,.28)',1,true);}
+   /* félegyenes: a Földön belül szaggatott, kívül telt */
+   const bel=[P3(0),P3(RF)];g.strokeStyle=C.ros;g.lineWidth=1.6;g.setLineDash([5,4]);g.beginPath();g.moveTo(bel[0][0],bel[0][1]);g.lineTo(bel[1][0],bel[1][1]);g.stroke();g.setLineDash([]);
+   const kint=[];for(let k=0;k<=60;k++)kint.push(P3(RF+(far-RF)*k/60));vonal(kint,'rgba(162,48,78,.4)',1.6,false,[3,3]);vonal(kint,C.ros,2.4,true);
+   g.fillStyle=C.ink;g.beginPath();g.arc(gx,gy,3,0,2*Math.PI);g.fill();
+   /* a kör középpontja a tengelyen, és a kör sugara */
+   const K=vet([0,0,kz],A,gx,gy,sc),Ps=P3(dd);
+   g.strokeStyle=C.ink2;g.lineWidth=1.2;g.setLineDash([3,4]);g.beginPath();g.moveTo(gx,gy);g.lineTo(K[0],K[1]);g.stroke();
+   g.strokeStyle=C.p;g.lineWidth=1.6;g.beginPath();g.moveTo(K[0],K[1]);g.lineTo(Ps[0],Ps[1]);g.stroke();g.setLineDash([]);
+   g.fillStyle=C.p;g.beginPath();g.arc(K[0],K[1],4,0,2*Math.PI);g.fill();
+   g.font='13px Arimo,Arial,sans-serif';g.textAlign=K[0]<Ps[0]?'right':'left';g.fillText('a kör középpontja',K[0]+(K[0]<Ps[0]?-8:8),K[1]-6);
+   /* a pont és a térerősség */
+   if(lathato(Ps)){const gv=GM/(dd*dd);let ax=gx-Ps[0],ay=gy-Ps[1];const al=Math.hypot(ax,ay)||1,proj=Math.min(1,al/(sc*dd));
+    const La=Math.min(al-6,(36+40*Math.sqrt(Math.min(1,gv/9.8)))*Math.max(.45,proj));
+    nyil(Ps[0],Ps[1],Ps[0]+ax/al*La,Ps[1]+ay/al*La,C.a,3.2);
+    g.fillStyle=C.ros;g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(Ps[0],Ps[1],6,0,2*Math.PI);g.fill();g.stroke();
+    const jobb=ax<0;g.textAlign=jobb?'left':'right';
+    g.font='italic bold 20px "STIX Two Text",serif';g.fillStyle=C.a;{const tx=Ps[0]+(jobb?24:-24),ty=Ps[1]+(ay>0?34:-22),tt='g = '+SZ.fmt(gv,2)+' N/kg';g.strokeStyle='#fff';g.lineWidth=5;g.lineJoin='round';g.strokeText(tt,tx,ty);g.fillText(tt,tx,ty);}}
+  }
   /* elülső pályarészek */
   vonal(kor,'#5C7FA0',1.4,true,[5,4]);vonal(relp,C.p,2,true);
   /* műhold */
@@ -166,7 +194,7 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
   const cw=mw/3;sor.forEach((s,k)=>{const x=mx0+(k%3)*cw,y=ty+Math.floor(k/3)*38;g.fillStyle=C.ink2;g.font='11.5px Arimo,Arial,sans-serif';g.textAlign='left';const fw=g.measureText(s[0]).width;if(fw>cw-8)g.font=(11.5*(cw-8)/fw).toFixed(1)+'px Arimo,Arial,sans-serif';g.fillText(s[0],x,y);
    g.fillStyle=C.ink;g.font='17px "STIX Two Text","Cambria Math",serif';g.fillText(s[1],x,y+19);});
   $('pho').textContent=SZ.fmt(P.h,0)+' km';$('pio').textContent=SZ.fmt(S2('pi'),1)+'°';$('pso').textContent=SZ.fmt(P.sp,0)+'×';
-  $('pgo').textContent=st.fut?'❚❚ Megállít':'▶ Indít';$('pfh').classList.toggle('on',st.foldhoz);$('pfe').classList.toggle('on',st.el>80*D);$('psug').classList.toggle('on',st.sug);$('pva').classList.toggle('on',st.va);
+  $('pgo').textContent=st.fut?'❚❚ Megállít':'▶ Indít';$('pfh').classList.toggle('on',st.foldhoz);$('pfe').classList.toggle('on',st.el>80*D);$('psug').classList.toggle('on',st.sug);$('pva').classList.toggle('on',st.va);$('pbp').classList.toggle('on',st.bp);$('pdo').textContent=SZ.fmt(S2('pd')*RF/1000,0)+' km';
   GB.forEach(k=>$('pb_'+k).classList.toggle('on',Math.abs(PRE[k][1]-P.h)<P.h*0.004&&Math.abs(PRE[k][2]-S2('pi'))<0.3));
   const geoOk=Math.abs(P.h-35786)<150&&S2('pi')<0.3;
   $('wv').innerHTML=geoOk?'Geostacionárius: mindig ugyanazon pont fölött áll.':(Math.abs(P.h-35786)<150?'Geoszinkron: naponta egyszer kerül ugyanoda, de É–D irányban ingázik.':'');
@@ -183,7 +211,9 @@ SZ.reg('palyak',{cim:'Műholdpályák a forgó Föld körül',mount(el,c={},opt=
  $('ps').addEventListener('input',rajz);
  $('pgo').addEventListener('click',()=>{st.fut=!st.fut;rajz();});
  $('ptor').addEventListener('click',()=>{torol();rajz();});
- $('psug').addEventListener('click',()=>{st.sug=!st.sug;rajz();});$('pva').addEventListener('click',()=>{st.va=!st.va;rajz();});
+ $('psug').addEventListener('click',()=>{st.sug=!st.sug;rajz();});
+ const bpSor=()=>{$('pd').closest('.sl').style.display=st.bp?'':'none';el.style.setProperty('--psl',st.bp?4:3);};bpSor();
+ $('pbp').addEventListener('click',()=>{st.bp=!st.bp;bpSor();rajz();});$('pd').addEventListener('input',rajz);$('pva').addEventListener('click',()=>{st.va=!st.va;rajz();});
  $('pfh').addEventListener('click',()=>{st.foldhoz=!st.foldhoz;torol();rajz();});
  $('pfe').addEventListener('click',()=>{st.el=st.el>80*D?22*D:89*D;rajz();});
  GB.forEach(k=>$('pb_'+k).addEventListener('click',()=>{const p=PRE[k];$('ph').value=sh(p[1]);$('pi').value=p[2];$('ps').value=sps(ajSeb(p[1]));st.nev=p[0];torol();st.t=0;st.u=0;kepFris();rajz();}));
