@@ -310,18 +310,19 @@ const TASKS=[
  hints:[['1. Terület','A munka az F–r grafikon alatti terület; a szimulációban zöld.'],['2. A végtelenig','2R-ig 0,5 mgR, 10R-ig 0,9 mgR, 100R-ig 0,99 mgR – hová tart?'],['3. Csőben','Egyenletes gyorsulás: [[v^2 = 2as]].']].map(([a,b])=>[a,M(b)]),
  widget:'utszamito',cfg:{m:1000,mod:'vegtelen',lr:0.3},
  quiz:[{q:'Húzd a távolság-csúszkát a végére! Mihez közelít a munka?',opts:['végtelen nagy lesz','mgR-hez','0-hoz'],ok:1,exp:'Messze az erő már olyan kicsi, hogy a terület alig nő: a végtelenig összesen mgR.'}]},
-{id:13,grp:'Bónusz',title:'Ki a Naprendszerből – a harmadik kozmikus sebesség',level:9,
- text:`<p>A New Horizons szonda 16,26 km/s-mal hagyta el a Földet (2006, a valaha volt leggyorsabb kilövés). A Föld 1,5·10¹¹ m sugarú körpályán 1 év (3,15·10⁷ s) alatt kerüli meg a Napot. A Föld felszínéről a szökési sebesség 11,3 km/s.</p>`,
+{id:13,grp:'Bónusz',title:'Ki a Naprendszerből – a harmadik kozmikus sebesség',level:9,kep:'bemutatok/kep/voyager1.jpg',kepcim:'A Voyager 1 űrszonda',
+ text:`<p>A Voyager 1 űrszonda (1977) ma már kb. 170 CsE-re jár a Naptól (1 CsE = a Föld–Nap távolság, 1,5·10¹¹ m), a Naphoz képest kb. 17 km/s-mal távolodik, és soha nem tér vissza. A Föld 1,5·10¹¹ m sugarú körpályán 1 év (3,15·10⁷ s) alatt kerüli meg a Napot. A Föld felszínéről a szökési sebesség 11,3 km/s.</p>`,
  parts:[
   {q:'Mekkora a Föld keringési sebessége?',unit:'km/s',ans:29.9,tol:.02,sol:M(String.raw`<p>[[v_{F} = \f{2πr}{T} = \f{2π · 1,5·10^{11}}{3,15·10^{7}} m/s ≈ 30 km/s]]</p>`)},
   {q:'Mekkora sebesség kell a Föld pályájáról a Nap vonzásából kiszökéshez?',unit:'km/s',ans:42.4,tol:.02,sol:M(String.raw`<p>Ugyanaz a gondolat, mint v₂-nél: a körpályához [[v = \s{γM_{N}/r}]], a szökéshez √2-szer több: [[\s{2} · 30 ≈ 42,4 km/s]]</p>`)},
   {q:'A tankönyv a harmadik kozmikus sebességre 42,1 km/s-ot ír. Melyik sebesség ez?',choice:['a Föld felszínéről szükséges indulási sebesség','a Naphoz képest szükséges szökési sebesség a Föld pályáján','a Föld keringési sebessége'],ok:1,sol:'<p>A tankönyv a <b>Naphoz képest</b> adja meg (pontos adatokkal 42,1 km/s – ez az előző kérdés eredménye). A Föld felszínéről indulva ennél sokkal kevesebb kell, mert a Föld keringését „ingyen” megkapjuk.</p>'},
   {q:'A Föld mozgásának irányába indítva mekkora sebesség kell még a Föld vonzásából kiérve?',unit:'km/s',ans:12.4,tol:.03,sol:M(String.raw`<p>A Föld 30 km/s-át „ingyen” kapjuk: [[v_{∞} = 42,4 − 30 = 12,4 km/s]]</p>`)},
   {q:'Mekkora sebességgel kell indulni a Föld felszínéről?',unit:'km/s',ans:16.8,tol:.02,wrong:[[23.5,23.9,'Ez a két sebesség összege – de az energiák adódnak, nem a sebességek!']],sol:M(String.raw`<p>[[\f{1}{2}v_{3}^2 = \f{1}{2}v_{∞}^2 + \f{1}{2}v_{2}^2]] ⇒ [[v_{3} = \s{12,4^2 + 11,3^2} ≈ 16,8 km/s]] (pontos adatokkal 16,7 km/s)</p>`)},
-  {q:'<b>Dönts!</b> Elég lenne a 16,26 km/s, ha a szonda a Föld felszínéről indulna?',choice:['Igen','Nem'],ok:1,sol:'<p>16,26 &lt; 16,7 – a felszínről indulva <b>nem</b>. A valóságban a rakéta hajtóműve sok száz km magasan állt le, ahol a szökési sebesség kisebb: ott épp elég volt.</p>'}],
- hints:[['1. Szökés','A szökési sebesség mindig √2-szerese az ugyanott érvényes körpályasebességnek.'],['2. Energia','A felszínről indulva előbb a Föld vonzásából kell kiszabadulni (½v₂²), és utána még maradjon ½v∞².']].map(([a,b])=>[a,M(b)]),
- widget:'kozmikus',cfg:{v:16.26,h:0,nap:true,sl:['kv'],gombok:['v3']},
- quiz:[{q:'A Naprendszer-nézetben lőj 16,26 km/s-mal, majd a v₃ gombbal! Mi a különbség?',opts:['16,26-tal a Nap foglya marad, v₃-mal kiszökik','mindkettővel kiszökik','egyikkel sem szökik ki'],ok:0,exp:'A szimuláció a felszínről indít: ott 16,7 km/s kell.'}]}
+  {q:'Mekkora a Nap vonzásából való szökési sebesség a Voyager 1 mostani helyén, 170 CsE-re?',unit:'km/s',ans:3.25,tol:.04,sol:M(String.raw`<p>A szökési sebesség [[\s{2γM_{N}/r}]], tehát [[\f{1}{\s{r}}]]-nel arányos: 170-szer messzebb [[\s{170} ≈ 13]]-szor kisebb: [[\f{42,4}{13} ≈ 3,3 km/s]]</p>`)},
+  {q:'<b>Dönts!</b> A Voyager 1 17 km/s-ja jóval kevesebb, mint 42 km/s. Visszafordul valaha a Nap felé?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: a mostani helyén a szökési sebesség csak kb. 3,3 km/s, a 17 km/s ennél jóval több. A 42 km/s csak a Föld pályáján kell. <i>Érdekesség:</i> a rakéta egymagában nem adott a Voyager 1-nek elég sebességet a kiszökéshez; a Jupiter és a Szaturnusz melletti elrepülés (hintamanőver) gyorsította fel a szökési sebesség fölé.</p>'}],
+ hints:[['1. Szökés','A szökési sebesség mindig √2-szerese az ugyanott érvényes körpályasebességnek.'],['2. Energia','A felszínről indulva előbb a Föld vonzásából kell kiszabadulni (½v₂²), és utána még maradjon ½v∞².'],['3. Messze','A szökési sebesség a távolság négyzetgyökével fordítottan arányos.']].map(([a,b])=>[a,M(b)]),
+ widget:'kozmikus',cfg:{v:16,h:0,nap:true,sl:['kv'],gombok:['v3']},
+ quiz:[{q:'A Naprendszer-nézetben lőj 16 km/s-mal, majd a v₃ gombbal! Mi a különbség?',opts:['16-tal a Nap foglya marad, v₃-mal kiszökik','mindkettővel kiszökik','egyikkel sem szökik ki'],ok:0,exp:'A szimuláció a felszínről indít: ott 16,7 km/s kell.'}]}
 ];
 
 
