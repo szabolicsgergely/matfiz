@@ -64,12 +64,15 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  const vet=!!el.closest('.slide');
  const z0=c.z!=null?c.z:c.nap?NEZET[2][1]:null;
  const slAll={kv:['kv','sebesség (km/s)',0,20,0.01,c.v??7.9],kh:['kh','magasság',0,1000,1,Math.round(kh(c.h??9))],km:['km','tömeg (kg)',1,4,0.001,Math.log10(c.m??1000)],ka:['ka','irány a vízszinteshez',0,90,1,c.a??0]};
- const slk=c.sl||['kv','kh'];
+ const slk=['kv','kh','ka','km'].filter(k=>k!=='km'||(c.sl||[]).includes('km')); /* 2026.12.16.: a magasság és a szög mindig állítható */
  SZ.UI(el,c.cim||'Kilövés a Földről – légellenállás nélkül, a Hold vonzása nélkül',slk.map(k=>slAll[k]).concat([['kz','nagyítás',ZMIN,ZMAX,0.01,z0??ZMIN]]),pre);
  const GB={v1:'v = v₁',v2:'v = v₂',v3:'v = v₃',iss:'ISS · 400 km',gps:'GPS · 20 200 km',geo:'geostac.',hold:'Hold',fel:'felszín'};const gb=(c.gombok||['v1','v2','v3']).filter(k=>GB[k]);
  el.insertAdjacentHTML('afterbegin',`<div class="szk">${gomb(pre,'kgo','▶ Lövés')}${gomb(pre,'ktor','Pályák törlése')}<span class="szk-sep"></span>${NEZET.map((n,i)=>gomb(pre,'kn'+i,n[0])).join('')}<span class="szk-sep"></span>${gomb(pre,'kft','Erőtér')}${gomb(pre,'ken','Energiaszintek')}${gb.length?'<span class="szk-sep"></span>':''}${gb.map(k=>gomb(pre,'kb_'+k,GB[k])).join('')}</div>`);
  /* színes tartományok a sebesség-csúszka alatt */
- const kvRow=$('kv').closest('.sl');kvRow.insertAdjacentHTML('beforeend',`<div id="${pre}ksv" style="grid-column:2;position:relative;height:28px;margin-top:-6px"></div>`);
+ const SAV=[['be','becsapódik',C.af],['fo','a Föld foglya',C.vf],['na','a Nap foglya',C.gf],['ki','elhagyja a Naprendszert',C.of]];
+ const lathato=new Set(c.savok||SAV.map(x=>x[0])); /* 2026.12.16.: a tartományok egyenként ki-be kapcsolhatók (cfg.savok: a kezdetben látható tartományok) */
+ const kvRow=$('kv').closest('.sl');kvRow.insertAdjacentHTML('beforeend',`<div id="${pre}ksv" style="grid-column:2;position:relative;height:28px;margin-top:-6px"></div><div id="${pre}ksk" style="grid-column:2;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:-4px">${SAV.map(([k,t,col])=>`<button type="button" id="${pre}ks_${k}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:12px Arimo,Arial,sans-serif;color:#1C1C1C;padding:2px 0"><span style="width:14px;height:12px;border:1px solid #1C1C1C;background:${col}"></span>${t}</button>`).join('')}</div>`);
+ SAV.forEach(([k])=>$('ks_'+k).addEventListener('click',()=>{lathato.has(k)?lathato.delete(k):lathato.add(k);savok();}));
  if(vet)$('wr').style.display='none';
  const st={ter:c.ter!==false,szint:c.szint!==false,path:null,regi:[],tPlay:0,fut:false};
  const get=()=>({v:S2('kv')*1000,h:$('kh')?hk(S2('kh'))*1000:(c.h??9)*1000,m:$('km')?(x=>{const e=Math.pow(10,Math.floor(Math.log10(x))-1);return Math.round(x/e)*e;})(Math.pow(10,S2('km'))):(c.m??1000),al:($('ka')?S2('ka'):(c.a??0))*SZ.D});
@@ -80,8 +83,9 @@ SZ.reg('kozmikus',{cim:'Kilövés a Földről a Naprendszerbe',mount(el,c={},opt
  const idx=(P,t)=>{let a=0,b=P.length-1;if(t>=P[b][2])return b;while(b-a>1){const m=(a+b)>>1;if(P[m][2]<=t)a=m;else b=m;}return a;};
  function savok(){const {h,al}=get(),tt=tartomanyok(R+h,al),mx=20000,f=v=>Math.max(0,Math.min(1,v/mx));
   const seg=(a,b,col,t)=>{if(b<=a||a>=mx)return'';const x1=f(a),x2=f(Math.min(b,mx));return `<div title="${t}" style="position:absolute;top:2px;bottom:2px;left:calc(10px + (100% - 20px)*${x1});width:calc((100% - 20px)*${x2-x1});background:${col};border:1px solid #1C1C1C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px/24px Arimo,Arial,sans-serif;color:#1C1C1C;padding-left:4px">${t}</div>`;};
-  let s=seg(0,tt.vc,C.af,'becsapódik')+seg(tt.vc,tt.v2,C.vf,'a Föld foglya')+seg(tt.v2,tt.v3,C.gf,'a Nap foglya')+seg(tt.v3,mx,C.of,'elhagyja a Naprendszert');
-  if(tt.v1)s+=`<div title="körpálya" style="position:absolute;top:-2px;bottom:-2px;left:calc(10px + (100% - 20px)*${f(tt.v1)} - 1.5px);width:3px;background:${C.v}"></div>`;
+  const L=k=>lathato.has(k);let s=(L('be')?seg(0,tt.vc,C.af,'becsapódik'):'')+(L('fo')?seg(tt.vc,tt.v2,C.vf,'a Föld foglya'):'')+(L('na')?seg(tt.v2,tt.v3,C.gf,'a Nap foglya'):'')+(L('ki')?seg(tt.v3,mx,C.of,'elhagyja a Naprendszert'):'');
+  SAV.forEach(([k])=>{$('ks_'+k).style.opacity=L(k)?1:.35;$('ks_'+k).firstChild.style.background=L(k)?SAV.find(x=>x[0]===k)[2]:'transparent';});
+  if(tt.v1&&L('fo'))s+=`<div title="körpálya" style="position:absolute;top:-2px;bottom:-2px;left:calc(10px + (100% - 20px)*${f(tt.v1)} - 1.5px);width:3px;background:${C.v}"></div>`;
   $('ksv').innerHTML=s;}
  /* a rajz geometriája */
  const W=1000,H=520,CX=W/2,CY=H/2,HW=W/2-10;

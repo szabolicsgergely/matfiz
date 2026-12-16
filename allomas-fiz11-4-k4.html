@@ -138,7 +138,7 @@ h3{font-size:22px;margin:0 0 4px}
 <script src="assets/abra-fiz.js"></script>
 <script src="assets/abra-fiz11.js"></script>
 <script src="assets/szim/kozos.js?v=1216a"></script>
-<script src="assets/szim/kozmikus.js?v=1216c"></script>
+<script src="assets/szim/kozmikus.js?v=1216d"></script>
 <script>
 {
 const G=10,D=Math.PI/180,$=id=>document.getElementById(id);
@@ -175,7 +175,7 @@ const TASKS=[
   {q:'Mennyi lenne a helyzeti energia növekedése <i>mgh</i>-val számolva?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>[[mgh = 1000 · 10 · 6,4·10^{6} J = 6,4·10^{10} J]]</p>`)},
   {q:'Mekkora gravitációs erő hat a műholdra 2<i>R</i> távolságban?',unit:'N',ans:2500,tol:.02,sol:M(String.raw`<p>A felszínen [[mg = 10^{4} N]]; [[F ∼ \f{1}{r^2}]], kétszeres távolságban negyed akkora: [[F = 2500 N]]. Az erő tehát nem állandó!</p>`)},
   {q:'Mennyi munka kell valójában a felemeléshez (az <i>F</i>–<i>r</i> grafikon alatti terület)?',unit:'J',ans:3.2e10,tol:.03,sol:M(String.raw`<p>[[W = γMm(\f{1}{R} − \f{1}{2R}) = \f{γMm}{2R} = \f{mgR}{2} = 3,2·10^{10} J]] – pontosan a fele (a grafikonról négyzetek számolásával is).</p>`)},
-  {q:'Mennyi munka kell, ha a műholdat 10<i>R</i> távolságra visszük?',unit:'J',ans:5.76e10,tol:.02,sol:M(String.raw`<p>Lépésekre bontva (minden lépésben a két végpont közti [[\f{γMm}{r_{i}r_{i+1}}]] erővel) a munka [[ΔE = γMm(\f{1}{R} − \f{1}{r})]]. [[γM = gR^2]] miatt [[ΔE = mgR(1 − \f{R}{r}) = 6,4·10^{10} · 0,9 J = 5,76·10^{10} J]]</p>`)},
+  {q:'Mennyi munka kell, ha a műholdat 10<i>R</i> távolságra visszük?',unit:'J',ans:5.76e10,tol:.02,sol:M(String.raw`<p>A grafikon alatti terület (most kimondjuk, nem vezetjük le): [[ΔE = γMm(\f{1}{R} − \f{1}{r})]]; 2R-re ez épp [[\f{mgR}{2}]], mint a négyzetekből. [[γM = gR^2]] miatt [[ΔE = mgR(1 − \f{R}{r}) = 6,4·10^{10} · 0,9 J = 5,76·10^{10} J]]</p>`)},
   {q:'Mennyi munka kell ahhoz, hogy a műholdat a végtelenbe vigyük?',unit:'J',ans:6.4e10,tol:.02,sol:M(String.raw`<p>2R: 0,5 mgR; 10R: 0,9 mgR; 100R: 0,99 mgR; … [[r → ∞]]: [[\f{R}{r} → 0]], így [[ΔE → \f{γMm}{R} = mgR = 6,4·10^{10} J]] – véges! Ha a nullszint a végtelen, a felszínen [[E_{hely} = −mgR]], általában [[E_{hely} = −γ\f{Mm}{r}]].</p>`)},
   {q:'<b>Dönts!</b> Jó becslés az <i>mgh</i>?',choice:['Igen','Nem'],ok:1,sol:'<p><b>Nem</b>: kétszer akkora energiát adna. Az <i>mgh</i> csak a felszín közelében jó, ahol <i>g</i> állandónak vehető. Messzebbre: Δ<i>E</i> = γ<i>Mm</i>(1/<i>R</i> − 1/<i>r</i>).</p>'}],
  hints:[['1. Ötlet','F ∼ 1/r²: 2R-ben az erő negyed akkora.'],['2. Terület','A munka az F–r grafikon alatti terület; a szimulációban zöld, négyzetekkel megszámolható.'],['3. Képlet','[[ΔE = γMm\(\\f{1}{R} − \\f{1}{r}\)]], és γM = gR².']].map(([a,b])=>[a,M(b)]),
@@ -479,6 +479,7 @@ tr.cur td{background:#E2E1DD!important}
  .sl label{grid-row:1;grid-column:1}.sl output{grid-row:1;grid-column:2}
  .sl input[type=range]{grid-row:2;grid-column:1/-1}
  .sl [id$=ksv]{grid-row:3;grid-column:1/-1!important}
+ .sl [id$=ksk]{grid-row:4;grid-column:1/-1!important}
 }
 </style>
 <style>/* 2026.12.14.: órán telefonról, fektetve – a feladatlap a főszereplő */
