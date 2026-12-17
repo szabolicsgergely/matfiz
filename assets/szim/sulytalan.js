@@ -46,7 +46,7 @@ SZ.reg('sulytalan',{cim:'Súlytalanság',mount(el,c={},opt={}){const pre=opt.pre
  function drawISS(){const t=st.t,fi=t*2*Math.PI/12+1.1;let s=SZ.DEFS+`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`;
   /* áttekintő: Föld, pálya, ISS */
   const ex=135,ey=300,re=78,ro=112,ix=ex+ro*Math.cos(fi),iy=ey-ro*Math.sin(fi);
-  s+=SZ.fx(`<circle cx="${ex}" cy="${ey}" r="${re}"/>`,C.wf)+T(ex,ey+5,'Föld',{s:15});
+  {const fk=SZ.foldKep&&SZ.foldKep();s+=fk?`<image href="${fk}" x="${ex-re}" y="${ey-re}" width="${2*re}" height="${2*re}"/><circle cx="${ex}" cy="${ey}" r="${re}" fill="none" stroke="${C.ink}" stroke-width="1.4"/>`:SZ.fx(`<circle cx="${ex}" cy="${ey}" r="${re}"/>`,C.wf);s+=T(ex,ey+5,'Föld',{s:15,halo:1});}
   s+=`<circle cx="${ex}" cy="${ey}" r="${ro}" fill="none" stroke="${C.ink2}" stroke-width="1.2" stroke-dasharray="6 5"/>`;
   if(st.a){const L=46;s+=arrow(ix,iy,ix+(ex-ix)/ro*L,iy+(ey-iy)/ro*L,C.a,3);}
   if(st.v){const L=46;s+=arrow(ix,iy,ix-Math.sin(fi)*L,iy-Math.cos(fi)*L,C.v,3);}
